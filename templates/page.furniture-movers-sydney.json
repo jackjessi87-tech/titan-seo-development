@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Furniture pickups",
+            "text": "One item or a van load collected and delivered across Sydney.",
+            "url": "/pages/furniture-pickup-delivery-sydney",
+            "link_label": "Furniture pickup"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "Studios, units and share-house rooms moved in one trip.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small removals"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace & Gumtree",
+            "text": "We collect from the seller so you do not need to hire a van.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Store collections",
+            "text": "IKEA, Bunnings and furniture store orders collected for you.",
+            "url": "/pages/ikea-pickup-delivery-sydney",
+            "link_label": "IKEA pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Appliances",
+            "text": "Fridges and washers moved upright on a trolley.",
+            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "bolt",
+            "title": "Same-day runs",
+            "text": "Call in the morning and we'll check what we can do today.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "We drive, you relax",
+            "text": "No licence, deposit, fuel or tolls to sort out on your side."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Loading included",
+            "text": "Two movers load and unload, including stairs and lifts."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Parking and access",
+            "text": "Tell us about loading zones or tight driveways and we plan around them."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "All of Sydney",
+            "text": "Pickups and deliveries in every Sydney region, 7 days a week."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "How many movers do I get?",
+            "answer": "<p>Most furniture jobs get two movers and a mini truck. Tell us what you're moving and we'll confirm.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move just one piece of furniture?",
+            "answer": "<p>Yes. There's no minimum job size. One couch or one wardrobe is fine.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you move furniture up stairs?",
+            "answer": "<p>Yes. Tell us how many flights at each end so we can plan the move.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you take furniture apart?",
+            "answer": "<p>Ask us when you call. Simple dismantling like bed frames and table legs can often be done.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you charge by the hour?",
+            "answer": "<p>No. You get a fixed price for the job before we start, based on the items, both suburbs, stairs and timing.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move furniture today?",
+            "answer": "<p>Often, yes. Call before midday and we'll check same-day availability.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Man With a Van Sydney",
+            "url": "/pages/man-with-a-van-sydney",
+            "description": "Small moves and single items."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Small Removals Sydney",
+            "url": "/pages/small-removals-sydney",
+            "description": "Studios, units and part moves."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Single Item Delivery Sydney",
+            "url": "/pages/single-item-delivery-sydney",
+            "description": "One item, one fixed price."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One piece to a small move",
+            "theirs": "Whole houses"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price before we start",
+            "theirs": "Often hourly with call-out fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Booking",
+            "ours": "Often same day, 7 days",
+            "theirs": "Usually days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Crew and gear",
+            "ours": "Two movers, blankets, straps, trolleys",
+            "theirs": "Big crew and truck"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Minimum job",
+            "ours": "None",
+            "theirs": "Often a minimum of hours"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Sydney",
+        "phone": "0469 717 535",
+        "service_type": "Furniture movers",
+        "parent_label": "",
+        "parent_url": "",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Furniture movers available today",
+        "live_closed": "Book now for tomorrow",
+        "live_fallback": "Same-day furniture movers available",
+        "kicker": "Furniture movers · furniture removalist · 7 days",
+        "heading": "Furniture Movers <em>Sydney</em>",
+        "subheading": "Careful furniture movers for one piece or a room full. Two experienced movers and a mini truck move couches, beds, wardrobes and tables across Sydney, with a fixed price before we start. Last-minute bookings welcome.",
+        "rating_text": "5.0 on Google · 67 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Titan Express furniture movers carrying a sofa in Sydney",
+        "hero_badge_title": "Two careful furniture movers",
+        "hero_badge_text": "Two movers · blankets · trolleys · straps",
+        "intents_eyebrow": "What needs moving?",
+        "intents_heading": "Furniture We Move Every Day",
+        "local_eyebrow": "Why people choose us",
+        "local_heading": "Furniture Moved Without the Big-Truck Price",
+        "local_body": "<p>You don't need a full removal crew to move a few pieces. We send <strong>two careful furniture movers and a mini truck</strong>, wrap every piece in blankets and strap it in.</p><p>Stairs, lifts and tight doorways are part of the job. Tell us about them and we plan it before we arrive.</p>",
+        "steps_heading": "Book Furniture Movers in 3 Steps",
+        "step_1_title": "Call us",
+        "step_1_text": "Tell us what you're moving, both suburbs and any stairs or lift. It takes about a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "You get a fixed price on the phone and the earliest time we can be there.",
+        "step_3_title": "We pick up and deliver",
+        "step_3_text": "Two movers load, strap, deliver and carry it into the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express pickup and delivery job in Sydney",
+        "gallery_1": "shopify://shop_images/Sofa_Removalist.png",
+        "gallery_2": "shopify://shop_images/WhatsApp_Image_2026-03-30_at_10.01.35_PM.jpg",
+        "gallery_3": "shopify://shop_images/removals_sydney_man_and_van.png",
+        "gallery_4": "shopify://shop_images/Moving_Service_Sydney.png",
+        "nearby_heading": "Furniture Movers Across Sydney",
+        "nearby_intro": "Our furniture movers work in every Sydney region.",
+        "nearby_suburbs": "Inner West, Eastern Suburbs, Sydney CBD, North Shore, Northern Beaches, Hills District, Parramatta, Western Sydney, Canterbury-Bankstown, South West Sydney, St George, Sutherland Shire",
+        "price_heading": "What Affects Your Furniture Moving Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Furniture Moving Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Furniture Mover Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture movers in Sydney?",
+        "quick_answer": "<p>Titan Express provides furniture movers across Sydney, 7 days a week from 7am to 7pm. Two careful movers and a mini truck move couches, beds, wardrobes, tables and appliances, wrapped in blankets and strapped in, with a fixed price before we start and same-day bookings often available. Call 0469 717 535 or send your suburbs for a quick price.</p>",
+        "compare_heading": "Furniture Movers vs a Full Removal Company",
+        "compare_intro": "A full removal company is built for whole houses. For a few pieces, here's how we compare.",
+        "compare_us_label": "Titan furniture movers",
+        "compare_them_label": "Full removal company"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

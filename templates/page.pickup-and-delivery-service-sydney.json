@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Furniture pickups",
+            "text": "One item or a van load collected and delivered across Sydney.",
+            "url": "/pages/furniture-pickup-delivery-sydney",
+            "link_label": "Furniture pickup"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "Studios, units and share-house rooms moved in one trip.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small removals"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace & Gumtree",
+            "text": "We collect from the seller so you do not need to hire a van.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Store collections",
+            "text": "IKEA, Bunnings and furniture store orders collected for you.",
+            "url": "/pages/ikea-pickup-delivery-sydney",
+            "link_label": "IKEA pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Appliances",
+            "text": "Fridges and washers moved upright on a trolley.",
+            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "bolt",
+            "title": "Same-day runs",
+            "text": "Call in the morning and we'll check what we can do today.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "We drive, you relax",
+            "text": "No licence, deposit, fuel or tolls to sort out on your side."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Loading included",
+            "text": "Two movers load and unload, including stairs and lifts."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Parking and access",
+            "text": "Tell us about loading zones or tight driveways and we plan around them."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "All of Sydney",
+            "text": "Pickups and deliveries in every Sydney region, 7 days a week."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What can you pick up and deliver?",
+            "answer": "<p>Furniture, fridges, washers, beds, mattresses, tables, boxes and most household items. If it fits in a mini truck, we can usually move it.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up from a shop or a private seller?",
+            "answer": "<p>Yes. We collect from stores, warehouses, storage units and Marketplace sellers. Just send us the pickup address and a contact name.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How soon can you pick up?",
+            "answer": "<p>Often the same day. Call before midday and we'll check what we can do today.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you carry it inside?",
+            "answer": "<p>Yes. Two movers carry it in and place it in the room you choose, including stairs and lifts.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you charge by the hour?",
+            "answer": "<p>No. You get a fixed price for the job before we start, based on the items, both suburbs, stairs and timing.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Will I know when you're arriving?",
+            "answer": "<p>Yes. We text you our arrival time on the day and again when we're close.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Man With a Van Sydney",
+            "url": "/pages/man-with-a-van-sydney",
+            "description": "Small moves and single items."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Small Removals Sydney",
+            "url": "/pages/small-removals-sydney",
+            "description": "Studios, units and part moves."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Single Item Delivery Sydney",
+            "url": "/pages/single-item-delivery-sydney",
+            "description": "One item, one fixed price."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "Furniture, appliances and bulky items",
+            "theirs": "Small boxes and parcels"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Who handles it",
+            "ours": "Two careful movers with blankets and straps",
+            "theirs": "One driver, items often stacked"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Delivered to",
+            "ours": "The room you choose, stairs included",
+            "theirs": "Usually the front door"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Next-day or longer for big items"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Price",
+            "ours": "Fixed price before we start",
+            "theirs": "Weight and size surcharges"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Sydney",
+        "phone": "0469 717 535",
+        "service_type": "Pickup and delivery service",
+        "parent_label": "",
+        "parent_url": "",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day pickups now",
+        "live_closed": "Book now for tomorrow",
+        "live_fallback": "Same-day pickup and delivery available",
+        "kicker": "Pickup and delivery service · same day · 7 days",
+        "heading": "Pickup &amp; Delivery Service <em>Sydney</em>",
+        "subheading": "A local pickup and delivery service for furniture, appliances and anything too big for your car. Two careful movers and a mini truck collect it and deliver it anywhere in Sydney, at a fixed price before we start.",
+        "rating_text": "5.0 on Google · 67 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Titan Express pickup and delivery service loading furniture in Sydney",
+        "hero_badge_title": "Pick up, deliver, carry in",
+        "hero_badge_text": "Two movers · blankets · trolleys · straps",
+        "intents_eyebrow": "What do you need picked up?",
+        "intents_heading": "What We Pick Up and Deliver",
+        "local_eyebrow": "How it works",
+        "local_heading": "One Service, From Pickup to Your Door",
+        "local_body": "<p>Tell us where to collect from and where it is going. We arrive with <strong>two movers, a mini truck, blankets, straps and a trolley</strong>, load it carefully, drive it across Sydney and carry it into the room you choose.</p><p>Homes, shops, storage units, offices and Marketplace sellers are all fine. You get a text with our arrival time on the day.</p>",
+        "steps_heading": "Pickup and Delivery in 3 Steps",
+        "step_1_title": "Call us",
+        "step_1_text": "Tell us what you're moving, both suburbs and any stairs or lift. It takes about a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "You get a fixed price on the phone and the earliest time we can be there.",
+        "step_3_title": "We pick up and deliver",
+        "step_3_text": "Two movers load, strap, deliver and carry it into the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express pickup and delivery job in Sydney",
+        "gallery_1": "shopify://shop_images/Sofa_Removalist.png",
+        "gallery_2": "shopify://shop_images/WhatsApp_Image_2026-03-30_at_10.01.35_PM.jpg",
+        "gallery_3": "shopify://shop_images/removals_sydney_man_and_van.png",
+        "gallery_4": "shopify://shop_images/Moving_Service_Sydney.png",
+        "nearby_heading": "Pickup and Delivery Across Sydney",
+        "nearby_intro": "Our pickup and delivery service covers every Sydney region.",
+        "nearby_suburbs": "Inner West, Eastern Suburbs, Sydney CBD, North Shore, Northern Beaches, Hills District, Parramatta, Western Sydney, Canterbury-Bankstown, South West Sydney, St George, Sutherland Shire",
+        "price_heading": "What Affects Your Pickup and Delivery Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Pickup and Delivery Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Pickup and Delivery Service Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need a pickup and delivery service in Sydney?",
+        "quick_answer": "<p>Titan Express is a pickup and delivery service across Sydney, 7 days a week from 7am to 7pm. Two careful movers and a mini truck collect furniture, appliances and bulky items from homes, shops and sellers and deliver them to your door, with a fixed price before we start and same-day pickups often available. Call 0469 717 535 or send your suburbs for a quick price.</p>",
+        "compare_heading": "Our Pickup and Delivery vs a Parcel Courier",
+        "compare_intro": "Parcel couriers are built for boxes. Here is how we compare for bigger things.",
+        "compare_us_label": "Titan pickup and delivery",
+        "compare_them_label": "Parcel courier"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
