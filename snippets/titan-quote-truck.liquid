@@ -1,0 +1,127 @@
+{%- comment -%} Titan quote truck (live 2026-11-29, user: "add it to the site and push live").
+     A small TITAN removalist truck drives left to right in a thin lane just above
+     the homepage quote button (#instant-quote .thq-btn--primary), towing a line of
+     household items (box, sofa, fridge, mattress, table, washer, chair) that float
+     behind it with gaps between them.
+     Speed: inline SVG + CSS transforms only, no images or downloads; icons are drawn
+     once as <symbol>s and reused; runs after the page has loaded; pauses when the
+     lane is off screen; still for people who ask for reduced motion.
+     It adds its own elements at runtime, so no quote form file is edited.
+     Rendered from layout/theme.liquid on the homepage only. {%- endcomment -%}
+<style>
+  .ttk { position:relative; height:54px; margin:4px 0 8px; overflow:hidden; pointer-events:none; contain:layout paint; }
+  .ttk::after { content:""; position:absolute; left:0; right:0; bottom:2px; height:2px; border-radius:2px;
+    background:repeating-linear-gradient(90deg,#c5d2ea 0 14px,transparent 14px 26px); }
+  .ttk__run { position:absolute; left:0; right:0; bottom:1px; height:50px; transform:translateX(-100%);
+    animation:ttk-drive 16s linear infinite; will-change:transform; }
+  .ttk__truck { position:absolute; right:0; bottom:0; width:114px; height:43px; overflow:visible; display:block;
+    animation:ttk-bump .45s ease-in-out infinite alternate; }
+  .ttk__hub { transform-box:fill-box; transform-origin:center; animation:ttk-spin .7s linear infinite; }
+  .ttk__wind { animation:ttk-wind .7s ease-in-out infinite alternate; }
+  .ttk__item { position:absolute; bottom:13px; width:30px; height:25px; display:block; filter:drop-shadow(0 2px 1.5px rgba(7,26,61,.18));
+    animation:ttk-float 1.7s ease-in-out infinite alternate; animation-delay:var(--d,0s); }
+  .ttk__sh { position:absolute; bottom:4px; width:22px; height:4px; margin-right:4px; border-radius:50%; background:rgba(7,26,61,.16);
+    animation:ttk-shadow 1.7s ease-in-out infinite alternate; animation-delay:var(--d,0s); }
+  .ttk__puff { transform-box:fill-box; transform-origin:center; animation:ttk-puff 1.2s ease-out infinite; animation-delay:var(--p,0s); }
+  .ttk__beam { animation:ttk-beam 1.4s ease-in-out infinite alternate; }
+  .ttk--off .ttk__run, .ttk--off .ttk__run * { animation-play-state:paused; }
+  @keyframes ttk-drive { 0% { transform:translateX(-100%); } 92%, 100% { transform:translateX(640px); } }
+  @keyframes ttk-bump { to { transform:translateY(-1px); } }
+  @keyframes ttk-spin { to { transform:rotate(360deg); } }
+  @keyframes ttk-wind { from { opacity:.95; transform:translateX(0); } to { opacity:.35; transform:translateX(-3px); } }
+  @keyframes ttk-float { from { transform:translateY(2px) rotate(-6deg); } to { transform:translateY(-8px) rotate(6deg); } }
+  @keyframes ttk-shadow { from { transform:scaleX(1); opacity:1; } to { transform:scaleX(.6); opacity:.45; } }
+  @keyframes ttk-puff { 0% { opacity:.55; transform:translate(0,0) scale(.5); } 100% { opacity:0; transform:translate(-9px,-4px) scale(1.6); } }
+  @keyframes ttk-beam { from { opacity:.55; } to { opacity:.95; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ttk__run { animation:none; transform:translateX(-50%); }
+    .ttk__truck, .ttk__hub, .ttk__wind, .ttk__item, .ttk__sh, .ttk__puff, .ttk__beam { animation:none; }
+    .ttk__puff { opacity:0; }
+    .ttk__wind { opacity:0; }
+  }
+</style>
+<script>
+(function () {
+  if (window.__ttkDone) return;
+  window.__ttkDone = true;
+  var N = '#0a2a63', R = '#e1261c';
+  // Household items, drawn once and reused with <use>.
+  var SYMBOLS =
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
+      '<symbol id="ttk-box" viewBox="0 0 24 20"><rect x="3" y="5" width="18" height="13" rx="1" fill="#d39a55"/><path d="M3 9h18" stroke="#b07a3a" stroke-width="1"/><rect x="10.6" y="5" width="2.8" height="13" fill="#f3d19c"/><path d="M3 5l2.5-3h13L21 5" fill="#e3b072"/></symbol>' +
+      '<symbol id="ttk-sofa" viewBox="0 0 24 20"><rect x="3.5" y="4" width="17" height="8" rx="2.5" fill="' + R + '"/><rect x="1" y="8" width="4.5" height="8" rx="1.8" fill="#b81d15"/><rect x="18.5" y="8" width="4.5" height="8" rx="1.8" fill="#b81d15"/><rect x="4.5" y="10.5" width="15" height="5" rx="1.4" fill="#f0473d"/><rect x="3" y="16" width="2" height="2.5" fill="' + N + '"/><rect x="19" y="16" width="2" height="2.5" fill="' + N + '"/></symbol>' +
+      '<symbol id="ttk-fridge" viewBox="0 0 24 20"><rect x="6.5" y=".7" width="11" height="18.6" rx="1.6" fill="#f1f5f9" stroke="' + N + '" stroke-width="1.2"/><path d="M6.5 7.2h11" stroke="' + N + '" stroke-width="1"/><rect x="14.6" y="2.4" width="1.3" height="3.2" rx=".6" fill="' + N + '"/><rect x="14.6" y="9" width="1.3" height="5" rx=".6" fill="' + N + '"/></symbol>' +
+      '<symbol id="ttk-mattress" viewBox="0 0 24 20"><rect x="1" y="7" width="22" height="8.5" rx="3" fill="#dbe9ff" stroke="#1b4aa3" stroke-width="1.1"/><path d="M1.5 12h21" stroke="#8fb4ff" stroke-width="1"/><circle cx="6" cy="9.6" r=".8" fill="#1b4aa3"/><circle cx="12" cy="9.6" r=".8" fill="#1b4aa3"/><circle cx="18" cy="9.6" r=".8" fill="#1b4aa3"/></symbol>' +
+      '<symbol id="ttk-table" viewBox="0 0 24 20"><rect x="1" y="5.5" width="22" height="2.8" rx="1" fill="#b7793d"/><rect x="3" y="8.3" width="18" height="1.6" fill="#8f5a2a"/><rect x="3.2" y="8.3" width="2" height="10.5" rx=".6" fill="#8f5a2a"/><rect x="18.8" y="8.3" width="2" height="10.5" rx=".6" fill="#8f5a2a"/></symbol>' +
+      '<symbol id="ttk-washer" viewBox="0 0 24 20"><rect x="4" y=".8" width="16" height="18.4" rx="2" fill="#fff" stroke="' + N + '" stroke-width="1.2"/><path d="M4 4.6h16" stroke="' + N + '" stroke-width=".9"/><circle cx="7" cy="2.7" r=".8" fill="' + R + '"/><circle cx="12" cy="12" r="5" fill="#8fb4ff" stroke="' + N + '" stroke-width="1.2"/><circle cx="12" cy="12" r="2.6" fill="#dbe9ff"/></symbol>' +
+      '<symbol id="ttk-chair" viewBox="0 0 24 20"><rect x="6.5" y="1" width="2.6" height="11" rx="1" fill="' + N + '"/><rect x="6.5" y="10" width="11.5" height="2.6" rx="1" fill="#1b4aa3"/><rect x="7.2" y="12.6" width="1.8" height="6.6" fill="' + N + '"/><rect x="15.6" y="12.6" width="1.8" height="6.6" fill="' + N + '"/></symbol>' +
+    '</svg>';
+  var ITEMS = ['box', 'sofa', 'fridge', 'mattress', 'table', 'washer', 'chair'];
+  var TRUCK =
+    '<svg class="ttk__truck" viewBox="-14 0 100 38" aria-hidden="true" focusable="false">' +
+      // headlight beam
+      '<defs><linearGradient id="ttk-lg" x1="0" x2="1"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></linearGradient></defs>' +
+      '<path class="ttk__beam" d="M63.4 22.9L85 17.5V29z" fill="url(#ttk-lg)"/>' +
+      // exhaust puffs
+      '<circle class="ttk__puff" cx="0" cy="27" r="2.2" fill="#c3cfe6" style="--p:0s"/>' +
+      '<circle class="ttk__puff" cx="0" cy="27" r="2.2" fill="#c3cfe6" style="--p:-.4s"/>' +
+      '<circle class="ttk__puff" cx="0" cy="27" r="2.2" fill="#c3cfe6" style="--p:-.8s"/>' +
+      '<g class="ttk__wind" stroke="#b9c8e6" stroke-width="1.6" stroke-linecap="round" fill="none">' +
+        '<path d="M-12 11h8"/><path d="M-9 17h6"/><path d="M-13 23h9"/>' +
+      '</g>' +
+      '<ellipse cx="34" cy="33.6" rx="31" ry="1.5" fill="#071a3d" opacity=".13"/>' +
+      '<path d="M4.5 4H52a2.5 2.5 0 0 1 2.5 2.5V11H44v15H2V6.5A2.5 2.5 0 0 1 4.5 4z" fill="#0a2a63"/>' +
+      '<path d="M4.5 4H52a2.5 2.5 0 0 1 2.5 2.5V7H2v-.5A2.5 2.5 0 0 1 4.5 4z" fill="#1b4aa3"/>' +
+      '<rect x="2" y="19.6" width="42" height="2.6" fill="#e1261c"/>' +
+      '<text x="23" y="16.4" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="7.4" letter-spacing=".7" fill="#fff">TITAN</text>' +
+      '<rect x="2" y="22.6" width="1.7" height="2.4" rx=".5" fill="#ff8a80"/>' +
+      '<path d="M44 10.6h9.2c1.2 0 2.3.5 3.1 1.4l5.5 7.6c.8.9 1.2 2 1.2 3.2V26H44z" fill="#e1261c"/>' +
+      '<path d="M46.8 14.2h5.9c.6 0 1.2.3 1.6.7l4 4.6H46.8z" fill="#dbe9ff"/>' +
+      '<path d="M48.2 15.4h3.4l-2.6 3h-.8z" fill="#fff" opacity=".7"/>' +
+      '<path d="M46.4 21.2h13.8" stroke="#b81d15" stroke-width=".8" fill="none"/>' +
+      '<rect x="47.4" y="22" width="2.8" height="1" rx=".5" fill="#fff" opacity=".85"/>' +
+      '<rect x="61.6" y="21.6" width="1.9" height="2.6" rx=".7" fill="#fbbf24"/>' +
+      '<rect x="2" y="25.2" width="62.4" height="3.2" rx="1.6" fill="#071a3d"/>' +
+      '<circle cx="14" cy="28.8" r="5.1" fill="#111827"/>' +
+      '<circle cx="53" cy="28.8" r="5.1" fill="#111827"/>' +
+      '<g class="ttk__hub"><circle cx="14" cy="28.8" r="2.6" fill="#e5e7eb"/><path d="M14 26.2v5.2M11.4 28.8h5.2" stroke="#64748b" stroke-width=".9" fill="none"/><circle cx="14" cy="28.8" r=".9" fill="#64748b"/></g>' +
+      '<g class="ttk__hub"><circle cx="53" cy="28.8" r="2.6" fill="#e5e7eb"/><path d="M53 26.2v5.2M50.4 28.8h5.2" stroke="#64748b" stroke-width=".9" fill="none"/><circle cx="53" cy="28.8" r=".9" fill="#64748b"/></g>' +
+    '</svg>';
+  function trail() {
+    // Items queue up behind the truck, 66px apart, each floating on its own beat with a shadow on the road.
+    var s = '';
+    for (var i = 0; i < ITEMS.length; i++) {
+      var r = 128 + i * 66, d = '-' + (i * 0.41).toFixed(2) + 's';
+      s += '<span class="ttk__sh" style="right:' + r + 'px;--d:' + d + '"></span>';
+      s += '<svg class="ttk__item" style="right:' + r + 'px;--d:' + d + '" aria-hidden="true" focusable="false"><use href="#ttk-' + ITEMS[i] + '"/></svg>';
+    }
+    return s;
+  }
+  function lane() {
+    var d = document.createElement('div');
+    d.className = 'ttk';
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<div class="ttk__run">' + trail() + TRUCK + '</div>';
+    return d;
+  }
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('ttk--off', !e.isIntersecting); });
+  }) : null;
+  function add() {
+    if (!document.getElementById('ttk-box')) document.body.insertAdjacentHTML('beforeend', SYMBOLS);
+    var btns = document.querySelectorAll('#instant-quote .thq-btn--primary');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var anchor = (b.parentNode && b.parentNode.classList.contains('thq-nav')) ? b.parentNode : b;
+      var prev = anchor.previousElementSibling;
+      if (prev && prev.classList.contains('ttk')) continue;
+      var l = lane();
+      anchor.parentNode.insertBefore(l, anchor);
+      if (io) io.observe(l);
+    }
+  }
+  // Wait for the page to finish loading so the truck never slows the first paint.
+  if (document.readyState === 'complete') add();
+  else window.addEventListener('load', add);
+})();
+</script>
