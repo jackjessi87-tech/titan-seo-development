@@ -10,6 +10,9 @@
      Rendered from layout/theme.liquid on the homepage only. {%- endcomment -%}
 <style>
   .ttk { position:relative; height:54px; margin:4px 0 8px; overflow:hidden; pointer-events:none; contain:layout paint; }
+  /* The quote form outlines every icon (.thq svg / .tho svg { fill:none; stroke:currentcolor; stroke-width:2 }).
+     Reset that for the truck lane so each shape keeps its own colours. */
+  .ttk .ttk__truck, .ttk .ttk__item { fill:#000; stroke:none; stroke-width:1; stroke-linecap:butt; stroke-linejoin:miter; max-width:none; }
   .ttk::after { content:""; position:absolute; left:0; right:0; bottom:2px; height:2px; border-radius:2px;
     background:repeating-linear-gradient(90deg,#c5d2ea 0 14px,transparent 14px 26px); }
   .ttk__run { position:absolute; left:0; right:0; bottom:1px; height:50px; transform:translateX(-100%);
