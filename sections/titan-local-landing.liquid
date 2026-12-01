@@ -445,8 +445,9 @@
             </div>
             <ul class="tll-trustrow" role="list">
               <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ s.rating_text | default: '5.0 on Google · 67 reviews' }}</li>
-              <li>{{ icon_check }}Free quote, no obligation</li>
-              <li>{{ icon_check }}Fixed price before we start</li>
+              <li>{{ icon_check }}Free quote</li>
+              <li>{{ icon_check }}No obligation</li>
+              <li>{{ icon_check }}Fixed price</li>
             </ul>
             <p class="tll-form__fine">{{ icon_shield }}Your details are only used for your quote. No spam.</p>
           {%- endif -%}
@@ -1857,9 +1858,10 @@
   .tll-hq .tll-form__nav [data-submit] { background:linear-gradient(135deg, #22c55e, #16a34a); box-shadow:0 10px 24px rgba(22,163,74,.35); }
   .tll-hq .tll-form__nav [data-submit].is-sending { opacity:.7; pointer-events:none; }
   .tll-hq .tll-form__fine { font-size:.76rem; }
-  .tll-form__fine svg { width:1em; height:1em; margin-right:5px; vertical-align:-2px; color:#16a34a; }
-  .tll-trustrow { list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; font-size:.78rem; font-weight:700; color:var(--tll-ink); }
-  .tll-trustrow li { display:inline-flex; align-items:center; gap:5px; margin:0; }
+  .tll-form__fine svg { display:inline-block; width:1em; height:1em; margin-right:5px; vertical-align:-2px; color:#16a34a; }
+  .tll-trustrow { list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; font-size:.78rem; font-weight:700; color:var(--tll-ink); }
+  .tll-trustrow li { display:inline-flex; align-items:center; gap:4px; margin:0; }
+  .tll-trustrow__g { flex-basis:100%; justify-content:center; }
   .tll-trustrow svg { width:1em; height:1em; color:#16a34a; stroke-width:3; }
   .tll-trustrow__g span { color:#f59e0b; letter-spacing:1px; font-size:.86rem; }
   .tll-reassure { margin:0; font-size:.84rem; line-height:1.35; font-weight:600; color:#166534; }
