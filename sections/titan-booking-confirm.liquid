@@ -1,0 +1,236 @@
+{%- comment -%}
+  Titan Express: booking confirmation form (2026-12-01).
+  The customer confirms the job details, must choose "No insurance" or "I want insurance"
+  (insurance is a separate written request via /pages/insurance-request), and must accept the
+  Terms and Conditions (incl. 8 Insurance, 10 Customer packed items, 11 IKEA returns).
+  Plain Shopify contact form; the email arrives with source "Booking confirmation form".
+  Link can be pre-filled: /pages/booking-confirmation?name=..&phone=..&date=2026-12-04&price=280&pickup=..&dropoff=..&items=..&type=ikea
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign phone_intl = s.phone | remove: ' ' | remove_first: '0' | prepend: '+61'
+-%}
+<section class="tbc" aria-labelledby="tbc-h-{{ section.id }}">
+  <div class="tbc-wrap">
+    <p class="tbc-kicker">{{ s.kicker }}</p>
+    <h1 class="tbc-h" id="tbc-h-{{ section.id }}">{{ s.heading }}</h1>
+    <div class="tbc-intro">{{ s.intro }}</div>
+
+    <div class="tbc-card">
+      {%- form 'contact', id: 'BookingConfirm', class: 'tbc-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="tbc-done" role="status" tabindex="-1" autofocus>
+            <h2>Thank you, your booking confirmation is in</h2>
+            <p>{{ s.success_text }}</p>
+            <p><a class="tbc-btn tbc-btn--ghost" href="tel:{{ phone_intl }}">Call {{ s.phone }}</a></p>
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="tbc-error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <input type="hidden" name="contact[source]" value="Booking confirmation form">
+
+          <fieldset class="tbc-group">
+            <legend>Your details</legend>
+            <div class="tbc-row">
+              <label class="tbc-field"><span>Your name</span>
+                <input type="text" name="contact[name]" data-q="name" autocomplete="name" autocapitalize="words" required></label>
+              <label class="tbc-field"><span>Mobile</span>
+                <input type="tel" name="contact[phone]" data-q="phone" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required></label>
+            </div>
+            <label class="tbc-field"><span>Email</span>
+              <input type="email" name="contact[email]" data-q="email" autocomplete="email" inputmode="email" required></label>
+          </fieldset>
+
+          <fieldset class="tbc-group">
+            <legend>Your job</legend>
+            <label class="tbc-field"><span>Type of job</span>
+              <select name="contact[job_type]" data-q="type" class="tbc-type" required>
+                <option value="">Choose one</option>
+                <option value="Pickup and delivery">Pickup and delivery</option>
+                <option value="Furniture or appliance delivery">Furniture or appliance delivery</option>
+                <option value="Small move">Small move</option>
+                <option value="IKEA return (boxes back to IKEA)" data-ikea>IKEA return (boxes back to IKEA)</option>
+                <option value="Other">Other</option>
+              </select></label>
+            <div class="tbc-row">
+              <label class="tbc-field"><span>Job date</span>
+                <input type="date" name="contact[job_date]" data-q="date" required></label>
+              <label class="tbc-field"><span>Time agreed</span>
+                <input type="text" name="contact[job_time]" data-q="time" placeholder="e.g. 9:30 to 10am"></label>
+            </div>
+            <label class="tbc-field"><span>Pickup address</span>
+              <input type="text" name="contact[pickup_address]" data-q="pickup" autocomplete="off" placeholder="Street, suburb" required></label>
+            <label class="tbc-field"><span class="tbc-drop-label">Drop-off address</span>
+              <input type="text" name="contact[dropoff_address]" data-q="dropoff" autocomplete="off" placeholder="Street, suburb (or IKEA store)" required></label>
+            <label class="tbc-field"><span>Items being moved</span>
+              <textarea name="contact[body]" data-q="items" rows="3" placeholder="e.g. 3 seater sofa, fridge, 6 boxes" required></textarea></label>
+            <label class="tbc-field"><span>Stairs or lift (pickup and drop-off)</span>
+              <input type="text" name="contact[access]" data-q="access" placeholder="e.g. ground floor / 1 flight of stairs"></label>
+            <div class="tbc-row">
+              <label class="tbc-field"><span>Price agreed ($)</span>
+                <input type="text" name="contact[price_agreed]" data-q="price" inputmode="decimal" placeholder="e.g. 280" required></label>
+              <label class="tbc-field"><span>Payment</span>
+                <select name="contact[payment_method]" data-q="pay" required>
+                  <option value="">Choose one</option>
+                  <option value="Cash on the day">Cash on the day</option>
+                  <option value="Bank transfer">Bank transfer</option>
+                </select></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tbc-group tbc-ikea" data-ikea-block>
+            <legend>IKEA returns only</legend>
+            <p class="tbc-note">{{ s.ikea_note }}</p>
+            <div class="tbc-row">
+              <label class="tbc-field"><span>IKEA store</span>
+                <input type="text" name="contact[ikea_store]" placeholder="e.g. IKEA Tempe"></label>
+              <label class="tbc-field"><span>IKEA order or return number</span>
+                <input type="text" name="contact[ikea_reference]"></label>
+            </div>
+            <label class="tbc-field"><span>Number of boxes</span>
+              <input type="text" name="contact[ikea_boxes]" inputmode="numeric" placeholder="e.g. 8"></label>
+            <label class="tbc-check">
+              <input type="checkbox" name="contact[ikea_terms]" value="Yes" data-ikea-required>
+              <span>{{ s.ikea_ack }}</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="tbc-group tbc-ins" aria-describedby="tbc-ins-help">
+            <legend>Insurance for your items <span class="tbc-req">(please choose one)</span></legend>
+            <p class="tbc-note" id="tbc-ins-help">{{ s.insurance_note }}</p>
+            <label class="tbc-choice">
+              <input type="radio" name="contact[insurance_choice]" value="NO INSURANCE - customer chose to move items without insurance" required>
+              <span><strong>No insurance.</strong> {{ s.no_insurance_text }}</span>
+            </label>
+            <label class="tbc-choice">
+              <input type="radio" name="contact[insurance_choice]" value="WANTS INSURANCE - customer will send the separate Insurance Request form" class="tbc-ins-yes">
+              <span><strong>I want insurance.</strong> {{ s.yes_insurance_text }}</span>
+            </label>
+            <div class="tbc-ins-link" data-ins-link>
+              <a class="tbc-btn tbc-btn--ghost" href="{{ s.insurance_url }}" target="_blank" rel="noopener">Open the Insurance Request form</a>
+            </div>
+          </fieldset>
+
+          <label class="tbc-check">
+            <input type="checkbox" name="contact[details_correct]" value="Yes" required>
+            <span>{{ s.details_ack }}</span>
+          </label>
+          <label class="tbc-check">
+            <input type="checkbox" name="contact[terms_accepted]" value="Yes - Terms and Conditions accepted" required>
+            <span>I have read and agree to the <a href="{{ s.terms_url }}" target="_blank" rel="noopener">Terms and Conditions</a>, including section 8 Insurance, section 10 Customer Packed Items and section 11 IKEA Returns.</span>
+          </label>
+
+          <button type="submit" class="tbc-btn">{{ s.button }}</button>
+          <p class="tbc-fine">{{ s.fine_print }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var form = document.getElementById('BookingConfirm');
+    if (!form || !form.querySelector('.tbc-type')) return;
+    // Pre-fill from the link Sam sends, e.g. ?name=Jo&price=280&date=2026-12-04&type=ikea
+    try {
+      var q = new URLSearchParams(window.location.search);
+      form.querySelectorAll('[data-q]').forEach(function (el) {
+        var v = q.get(el.getAttribute('data-q'));
+        if (!v) return;
+        if (el.tagName === 'SELECT') {
+          var want = v.toLowerCase();
+          for (var i = 0; i < el.options.length; i++) {
+            var o = el.options[i];
+            if (o.value && (o.value.toLowerCase() === want || (want === 'ikea' && o.hasAttribute('data-ikea')) || o.value.toLowerCase().indexOf(want) === 0)) { el.selectedIndex = i; break; }
+          }
+        } else { el.value = v; }
+      });
+    } catch (e) {}
+    var type = form.querySelector('.tbc-type');
+    var ikea = form.querySelector('[data-ikea-block]');
+    var ikeaReq = form.querySelector('[data-ikea-required]');
+    var dropLabel = form.querySelector('.tbc-drop-label');
+    function syncIkea() {
+      var on = !!(type.selectedOptions[0] && type.selectedOptions[0].hasAttribute('data-ikea'));
+      ikea.hidden = !on;
+      ikeaReq.required = on;
+      if (dropLabel) dropLabel.textContent = on ? 'IKEA store address (drop-off)' : 'Drop-off address';
+    }
+    type.addEventListener('change', syncIkea);
+    syncIkea();
+    var link = form.querySelector('[data-ins-link]');
+    function syncIns() {
+      var yes = form.querySelector('.tbc-ins-yes');
+      link.hidden = !(yes && yes.checked);
+    }
+    form.querySelectorAll('input[name="contact[insurance_choice]"]').forEach(function (r) { r.addEventListener('change', syncIns); });
+    syncIns();
+  })();
+</script>
+
+{% stylesheet %}
+  .tbc { --tbc-navy:#071a3d; --tbc-blue:#0b5cff; --tbc-soft:#f5f8ff; --tbc-line:#d5deee; --tbc-mut:#56627a; padding:32px 0 56px; background:var(--tbc-soft); color:var(--tbc-navy); }
+  .tbc-wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  .tbc-kicker { margin:0 0 8px; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--tbc-blue); }
+  .tbc-h { margin:0 0 12px; font-size:clamp(1.7rem, 5vw, 2.4rem); font-weight:900; line-height:1.12; letter-spacing:-.01em; color:var(--tbc-navy); }
+  .tbc-intro { font-size:1.05rem; line-height:1.55; margin-bottom:18px; }
+  .tbc-intro p { margin:0 0 10px; }
+  .tbc-card { padding:20px 16px; border-radius:20px; background:#fff; box-shadow:0 18px 44px rgba(7,26,61,.12), 0 0 0 1px var(--tbc-line); }
+  .tbc-form { display:grid; gap:16px; }
+  .tbc-group { display:grid; gap:14px; margin:0; padding:16px 14px; border:1px solid var(--tbc-line); border-radius:16px; min-width:0; }
+  .tbc-group legend { padding:0 6px; font-weight:900; font-size:1.02rem; color:var(--tbc-navy); }
+  .tbc-req { font-weight:600; font-size:.86rem; color:var(--tbc-mut); }
+  .tbc-row { display:grid; gap:14px; }
+  .tbc-field { display:grid; gap:6px; font-weight:700; font-size:.95rem; min-width:0; }
+  .tbc-field input, .tbc-field textarea, .tbc-field select { box-sizing:border-box; width:100%; min-height:52px; padding:13px 14px; border:1.5px solid var(--tbc-line); border-radius:14px; background:#fff; font:inherit; font-size:16px; font-weight:500; color:var(--tbc-navy); }
+  .tbc-field textarea { resize:vertical; }
+  .tbc-field input:focus, .tbc-field textarea:focus, .tbc-field select:focus { border-color:var(--tbc-blue); box-shadow:0 0 0 4px rgba(11,92,255,.12); outline:none; }
+  .tbc-note { margin:0; font-size:.92rem; line-height:1.5; color:var(--tbc-navy); }
+  .tbc-ikea { background:#fffbeb; border-color:#f5d98b; }
+  .tbc-ins { background:#f5f8ff; }
+  .tbc-choice { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; padding:14px 12px; border-radius:14px; background:#fff; border:1.5px solid var(--tbc-line); font-size:.95rem; line-height:1.45; cursor:pointer; }
+  .tbc-choice:has(input:checked) { border-color:var(--tbc-blue); box-shadow:0 0 0 3px rgba(11,92,255,.12); }
+  .tbc-choice input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--tbc-blue); }
+  .tbc-check { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; padding:12px; border-radius:14px; background:var(--tbc-soft); border:1px solid var(--tbc-line); font-size:.92rem; font-weight:600; line-height:1.45; }
+  .tbc-check input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--tbc-blue); }
+  .tbc-check a, .tbc-note a { color:var(--tbc-blue); font-weight:800; }
+  .tbc-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:0 22px; border:0; border-radius:14px; background:linear-gradient(135deg, #22c55e, #16a34a); color:#fff; font:inherit; font-weight:900; font-size:1.05rem; text-decoration:none; cursor:pointer; box-shadow:0 10px 24px rgba(22,163,74,.28); }
+  .tbc-btn--ghost { width:auto; background:#fff; color:var(--tbc-navy); box-shadow:none; border:1.5px solid var(--tbc-line); font-size:.95rem; }
+  .tbc-fine { margin:0; font-size:.82rem; line-height:1.5; color:var(--tbc-mut); }
+  .tbc-error { padding:12px 14px; border-radius:12px; background:#fef2f2; color:#991b1b; font-weight:700; }
+  .tbc-done h2 { margin:0 0 8px; font-size:1.4rem; font-weight:900; color:var(--tbc-navy); }
+  .tbc-done p { margin:0 0 12px; line-height:1.5; }
+  @media (min-width: 640px) {
+    .tbc { padding:48px 0 72px; }
+    .tbc-card { padding:28px; }
+    .tbc-row { grid-template-columns:1fr 1fr; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Titan booking confirm",
+  "tag": "div",
+  "class": "section-titan-booking-confirm",
+  "settings": [
+    { "type": "text", "id": "phone", "label": "Phone", "default": "0469 717 535" },
+    { "type": "text", "id": "kicker", "label": "Small line above heading", "default": "Booking confirmation" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Confirm your booking" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Please check your job details, choose whether you want insurance for your items, and agree to our terms. We will confirm your booking by text once we receive this form.</p>" },
+    { "type": "textarea", "id": "insurance_note", "label": "Insurance note", "default": "Insurance for your items is not included in our price. If you want insurance, it must be requested separately and confirmed by us in writing before your job." },
+    { "type": "textarea", "id": "no_insurance_text", "label": "No insurance wording", "default": "I choose to have my items moved without insurance. I understand Titan Express has not confirmed any insurance cover for my items, and I may check my own home and contents policy." },
+    { "type": "textarea", "id": "yes_insurance_text", "label": "Want insurance wording", "default": "I will send the separate Insurance Request form before my job. I understand my items are not insured until Titan Express confirms it to me in writing and any cost is paid." },
+    { "type": "url", "id": "insurance_url", "label": "Insurance request page", "default": "/pages/insurance-request" },
+    { "type": "url", "id": "terms_url", "label": "Terms page", "default": "/pages/terms-and-conditions" },
+    { "type": "textarea", "id": "ikea_note", "label": "IKEA note", "default": "We collect your boxes and drop them at the IKEA store you choose. IKEA decides whether a return is accepted and any refund. Boxes must be packed and sealed by you before pickup." },
+    { "type": "textarea", "id": "ikea_ack", "label": "IKEA tick box", "default": "I packed and sealed the boxes myself. I understand Titan Express does not check what is inside, and is not responsible for IKEA refusing the return, refunds, missing parts or IKEA's return conditions." },
+    { "type": "textarea", "id": "details_ack", "label": "Details tick box", "default": "The details above are correct. I understand the price may change if the items, stairs, access or waiting time are different from what I told Titan Express." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Confirm my booking" },
+    { "type": "textarea", "id": "fine_print", "label": "Small print", "default": "Your booking is confirmed once we reply to you by text. Insurance only applies if we have confirmed it to you in writing before the job." },
+    { "type": "textarea", "id": "success_text", "label": "Message after sending", "default": "We have your booking details and your insurance choice. We will confirm your booking by text shortly." }
+  ],
+  "presets": [{ "name": "Titan booking confirm" }]
+}
+{% endschema %}
