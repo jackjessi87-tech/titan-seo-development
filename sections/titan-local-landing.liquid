@@ -305,15 +305,17 @@
           case pg
             when 'fridge-delivery-sydney'
               assign job_asset = 'titan-fridge-job-3.webp'
+              assign job_pos = '50% 14%'
               assign job_asset_alt = 'Fridge delivery Sydney: wrapped fridge standing upright in the Titan Express van with an appliance trolley'
             when 'appliance-pickup-delivery-sydney'
               assign job_asset = 'titan-fridge-job-1.webp'
+              assign job_pos = '50% 56%'
               assign job_asset_alt = 'Appliance pickup and delivery Sydney: fridge and washing machine loaded upright in the Titan Express van'
           endcase
         -%}
         {%- if job_asset != blank -%}
           {%- assign hero_alt_final = job_asset_alt | append: alt_tail -%}
-          <img class="tll-hero__img tll-hero__img--job" src="{{ job_asset | asset_url }}" width="800" height="680" loading="eager" fetchpriority="high" alt="{{ hero_alt_final | escape }}">
+          <img class="tll-hero__img tll-hero__img--job" src="{{ job_asset | asset_url }}" style="object-position:{{ job_pos }}" width="800" height="680" loading="eager" fetchpriority="high" alt="{{ hero_alt_final | escape }}">
         {%- elsif home_img != blank -%}
           {%- assign hero_alt_final = home_alt | append: alt_tail -%}
           {{ home_img | image_url: width: 1024 | image_tag: alt: hero_alt_final, loading: 'eager', fetchpriority: 'high', widths: '360, 480, 640, 800, 1024', sizes: '(min-width: 900px) 42vw, calc(100vw - 32px)', class: 'tll-hero__img' }}
