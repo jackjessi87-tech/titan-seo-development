@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & freezers",
+            "text": "Including tall and French-door fridges, kept upright the whole way.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Washing machines & dryers",
+            "text": "Front and top loaders moved on trolleys with straps.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace appliances",
+            "text": "Bought a second-hand fridge or washer? We collect it from the seller.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Store pickups",
+            "text": "Collected from appliance stores and warehouses across Sydney.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "stairs",
+            "title": "Stairs & apartments",
+            "text": "Up stairs and into lifts with the right equipment and two movers.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "bolt",
+            "title": "Same-day appliance jobs",
+            "text": "Fridge died? Call before midday and we'll check same-day availability.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Stairs and narrow doorways",
+            "text": "Send us the appliance size and any tight spots so we plan the route in."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "building",
+            "title": "Apartment lifts",
+            "text": "Book your lift if needed and send us the time. We protect the lift and floors."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "Placed in position",
+            "text": "We put it in the kitchen or laundry where you want it, ready for you to connect."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Anywhere in Sydney",
+            "text": "From appliance stores and sellers to your home, across every region."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What appliances do you pick up and deliver?",
+            "answer": "<p>Fridges, freezers, washing machines, dryers, dishwashers, ovens and other whitegoods. If two movers can carry it and it fits in a mini truck, we can usually move it.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up an appliance from a store or a private seller?",
+            "answer": "<p>Yes. We collect from appliance stores, warehouses and Marketplace or Gumtree sellers. Send us the pickup address, your order number or the seller's name, and a time that suits.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does appliance pickup and delivery cost?",
+            "answer": "<p>You get one fixed price before we start, based on the appliance, both suburbs, stairs or a lift and the timing. There is no hourly meter.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer same-day appliance delivery?",
+            "answer": "<p>Often, yes. Call before midday and we'll check what we can do today, 7 days a week.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you connect or install appliances?",
+            "answer": "<p>We place the appliance in position and plug it in if you like. Water, gas and hard-wired connections should be done by a licensed tradesperson.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my appliance?",
+            "answer": "<p>Your appliance is wrapped in blankets and strapped upright in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge Movers Sydney",
+            "url": "/pages/fridge-movers-sydney",
+            "description": "Fridges moved upright by two movers."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Marketplace Pickup & Delivery",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "description": "We collect from the seller for you."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Man With a Van Sydney",
+            "url": "/pages/man-with-a-van-sydney",
+            "description": "Small moves and single items."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Delivery time",
+            "ours": "Often the same day, 7 days, 7am to 7pm",
+            "theirs": "Often a set day or window later in the week"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Second-hand appliances",
+            "ours": "We collect from Marketplace and Gumtree sellers",
+            "theirs": "New store purchases only"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Delivered to",
+            "ours": "Your kitchen or laundry, with stairs and lifts planned for",
+            "theirs": "Check the store's terms for stairs and placement"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Several items",
+            "ours": "Fridge and washer together in one trip",
+            "theirs": "Each order delivered separately"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Price",
+            "ours": "One fixed price before we start",
+            "theirs": "Varies by store and suburb"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Sydney",
+        "phone": "0469 717 535",
+        "service_type": "Appliance pickup and delivery",
+        "parent_label": "",
+        "parent_url": "",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day appliance pickups now",
+        "live_closed": "Book now for tomorrow",
+        "live_fallback": "Same-day appliance pickup and delivery available",
+        "kicker": "Appliance pickup and delivery · whitegoods · 7 days",
+        "heading": "Appliance Pickup &amp; Delivery <em>Sydney</em>",
+        "subheading": "Appliance pickup and delivery across Sydney for fridges, washing machines, dryers, dishwashers and freezers. Two careful movers collect it from the store, the seller or your home, move it upright on an appliance trolley and place it where you want it. Fixed price, often same day.",
+        "rating_text": "5.0 on Google · 67 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-fridge-trolley-ramp.webp",
+        "hero_alt": "Titan Express appliance pickup and delivery in Sydney, fridge and washing machine upright in the van",
+        "hero_badge_title": "Picked up, delivered, placed",
+        "hero_badge_text": "Two movers · blankets · trolleys · straps",
+        "intents_eyebrow": "What appliance?",
+        "intents_heading": "Appliances We Pick Up and Deliver",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Appliances Need the Right Gear, Not Just Strong Arms",
+        "local_body": "<p>Fridges and washing machines are heavy, awkward and easy to damage. We move them <strong>upright on appliance trolleys, strapped in and wrapped</strong>, so they arrive working and without dents or scratched floors.</p><p>Tell us the appliance, both addresses and any stairs or tight doorways, and we'll give you a fixed price.</p>",
+        "steps_heading": "Appliance Pickup and Delivery in 3 Steps",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express pickup and delivery job in Sydney",
+        "gallery_1": "shopify://shop_images/Sofa_Removalist.png",
+        "gallery_2": "shopify://shop_images/WhatsApp_Image_2026-03-30_at_10.01.35_PM.jpg",
+        "gallery_3": "shopify://shop_images/removals_sydney_man_and_van.png",
+        "gallery_4": "shopify://shop_images/Moving_Service_Sydney.png",
+        "nearby_heading": "Appliance Pickup and Delivery Across Sydney",
+        "nearby_intro": "We pick up and deliver appliances and whitegoods in every Sydney region.",
+        "nearby_suburbs": "Inner West, Eastern Suburbs, Sydney CBD, North Shore, Northern Beaches, Hills District, Parramatta, Western Sydney, Canterbury-Bankstown, South West Sydney, St George, Sutherland Shire",
+        "price_heading": "What Affects Your Appliance Pickup and Delivery Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Appliance Pickup and Delivery Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Appliance Pickup and Delivery Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need appliance pickup and delivery in Sydney?",
+        "quick_answer": "<p>Titan Express picks up and delivers appliances and whitegoods across Sydney, 7 days a week from 7am to 7pm. Two careful movers bring an appliance trolley, blankets and straps, collect your fridge, washing machine, dryer, dishwasher or freezer from a store, a seller or your home and place it where you want it. You get a fixed price before we start. Call 0469 717 535 or send your suburbs for a quick price.</p>",
+        "compare_heading": "Our Appliance Pickup and Delivery vs Standard Store Delivery",
+        "compare_intro": "Need it sooner, or bought it second-hand? Here is how a local appliance delivery service compares.",
+        "compare_us_label": "Titan appliance delivery",
+        "compare_them_label": "Standard store delivery"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
