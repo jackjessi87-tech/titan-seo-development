@@ -348,6 +348,7 @@
             {%- endif -%}
 
             <div class="tll-progress" aria-hidden="true"><span data-progress></span></div>
+            <ol class="tll-stepper" data-stepper aria-hidden="true"><li><i></i>Route</li><li><i></i>Items</li><li><i></i>Timing</li><li><i></i>Details</li></ol>
             <div class="tll-hq__meta"><p class="tll-form__step-label" data-step-label aria-live="polite"></p><p class="tll-hq__sub">About a minute &middot; No obligation</p></div>
 
             <fieldset class="tll-step" data-step="route">
@@ -440,7 +441,7 @@
             <p class="tll-form__steperr" data-step-error role="alert" hidden></p>
             <div class="tll-form__nav">
               <button type="button" class="tll-btn tll-btn--ghost" data-back hidden>Back</button>
-              <button type="button" class="tll-btn tll-btn--primary" data-next hidden>Next {{ icon_arrow }}</button>
+              <button type="button" class="tll-btn tll-btn--primary" data-next hidden><span data-next-label>Next</span> {{ icon_arrow }}</button>
               <button type="submit" class="tll-btn tll-btn--primary" data-submit>{{ s.form_button }} {{ icon_arrow }}</button>
             </div>
             <ul class="tll-trustrow" role="list">
@@ -449,6 +450,10 @@
               <li>{{ icon_check }}No obligation</li>
               <li>{{ icon_check }}Fixed price</li>
             </ul>
+            <figure class="tll-says" data-says>
+              <blockquote data-says-text>&ldquo;Sam was brilliant - communication, punctuality, service all excellent.&rdquo;</blockquote>
+              <figcaption><b data-says-name>Murray G.</b> &middot; Google review</figcaption>
+            </figure>
             <p class="tll-form__fine">{{ icon_shield }}Your details are only used for your quote. No spam.</p>
           {%- endif -%}
         {%- endform -%}
@@ -1137,6 +1142,10 @@
     var submit = form.querySelector('[data-submit]');
     var bar = form.querySelector('[data-progress]');
     var label = form.querySelector('[data-step-label]');
+    var stepper = form.querySelector('[data-stepper]');
+    var nextLabel = form.querySelector('[data-next-label]');
+    var NEXT_LABELS = ['Next: your items', 'Next: access and timing', 'Last step: your details'];
+    if (stepper) form.classList.add('has-stepper');
     var err = form.querySelector('[data-step-error]');
     var details = form.querySelector('[data-details]');
     var bodyOut = form.querySelector('[data-body-out]');
@@ -1239,6 +1248,8 @@
       next.hidden = last;
       submit.hidden = !last;
       if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
+      if (stepper) [].forEach.call(stepper.children, function (li, n) { li.className = n < i ? 'is-done' : (n === i ? 'is-on' : ''); });
+      if (nextLabel) nextLabel.textContent = NEXT_LABELS[i] || 'Next';
       if (label) label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
       if (recap && last) {
         var bits = [field('pickup_suburb').value.trim() + ' to ' + field('delivery_suburb').value.trim()];
@@ -1298,6 +1309,24 @@
     back.addEventListener('click', function () { clearErr(); show(current - 1, true); });
     var edit = form.querySelector('[data-edit]');
     if (edit) edit.addEventListener('click', function () { clearErr(); show(0, true); });
+    /* Real Google reviews under the button, one at a time (text copied from the homepage review blocks) */
+    (function () {
+      var box = form.querySelector('[data-says]'); if (!box) return;
+      var tx = box.querySelector('[data-says-text]'), nm = box.querySelector('[data-says-name]');
+      var SAYS = [
+        ['Sam was brilliant - communication, punctuality, service all excellent.', 'Murray G.'],
+        ['Great communication, prompt updates, and a smooth pickup and delivery.', 'Sudha V.'],
+        ['Reasonable prices and handled the fridge very well.', 'Saif K.'],
+        ['He showed up right on time, picked up and delivered the lounge seamlessly', 'Chandan P.']
+      ], k = 0;
+      try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+      setInterval(function () {
+        if (document.hidden || root.classList.contains('is-typing')) return;
+        k = (k + 1) % SAYS.length;
+        box.classList.add('is-out');
+        setTimeout(function () { tx.textContent = '\u201C' + SAYS[k][0] + '\u201D'; nm.textContent = SAYS[k][1]; box.classList.remove('is-out'); }, 260);
+      }, 6500);
+    })();
     /* Email typo helper: offers a one-tap fix for common slips, never blocks the form */
     (function () {
       var em0 = field('email'), typo = form.querySelector('[data-typo]');
@@ -1858,6 +1887,35 @@
   .tll-hq .tll-form__nav [data-submit] { background:linear-gradient(135deg, #22c55e, #16a34a); box-shadow:0 10px 24px rgba(22,163,74,.35); }
   .tll-hq .tll-form__nav [data-submit].is-sending { opacity:.7; pointer-events:none; }
   .tll-hq .tll-form__fine { font-size:.76rem; }
+  /* Premium quote card, 2026-12-02 (presentation only) */
+  .tll-hq { box-shadow:0 30px 70px rgba(3,12,34,.5), 0 2px 0 rgba(255,255,255,.5) inset, 0 0 0 6px rgba(143,180,255,.2); }
+  .tll-stepper { list-style:none; margin:-5px 0 0; padding:0; display:none; grid-template-columns:repeat(4, 1fr); gap:6px; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#93a1ba; }
+  .tll-form.has-stepper .tll-stepper { display:grid; }
+  .tll-stepper li { display:flex; align-items:center; gap:5px; margin:0; min-width:0; white-space:nowrap; transition:color .2s ease; }
+  .tll-stepper i { flex:0 0 auto; width:14px; height:14px; border-radius:50%; border:2px solid #cbd6ea; background:#fff; transition:all .2s ease; }
+  .tll-stepper li.is-on { color:var(--b9); }
+  .tll-stepper li.is-on i { border-color:var(--b6); box-shadow:0 0 0 3px rgba(11,92,255,.16); background:var(--b6); }
+  .tll-stepper li.is-done { color:#15803d; }
+  .tll-stepper li.is-done i { border-color:#16a34a; background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 9px no-repeat; }
+  .tll-form.has-stepper .tll-hq__meta .tll-form__step-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .tll-form.has-stepper .tll-hq__meta { justify-content:flex-start; min-height:0; }
+  .tll-hq .tll-progress { height:5px; }
+  .tll-hq .tll-progress span { background:linear-gradient(90deg, #22c55e, var(--b6)); transition:width .45s cubic-bezier(.2,.7,.2,1); }
+  .tll-hq .tll-field input, .tll-hq .tll-field textarea { min-height:54px; background:#fbfcff; box-shadow:0 1px 0 rgba(7,26,61,.03) inset; }
+  .tll-hq .tll-field input:focus, .tll-hq .tll-field textarea:focus { background:#fff; box-shadow:0 0 0 4px rgba(11,92,255,.14); }
+  .tll-hq .tll-field input[required]:valid:not(:focus) { border-color:#86d9a5; padding-right:42px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") right 14px center / 18px no-repeat; }
+  .tll-hq .tll-form__nav .tll-btn { min-height:56px; font-size:1.02rem; font-weight:800; letter-spacing:.005em; }
+  .tll-hq .tll-form__nav [data-next], .tll-hq .tll-form__nav [data-submit] { transition:transform .12s ease, box-shadow .2s ease; }
+  .tll-hq .tll-form__nav [data-next]:active, .tll-hq .tll-form__nav [data-submit]:active { transform:scale(.985); }
+  .tll-says { margin:2px 0 0; padding:10px 12px; border-radius:14px; background:var(--b0, #f5f8ff); border:1px solid #e3ebfa; text-align:center; min-height:66px; display:flex; flex-direction:column; justify-content:center; gap:3px; transition:opacity .26s ease; }
+  .tll-says.is-out { opacity:0; }
+  .tll-says blockquote { margin:0; padding:0; border:0; font-size:.84rem; line-height:1.35; font-weight:600; font-style:normal; color:var(--b9); }
+  .tll-says figcaption { font-size:.74rem; color:var(--tll-muted); }
+  .tll-says figcaption b { color:var(--b9); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tll-hq .tll-form.is-stepped .tll-step:not([hidden]) { animation:tllStepIn .28s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes tllStepIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
   .tll-form__fine svg { display:inline-block; width:1em; height:1em; margin-right:5px; vertical-align:-2px; color:#16a34a; }
   .tll-trustrow { list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; font-size:.78rem; font-weight:700; color:var(--tll-ink); }
   .tll-trustrow li { display:inline-flex; align-items:center; gap:4px; margin:0; }
