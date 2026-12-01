@@ -300,7 +300,23 @@
           endif
           assign home_img = images[home_file]
         -%}
-        {%- if home_img != blank -%}
+        {%- liquid
+          assign job_asset = blank
+          case pg
+            when 'fridge-delivery-sydney'
+              assign job_asset = 'titan-fridge-job-3.webp'
+              assign job_pos = '50% 14%'
+              assign job_asset_alt = 'Fridge delivery Sydney: wrapped fridge standing upright in the Titan Express van with an appliance trolley'
+            when 'appliance-pickup-delivery-sydney'
+              assign job_asset = 'titan-fridge-job-1.webp'
+              assign job_pos = '50% 56%'
+              assign job_asset_alt = 'Appliance pickup and delivery Sydney: fridge and washing machine loaded upright in the Titan Express van'
+          endcase
+        -%}
+        {%- if job_asset != blank -%}
+          {%- assign hero_alt_final = job_asset_alt | append: alt_tail -%}
+          <img class="tll-hero__img tll-hero__img--job" src="{{ job_asset | asset_url }}" style="object-position:{{ job_pos }}" width="800" height="680" loading="eager" fetchpriority="high" alt="{{ hero_alt_final | escape }}">
+        {%- elsif home_img != blank -%}
           {%- assign hero_alt_final = home_alt | append: alt_tail -%}
           {{ home_img | image_url: width: 1024 | image_tag: alt: hero_alt_final, loading: 'eager', fetchpriority: 'high', widths: '360, 480, 640, 800, 1024', sizes: '(min-width: 900px) 42vw, calc(100vw - 32px)', class: 'tll-hero__img' }}
         {%- elsif hero_asset != blank -%}
@@ -411,12 +427,14 @@
             <fieldset class="tll-step" data-step="contact">
               <legend>Where should we send your price?</legend>
               <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
+              <p class="tll-reassure">We reply by text and email with your fixed price, usually within minutes, 7am to 7pm.</p>
               <label class="tll-field"><span>Your name</span>
                 <input type="text" name="contact[name]" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Mobile</span>
                 <input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Email</span>
                 <input type="email" name="contact[email]" autocomplete="email" inputmode="email" enterkeyhint="send" required></label>
+              <button type="button" class="tll-typo" data-typo hidden></button>
             </fieldset>
 
             <p class="tll-form__steperr" data-step-error role="alert" hidden></p>
@@ -425,7 +443,13 @@
               <button type="button" class="tll-btn tll-btn--primary" data-next hidden>Next {{ icon_arrow }}</button>
               <button type="submit" class="tll-btn tll-btn--primary" data-submit>{{ s.form_button }} {{ icon_arrow }}</button>
             </div>
-            <p class="tll-form__fine">We only use your details to quote your job.</p>
+            <ul class="tll-trustrow" role="list">
+              <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ s.rating_text | default: '5.0 on Google · 67 reviews' }}</li>
+              <li>{{ icon_check }}Free quote</li>
+              <li>{{ icon_check }}No obligation</li>
+              <li>{{ icon_check }}Fixed price</li>
+            </ul>
+            <p class="tll-form__fine">{{ icon_shield }}Your details are only used for your quote. No spam.</p>
           {%- endif -%}
         {%- endform -%}
       </div>
@@ -579,6 +603,30 @@
       </div>
     </div>
   </section>
+
+  {%- comment -%} Real fridge jobs: Sam's own photos, fridge and appliance pages only (2026-12-02) {%- endcomment -%}
+  {%- if pg contains 'fridge' or pg contains 'appliance' -%}
+    {%- liquid
+      assign tfj_order = '3|1|2|4|5' | split: '|'
+      assign tfj_caps = 'Wrapped and loaded upright|Fridge and washer in one trip|Wrapped at the kerb, trolley ready|French-door fridge, fully wrapped|Loaded and ready to deliver' | split: '|'
+    -%}
+    <section class="tlh-sec tlh-sec--fridge" aria-labelledby="tlh-fridge-h-{{ uid }}">
+      <div class="tll-wrap">
+        <p class="tlh-eyebrow">Real fridge jobs</p>
+        <h2 class="tlh-h2" id="tlh-fridge-h-{{ uid }}">Fridges we have delivered in {{ area }}</h2>
+        <div class="tlh-grid tlh-grid--fridge">
+          {%- for n in tfj_order -%}
+            {%- assign tfj_file = 'titan-fridge-job-' | append: n | append: '.webp' -%}
+            {%- assign tfj_cap = tfj_caps[forloop.index0] -%}
+            <figure class="tlh-shot">
+              <img src="{{ tfj_file | asset_url }}" width="640" height="640" loading="lazy" alt="{{ tfj_cap | append: ' - Titan Express fridge delivery ' | append: area | escape }}">
+              <figcaption>{{ tfj_cap }}</figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
 
   {%- comment -%} Delivery tracker + what we move {%- endcomment -%}
   <div class="tll-wrap tll-track" aria-label="How your delivery runs">
@@ -1250,6 +1298,24 @@
     back.addEventListener('click', function () { clearErr(); show(current - 1, true); });
     var edit = form.querySelector('[data-edit]');
     if (edit) edit.addEventListener('click', function () { clearErr(); show(0, true); });
+    /* Email typo helper: offers a one-tap fix for common slips, never blocks the form */
+    (function () {
+      var em0 = field('email'), typo = form.querySelector('[data-typo]');
+      if (!em0 || !typo) return;
+      var FIX = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gnail.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.comm': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'hotnail.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'outlook.con': 'outlook.com', 'outlook.co': 'outlook.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yahoo.com.a': 'yahoo.com.au', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com', 'bigpond.con': 'bigpond.com', 'bigpon.com': 'bigpond.com', 'live.com.a': 'live.com.au', 'optusnet.com.a': 'optusnet.com.au' };
+      function look() {
+        var v = em0.value.trim(); if (v !== em0.value) em0.value = v;
+        var at = v.lastIndexOf('@'), dom = at > 0 ? v.slice(at + 1).toLowerCase() : '', fix = FIX[dom];
+        if (!fix) { typo.hidden = true; return; }
+        var better = v.slice(0, at + 1) + fix;
+        typo.textContent = 'Did you mean ' + better + '? Tap to fix';
+        typo.setAttribute('data-fix', better);
+        typo.hidden = false;
+      }
+      em0.addEventListener('blur', look);
+      em0.addEventListener('input', function () { typo.hidden = true; });
+      typo.addEventListener('click', function () { em0.value = typo.getAttribute('data-fix') || em0.value; typo.hidden = true; clearErr(); try { save(); } catch (e) {} });
+    })();
     form.addEventListener('input', clearErr);
     form.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || !e.target || e.target.tagName !== 'INPUT') return;
@@ -1792,6 +1858,17 @@
   .tll-hq .tll-form__nav [data-submit] { background:linear-gradient(135deg, #22c55e, #16a34a); box-shadow:0 10px 24px rgba(22,163,74,.35); }
   .tll-hq .tll-form__nav [data-submit].is-sending { opacity:.7; pointer-events:none; }
   .tll-hq .tll-form__fine { font-size:.76rem; }
+  .tll-form__fine svg { display:inline-block; width:1em; height:1em; margin-right:5px; vertical-align:-2px; color:#16a34a; }
+  .tll-trustrow { list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; font-size:.78rem; font-weight:700; color:var(--tll-ink); }
+  .tll-trustrow li { display:inline-flex; align-items:center; gap:4px; margin:0; }
+  .tll-trustrow__g { flex-basis:100%; justify-content:center; }
+  .tll-trustrow svg { width:1em; height:1em; color:#16a34a; stroke-width:3; }
+  .tll-trustrow__g span { color:#f59e0b; letter-spacing:1px; font-size:.86rem; }
+  .tll-reassure { margin:0; font-size:.84rem; line-height:1.35; font-weight:600; color:#166534; }
+  .tll-typo { display:block; width:100%; margin:-4px 0 0; padding:9px 12px; border:1px dashed #f59e0b; border-radius:12px; background:#fffbeb; color:#92400e; font:inherit; font-size:.84rem; font-weight:700; text-align:left; cursor:pointer; }
+  .tll-typo[hidden] { display:none; }
+  .tlh-grid--fridge .tlh-shot:first-child { grid-column:span 2; aspect-ratio:16 / 10; }
+  @media (min-width: 900px) { .tlh-grid--fridge { grid-template-columns:repeat(5, 1fr); } .tlh-grid--fridge .tlh-shot:first-child { grid-column:auto; aspect-ratio:1; } }
   .tll-hq .tll-form__success { padding:6px 2px; }
   .tll.is-typing .tll-dock { display:none; }
   .tll-quote--cta { align-items:center; }
