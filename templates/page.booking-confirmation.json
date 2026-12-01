@@ -2,7 +2,9 @@
   "sections": {
     "main": {
       "type": "titan-booking-confirm",
-      "settings": {}
+      "settings": {
+        "heading": "Confirm your booking"
+      }
     }
   },
   "order": [
