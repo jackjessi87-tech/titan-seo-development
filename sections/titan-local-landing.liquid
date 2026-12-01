@@ -313,7 +313,7 @@
         -%}
         {%- if job_asset != blank -%}
           {%- assign hero_alt_final = job_asset_alt | append: alt_tail -%}
-          <img class="tll-hero__img tll-hero__img--job" src="{{ job_asset | asset_img_url: '900x' }}" srcset="{{ job_asset | asset_img_url: '480x' }} 480w, {{ job_asset | asset_img_url: '900x' }} 900w" sizes="(min-width: 900px) 42vw, calc(100vw - 32px)" width="900" height="760" loading="eager" fetchpriority="high" alt="{{ hero_alt_final | escape }}">
+          <img class="tll-hero__img tll-hero__img--job" src="{{ job_asset | asset_url }}" width="800" height="680" loading="eager" fetchpriority="high" alt="{{ hero_alt_final | escape }}">
         {%- elsif home_img != blank -%}
           {%- assign hero_alt_final = home_alt | append: alt_tail -%}
           {{ home_img | image_url: width: 1024 | image_tag: alt: hero_alt_final, loading: 'eager', fetchpriority: 'high', widths: '360, 480, 640, 800, 1024', sizes: '(min-width: 900px) 42vw, calc(100vw - 32px)', class: 'tll-hero__img' }}
@@ -616,7 +616,7 @@
             {%- assign tfj_file = 'titan-fridge-job-' | append: n | append: '.webp' -%}
             {%- assign tfj_cap = tfj_caps[forloop.index0] -%}
             <figure class="tlh-shot">
-              <img src="{{ tfj_file | asset_img_url: '640x' }}" srcset="{{ tfj_file | asset_img_url: '320x' }} 320w, {{ tfj_file | asset_img_url: '640x' }} 640w" sizes="(min-width: 900px) 20vw, 50vw" width="640" height="640" loading="lazy" alt="{{ tfj_cap | append: ' - Titan Express fridge delivery ' | append: area | escape }}">
+              <img src="{{ tfj_file | asset_url }}" width="640" height="640" loading="lazy" alt="{{ tfj_cap | append: ' - Titan Express fridge delivery ' | append: area | escape }}">
               <figcaption>{{ tfj_cap }}</figcaption>
             </figure>
           {%- endfor -%}
