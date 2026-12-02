@@ -107,6 +107,7 @@
           {%- for w in wh -%}<label><input type="radio" name="contact[when]" value="{{ w }}" {% if forloop.index == 2 %}checked{% endif %}><span><b>{{ w }}</b></span></label>{%- endfor -%}
         </div>
         <label class="thq-field thq-date" data-thq-date><span>Date</span><input type="date" name="contact[preferred_date]"></label>
+        <a class="thq-fast" data-thq-fast hidden href="tel:{{ phone_intl }}"><b>Need it fast? Call Sam now</b><small>{{ phone }} &middot; the quickest way to lock in a time</small></a>
 
         <div class="thq-nav">
           <button type="button" class="thq-btn thq-btn--ghost" data-back>Back</button>
@@ -147,6 +148,16 @@
     var cur = 0, picked = [], ready = false;
     function q(sel) { return form.querySelector(sel); }
     function radio(n) { var el = q('[name="contact[' + n + ']"]:checked'); return el ? el.value : ''; }
+    /* 2026-12-03: offer the phone when the customer taps Today or Tomorrow (7am to 7pm Sydney time) */
+    var fastEl = q('[data-thq-fast]');
+    [].slice.call(form.querySelectorAll('[name="contact[when]"]')).forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!fastEl) return;
+        var h = 12;
+        try { h = parseInt(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hour12: false }).format(new Date()), 10) % 24; } catch (e) {}
+        fastEl.hidden = !((r.value === 'Today' || r.value === 'Tomorrow') && r.checked && h >= 7 && h < 19);
+      });
+    });
     function sum(k, v) { var el = live && live.querySelector('[data-sum="' + k + '"]'); if (el) el.textContent = v; }
     function refresh() {
       var crew = radio('crew');

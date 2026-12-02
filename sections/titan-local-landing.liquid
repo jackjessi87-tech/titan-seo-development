@@ -208,6 +208,7 @@
         <p class="tll-kicker">{{ icon_pin }}<span>{{ s.kicker }}</span></p>
         <h1 class="tll-h1">{{ s.heading }}</h1>
         <p class="tll-hero__sub">{{ s.subheading }}</p>
+        <p class="tll-slots"><i aria-hidden="true"></i>Same-day and next-day slots <span>7 days a week</span></p>
       </div>
 
       {%- comment -%} Hero quote card: Shopify contact form, one question per step with JS {%- endcomment -%}
@@ -448,6 +449,10 @@
               <legend>Where should we send your price?</legend>
               <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
               <p class="tll-reassure">We reply by text and email with your fixed price, usually within minutes, 7am to 7pm.</p>
+              <div class="tll-fast" data-fast hidden>
+                <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ icon_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ s.phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
+                <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from {{ s.open_hour }}am.</p>
+              </div>
               <label class="tll-field"><span>Your name</span>
                 <input type="text" name="contact[name]" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Mobile</span>
@@ -1229,6 +1234,23 @@
       if (el) { try { el.focus(); } catch (e) {} }
       return false;
     }
+    /* 2026-12-03: a third of customers want today or tomorrow, so offer them the phone */
+    var fast = form.querySelector('[data-fast]');
+    function fastSync() {
+      if (!fast) return;
+      var w = picked('when'), on = w === 'Today' || w === 'Tomorrow';
+      fast.hidden = !on;
+      if (!on) return;
+      var h = 12;
+      try { h = parseInt(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hour12: false }).format(new Date()), 10) % 24; } catch (e) {}
+      var o = parseInt(root.dataset.openHour, 10) || 7, c = parseInt(root.dataset.closeHour, 10) || 19;
+      var isOpen = h >= o && h < c;
+      var a = fast.querySelector('[data-fast-open]'), p = fast.querySelector('[data-fast-closed]'), d = fast.querySelector('[data-fast-day]');
+      if (a) a.hidden = !isOpen;
+      if (p) p.hidden = isOpen;
+      if (d) d.textContent = w === 'Today' ? 'today' : 'for tomorrow';
+    }
+    form.addEventListener('change', fastSync);
     [].slice.call(form.querySelectorAll('[name="contact[when]"]')).forEach(function (r) {
       r.addEventListener('change', function () {
         if (!dateWrap) return;
@@ -1534,6 +1556,7 @@
     }
     var saved = restore(), start = 0;
     if (dateWrap && saved > -1) dateWrap.hidden = picked('when') !== 'Pick a date';
+    fastSync();
     syncMove();
     flightSync.forEach(function (fn) { fn(); });
     if (saved > -1) {
@@ -2077,6 +2100,21 @@
   .tll-trustrow svg { width:1em; height:1em; color:#16a34a; stroke-width:3; }
   .tll-trustrow__g span { color:#f59e0b; letter-spacing:1px; font-size:.86rem; }
   .tll-reassure { margin:0; font-size:.84rem; line-height:1.35; font-weight:600; color:#166534; }
+  /* 2026-12-03 same-day: slots line under the heading, call prompt when Today or Tomorrow is picked */
+  .tll-slots { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin:12px 0 0; font-size:.92rem; line-height:1.3; font-weight:700; color:#bbf7d0; }
+  .tll-slots i { flex:none; width:9px; height:9px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 4px rgba(34,197,94,.25); }
+  .tll-slots span { font-weight:500; color:rgba(255,255,255,.74); }
+  @media (max-width: 899px) {
+    .tll-hero__inner { grid-template-areas:"kicker" "h1" "slots" "quote" "sub" "more"; }
+    .tll-hero .tll-slots { grid-area:slots; margin:-4px 0 6px; font-size:.88rem; }
+  }
+  .tll-fast[hidden], .tll-fast [hidden] { display:none !important; }
+  .tll-fast { margin:0; }
+  .tll-fast__call { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#fff7ed; border:1.5px solid #fdba74; color:#7c2d12; text-decoration:none; }
+  .tll-fast__call svg { flex:none; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .tll-fast__call b { display:block; font-size:.95rem; line-height:1.2; }
+  .tll-fast__call small { display:block; margin-top:2px; font-size:.78rem; line-height:1.3; color:#9a3412; }
+  .tll-fast__later { margin:0; padding:9px 12px; border-radius:12px; background:#fff7ed; border:1.5px solid #fed7aa; font-size:.84rem; line-height:1.35; color:#7c2d12; }
   .tll-typo { display:block; width:100%; margin:-4px 0 0; padding:9px 12px; border:1px dashed #f59e0b; border-radius:12px; background:#fffbeb; color:#92400e; font:inherit; font-size:.84rem; font-weight:700; text-align:left; cursor:pointer; }
   .tll-typo[hidden] { display:none; }
   .tlh-grid--fridge .tlh-shot:first-child { grid-column:span 2; aspect-ratio:16 / 10; }

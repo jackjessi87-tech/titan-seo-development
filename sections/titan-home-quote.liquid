@@ -118,6 +118,11 @@
   .thq-field input, .thq-field textarea, .thq-field select { width:100%; box-sizing:border-box; min-height:48px; padding:12px 14px; border-radius:12px; border:1.5px solid var(--thq-line); background:#fff; font:inherit; font-size:16px; color:var(--thq-ink); }
   .thq-field textarea { resize:vertical; min-height:56px; }
   .thq-field input:focus, .thq-field textarea:focus { outline:none; border-color:var(--thq-b); box-shadow:0 0 0 3px rgba(11,92,255,.12); }
+  /* 2026-12-03 same-day call prompt */
+  .thq-fast[hidden] { display:none !important; }
+  .thq-fast { display:block; margin-top:10px; padding:10px 12px; border-radius:12px; background:#fff7ed; border:1.5px solid #fdba74; color:#7c2d12; text-decoration:none; }
+  .thq-fast b { display:block; font-size:.95rem; line-height:1.2; }
+  .thq-fast small { display:block; margin-top:2px; font-size:.78rem; line-height:1.3; color:#9a3412; }
   .thq-card.is-js .thq-date { display:none; margin-top:10px; } .thq-card.is-js.show-date .thq-date { display:block; }
   .thq-step > .thq-field:last-of-type { margin-top:14px; }
   .thq-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:0 24px; border-radius:999px; border:0; font:inherit; font-weight:900; font-size:1rem; cursor:pointer; transition:transform .2s, box-shadow .2s; }
