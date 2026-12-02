@@ -268,10 +268,9 @@
     }
     form.addEventListener('change', syncFloors);
     if (window.TitanFormHelp) {
-      var rowOf = function (inp) { var lab = inp.parentNode; return (lab.parentNode && /thq-row/.test(lab.parentNode.className)) ? lab.parentNode : lab; };
-      TitanFormHelp.suburbs([q('[data-thq-from]'), q('[data-thq-to]')], { after: rowOf });
+      TitanFormHelp.suburbs([q('[data-thq-from]'), q('[data-thq-to]')]);
       TitanFormHelp.phone(q('[name="contact[phone]"]'));
-      TitanFormHelp.email(q('[name="contact[email]"]'), { after: rowOf });
+      TitanFormHelp.email(q('[name="contact[email]"]'));
     }
     form.addEventListener('input', refresh);
     form.addEventListener('change', refresh);

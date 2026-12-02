@@ -124,8 +124,6 @@
     var f = document.getElementById({{ form_id | json }});
     if (!f || !window.TitanFormHelp) return;
     function el(n) { return f.querySelector('[name="contact[' + n + ']"]'); }
-    function rowOf(inp) { return (inp.parentNode && /quote-form__row/.test(inp.parentNode.className)) ? inp.parentNode : inp; }
-    TitanFormHelp.suburbs([el('pickup_address'), el('delivery_address')], { after: rowOf });
     TitanFormHelp.phone(el('phone'));
     TitanFormHelp.email(el('email'));
   })();
