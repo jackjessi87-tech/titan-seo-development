@@ -90,7 +90,15 @@
         <p class="thq-label">Stairs or lift?</p>
         <div class="thq-seg thq-seg--sm">
           {%- assign acc = 'Ground floor,Stairs,Lift' | split: ',' -%}
-          {%- for a in acc -%}<label><input type="radio" name="contact[stairs_or_lift]" value="{{ a }}" {% if forloop.first %}checked{% endif %}><span><b>{{ a }}</b></span></label>{%- endfor -%}
+          {%- for a in acc -%}<label><input type="radio" name="contact[stairs_or_lift]" value="{{ a }}" {% if a == 'Stairs' %}data-v="Stairs" {% endif %}{% if forloop.first %}checked{% endif %}><span><b>{{ a }}</b></span></label>{%- endfor -%}
+        </div>
+        <div data-thq-floors hidden>
+          <p class="thq-label">How many floors up? <small>(optional)</small></p>
+          <div class="thq-seg thq-seg--sm">
+            <label><input type="radio" name="thq-floors" value="1 floor up"><span><b>1 floor up</b></span></label>
+            <label><input type="radio" name="thq-floors" value="2 floors up"><span><b>2 floors up</b></span></label>
+            <label><input type="radio" name="thq-floors" value="3 or more floors up"><span><b>3 or more</b></span></label>
+          </div>
         </div>
 
         <p class="thq-label">When?</p>
@@ -126,6 +134,7 @@
   {%- endform -%}
 </div>
 
+{%- render 'titan-form-helpers' -%}
 <script>
   (function () {
     var card = document.querySelector('[data-thq]');
@@ -187,7 +196,7 @@
     function save() {
       try {
         var d = { t: Date.now(), step: cur, v: {}, c: [] };
-        eachField(function (el, k, tick) { if (tick) { if (el.checked) d.c.push(k + '=' + el.value); } else if (el.value) d.v[k] = el.value; });
+        eachField(function (el, k, tick) { if (tick) { if (el.checked) d.c.push(k + '=' + (el.getAttribute('data-v') || el.value)); } else if (el.value) d.v[k] = el.value; });
         sessionStorage.setItem(KEY, JSON.stringify(d));
       } catch (e) {}
     }
@@ -195,7 +204,7 @@
       try {
         var d = JSON.parse(sessionStorage.getItem(KEY) || 'null');
         if (!d || !d.v || !d.c || Date.now() - d.t > 432e5) return -1;
-        eachField(function (el, k, tick) { if (tick) el.checked = d.c.indexOf(k + '=' + el.value) > -1; else if (d.v[k] != null) el.value = d.v[k]; });
+        eachField(function (el, k, tick) { if (tick) el.checked = d.c.indexOf(k + '=' + (el.getAttribute('data-v') || el.value)) > -1; else if (d.v[k] != null) el.value = d.v[k]; });
         return d.step || 0;
       } catch (e) { return -1; }
     }
@@ -248,6 +257,22 @@
         refresh();
       });
     });
+    /* 2026-12-02 easier form: tap-to-pick suburbs, mobile spacing, email endings, floors up for stairs */
+    var floors = card.querySelector('[data-thq-floors]'), stairs = q('[name="contact[stairs_or_lift]"][data-v="Stairs"]');
+    function syncFloors() {
+      if (!floors || !stairs) return;
+      floors.hidden = !stairs.checked;
+      if (!stairs.checked) [].slice.call(floors.querySelectorAll('input')).forEach(function (r) { r.checked = false; });
+      var fl = floors.querySelector('input:checked');
+      stairs.value = (stairs.checked && fl) ? 'Stairs (' + fl.value + ')' : 'Stairs';
+    }
+    form.addEventListener('change', syncFloors);
+    if (window.TitanFormHelp) {
+      var rowOf = function (inp) { var lab = inp.parentNode; return (lab.parentNode && /thq-row/.test(lab.parentNode.className)) ? lab.parentNode : lab; };
+      TitanFormHelp.suburbs([q('[data-thq-from]'), q('[data-thq-to]')], { after: rowOf });
+      TitanFormHelp.phone(q('[name="contact[phone]"]'));
+      TitanFormHelp.email(q('[name="contact[email]"]'), { after: rowOf });
+    }
     form.addEventListener('input', refresh);
     form.addEventListener('change', refresh);
     form.addEventListener('submit', function () {
@@ -262,7 +287,7 @@
       start = card.querySelector('.thq-error') ? steps.length - 1 : Math.min(saved, steps.length - 1);
       for (var s0 = 0; s0 < start; s0++) { if (!ok(s0, true)) { start = s0; break; } }
     }
-    refresh(); show(start);
+    syncFloors(); refresh(); show(start);
     ready = true;
     form.addEventListener('input', save);
     form.addEventListener('change', save);

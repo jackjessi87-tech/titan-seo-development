@@ -1,0 +1,105 @@
+{%- comment -%}
+  Shared helpers for the homepage quote card and the block quote form (2026-12-02):
+  tap-to-pick suburb suggestions, mobile number spacing with a 10 digit check, one-tap email endings.
+  The landing quote card (sections/titan-local-landing.liquid) carries its own copy of the same logic.
+  The suburb list below is copied from that section; keep the two in step.
+{%- endcomment -%}
+<style>
+  .tfh-sug { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0; }
+  .tfh-sug[hidden] { display:none; }
+  .tfh-sug button { min-height:40px; padding:9px 13px; border:1.5px solid #bfd3ff; border-radius:999px; background:#eef4ff; color:#071a3d; font:inherit; font-size:.86rem; font-weight:700; line-height:1.1; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .tfh-sug button:active { transform:scale(.97); background:#dfeaff; }
+  .tfh-sug button:focus-visible { outline:3px solid #a9c3f5; outline-offset:2px; }
+</style>
+<script>
+  window.TitanFormHelp = window.TitanFormHelp || (function () {
+    var SUBS = {{ 'Pyrmont,Glebe,Ryde,Chatswood,Ultimo,Sydney CBD,Surry Hills,Newtown,Redfern,Waterloo,Zetland,Alexandria,Balmain,Leichhardt,Marrickville,Enmore,Erskineville,North Sydney,Crows Nest,Neutral Bay,Mosman,Lane Cove,St Leonards,Macquarie Park,North Ryde,West Ryde,Meadowbank,Eastwood,Epping,Rhodes,Concord,Five Dock,Drummoyne,Burwood,Strathfield,Ashfield,Homebush,Bondi,Bondi Junction,Paddington,Randwick,Coogee,Kensington,Kingsford,Maroubra,Mascot,Rosebery,Botany,Woolloomooloo,Wolli Creek,Rockdale,Kogarah,Hurstville,Earlwood,Campsie,Canterbury,Belmore,Lakemba,Punchbowl,Roselands,Bankstown,Padstow,Revesby,Greenacre,Chullora,Auburn,Lidcombe,Silverwater,Granville,Merrylands,Guildford,Parramatta,Westmead,Northmead,Wentworthville,Toongabbie,Rosehill,Telopea,Carlingford,Pennant Hills,Hornsby,Pymble,St Ives,Manly,Dee Why,Brookvale,Mona Vale,Miranda,Caringbah,Cronulla,Sutherland,Sylvania,Blacktown,Seven Hills,Doonside,Rooty Hill,Mount Druitt,Whalan,St Marys,Penrith,Emu Plains,Glenmore Park,Quakers Hill,Schofields,Riverstone,Marsden Park,Richmond,Windsor,Fairfield,Cabramatta,Smithfield,Wetherill Park,Villawood,Liverpool,Casula,Ingleburn,Minto,Campbelltown,Leppington,Oran Park,Narellan,Camden,Abbotsford,Allawah,Annandale,Arncliffe,Artarmon,Ashbury,Asquith,Avalon Beach,Balgowlah,Banksia,Bardwell Park,Bass Hill,Baulkham Hills,Beaconsfield,Beecroft,Bella Vista,Bellevue Hill,Belfield,Belrose,Berala,Beverly Hills,Bexley,Birchgrove,Birrong,Blakehurst,Bligh Park,Bonnyrigg,Bossley Park,Bow Bowing,Brighton-Le-Sands,Bronte,Cabarita,Cammeray,Camperdown,Canada Bay,Canley Heights,Canley Vale,Carlton,Castle Hill,Castlecrag,Centennial Park,Cherrybrook,Chester Hill,Chippendale,Chipping Norton,Chiswick,Clovelly,Collaroy,Concord West,Condell Park,Cremorne,Croydon,Croydon Park,Darling Point,Darlinghurst,Darlington,Denistone,Double Bay,Dover Heights,Dulwich Hill,Dundas,Dural,Eastgardens,Eastlakes,Edgecliff,Edmondson Park,Elizabeth Bay,Engadine,Ermington,Erskine Park,Eschol Park,Fairlight,Forest Lodge,Forestville,Frenchs Forest,Freshwater,Gladesville,Glenfield,Glenwood,Gordon,Gregory Hills,Greystanes,Gymea,Haberfield,Harris Park,Haymarket,Hillsdale,Homebush West,Hornsby Heights,Hoxton Park,Hunters Hill,Hurlstone Park,Jannali,Kellyville,Kellyville Ridge,Killara,Kings Langley,Kingsgrove,Kingswood,Kirrawee,Kirribilli,Lalor Park,Lane Cove North,Lavender Bay,Lewisham,Lilyfield,Lindfield,Little Bay,Londonderry,Macquarie Fields,Malabar,Manly Vale,Marsfield,Matraville,McMahons Point,Menai,Millers Point,Milsons Point,Minchinbury,Moorebank,Mortdale,Mortlake,Mount Annan,Narrabeen,Narraweena,Narwee,Naremburn,Newington,Newport,Nirimba Fields,Normanhurst,North Bondi,North Parramatta,North Rocks,North Strathfield,Northbridge,Oatlands,Oatley,Old Toongabbie,Oyster Bay,Pagewood,Panania,Peakhurst,Pendle Hill,Penshurst,Petersham,Picnic Point,Potts Point,Prestons,Prospect,Putney,Queens Park,Queenscliff,Ramsgate,Regents Park,Riverwood,Rose Bay,Roseville,Rouse Hill,Rozelle,Rushcutters Bay,Russell Lea,Rydalmere,Sans Souci,Seaforth,Sefton,South Hurstville,South Wentworthville,Spring Farm,St Clair,St Peters,Stanhope Gardens,Stanmore,Summer Hill,Sydenham,Sydney Olympic Park,Tamarama,Tempe,Terrey Hills,The Ponds,The Rocks,Thornleigh,Turramurra,Turrella,Vaucluse,Wahroonga,Waitara,Wakeley,Wareemba,Warrawee,Warriewood,Warwick Farm,Waverley,Waverton,Wentworth Point,West Pennant Hills,West Pymble,Westleigh,Wiley Park,Willoughby,Winston Hills,Wollstonecraft,Woollahra,Woolwich,Woolooware,Yagoona,Yennora,Cambridge Park,Werrington,Jordan Springs,Cranebrook,Box Hill,Eastern Creek,Arndell Park,Horsley Park,Austral,Denham Court,Harrington Park,Elderslie,Bradbury,Leumeah,Raby,Glen Alpine,Rosemeadow,Ambarvale,IKEA Tempe,IKEA Rhodes,IKEA Marsden Park,Costco Auburn,Costco Marsden Park,Costco Casula' | split: ',' | json }};
+    var LOW = SUBS.map(function (s) { return s.toLowerCase(); });
+    function tell(el) { try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
+    function chips(box, list, onPick) {
+      box.innerHTML = '';
+      list.forEach(function (name) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.textContent = name;
+        bt.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        bt.addEventListener('click', function () { onPick(name); });
+        box.appendChild(bt);
+      });
+      box.hidden = false;
+    }
+    function mount(inp, after, label) {
+      var box = document.createElement('div');
+      box.className = 'tfh-sug'; box.hidden = true;
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+      after.parentNode.insertBefore(box, after.nextSibling);
+      return box;
+    }
+    /* inputs: [pickup, delivery]; opt.after(input) says which element the suggestions sit under */
+    function suburbs(inputs, opt) {
+      opt = opt || {};
+      inputs.forEach(function (inp, idx) {
+        if (!inp) return;
+        inp.removeAttribute('list');
+        var box = mount(inp, opt.after ? opt.after(inp) : inp, 'Suburb suggestions'), busy = false;
+        function hide() { box.hidden = true; box.innerHTML = ''; }
+        function draw() {
+          if (busy) return;
+          var q = inp.value.trim().toLowerCase(), list = [], i;
+          if (q.length < 2) return hide();
+          for (i = 0; i < LOW.length && list.length < 5; i++) { if (LOW[i].indexOf(q) === 0 && LOW[i] !== q) list.push(SUBS[i]); }
+          for (i = 0; i < LOW.length && list.length < 5; i++) { if (LOW[i].indexOf(q) > 0 && LOW[i].indexOf(' ' + q) > -1) list.push(SUBS[i]); }
+          if (!list.length) return hide();
+          chips(box, list, function (name) {
+            busy = true; inp.value = name; hide(); tell(inp); busy = false;
+            var other = inputs[idx === 0 ? 1 : 0];
+            if (other && !other.value.trim()) { try { other.focus(); } catch (e) {} }
+            else { try { inp.blur(); } catch (e) {} if (opt.done) opt.done(); }
+          });
+        }
+        inp.addEventListener('input', draw);
+        inp.addEventListener('focus', draw);
+        inp.addEventListener('blur', function () { setTimeout(hide, 220); });
+      });
+    }
+    /* Spaces a mobile as 04xx xxx xxx while typing; a 04 number must have 10 digits before the form will send */
+    function phone(ph) {
+      if (!ph) return;
+      function valid() {
+        var d = ph.value.replace(/\D/g, '');
+        var bad = (/^04/.test(d) && d.length !== 10) || (/^614/.test(d) && d.length !== 11) || (d.length > 0 && d.length < 8);
+        try { ph.setCustomValidity(bad ? 'Please check your mobile number. It should have 10 digits.' : ''); } catch (e) {}
+      }
+      ph.addEventListener('input', function () {
+        var v = ph.value, atEnd = true;
+        try { atEnd = ph.selectionStart === v.length; } catch (e) {}
+        var d = v.replace(/[^\d]/g, '');
+        if (atEnd && /^04/.test(d) && d.length <= 10 && v.charAt(0) !== '+') {
+          var out = d.slice(0, 4); if (d.length > 4) out += ' ' + d.slice(4, 7); if (d.length > 7) out += ' ' + d.slice(7, 10);
+          if (out !== v) ph.value = out;
+        }
+        valid();
+      });
+      ph.addEventListener('blur', valid);
+    }
+    /* One-tap endings under the email field */
+    function email(em, opt) {
+      if (!em) return;
+      opt = opt || {};
+      var DOMS = ['gmail.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'yahoo.com', 'yahoo.com.au', 'live.com.au', 'bigpond.com'];
+      var box = mount(em, opt.after ? opt.after(em) : em, 'Email endings'), busy = false;
+      function hide() { box.hidden = true; box.innerHTML = ''; }
+      function draw() {
+        if (busy) return;
+        var v = em.value.trim(), at = v.indexOf('@'), local = at > -1 ? v.slice(0, at) : v, part = at > -1 ? v.slice(at + 1).toLowerCase() : '';
+        if (local.length < 2 || v.indexOf(' ') > -1) return hide();
+        var list = DOMS.filter(function (d) { return d.indexOf(part) === 0 && d !== part; }).slice(0, 4).map(function (d) { return '@' + d; });
+        if (!list.length) return hide();
+        chips(box, list, function (name) { busy = true; em.value = local + name; hide(); tell(em); busy = false; });
+      }
+      em.addEventListener('input', draw);
+      em.addEventListener('focus', draw);
+      em.addEventListener('blur', function () { setTimeout(hide, 220); });
+    }
+    return { suburbs: suburbs, phone: phone, email: email };
+  })();
+</script>
