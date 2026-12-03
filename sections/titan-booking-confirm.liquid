@@ -196,6 +196,24 @@
   .tbc-check { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; padding:12px; border-radius:14px; background:var(--tbc-soft); border:1px solid var(--tbc-line); font-size:.92rem; font-weight:600; line-height:1.45; }
   .tbc-check input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--tbc-blue); }
   .tbc-check a, .tbc-note a { color:var(--tbc-blue); font-weight:800; }
+  /* tbc-dark-fix 2026-12-03: phones in dark mode turned the form black and hid the tick boxes */
+  html:has(.tbc) { color-scheme:only light; }
+  .tbc, .tbc * { color-scheme:only light; }
+  .tbc { background-color:#f5f8ff !important; color:#071a3d !important; }
+  .tbc-card, .tbc-choice, .tbc-field input, .tbc-field textarea, .tbc-field select { background-color:#ffffff !important; color:#071a3d !important; }
+  .tbc-check { background-color:#f5f8ff !important; color:#071a3d !important; }
+  .tbc-choice input, .tbc-check input {
+    -webkit-appearance:none; appearance:none; flex:none; display:inline-block;
+    width:24px; height:24px; margin:0; border:2px solid #071a3d; border-radius:6px;
+    background:#ffffff no-repeat center / 18px 18px; cursor:pointer;
+  }
+  .tbc-choice input[type="radio"] { border-radius:50%; }
+  .tbc-choice input:checked, .tbc-check input:checked {
+    background-color:#0b5cff; border-color:#0b5cff;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .tbc-choice input[type="radio"]:checked { box-shadow:inset 0 0 0 4px #ffffff; background-image:none; }
+  .tbc-choice input:focus-visible, .tbc-check input:focus-visible { outline:3px solid rgba(11,92,255,.35); outline-offset:2px; }
   .tbc-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:0 22px; border:0; border-radius:14px; background:linear-gradient(135deg, #22c55e, #16a34a); color:#fff; font:inherit; font-weight:900; font-size:1.05rem; text-decoration:none; cursor:pointer; box-shadow:0 10px 24px rgba(22,163,74,.28); }
   .tbc-btn--ghost { width:auto; background:#fff; color:var(--tbc-navy); box-shadow:none; border:1.5px solid var(--tbc-line); font-size:.95rem; }
   .tbc-fine { margin:0; font-size:.82rem; line-height:1.5; color:var(--tbc-mut); }
