@@ -436,6 +436,30 @@
     "titan_home_area": {
       "type": "titan-home-area",
       "blocks": {
+        "review_w1": {
+          "type": "review",
+          "settings": {
+            "name": "Wayne T.",
+            "tag": "Boxed books to an auction house",
+            "text": "Sam is a courteous, efficient manager. His team arrived on the minute on a 38C day and carefully transported my boxed book collection to an auction house. Sam at Titan Express quoted a fixed price with no fuss."
+          }
+        },
+        "review_w2": {
+          "type": "review",
+          "settings": {
+            "name": "Rob R.",
+            "tag": "Dining chairs, same day",
+            "text": "Sam at Titan Express was fantastic. He arranged a same-day delivery for my dining chairs at a very reasonable price. Communication was clear from start to finish, and he handled everything with real care."
+          }
+        },
+        "review_w3": {
+          "type": "review",
+          "settings": {
+            "name": "Hayley A.",
+            "tag": "Sofa bed, same day",
+            "text": "Titan express were easy to deal with and able to deliver my sofa bed on the same day. Bill did an excellent job and took lots of care."
+          }
+        },
         "review_1": {
           "type": "review",
           "settings": {
@@ -486,6 +510,9 @@
         }
       },
       "block_order": [
+        "review_w1",
+        "review_w2",
+        "review_w3",
         "review_1",
         "review_2",
         "review_3",
@@ -1095,7 +1122,7 @@
         "fact_3": "Same-day pickups, 7 days",
         "fact_4": "No minimum job size",
         "fact_5": "Blankets and straps on every job",
-        "fact_6": "5.0 on Google · 67 reviews",
+        "fact_6": "5.0 on Google · 74 reviews",
         "services_eyebrow": "Our services",
         "services_heading": "What We Pick Up and Deliver",
         "services_intro": "From one couch to a small move, these are the jobs we do every day across Sydney.",
