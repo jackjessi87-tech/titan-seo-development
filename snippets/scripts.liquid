@@ -4,6 +4,9 @@
   @param {object} [product] - The product object, available on product pages.
 {% enddoc %}
 
+{%- comment -%} Titan: service pages (page and index templates) skip the shop-only scripts {%- endcomment -%}
+{%- assign titan_lean = false -%}
+{%- if template.name == 'page' or template.name == 'index' -%}{%- assign titan_lean = true -%}{%- endif -%}
 <script type="importmap">
   {
     "imports": {
@@ -119,17 +122,21 @@
   type="module"
   fetchpriority="low"
 ></script>
+{%- unless titan_lean -%}
 <script
   src="{{ 'quick-add.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
 {% if settings.show_add_discount_code %}
+  {%- unless titan_lean -%}
   <script
     src="{{ 'cart-discount.js' | asset_url }}"
     type="module"
     fetchpriority="low"
   ></script>
+  {%- endunless -%}
 {% endif %}
 
 <script
@@ -137,116 +144,156 @@
   type="module"
   fetchpriority="low"
 ></script>
+{%- unless titan_lean -%}
 <script
   src="{{ 'variant-picker.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'product-card.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'product-form.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'fly-to-cart.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
 <script
   src="{{ 'accordion-custom.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- unless titan_lean -%}
 <script
   src="{{ 'media.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'product-price.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'product-sku.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'product-title-truncation.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'product-inventory.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'show-more.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'slideshow.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'layered-slideshow.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'anchored-popover.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'floating-panel.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'video-background.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'component-quantity-selector.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'media-gallery.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
 <script
   src="{{ 'rte-formatter.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- unless titan_lean -%}
 <script
   src="{{ 'volume-pricing.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'price-per-item.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
+{%- unless titan_lean -%}
 <script
   src="{{ 'volume-pricing-info.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{%- endunless -%}
 
 {% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
   <script

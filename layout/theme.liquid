@@ -132,8 +132,10 @@
 
     {%- if template.name == 'index' -%}{% render 'titan-quote-truck' %}{%- endif -%}
 
+    {%- assign titan_lean = false -%}
+    {%- if template.name == 'page' or template.name == 'index' -%}{%- assign titan_lean = true -%}{%- endif -%}
     {% if settings.quick_add or settings.mobile_quick_add %}
-      {% render 'quick-add-modal' %}
+      {% unless titan_lean %}{% render 'quick-add-modal' %}{% endunless %}
     {% endif %}
   </body>
 </html>
