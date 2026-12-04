@@ -107,6 +107,11 @@
           {%- for w in wh -%}<label><input type="radio" name="contact[when]" value="{{ w }}" {% if forloop.index == 2 %}checked{% endif %}><span><b>{{ w }}</b></span></label>{%- endfor -%}
         </div>
         <label class="thq-field thq-date" data-thq-date><span>Date</span><input type="date" name="contact[preferred_date]"></label>
+        <p class="thq-label">Best time of day? <small>(optional)</small></p>
+        <div class="thq-seg thq-seg--sm">
+          {%- assign tods = 'Morning,Midday,Afternoon,Evening,Flexible' | split: ',' -%}
+          {%- for t in tods -%}<label><input type="radio" name="contact[time_of_day]" value="{{ t }}"><span><b>{{ t }}</b></span></label>{%- endfor -%}
+        </div>
         <a class="thq-fast" data-thq-fast hidden href="tel:{{ phone_intl }}"><b>Need it fast? Call Sam now</b><small>{{ phone }} &middot; the quickest way to lock in a time</small></a>
 
         <div class="thq-nav">
@@ -130,7 +135,7 @@
           <button type="submit" class="thq-btn thq-btn--primary">Get my fixed price</button>
         </div>
       </fieldset>
-      <p class="thq-fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>No obligation. Fixed price before we start. Pay on the day.</p>
+      <p class="thq-fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Wrapped &amp; protected &middot; On time &middot; Professional movers &middot; Fixed price, no surprises</p>
     {%- endif -%}
   {%- endform -%}
 </div>

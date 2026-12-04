@@ -337,7 +337,7 @@
           {{ s.hero_image | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 900px) 42vw, 92vw', widths: '450, 700, 900', alt: hero_alt, class: 'tll-hero__img' }}
         {%- endif -%}
         <span class="tlh-tag"><i></i>Same-day pickups today</span>
-        <span class="tlh-ribbon">Wrapped &middot; Strapped &middot; Fixed price</span>
+        <span class="tlh-ribbon">Wrapped &middot; On time &middot; No surprises</span>
       </div>
         {%- form 'contact', id: form_id, class: 'tll-form' -%}
           <input type="hidden" name="contact[source]" value="{{ page.title }} – local page quote">
@@ -441,6 +441,19 @@
                   <label><input type="radio" name="tll-dflights" value="3 or more floors up"><span>3 or more</span></label>
                 </div>
               </div>
+              <p class="tll-field__hint">Can you give the driver a hand? <small>(optional)</small></p>
+              <div class="tll-options tll-options--2">
+                <label><input type="radio" name="contact[help_lifting]" value="Yes, I can help (one driver, budget friendly)"><span>Yes, I can help<small>Budget friendly</small></span></label>
+                <label><input type="radio" name="contact[help_lifting]" value="No, send two movers"><span>No, send two movers<small>We do all the lifting</small></span></label>
+              </div>
+              <p class="tll-field__hint">Best time of day? <small>(optional)</small></p>
+              <div class="tll-options">
+                <label><input type="radio" name="contact[time_of_day]" value="Morning"><span>Morning</span></label>
+                <label><input type="radio" name="contact[time_of_day]" value="Midday"><span>Midday</span></label>
+                <label><input type="radio" name="contact[time_of_day]" value="Afternoon"><span>Afternoon</span></label>
+                <label><input type="radio" name="contact[time_of_day]" value="Evening"><span>Evening</span></label>
+                <label><input type="radio" name="contact[time_of_day]" value="Flexible"><span>Flexible</span></label>
+              </div>
               <p class="tll-field__hint">When do you need it?</p>
               <div class="tll-options tll-options--4">
                 <label><input type="radio" name="contact[when]" value="Today"><span>Today</span></label>
@@ -477,9 +490,10 @@
             </div>
             <ul class="tll-trustrow" role="list">
               <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ tll_rating }}</li>
-              <li>{{ icon_check }}Free quote</li>
-              <li>{{ icon_check }}No obligation</li>
-              <li>{{ icon_check }}Fixed price</li>
+              <li class="tll-hl">{{ icon_check }}Wrapped &amp; protected</li>
+              <li class="tll-hl">{{ icon_check }}On time</li>
+              <li class="tll-hl">{{ icon_check }}Professional movers</li>
+              <li class="tll-hl">{{ icon_check }}Fixed price, no surprises</li>
             </ul>
             <figure class="tll-says" data-says>
               <blockquote data-says-text>&ldquo;Sam was brilliant - communication, punctuality, service all excellent.&rdquo;</blockquote>
@@ -1310,6 +1324,7 @@
         if (mv) bits.push(mv.replace(' apartment', ''));
         else if (it.length) bits.push(it.length > 2 ? it.length + ' items' : it.join(', '));
         var w = whenText(); if (w) bits.push(w);
+        var tod = picked('time_of_day'); if (tod && tod !== 'Flexible') bits.push(tod);
         recapText.textContent = bits.join(' · ');
         recap.hidden = false;
       }
@@ -2109,6 +2124,10 @@
   .tll-trustrow { list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; font-size:.78rem; font-weight:700; color:var(--tll-ink); }
   .tll-trustrow li { display:inline-flex; align-items:center; gap:4px; margin:0; }
   .tll-trustrow__g { flex-basis:100%; justify-content:center; }
+  .tll-trustrow .tll-hl { padding:5px 10px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; color:#14532d; }
+  .tll-options--2 { grid-template-columns:repeat(2, 1fr); }
+  .tll-options span small { display:block; margin-top:2px; font-size:.72rem; font-weight:600; color:#64748b; }
+  .tll-options input:checked + span small { color:inherit; opacity:.85; }
   .tll-trustrow svg { width:1em; height:1em; color:#16a34a; stroke-width:3; }
   .tll-trustrow__g span { color:#f59e0b; letter-spacing:1px; font-size:.86rem; }
   .tll-reassure { margin:0; font-size:.84rem; line-height:1.35; font-weight:600; color:#166534; }
