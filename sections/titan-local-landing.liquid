@@ -11,6 +11,13 @@
 
 {%- liquid
   assign s = section.settings
+  # Google review count: change it here only. Any rating text that reads
+  # ... on Google · NN reviews ... shows this number.
+  assign tll_reviews = '74'
+  assign tll_rating = s.rating_text | default: '5.0 on Google · 74 reviews'
+  if tll_rating contains 'on Google' and tll_rating contains 'reviews'
+    assign tll_rating = tll_rating | split: '·' | first | strip | append: ' · ' | append: tll_reviews | append: ' reviews'
+  endif
   assign uid = section.id
   assign phone_digits = s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
   assign phone_intl = phone_digits | remove_first: '0' | prepend: '+61'
@@ -469,7 +476,7 @@
               <button type="submit" class="tll-btn tll-btn--primary" data-submit>{{ s.form_button }} {{ icon_arrow }}</button>
             </div>
             <ul class="tll-trustrow" role="list">
-              <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ s.rating_text | default: '5.0 on Google · 74 reviews' }}</li>
+              <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ tll_rating }}</li>
               <li>{{ icon_check }}Free quote</li>
               <li>{{ icon_check }}No obligation</li>
               <li>{{ icon_check }}Fixed price</li>
@@ -492,7 +499,7 @@
         </div>
 
         <ul class="tll-trust" role="list">
-          {%- if s.rating_text != blank -%}<li>{{ icon_star }}<span>{{ s.rating_text }}</span></li>{%- endif -%}
+          {%- if s.rating_text != blank -%}<li>{{ icon_star }}<span>{{ tll_rating }}</span></li>{%- endif -%}
           {%- if s.trust_1 != blank -%}<li>{{ icon_shield }}<span>{{ s.trust_1 }}</span></li>{%- endif -%}
           {%- if s.trust_2 != blank -%}<li>{{ icon_bolt }}<span>{{ s.trust_2 }}</span></li>{%- endif -%}
         </ul>
