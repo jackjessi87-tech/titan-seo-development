@@ -20,8 +20,8 @@
     {%- if form.posted_successfully? -%}
       <div class="thq-done" role="status" tabindex="-1">
         <div class="thq-done__icon" aria-hidden="true">&#10003;</div>
-        <h3>Thanks, your request is in</h3>
-        <p>We'll text your fixed price shortly. Need it moved today? Call <a href="tel:{{ phone_intl }}">{{ phone }}</a>.</p>
+        <h3>Your fixed price is on its way!</h3>
+        <p>Sam will text and email your fixed price, usually within minutes (7am to 7pm). Need it moved today? Call <a href="tel:{{ phone_intl }}">{{ phone }}</a>.</p>
         <a class="thq-done__photo" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
       </div>
     {%- else -%}
@@ -122,6 +122,7 @@
 
       <fieldset class="thq-step" data-step="3">
         <legend class="thq-legend"><span class="thq-n">3</span>Where should we send your price?</legend>
+        <div class="thq-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="thq-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
         <label class="thq-field"><span>Your name</span>
           <input type="text" name="contact[name]" autocomplete="name" required></label>
         <div class="thq-row">
