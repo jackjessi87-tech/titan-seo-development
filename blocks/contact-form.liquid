@@ -44,6 +44,7 @@
         autofocus
       >
         {{- 'icon-checkmark.svg' | inline_asset_content -}}
+        <p style="margin:0 0 6px;font-weight:800;font-size:1.05rem;color:#14532d">Your fixed price is on its way!</p>
         {{- 'blocks.contact_form.post_success' | t -}}
       </div>
     {%- endif -%}
@@ -104,7 +105,7 @@
       name="contact[phone]"
       pattern="[0-9\-]*"
       value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-      placeholder="{{ 'blocks.contact_form.phone' | t }}"
+      placeholder="04"
     >
 
     <label
@@ -123,6 +124,7 @@
       {{- form.body -}}
     </textarea>
 
+    <div class="titan-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span></div>
     {{ submit_button }}
   {%- endform -%}
 </div>
@@ -163,6 +165,11 @@
   }
 
   .contact-form__error,
+  .titan-onway { display:flex; align-items:center; gap:10px; margin:4px 0 12px; padding:10px 12px; border-radius:12px; background:#f0fdf4; border:1.5px solid #86efac; color:#14532d; text-align:left; }
+  .titan-onway > svg { width:22px; height:22px; flex-shrink:0; color:#16a34a; }
+  .titan-onway span { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .titan-onway b { font-size:.92rem; line-height:1.25; }
+  .titan-onway small { font-size:.8rem; line-height:1.35; color:#166534; font-weight:600; }
   .contact-form__success {
     display: flex;
     align-items: center;
