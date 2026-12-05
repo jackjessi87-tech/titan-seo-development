@@ -375,6 +375,28 @@
 
             <fieldset class="tll-step" data-step="items">
               <legend data-items-legend>What are we moving?</legend>
+              <label class="tll-field tll-tell"><span class="tll-tell__label"><svg class="tll-tell__pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b data-details-label>Tell us what you need moved</b></span>
+                <textarea name="contact[body]" rows="2" placeholder="e.g. 3-seater sofa, queen bed" required data-details></textarea>
+                <small class="tll-tell__hint">Type it in your own words, or just tap the items below.</small></label>
+              <p class="tll-field__hint tll-items__label"><span data-items-label>Or tap to add</span><b class="tll-items__count" data-items-count hidden></b></p>
+              <div class="tll-items" data-items>
+                <label class="tll-chip"><input type="checkbox" value="Sofa or couch"{% if pre_item == 'Sofa or couch' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 11V8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5V11"/><path class="f" d="M3 12.5a2 2 0 0 1 4 0V15h10v-2.5a2 2 0 0 1 4 0V18H3z"/><path d="M6 18v2M18 18v2M12 6v9"/></svg>Sofa</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Fridge"{% if pre_item == 'Fridge' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 9.5h12M9.5 5.5V7M9.5 12.5v3"/></svg>Fridge</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Washing machine"{% if pre_item == 'Washing machine' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4.5" y="2.5" width="15" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.2"/><path d="M9.7 14c.8-.8 1.5-.8 2.3 0s1.500.8 2.300 0"/><path d="M8 6h.01M11 6h.01M15 6h1.500"/></svg>Washer</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Bed frame"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 17v-4.500A2.500 2.500 0 0 1 5.500 10h13a2.500 2.500 0 0 1 2.500 2.500V17z"/><path d="M5 10V7a1.500 1.500 0 0 1 1.500-1.500h11A1.500 1.500 0 0 1 19 7v3"/><path d="M8 10V8.500h3V10M13 10V8.500h3V10M3 17v2.500M21 17v2.500"/></svg>Bed frame</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Mattress"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2.500" y="8" width="19" height="8.500" rx="3"/><path d="M7 11.200h.01M12 11.200h.01M17 11.200h.01M9.500 13.600h.01M14.500 13.600h.01"/></svg>Mattress</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Table"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M2.500 7h19v2.500h-19z"/><path d="M5.500 9.500V19M18.500 9.500V19"/></svg>Table</span></label>
+              </div>
+              <button type="button" class="tll-more" data-more aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>More items <small>desk, wardrobe, TV, boxes</small></span></button>
+              <div class="tll-items tll-items--more" data-items data-more-box hidden>
+                <label class="tll-chip"><input type="checkbox" value="Desk"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M2.500 7h19v2.200h-19z"/><path d="M4.500 9.200V19"/><rect x="13" y="9.200" width="6.500" height="9.800" rx="1"/><path d="M15.500 12.300H17M15.500 15.600H17"/></svg>Desk</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Wardrobe"{% if pre_item == 'Wardrobe' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4.500" y="2.500" width="15" height="17.500" rx="2"/><path d="M12 2.500V20M9.800 10.500V13M14.200 10.500V13M7 20v1.500M17 20v1.500"/></svg>Wardrobe</span></label>
+                <label class="tll-chip"><input type="checkbox" value="TV"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2.500" y="4.500" width="19" height="12" rx="2"/><path d="M8 20h8M12 16.500V20"/></svg>TV</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Cabinet or TV unit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="6" width="18" height="11.500" rx="1.800"/><path d="M12 6v11.500M9.300 11.200v1.200M14.700 11.200v1.200M6 17.500V20M18 17.500V20"/></svg>Cabinet</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Boxes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3.500 8 12 3.500 20.500 8v8L12 20.500 3.500 16z"/><path d="M3.500 8 12 12.500 20.500 8M12 12.500v8M7.700 5.800l8.500 4.500"/></svg>Boxes</span></label>
+                <label class="tll-chip"><input type="checkbox" value="Other items"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Other</span></label>
+              </div>
+              <p class="tll-field__hint tll-home__label">Moving a whole home?</p>
               <div class="tll-items tll-items--home" data-home>
                 <label class="tll-chip"><input type="checkbox" value="Studio or small apartment move"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12z"/><path d="M10 21v-6h4v6"/></svg>Studio / small</span></label>
                 <label class="tll-chip"><input type="checkbox" value="1 bedroom apartment move"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M3 18v2M21 18v2"/><path d="M8 9V7h8v2"/></svg>1 bedroom</span></label>
@@ -390,23 +412,6 @@
                   <label><input type="radio" name="tll-boxes" value="Not sure yet"><span>Not sure</span></label>
                 </div>
               </div>
-              <p class="tll-field__hint tll-items__label" data-items-label>Or just a few items? Tap all that apply</p>
-              <div class="tll-items" data-items>
-                <label class="tll-chip"><input type="checkbox" value="Sofa or couch"{% if pre_item == 'Sofa or couch' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg>Sofa</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Fridge"{% if pre_item == 'Fridge' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></svg>Fridge</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Washing machine"{% if pre_item == 'Washing machine' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13.5" r="4"/><path d="M8 6.5h.01M11 6.5h.01"/></svg>Washer</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Bed frame"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 15h18M5 10V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M3 18v2M21 18v2"/></svg>Bed frame</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Mattress"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="2.5"/><path d="M8 8v9M12 8v9M16 8v9"/></svg>Mattress</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Table"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M5 8v12M19 8v12M5 13h14"/></svg>Table</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Desk"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M5 7v13M19 7v13M13 7v6h6"/></svg>Desk</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Wardrobe"{% if pre_item == 'Wardrobe' %} checked{% endif %}><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="17" rx="1.5"/><path d="M12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5"/></svg>Wardrobe</span></label>
-                <label class="tll-chip"><input type="checkbox" value="TV"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>TV</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Cabinet or TV unit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="13" rx="1.5"/><path d="M12 5v13M4 11.5h16M8.5 8.3h.01M15.5 8.3h.01M6 18v2M18 18v2"/></svg>Cabinet</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Boxes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg>Boxes</span></label>
-                <label class="tll-chip"><input type="checkbox" value="Other items"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Other</span></label>
-              </div>
-              <label class="tll-field"><span data-details-label>What are you moving?</span>
-                <textarea name="contact[body]" rows="2" placeholder="e.g. 3-seater sofa, queen bed" required data-details></textarea></label>
               <input type="hidden" value="" data-body-out>
               <input type="hidden" name="contact[crew]" value="" disabled data-crew-out>
             </fieldset>
@@ -1213,8 +1218,6 @@
       details.required = false;
       details.removeAttribute('name');
       bodyOut.name = 'contact[body]';
-      var dl = form.querySelector('[data-details-label]');
-      if (dl) dl.textContent = 'Add details (optional)';
     }
     if (dateInput) {
       try { var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); dateInput.min = t.toISOString().slice(0, 10); } catch (e) {}
@@ -1240,7 +1243,7 @@
       if (moveExtra) moveExtra.hidden = !m;
       if (!m) [].slice.call(form.querySelectorAll('[name="tll-boxes"]')).forEach(function (r) { r.checked = false; });
       if (itemsLegend) itemsLegend.textContent = m ? 'Tell us about your move' : 'What are we moving?';
-      if (itemsLabel) itemsLabel.textContent = m ? 'Big items coming with you (tap all that apply)' : 'Or just a few items? Tap all that apply';
+      if (itemsLabel) itemsLabel.textContent = m ? 'Big items coming with you (tap all that apply)' : 'Or tap to add';
       if (details) details.placeholder = m ? 'e.g. queen bed, sofa, 15 boxes' : 'e.g. 3-seater sofa, queen bed';
     }
     homes.forEach(function (c) {
@@ -1291,7 +1294,7 @@
         if (!to.value.trim()) return fail('Please enter the delivery suburb.', to);
       } else if (k === 'items') {
         var its = items(), note = details ? details.value.trim() : '';
-        if (!move() && !its.length && !note) return fail('Tap your home size or at least one item, or add a short note.', details);
+        if (!move() && !its.length && !note) return fail('Please tell us what you need moved, or tap an item.', details);
         if (!move() && its.length === 1 && its[0] === 'Other items' && !note) return fail('Please tell us what the other items are.', details);
       } else if (k === 'access') {
         if (!picked('when')) return fail('Please choose when you need it.');
@@ -1423,6 +1426,39 @@
       if (e.key !== 'Enter' || !e.target || e.target.tagName !== 'INPUT') return;
       if (current < steps.length - 1) { e.preventDefault(); next.click(); } else { guard(e); }
     });
+    /* Items step: count of tapped items, More items, and example text that types itself in the empty box */
+    (function () {
+      var cnt = form.querySelector('[data-items-count]'), more = form.querySelector('[data-more]'), box = form.querySelector('[data-more-box]');
+      function open() { if (!box) return; box.hidden = false; if (more) { more.hidden = true; more.setAttribute('aria-expanded', 'true'); } }
+      function count(bump) {
+        var n = items().length;
+        if (cnt) {
+          cnt.hidden = !n;
+          if (n) { cnt.textContent = n + ' added'; if (bump) { cnt.classList.remove('is-bump'); void cnt.offsetWidth; cnt.classList.add('is-bump'); } }
+        }
+        if (box && box.hidden && [].slice.call(box.querySelectorAll('input')).some(function (c) { return c.checked; })) open();
+      }
+      if (more) more.addEventListener('click', function () { open(); var f = box && box.querySelector('input'); if (f) { try { f.focus(); } catch (e) {} } });
+      chips.forEach(function (c, i) { try { c.parentNode.style.setProperty('--i', i % 6); } catch (e) {} c.addEventListener('change', function () { count(true); }); });
+      count(); setTimeout(count, 500); setTimeout(count, 1500);
+      if (!details) return;
+      try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+      var EX = ['3-seater sofa and a fridge', 'Queen bed, mattress, 6 boxes', 'Dining table and 4 chairs', 'Washing machine and dryer'];
+      var MV = ['Queen bed, sofa, 15 boxes', '1 bedroom unit, 20 boxes'];
+      var ei = 0, ci = 0, dir = 1;
+      function tick() {
+        var list = move() ? MV : EX, s = list[ei % list.length];
+        if (details.value || !details.offsetParent) return setTimeout(tick, 900);
+        if (document.activeElement === details) { details.placeholder = 'e.g. ' + s; return setTimeout(tick, 900); }
+        ci += dir;
+        var wait = dir > 0 ? 55 : 22;
+        if (dir > 0 && ci >= s.length) { ci = s.length; dir = -1; wait = 1700; }
+        else if (dir < 0 && ci <= 0) { ci = 0; dir = 1; ei++; wait = 350; }
+        details.placeholder = 'e.g. ' + s.slice(0, ci) + (dir > 0 && ci < s.length ? '|' : '');
+        setTimeout(tick, wait);
+      }
+      setTimeout(tick, 900);
+    })();
     /* The items line is built as the customer goes, so it is in the form whoever sends it */
     function assemble() {
       if (!bodyOut) return;
@@ -2210,6 +2246,39 @@
     .tll .tll-hq .tll-chip svg { width:22px; height:22px; }
     .tll-hq.tll-hq .tll-form.is-stepped .tll-field textarea { height:54px; min-height:54px; overflow-y:hidden; resize:none; }
   }
+  /* 2026-12-05 easier items step: the text box leads, six clear buttons + More items, home sizes as a small row */
+  .tll-tell__label { display:flex; align-items:center; gap:7px; font-size:1rem; font-weight:800; }
+  .tll .tll-tell__pen { width:18px; height:18px; color:var(--b6); transform-origin:20% 80%; }
+  .tll-tell__hint { font-size:.8rem; font-weight:600; color:#5b6b86; }
+  .tll-form:not(.is-stepped) .tll-tell__hint, .tll-form:not(.is-stepped) .tll-more, .tll-form:not(.is-stepped) .tll-home__label { display:none; }
+  .tll-hq .tll-tell textarea { border-width:2px; }
+  .tll-form.is-stepped .tll-items__label { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tll-items__count { padding:3px 10px; border-radius:999px; background:#dcfce7; color:#166534; font-size:.74rem; font-weight:800; }
+  .tll-items__count[hidden], .tll-items[hidden], .tll-more[hidden] { display:none !important; }
+  .tll .tll-chip svg .f { fill:#e8f0ff; transition:fill .15s ease; }
+  .tll .tll-chip input:checked + span svg .f { fill:#c6daff; }
+  .tll-more { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; padding:8px 12px; border:1.5px dashed #b9c8e6; border-radius:14px; background:#f7faff; color:var(--b9); font:inherit; font-weight:800; font-size:.86rem; cursor:pointer; }
+  .tll .tll-more svg { width:18px; height:18px; color:var(--b6); }
+  .tll-more small { font-weight:600; font-size:.76rem; color:#5b6b86; margin-left:4px; }
+  .tll-more:focus-visible { outline:3px solid #a9c3f5; outline-offset:2px; }
+  .tll-home__label { margin-top:2px; font-size:.84rem; color:#5b6b86; }
+  .tll-form.is-move .tll-home__label { display:none; }
+  .tll-hq.tll-hq .tll-items--home .tll-chip span { flex-direction:row; gap:6px; min-height:44px; padding:6px; font-size:.78rem; }
+  .tll.tll .tll-hq .tll-items--home .tll-chip svg { width:18px; height:18px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tll-form.is-stepped .tll-step[data-step="items"]:not([hidden]) .tll-items:not(.tll-items--home) .tll-chip { animation:tllChipIn .38s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 45ms + 60ms); }
+    .tll-chip input:checked + span svg { animation:tllChipPop .42s cubic-bezier(.3,1.6,.5,1); }
+    .tll-chip input:checked + span::after { animation:tllTick .28s cubic-bezier(.3,1.6,.5,1) both; }
+    .tll-form.is-stepped .tll-tell textarea:placeholder-shown:not(:focus) { animation:tllTellGlow 2.6s ease-in-out infinite; }
+    .tll-form.is-stepped .tll-tell__pen { animation:tllPen 2.6s ease-in-out infinite; }
+    .tll-items__count.is-bump { animation:tllBump .35s ease; }
+  }
+  @keyframes tllChipIn { from { opacity:0; transform:translateY(10px) scale(.94); } to { opacity:1; transform:none; } }
+  @keyframes tllChipPop { 0% { transform:scale(1); } 45% { transform:scale(1.24) rotate(-7deg); } 100% { transform:scale(1); } }
+  @keyframes tllTick { from { transform:scale(0); } to { transform:scale(1); } }
+  @keyframes tllTellGlow { 0%, 100% { box-shadow:0 0 0 0 rgba(11,92,255,0); } 50% { box-shadow:0 0 0 4px rgba(11,92,255,.13); border-color:#7aa7ff; } }
+  @keyframes tllPen { 0%, 70%, 100% { transform:rotate(0); } 78% { transform:rotate(-14deg); } 86% { transform:rotate(8deg); } 94% { transform:rotate(-6deg); } }
+  @keyframes tllBump { 0% { transform:scale(1); } 50% { transform:scale(1.18); } 100% { transform:scale(1); } }
   /* 2026-12-02 easier quote form: tap-to-pick suggestions, flights of stairs, shorter photo strip on short phones */
   .tll-sug { display:flex; flex-wrap:wrap; gap:6px; margin:-3px 0 0; }
   .tll-sug[hidden] { display:none; }
