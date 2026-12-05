@@ -344,7 +344,7 @@
           {%- if form.posted_successfully? -%}
             <div class="tll-form__success" tabindex="-1" autofocus>
               {{ icon_shield }}
-              <h3>Request received!</h3>
+              <h3>Your fixed price is on its way!</h3>
               <p>{{ s.form_success }}</p>
               <a class="tll-photo-cta" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
               <a class="tll-btn tll-btn--call tll-shine" href="tel:{{ phone_intl }}"><span class="tll-btn__icon tll-ringer">{{ icon_phone }}</span><span class="tll-btn__label"><small>Need {{ svc_esc }} today?</small><span class="tll-dial" aria-label="{{ s.phone }}">{{ dial }}</span></span>{{ icon_thin }}</a>
@@ -468,7 +468,7 @@
             <fieldset class="tll-step" data-step="contact">
               <legend>Where should we send your price?</legend>
               <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
-              <p class="tll-reassure">We reply by text and email with your fixed price, usually within minutes, 7am to 7pm.</p>
+              <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
               <div class="tll-fast" data-fast hidden>
                 <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ icon_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ s.phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
                 <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from {{ s.open_hour }}am.</p>
@@ -476,7 +476,7 @@
               <label class="tll-field"><span>Your name</span>
                 <input type="text" name="contact[name]" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Mobile</span>
-                <input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" enterkeyhint="next" required></label>
+                <input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="04" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Email</span>
                 <input type="email" name="contact[email]" autocomplete="email" inputmode="email" enterkeyhint="send" required></label>
               <button type="button" class="tll-typo" data-typo hidden></button>
@@ -2133,6 +2133,16 @@
   .tll-trustrow svg { width:1em; height:1em; color:#16a34a; stroke-width:3; }
   .tll-trustrow__g span { color:#f59e0b; letter-spacing:1px; font-size:.86rem; }
   .tll-reassure { margin:0; font-size:.84rem; line-height:1.35; font-weight:600; color:#166534; }
+  .tll-onway { display:flex; align-items:center; gap:10px; margin:0; padding:10px 12px; border-radius:12px; background:#f0fdf4; border:1.5px solid #86efac; color:#14532d; }
+  .tll-onway > svg { width:22px; height:22px; flex-shrink:0; color:#16a34a; }
+  .tll-onway span { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+  .tll-onway b { font-size:.92rem; line-height:1.25; }
+  .tll-onway small { font-size:.8rem; line-height:1.35; color:#166534; font-weight:600; }
+  .tll-onway__dots { display:inline-flex; gap:4px; flex-shrink:0; }
+  .tll-onway__dots i { width:6px; height:6px; border-radius:50%; background:#22c55e; animation:tllOnway 1.2s infinite ease-in-out; }
+  .tll-onway__dots i:nth-child(2) { animation-delay:.2s; } .tll-onway__dots i:nth-child(3) { animation-delay:.4s; }
+  @keyframes tllOnway { 0%,80%,100% { opacity:.25; transform:translateY(0); } 40% { opacity:1; transform:translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) { .tll-onway__dots i { animation:none; opacity:.7; } }
   /* 2026-12-03 same-day: slots line under the heading, call prompt when Today or Tomorrow is picked */
   .tll-slots { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin:12px 0 0; font-size:.92rem; line-height:1.3; font-weight:700; color:#bbf7d0; }
   .tll-slots i { flex:none; width:9px; height:9px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 4px rgba(34,197,94,.25); }
