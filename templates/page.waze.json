@@ -1,0 +1,18 @@
+{
+  "layout": false,
+  "sections": {
+    "main": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"referrer\" content=\"no-referrer\"><title>Drive with Waze · Titan Express</title>\n<style>\n:root{color-scheme:light dark;--bg:#eef2f8;--card:#fff;--ink:#0b1a33;--muted:#5a6780;--btn:#0b5cff}\n@media (prefers-color-scheme:dark){:root{--bg:#071226;--card:#0f1f3d;--ink:#eef3ff;--muted:#9fb0cf;--btn:#2f7bff}}\nbody{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,\"Segoe UI\",sans-serif}\n.c{width:min(440px,100% - 32px);display:grid;gap:14px;padding:22px;border-radius:20px;background:var(--card)}\nsmall{color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}\n#a{margin:0;font-size:1.25rem;font-weight:800;overflow-wrap:anywhere}\na.b,button{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:14px;font:800 1.1rem system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}\na.w{background:#33ccff;color:#0b1a33}a.g{background:var(--btn);color:#fff;min-height:48px;font-size:1rem}\nbutton{background:transparent;color:var(--ink);border:2px solid var(--muted);min-height:46px;font-size:.95rem}\n</style></head><body><main class=\"c\"><small>Titan Express · drive to</small><p id=\"a\">No address given</p>\n<a class=\"b w\" id=\"w\" href=\"https://www.waze.com/\">Open in Waze</a><a class=\"b g\" id=\"g\" href=\"https://www.google.com/maps\">Open in Google Maps</a><button id=\"c\" type=\"button\">Copy address</button></main>\n<script>\n(function(){var h=location.hash.slice(1),addr=\"\";try{addr=decodeURIComponent(h)}catch(e){addr=h}\nif(!addr)return;document.getElementById(\"a\").textContent=addr;\nvar q=\"q=\"+encodeURIComponent(addr)+\"&navigate=yes\",web=\"https://www.waze.com/ul?\"+q;\nvar w=document.getElementById(\"w\");w.href=/Android/i.test(navigator.userAgent)?\"intent://www.waze.com/ul?\"+q+\"#Intent;scheme=https;package=com.waze;S.browser_fallback_url=\"+encodeURIComponent(web)+\";end\":web;\ndocument.getElementById(\"g\").href=\"https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=\"+encodeURIComponent(addr);\nvar c=document.getElementById(\"c\");c.onclick=function(){try{navigator.clipboard.writeText(addr).then(function(){c.textContent=\"Copied\"},function(){c.textContent=addr})}catch(e){c.textContent=addr}};})();\n</script></body></html>\n",
+        "color_scheme": "scheme-1",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
