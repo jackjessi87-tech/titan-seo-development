@@ -62,6 +62,8 @@
       assign svc = 'Gumtree pickup & delivery'
     when 'ikea-pickup-delivery-sydney'
       assign svc = 'IKEA pickup & delivery'
+    when 'ikea-tempe-pickup-delivery'
+      assign svc = 'IKEA Tempe pickup & delivery'
     when 'man-with-a-van'
       assign svc = 'man and van Sydney'
     when 'same-day-removalists-sydney'
@@ -118,6 +120,8 @@
       assign moves = 'Gumtree couches|Beds & mattresses|Fridges|Dining tables|Wardrobes|Desks'
     when 'ikea-pickup-delivery-sydney'
       assign moves = 'Flat packs|PAX wardrobes|Beds & mattresses|Sofas|Click & collect orders|Tempe, Rhodes, Marsden Park'
+    when 'ikea-tempe-pickup-delivery'
+      assign moves = 'Click & collect orders|Flat packs|PAX wardrobes|Beds & mattresses|Sofas|Same-day pickups'
     when 'man-with-a-van'
       assign moves = 'Single items|Small moves|Marketplace pickups|Store pickups|Student moves|Office items'
     when 'same-day-removalists-sydney'
@@ -315,6 +319,10 @@
               assign job_asset = 'titan-fridge-job-3.webp'
               assign job_pos = '50% 14%'
               assign job_asset_alt = 'Fridge delivery Sydney: wrapped fridge standing upright in the Titan Express van with an appliance trolley'
+            when 'ikea-tempe-pickup-delivery'
+              assign job_asset = 'titan-ikea-job-1.webp'
+              assign job_pos = '50% 60%'
+              assign job_asset_alt = 'IKEA Tempe pickup: click and collect order on a trolley beside the Titan Express van at the collection bays'
             when 'appliance-pickup-delivery-sydney'
               assign job_asset = 'titan-fridge-job-1.webp'
               assign job_pos = '50% 56%'
@@ -678,6 +686,26 @@
               <figcaption>{{ tfj_cap }}</figcaption>
             </figure>
           {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Real IKEA pickups: Sam's own photos, IKEA Tempe page only (2026-12-06) {%- endcomment -%}
+  {%- if pg == 'ikea-tempe-pickup-delivery' -%}
+    <section class="tlh-sec tlh-sec--ikea" aria-labelledby="tlh-ikea-h-{{ uid }}">
+      <div class="tll-wrap">
+        <p class="tlh-eyebrow">Real IKEA pickups</p>
+        <h2 class="tlh-h2" id="tlh-ikea-h-{{ uid }}">Collected from IKEA, delivered the same day</h2>
+        <div class="tlh-grid tlh-grid--ikea">
+          <figure class="tlh-shot">
+            <img src="{{ 'titan-ikea-job-1.webp' | asset_url }}" width="1000" height="750" loading="lazy" alt="IKEA click and collect order on a trolley ready to load into the Titan Express van">
+            <figcaption>Click and collect order, straight from the collection bay</figcaption>
+          </figure>
+          <figure class="tlh-shot">
+            <img src="{{ 'titan-ikea-job-2.webp' | asset_url }}" width="1000" height="750" loading="lazy" alt="Titan Express van at the IKEA loading zone with boxed flat packs on trolleys">
+            <figcaption>Flat packs loaded at the IKEA loading zone</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -2197,6 +2225,9 @@
   .tll-typo { display:block; width:100%; margin:-4px 0 0; padding:9px 12px; border:1px dashed #f59e0b; border-radius:12px; background:#fffbeb; color:#92400e; font:inherit; font-size:.84rem; font-weight:700; text-align:left; cursor:pointer; }
   .tll-typo[hidden] { display:none; }
   .tlh-grid--fridge .tlh-shot:first-child { grid-column:span 2; aspect-ratio:16 / 10; }
+  .tlh-grid--ikea { grid-template-columns:1fr; }
+  .tlh-grid--ikea .tlh-shot { aspect-ratio:4 / 3; }
+  @media (min-width: 700px) { .tlh-grid--ikea { grid-template-columns:repeat(2, 1fr); } }
   @media (min-width: 900px) { .tlh-grid--fridge { grid-template-columns:repeat(5, 1fr); } .tlh-grid--fridge .tlh-shot:first-child { grid-column:auto; aspect-ratio:1; } }
   .tll-hq .tll-form__success { padding:6px 2px; }
   .tll.is-typing .tll-dock { display:none; }

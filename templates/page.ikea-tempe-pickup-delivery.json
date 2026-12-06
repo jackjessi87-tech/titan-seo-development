@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Flat-pack furniture",
+            "text": "PAX wardrobes, beds, bookcases and drawers in their boxes, however many there are.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofas & armchairs",
+            "text": "Big boxed sofas and modular pieces that won't fit in a hatchback.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Click & collect orders",
+            "text": "Send us your order number and pickup time and we'll collect it for you.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "bolt",
+            "title": "Same-day pickups",
+            "text": "Need it today? Call before midday and we'll check same-day availability.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Mattresses & bulky items",
+            "text": "Mattresses, bed bases and kitchen items carried in and placed in the right room.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Second-hand IKEA",
+            "text": "Bought used IKEA on Marketplace? We collect from the seller too.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "IKEA Tempe",
+            "text": "Close to the Inner West, the city and the Eastern Suburbs."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "IKEA Rhodes",
+            "text": "Handy for Ryde, the North Shore, Homebush and Parramatta."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "IKEA Marsden Park",
+            "text": "For Blacktown, the Hills, Penrith and the north-west."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Carried in, not left at the kerb",
+            "text": "We carry boxes inside and upstairs to the room you choose."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up my IKEA Tempe click and collect order?",
+            "answer": "<p>Yes. Once your order is ready, send us the collection time and your delivery suburb. We collect it from IKEA Tempe and bring it straight to you, often the same day.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day pickup and delivery from IKEA Tempe?",
+            "answer": "<p>Often, yes. Get in touch before midday and we can usually collect and deliver the same afternoon, 7 days a week. Later requests are often done first thing the next morning.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you assemble IKEA furniture?",
+            "answer": "<p>Our job is pickup and delivery. We carry everything into the room you choose so it's ready to assemble.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "How quickly can you get to IKEA Tempe?",
+            "answer": "<p>Tempe is close to the city, the Inner West and the Eastern Suburbs, so we can often be there within a couple of hours of your call. Call 0469 717 535 to check today's slots.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does an IKEA Tempe pickup cost?",
+            "answer": "<p>It depends on how much you bought, your delivery suburb, stairs or a lift and how soon you need it. You get one fixed price before you book. There is no hourly meter.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my order?",
+            "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Single Item Delivery Sydney",
+            "url": "/pages/single-item-delivery-sydney",
+            "description": "One item, one fixed price."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas and lounges moved safely."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Man and Van Inner West",
+            "url": "/pages/man-and-van-inner-west",
+            "description": "Terraces and tight stairs, done right."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Man and Van Blacktown",
+            "url": "/pages/man-and-van-blacktown",
+            "description": "Blacktown, Marsden Park and The Ponds."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Speed",
+            "ours": "Often collected and delivered the same day",
+            "theirs": "Book a trailer, then drive to the store yourself"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Lifting",
+            "ours": "We do all the lifting and carrying",
+            "theirs": "You load, tie down and unload it yourself"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Delivered to",
+            "ours": "The room you choose, stairs planned for",
+            "theirs": "Your driveway, then you carry it in"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Protection",
+            "ours": "Wrapped in blankets and strapped",
+            "theirs": "Ropes and a tarp"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Price",
+            "ours": "One fixed price before we start",
+            "theirs": "Trailer hire, fuel and your weekend"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Sydney",
+        "phone": "0469 717 535",
+        "service_type": "IKEA Tempe pickup and same-day delivery",
+        "parent_label": "",
+        "parent_url": "",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day IKEA Tempe pickups now",
+        "live_closed": "Book now for an IKEA Tempe pickup tomorrow",
+        "live_fallback": "Same-day IKEA Tempe pickups available",
+        "kicker": "IKEA Tempe click and collect · same-day pickup and delivery",
+        "heading": "IKEA Tempe Pickup &amp; <em>Same-Day Delivery</em>",
+        "subheading": "Independent IKEA pickup service (we are not IKEA). Ordered click and collect at IKEA Tempe? We collect it from the store, often within a few hours, and deliver it the same day anywhere in Sydney, carried into the room you choose. Quick turnaround, fixed price before we start, 7 days.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day pickup",
+        "hero_image": "shopify://shop_images/titan-two-movers-truck-hero.webp",
+        "hero_alt": "IKEA click and collect order on a trolley beside the Titan Express van at the collection bays",
+        "hero_badge_title": "Same-day IKEA Tempe pickup",
+        "hero_badge_text": "Two movers · blankets · trolleys · straps",
+        "intents_eyebrow": "What did you buy?",
+        "intents_heading": "What We Collect From IKEA Tempe",
+        "local_eyebrow": "Quick turnaround",
+        "local_heading": "Click and Collect at IKEA Tempe, Delivered the Same Day",
+        "local_body": "<p>IKEA Tempe is a short drive from the city, the Inner West, the Eastern Suburbs and the St George area, so <strong>we can often collect your order and have it at your door the same day</strong>.</p><p>Tell us what you bought, when it is ready and where it is going. We collect it, load it wrapped and strapped, and carry it into the room you choose. No trailer, no roof racks, no heavy lifting.</p>",
+        "steps_heading": "IKEA Tempe to Your Door in 3 Steps",
+        "step_1_title": "Send your details",
+        "step_1_text": "Tell us what you bought, when it is ready at IKEA Tempe and your delivery suburb. Add stairs or lift details.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest same-day slot we have.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "We collect from IKEA Tempe and carry everything into your home.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express pickup and delivery job in Sydney",
+        "gallery_1": "shopify://shop_images/removals_sydney_man_and_van.png",
+        "gallery_2": "shopify://shop_images/1000013354.jpg",
+        "gallery_3": "shopify://shop_images/titan-express-enhanced-web-optimized_23.jpg",
+        "gallery_4": "shopify://shop_images/Delivery_Service_man_and_Van.png",
+        "nearby_heading": "Same-Day Delivery From IKEA Tempe Across Sydney",
+        "nearby_intro": "From IKEA Tempe we deliver to every Sydney region, 7 days a week. Nearby suburbs are often done within a few hours.",
+        "nearby_suburbs": "Inner West, Eastern Suburbs, Sydney CBD, North Shore, Northern Beaches, Hills District, Parramatta, Western Sydney, South West Sydney, Sutherland Shire",
+        "price_heading": "What Affects Your IKEA Tempe Pickup Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your IKEA Tempe Pickup Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually within minutes, 7am to 7pm.",
+        "default_pickup": "IKEA Tempe",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "IKEA Tempe Pickup Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need an IKEA Tempe pickup today?",
+        "quick_answer": "<p>Titan Express is an independent pickup and delivery service (not IKEA). We collect click and collect orders and store purchases from IKEA Tempe and deliver them across Sydney, often the same day, 7 days a week from 7am to 7pm. You get a fixed price before we start. Call 0469 717 535 or send your suburbs for a quick price.</p>",
+        "compare_heading": "IKEA Tempe Pickup vs Hiring a Trailer",
+        "compare_intro": "A big IKEA haul usually means a trailer and a lot of lifting. Here is how our pickup compares.",
+        "compare_us_label": "Titan IKEA pickup",
+        "compare_them_label": "Hiring a trailer"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
