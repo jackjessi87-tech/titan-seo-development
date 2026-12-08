@@ -27,7 +27,6 @@
     {%- else -%}
       {%- if form.errors -%}<div class="thq-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
       <input type="hidden" name="contact[source]" value="Homepage all-in-one quote">
-      <input type="hidden" name="contact[service]" value="Two men and truck" data-thq-service>
       <input type="hidden" name="contact[items]" value="" data-thq-items>
 
       <div class="thq-progress" aria-hidden="true"><div class="thq-progress__bar" data-thq-bar></div></div>
@@ -61,19 +60,12 @@
           <p class="thq-smart__tip" id="thq-desc-tip-{{ uid }}" data-thq-detected>Type it your way. We'll pick out the items for you.</p>
         </div>
 
-        <button type="button" class="thq-btn thq-btn--primary" data-next>Next: crew, suburbs and timing <span aria-hidden="true">&rarr;</span></button>
+        <button type="button" class="thq-btn thq-btn--primary" data-next>Next: suburbs and timing <span aria-hidden="true">&rarr;</span></button>
       </fieldset>
 
       <fieldset class="thq-step" data-step="2">
-        <legend class="thq-legend"><span class="thq-n">2</span>Crew, where and when</legend>
+        <legend class="thq-legend"><span class="thq-n">2</span>Where and when</legend>
 
-        <p class="thq-label">Who do you need?</p>
-        <div class="thq-seg thq-seg--crew">
-          <label><input type="radio" name="contact[crew]" value="Two men and truck" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6s6 2.7 6 6"/></svg><b>Two men &amp; truck</b><small>Heavy items, stairs</small></span></label>
-          <label><input type="radio" name="contact[crew]" value="Three men and 8 tonne truck"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="2.5"/><circle cx="12" cy="6.5" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M1.5 20c0-2.8 2-5 4.5-5M22.5 20c0-2.8-2-5-4.5-5M7 20c0-3.3 2.2-6 5-6s5 2.7 5 6"/></svg><b>Three men &amp; 8T truck</b><small>Full moves</small></span></label>
-          <label><input type="radio" name="contact[crew]" value="One man and mini truck"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg><b>One man &amp; mini truck or van</b><small>Budget friendly</small></span></label>
-          <label><input type="radio" name="contact[crew]" value="Not sure, please advise"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg><b>Not sure</b><small>We'll advise</small></span></label>
-        </div>
 
         <div class="thq-chips" data-thq-chips hidden>
           {%- assign items = 'Sofa / lounge,Bed & mattress,Fridge,Washer / dryer,Table & chairs,Wardrobe / drawers,Boxes,Marketplace item,Other' | split: ',' -%}
@@ -166,10 +158,7 @@
     });
     function sum(k, v) { var el = live && live.querySelector('[data-sum="' + k + '"]'); if (el) el.textContent = v; }
     function refresh() {
-      var crew = radio('crew');
-      q('[data-thq-service]').value = crew;
       q('[data-thq-items]').value = picked.join(', ');
-      sum('crew', crew.replace(' and ', ' & '));
       sum('items', picked.length ? picked.join(', ') : "Tap what you're moving");
       var f = q('[data-thq-from]').value.trim(), t = q('[data-thq-to]').value.trim();
       sum('route', (f || 'Pickup') + ' → ' + (t || 'Delivery'));
@@ -178,7 +167,7 @@
       card.classList.toggle('show-date', w === 'Pick a date');
       var mt = radio('move_type'); card.classList.toggle('is-house', mt === 'House or unit move');
       sum('type', mt + (mt === 'House or unit move' && radio('bedrooms') ? ' · ' + radio('bedrooms') : ''));
-      sum('price', crew.indexOf('Three') === 0 ? 'Three movers and an 8 tonne truck: fixed quote for your whole move' : crew.indexOf('One man') === 0 ? 'One man & mini truck: budget friendly, fixed price sent in minutes' : crew.indexOf('Two') === 0 ? 'Two movers: fixed price sent in minutes' : "We'll suggest the right crew and price");
+      sum('price', 'Fixed price sent in minutes');
     }
     function show(i) {
       steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
@@ -269,8 +258,6 @@
       r.addEventListener('change', function () {
         body.dataset.typeTouched = '1';
         var heavy = r.value === 'House or unit move';
-        var crew = q('input[name="contact[crew]"][value="' + (heavy ? 'Two men and truck' : (r.value === 'Single item delivery' ? 'One man and mini truck' : radio('crew'))) + '"]');
-        if (crew) crew.checked = true;
         refresh();
       });
     });
@@ -294,7 +281,7 @@
     form.addEventListener('submit', function () {
       save();
       var b = q('[data-thq-body]');
-      var head = 'Move: ' + radio('move_type') + (radio('bedrooms') && radio('move_type') === 'House or unit move' ? ' (' + radio('bedrooms') + ')' : '') + ' | Crew: ' + radio('crew') + (picked.length ? ' | Items: ' + picked.join(', ') : '');
+      var head = 'Move: ' + radio('move_type') + (radio('bedrooms') && radio('move_type') === 'House or unit move' ? ' (' + radio('bedrooms') + ')' : '') + (picked.length ? ' | Items: ' + picked.join(', ') : '');
       if (b.value.indexOf('Move:') !== 0) b.value = head + (b.value ? ' | Customer wrote: ' + b.value : '');
     });
     var saved = restore(), start = 0;

@@ -364,7 +364,7 @@
             {%- endif -%}
 
             <div class="tll-progress" aria-hidden="true"><span data-progress></span></div>
-            <ol class="tll-stepper" data-stepper aria-hidden="true"><li><i></i>Route</li><li><i></i>Items</li><li><i></i>Timing</li><li><i></i>Details</li></ol>
+            <ol class="tll-stepper" data-stepper aria-hidden="true"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 0 6H10a3 3 0 0 0 0 6h5.5"/></svg></i>Route</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg></i>Items</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Timing</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></i>Details</li></ol>
             <div class="tll-hq__meta"><p class="tll-form__step-label" data-step-label aria-live="polite"></p><p class="tll-hq__sub">About a minute &middot; No obligation</p></div>
 
             <fieldset class="tll-step" data-step="route">
@@ -421,16 +421,15 @@
                 </div>
               </div>
               <input type="hidden" value="" data-body-out>
-              <input type="hidden" name="contact[crew]" value="" disabled data-crew-out>
             </fieldset>
 
             <fieldset class="tll-step" data-step="access">
-              <legend>Access and timing</legend>
+              <legend>Stairs, lift and timing</legend>
               <p class="tll-field__hint">Stairs or lift at pickup?</p>
               <div class="tll-options">
-                <label><input type="radio" name="contact[pickup_access]" value="Ground floor" checked><span>Ground floor</span></label>
-                <label><input type="radio" name="contact[pickup_access]" value="Stairs" data-v="Stairs"><span>Stairs</span></label>
-                <label><input type="radio" name="contact[pickup_access]" value="Lift"><span>Lift</span></label>
+                <label><input type="radio" name="contact[pickup_access]" value="Ground floor" checked><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20V8.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V20"/><path d="M14 13.5h.01"/></svg>Ground floor</span></label>
+                <label><input type="radio" name="contact[pickup_access]" value="Stairs" data-v="Stairs"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h4.5v-4.5H12V12h4.5V7.5H21V3"/></svg>Stairs</span></label>
+                <label><input type="radio" name="contact[pickup_access]" value="Lift"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18"/><path d="M8 13V8M6 10l2-2 2 2"/><path d="M16 11v5M14 14l2 2 2-2"/></svg>Lift</span></label>
               </div>
               <div class="tll-flights" data-flights="pickup" hidden>
                 <p class="tll-field__hint">How many floors up at pickup? <small>(optional)</small></p>
@@ -442,9 +441,9 @@
               </div>
               <p class="tll-field__hint">Stairs or lift at delivery?</p>
               <div class="tll-options">
-                <label><input type="radio" name="contact[delivery_access]" value="Ground floor" checked><span>Ground floor</span></label>
-                <label><input type="radio" name="contact[delivery_access]" value="Stairs" data-v="Stairs"><span>Stairs</span></label>
-                <label><input type="radio" name="contact[delivery_access]" value="Lift"><span>Lift</span></label>
+                <label><input type="radio" name="contact[delivery_access]" value="Ground floor" checked><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20V8.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V20"/><path d="M14 13.5h.01"/></svg>Ground floor</span></label>
+                <label><input type="radio" name="contact[delivery_access]" value="Stairs" data-v="Stairs"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h4.5v-4.5H12V12h4.5V7.5H21V3"/></svg>Stairs</span></label>
+                <label><input type="radio" name="contact[delivery_access]" value="Lift"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18"/><path d="M8 13V8M6 10l2-2 2 2"/><path d="M16 11v5M14 14l2 2 2-2"/></svg>Lift</span></label>
               </div>
               <div class="tll-flights" data-flights="delivery" hidden>
                 <p class="tll-field__hint">How many floors up at delivery? <small>(optional)</small></p>
@@ -453,11 +452,6 @@
                   <label><input type="radio" name="tll-dflights" value="2 floors up"><span>2 floors up</span></label>
                   <label><input type="radio" name="tll-dflights" value="3 or more floors up"><span>3 or more</span></label>
                 </div>
-              </div>
-              <p class="tll-field__hint">Can you give the driver a hand? <small>(optional)</small></p>
-              <div class="tll-options tll-options--2">
-                <label><input type="radio" name="contact[help_lifting]" value="Yes, I can help (one driver, budget friendly)"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 17 20H7"/></svg>Yes, I can help<small>Budget friendly</small></span></label>
-                <label><input type="radio" name="contact[help_lifting]" value="No, send two movers"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6s6 2.7 6 6"/></svg>No, send two movers<small>We do all the lifting</small></span></label>
               </div>
               <p class="tll-field__hint">Best time of day? <small>(optional)</small></p>
               <div class="tll-options">
@@ -469,10 +463,10 @@
               </div>
               <p class="tll-field__hint">When do you need it?</p>
               <div class="tll-options tll-options--4">
-                <label><input type="radio" name="contact[when]" value="Today"><span>Today</span></label>
-                <label><input type="radio" name="contact[when]" value="Tomorrow"><span>Tomorrow</span></label>
-                <label><input type="radio" name="contact[when]" value="This week"><span>This week</span></label>
-                <label><input type="radio" name="contact[when]" value="Pick a date"><span>Pick a date</span></label>
+                <label><input type="radio" name="contact[when]" value="Today"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Today</span></label>
+                <label><input type="radio" name="contact[when]" value="Tomorrow"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V3M9.5 5.5 12 3l2.5 2.5M3 18h2M19 18h2M5.6 11.6 7 13M18.4 11.6 17 13M3 22h18"/></svg>Tomorrow</span></label>
+                <label><input type="radio" name="contact[when]" value="This week"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h3M14 14h3M7 18h3"/></svg>This week</span></label>
+                <label><input type="radio" name="contact[when]" value="Pick a date"><span><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.7" fill="currentColor" stroke="none"/></svg>Pick a date</span></label>
               </div>
               <label class="tll-field" data-date><span>Preferred date</span>
                 <input type="date" name="contact[preferred_date]"></label>
@@ -520,9 +514,6 @@
       <div class="tll-hero__more">
         <div class="tll-hero__ctas">
           <a class="tll-btn tll-btn--call tll-shine" href="tel:{{ phone_intl }}"><span class="tll-btn__icon tll-ringer">{{ icon_phone }}</span><span class="tll-btn__label"><small>Call for {{ svc_esc }}</small><span class="tll-dial" aria-label="{{ s.phone }}">{{ dial }}</span></span>{{ icon_thin }}</a>
-        </div>
-        <div class="tlh-ctas2">
-          <a class="tlh-qbtn tlh-qbtn--ghost" href="#tlh-crew-{{ uid }}">{{ tlh_team }}<span>Compare crews</span></a>
         </div>
 
         <ul class="tll-trust" role="list">
@@ -1207,8 +1198,6 @@
     quoteLinks.forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        var crewOut = form && form.querySelector('[data-crew-out]');
-        if (crewOut && a.dataset.crew) { crewOut.disabled = false; crewOut.value = a.dataset.crew; }
         toCard();
       });
     });
@@ -2327,6 +2316,35 @@
   .tll-photo-cta span { display:grid; gap:2px; line-height:1.25; }
   .tll-photo-cta b { font-size:.98rem; font-weight:800; color:var(--b9); }
   .tll-photo-cta small { font-size:.8rem; font-weight:600; color:var(--mut); }
+
+  /* 2026-12-09 minimal quote form: one blue accent, crisp borders, SVG stepper and option icons */
+  .tll-hq { border-radius:20px; box-shadow:0 22px 54px rgba(3,12,34,.38), 0 0 0 1px rgba(255,255,255,.55); }
+  .tll-hq .tll-progress { height:4px; border-radius:999px; background:#e6ecf7; }
+  .tll-hq .tll-progress span { background:var(--b6); }
+  .tll-stepper { gap:4px; font-size:.66rem; letter-spacing:.03em; color:#8b99b4; }
+  .tll-stepper li { flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; text-align:center; }
+  .tll-stepper i { display:grid; place-items:center; width:32px; height:32px; border-radius:11px; border:1.5px solid #d5deee; background:#fff; box-shadow:none; }
+  .tll-stepper i svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; color:#8b99b4; transition:color .2s ease; }
+  .tll-stepper li.is-on i { border-color:var(--b6); background:#eef4ff; box-shadow:none; }
+  .tll-stepper li.is-on i svg { color:var(--b6); }
+  .tll-stepper li.is-done i { border-color:#16a34a; background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 13px no-repeat; }
+  .tll-stepper li.is-done i svg { display:none; }
+  .tll-hq .tll-step legend { font-size:1.12rem; letter-spacing:-.012em; }
+  .tll-hq .tll-field__hint { font-size:.82rem; font-weight:700; color:#475569; }
+  .tll-hq .tll-field input, .tll-hq .tll-field textarea { border-radius:12px; border:1.5px solid #d5deee; background:#fff; box-shadow:none; }
+  .tll-hq .tll-field input:focus, .tll-hq .tll-field textarea:focus { border-color:var(--b6); box-shadow:0 0 0 3px rgba(11,92,255,.12); }
+  .tll-hq .tll-chip span, .tll-hq .tll-options span { border-radius:12px; border-color:#dbe3f0; background:#fff; box-shadow:0 1px 2px rgba(7,26,61,.04); }
+  .tll-hq .tll-options span { min-height:58px; padding:8px 4px; font-size:.8rem; font-weight:700; }
+  .tll-hq .tll-options span .tll-ic { display:block; width:22px; height:22px; margin:0 auto 4px; color:#5b6b85; stroke-width:1.8; transition:color .15s ease; }
+  .tll-hq .tll-options input:checked + span .tll-ic { color:var(--b6); }
+  .tll-hq .tll-options input:checked + span, .tll-hq .tll-chip input:checked + span { background:#eef4ff; border-color:var(--b6); box-shadow:inset 0 0 0 1px var(--b6); }
+  .tll-hq .tll-form__nav .tll-btn { border-radius:12px; font-weight:800; }
+  .tll-hq .tll-form__nav [data-next] { background:var(--b6); box-shadow:0 8px 20px rgba(11,92,255,.24); }
+  .tll-hq .tll-form__nav [data-submit] { background:#16a34a; box-shadow:0 8px 20px rgba(22,163,74,.24); }
+  .tll-hq .tll-form__nav [data-back] { border:1.5px solid #d5deee; color:var(--b9); background:#fff; }
+  .tll-trustrow .tll-hl { background:#f6f8fc; border-color:#e2e8f3; color:#334155; }
+  .tll-trustrow .tll-hl .tll-ic { color:var(--b6); }
+  .tll-hq .tll-says { border-color:#e2e8f3; }
 {% endstylesheet %}
 
 {% schema %}
