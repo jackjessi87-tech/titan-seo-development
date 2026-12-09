@@ -26,8 +26,8 @@
   assign is_home = false
   if request.page_type == 'index'
     assign is_home = true
-    assign page_title = 'Furniture Pickup & Delivery Sydney | Removalists & Trucks | Titan Express'
-    assign page_description = 'Same-day furniture pickup & delivery across Sydney: single items, Marketplace, IKEA & Bunnings collections. Two movers, fixed price. Call 0469 717 535.'
+    assign page_title = 'Furniture Delivery Service Sydney | Pickup & Delivery | Titan Express'
+    assign page_description = 'Local furniture pickup and delivery across Sydney, 7 days. Couches, fridges, beds, IKEA and Marketplace buys, often same day. Rated 5.0 on Google.'
   endif
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
@@ -114,7 +114,7 @@
 >
 
 <title>
-  {%- if is_home -%}Furniture Pickup &amp; Delivery Sydney | Removalists &amp; Trucks | Titan Express{%- else -%}{{ page_title }}{%- endif -%}
+  {%- if is_home -%}Furniture Delivery Service Sydney | Pickup &amp; Delivery | Titan Express{%- else -%}{{ page_title }}{%- endif -%}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
   {%- comment -%} 2026-11-29 SEO: short brand suffix; the full shop name made every title 90-110 characters {%- endcomment -%}
