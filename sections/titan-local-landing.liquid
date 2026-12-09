@@ -364,8 +364,8 @@
             {%- endif -%}
 
             <div class="tll-progress" aria-hidden="true"><span data-progress></span></div>
-            <ol class="tll-stepper" data-stepper aria-hidden="true"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 0 6H10a3 3 0 0 0 0 6h5.5"/></svg></i>Route</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg></i>Items</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Timing</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></i>Details</li></ol>
-            <div class="tll-hq__meta"><p class="tll-form__step-label" data-step-label aria-live="polite"></p><p class="tll-hq__sub">About a minute &middot; No obligation</p></div>
+            <ol class="tll-stepper" data-stepper aria-hidden="true"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg></i>Your job</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></i>Your price</li></ol>
+            <div class="tll-hq__meta"><p class="tll-form__step-label" data-step-label aria-live="polite"></p><p class="tll-hq__sub">30 seconds &middot; No obligation</p></div>
 
             <fieldset class="tll-step" data-step="route">
               <legend>Where from, and where to?</legend>
@@ -379,72 +379,37 @@
                 {%- assign subs = 'Pyrmont,Glebe,Ryde,Chatswood,Ultimo,Sydney CBD,Surry Hills,Newtown,Redfern,Waterloo,Zetland,Alexandria,Balmain,Leichhardt,Marrickville,Enmore,Erskineville,North Sydney,Crows Nest,Neutral Bay,Mosman,Lane Cove,St Leonards,Macquarie Park,North Ryde,West Ryde,Meadowbank,Eastwood,Epping,Rhodes,Concord,Five Dock,Drummoyne,Burwood,Strathfield,Ashfield,Homebush,Bondi,Bondi Junction,Paddington,Randwick,Coogee,Kensington,Kingsford,Maroubra,Mascot,Rosebery,Botany,Woolloomooloo,Wolli Creek,Rockdale,Kogarah,Hurstville,Earlwood,Campsie,Canterbury,Belmore,Lakemba,Punchbowl,Roselands,Bankstown,Padstow,Revesby,Greenacre,Chullora,Auburn,Lidcombe,Silverwater,Granville,Merrylands,Guildford,Parramatta,Westmead,Northmead,Wentworthville,Toongabbie,Rosehill,Telopea,Carlingford,Pennant Hills,Hornsby,Pymble,St Ives,Manly,Dee Why,Brookvale,Mona Vale,Miranda,Caringbah,Cronulla,Sutherland,Sylvania,Blacktown,Seven Hills,Doonside,Rooty Hill,Mount Druitt,Whalan,St Marys,Penrith,Emu Plains,Glenmore Park,Quakers Hill,Schofields,Riverstone,Marsden Park,Richmond,Windsor,Fairfield,Cabramatta,Smithfield,Wetherill Park,Villawood,Liverpool,Casula,Ingleburn,Minto,Campbelltown,Leppington,Oran Park,Narellan,Camden,Abbotsford,Allawah,Annandale,Arncliffe,Artarmon,Ashbury,Asquith,Avalon Beach,Balgowlah,Banksia,Bardwell Park,Bass Hill,Baulkham Hills,Beaconsfield,Beecroft,Bella Vista,Bellevue Hill,Belfield,Belrose,Berala,Beverly Hills,Bexley,Birchgrove,Birrong,Blakehurst,Bligh Park,Bonnyrigg,Bossley Park,Bow Bowing,Brighton-Le-Sands,Bronte,Cabarita,Cammeray,Camperdown,Canada Bay,Canley Heights,Canley Vale,Carlton,Castle Hill,Castlecrag,Centennial Park,Cherrybrook,Chester Hill,Chippendale,Chipping Norton,Chiswick,Clovelly,Collaroy,Concord West,Condell Park,Cremorne,Croydon,Croydon Park,Darling Point,Darlinghurst,Darlington,Denistone,Double Bay,Dover Heights,Dulwich Hill,Dundas,Dural,Eastgardens,Eastlakes,Edgecliff,Edmondson Park,Elizabeth Bay,Engadine,Ermington,Erskine Park,Eschol Park,Fairlight,Forest Lodge,Forestville,Frenchs Forest,Freshwater,Gladesville,Glenfield,Glenwood,Gordon,Gregory Hills,Greystanes,Gymea,Haberfield,Harris Park,Haymarket,Hillsdale,Homebush West,Hornsby Heights,Hoxton Park,Hunters Hill,Hurlstone Park,Jannali,Kellyville,Kellyville Ridge,Killara,Kings Langley,Kingsgrove,Kingswood,Kirrawee,Kirribilli,Lalor Park,Lane Cove North,Lavender Bay,Lewisham,Lilyfield,Lindfield,Little Bay,Londonderry,Macquarie Fields,Malabar,Manly Vale,Marsfield,Matraville,McMahons Point,Menai,Millers Point,Milsons Point,Minchinbury,Moorebank,Mortdale,Mortlake,Mount Annan,Narrabeen,Narraweena,Narwee,Naremburn,Newington,Newport,Nirimba Fields,Normanhurst,North Bondi,North Parramatta,North Rocks,North Strathfield,Northbridge,Oatlands,Oatley,Old Toongabbie,Oyster Bay,Pagewood,Panania,Peakhurst,Pendle Hill,Penshurst,Petersham,Picnic Point,Potts Point,Prestons,Prospect,Putney,Queens Park,Queenscliff,Ramsgate,Regents Park,Riverwood,Rose Bay,Roseville,Rouse Hill,Rozelle,Rushcutters Bay,Russell Lea,Rydalmere,Sans Souci,Seaforth,Sefton,South Hurstville,South Wentworthville,Spring Farm,St Clair,St Peters,Stanhope Gardens,Stanmore,Summer Hill,Sydenham,Sydney Olympic Park,Tamarama,Tempe,Terrey Hills,The Ponds,The Rocks,Thornleigh,Turramurra,Turrella,Vaucluse,Wahroonga,Waitara,Wakeley,Wareemba,Warrawee,Warriewood,Warwick Farm,Waverley,Waverton,Wentworth Point,West Pennant Hills,West Pymble,Westleigh,Wiley Park,Willoughby,Winston Hills,Wollstonecraft,Woollahra,Woolwich,Woolooware,Yagoona,Yennora,Cambridge Park,Werrington,Jordan Springs,Cranebrook,Box Hill,Eastern Creek,Arndell Park,Horsley Park,Austral,Denham Court,Harrington Park,Elderslie,Bradbury,Leumeah,Raby,Glen Alpine,Rosemeadow,Ambarvale,IKEA Tempe,IKEA Rhodes,IKEA Marsden Park,Costco Auburn,Costco Marsden Park,Costco Casula' | split: ',' -%}
                 {%- for sb in subs -%}<option value="{{ sb }}">{%- endfor -%}
               </datalist>
-            </fieldset>
-
-            <fieldset class="tll-step" data-step="items">
-              <legend data-items-legend>What are we moving?</legend>
-              <label class="tll-field tll-tell"><span class="tll-tell__label"><b data-details-label>List the items</b></span>
-                <textarea name="contact[body]" rows="3" placeholder="e.g. 3-seater sofa, queen bed" required data-details></textarea></label>
-              <p class="tll-field__hint">Access at pickup</p>
-              <div class="tll-options">
-                <label><input type="radio" name="contact[pickup_access]" value="Ground floor" checked><span>Ground floor</span></label>
-                <label><input type="radio" name="contact[pickup_access]" value="Stairs" data-v="Stairs"><span>Stairs</span></label>
-                <label><input type="radio" name="contact[pickup_access]" value="Lift"><span>Lift</span></label>
-              </div>
-              <div class="tll-flights" data-flights="pickup" hidden>
-                <p class="tll-field__hint">How many floors up at pickup? <small>(optional)</small></p>
-                <div class="tll-options">
-                  <label><input type="radio" name="tll-pflights" value="1 floor up"><span>1 floor up</span></label>
-                  <label><input type="radio" name="tll-pflights" value="2 floors up"><span>2 floors up</span></label>
-                  <label><input type="radio" name="tll-pflights" value="3 or more floors up"><span>3 or more</span></label>
-                </div>
-              </div>
-              <p class="tll-field__hint">Access at drop-off</p>
-              <div class="tll-options">
-                <label><input type="radio" name="contact[delivery_access]" value="Ground floor" checked><span>Ground floor</span></label>
-                <label><input type="radio" name="contact[delivery_access]" value="Stairs" data-v="Stairs"><span>Stairs</span></label>
-                <label><input type="radio" name="contact[delivery_access]" value="Lift"><span>Lift</span></label>
-              </div>
-              <div class="tll-flights" data-flights="delivery" hidden>
-                <p class="tll-field__hint">How many floors up at drop-off? <small>(optional)</small></p>
-                <div class="tll-options">
-                  <label><input type="radio" name="tll-dflights" value="1 floor up"><span>1 floor up</span></label>
-                  <label><input type="radio" name="tll-dflights" value="2 floors up"><span>2 floors up</span></label>
-                  <label><input type="radio" name="tll-dflights" value="3 or more floors up"><span>3 or more</span></label>
-                </div>
-              </div>
+              <label class="tll-field tll-tell"><span class="tll-tell__label"><b data-details-label>What are we moving?</b></span>
+                <textarea name="contact[body]" rows="2" placeholder="e.g. 3-seater sofa, queen bed" required data-details></textarea></label>
               <input type="hidden" value="" data-body-out>
-            </fieldset>
-
-            <fieldset class="tll-step" data-step="access">
-              <legend>When do you need it?</legend>
-              <p class="tll-field__hint">Best time of day? <small>(optional)</small></p>
-              <div class="tll-options">
-                <label><input type="radio" name="contact[time_of_day]" value="Morning"><span>Morning</span></label>
-                <label><input type="radio" name="contact[time_of_day]" value="Midday"><span>Midday</span></label>
-                <label><input type="radio" name="contact[time_of_day]" value="Afternoon"><span>Afternoon</span></label>
-                <label><input type="radio" name="contact[time_of_day]" value="Evening"><span>Evening</span></label>
-                <label><input type="radio" name="contact[time_of_day]" value="Flexible"><span>Flexible</span></label>
-              </div>
-              <p class="tll-field__hint">Which day?</p>
-              <div class="tll-options tll-options--4">
+              <p class="tll-field__hint">When? <small>(optional)</small></p>
+              <div class="tll-options tll-options--4 tll-when">
                 <label><input type="radio" name="contact[when]" value="Today"><span>Today</span></label>
                 <label><input type="radio" name="contact[when]" value="Tomorrow"><span>Tomorrow</span></label>
                 <label><input type="radio" name="contact[when]" value="This week"><span>This week</span></label>
-                <label><input type="radio" name="contact[when]" value="Pick a date"><span>Pick a date</span></label>
+                <label><input type="radio" name="contact[when]" value="Flexible"><span>Flexible</span></label>
               </div>
-              <label class="tll-field" data-date><span>Preferred date</span>
-                <input type="date" name="contact[preferred_date]"></label>
             </fieldset>
 
+            
+
             <fieldset class="tll-step" data-step="contact">
-              <legend>Where should we send your price?</legend>
+              <legend>Where should we send your fixed price?</legend>
               <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
               <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
               <div class="tll-fast" data-fast hidden>
                 <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ icon_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ s.phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
                 <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from {{ s.open_hour }}am.</p>
               </div>
+              <p class="tll-field__hint">Any stairs? <small>(optional)</small></p>
+              <div class="tll-options tll-options--4 tll-stairs" data-stairs>
+                <label><input type="radio" name="tll-stairs" value="none" checked><span>No stairs</span></label>
+                <label><input type="radio" name="tll-stairs" value="pickup"><span>At pickup</span></label>
+                <label><input type="radio" name="tll-stairs" value="delivery"><span>At drop-off</span></label>
+                <label><input type="radio" name="tll-stairs" value="both"><span>Both ends</span></label>
+              </div>
+              <input type="hidden" name="contact[pickup_access]" value="Ground floor" data-acc="pickup">
+              <input type="hidden" name="contact[delivery_access]" value="Ground floor" data-acc="delivery">
               <label class="tll-field"><span>Your name</span>
                 <input type="text" name="contact[name]" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Mobile</span>
@@ -460,6 +425,7 @@
               <button type="button" class="tll-btn tll-btn--primary" data-next hidden><span data-next-label>Next</span> {{ icon_arrow }}</button>
               <button type="submit" class="tll-btn tll-btn--primary" data-submit>{{ s.form_button }} {{ icon_arrow }}</button>
             </div>
+            <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of what I need moved.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Prefer to text? <b>Send a photo to {{ s.phone }}</b></span></a>
             <ul class="tll-trustrow" role="list">
               <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ tll_rating }}</li>
               <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Wrapped &amp; protected</li>
@@ -1176,7 +1142,7 @@
     var label = form.querySelector('[data-step-label]');
     var stepper = form.querySelector('[data-stepper]');
     var nextLabel = form.querySelector('[data-next-label]');
-    var NEXT_LABELS = ['Next: your items', 'Next: timing', 'Last step'];
+    var NEXT_LABELS = ['Last step: your price'];
     if (stepper) form.classList.add('has-stepper');
     var err = form.querySelector('[data-step-error]');
     var details = form.querySelector('[data-details]');
@@ -1224,7 +1190,7 @@
       if (moveOut) { moveOut.disabled = !m; moveOut.value = m; }
       if (moveExtra) moveExtra.hidden = !m;
       if (!m) [].slice.call(form.querySelectorAll('[name="tll-boxes"]')).forEach(function (r) { r.checked = false; });
-      if (itemsLegend) { var rf = ((field('pickup_suburb') || {}).value || '').trim(), rt = ((field('delivery_suburb') || {}).value || '').trim(); itemsLegend.textContent = m ? 'Tell us about your move' : (rf && rt ? 'What are we moving from ' + rf + ' to ' + rt + '?' : 'What are we moving?'); }
+      if (itemsLegend) { var rf = ((field('pickup_suburb') || {}).value || '').trim(), rt = ((field('delivery_suburb') || {}).value || '').trim(); void rf; void rt; }
       if (itemsLabel) itemsLabel.textContent = m ? 'Big items coming with you (tap all that apply)' : 'Or tap to add';
       if (details) details.placeholder = m ? 'e.g. queen bed, sofa, 15 boxes' : 'e.g. 3-seater sofa, queen bed';
     }
@@ -1274,12 +1240,8 @@
         var from = field('pickup_suburb'), to = field('delivery_suburb');
         if (!from.value.trim()) return fail('Please enter the pickup suburb.', from);
         if (!to.value.trim()) return fail('Please enter the delivery suburb.', to);
-      } else if (k === 'items') {
         var note = details ? details.value.trim() : '';
         if (!note) return fail('Please tell us what you need moved.', details);
-      } else if (k === 'access') {
-        if (!picked('when')) return fail('Please choose when you need it.');
-        if (picked('when') === 'Pick a date' && !dateInput.value) return fail('Please pick a date.', dateInput);
       } else if (k === 'contact') {
         var nm = field('name'), ph = field('phone'), em = field('email');
         if (!nm.value.trim()) return fail('Please enter your name.', nm);
@@ -1291,7 +1253,7 @@
       return true;
     }
     function show(i, focus) {
-      if (i === 1) syncMove();
+      syncMove();
       current = i;
       steps.forEach(function (st, n) { st.hidden = n !== i; });
       if (details && details.value) grow();
@@ -1506,7 +1468,7 @@
           var other = field(idx === 0 ? 'delivery_suburb' : 'pickup_suburb');
           if (other && !other.value.trim()) { try { other.focus(); } catch (e) {} return; }
           try { inp.blur(); } catch (e) {}
-          setTimeout(function () { if (current === 0) next.click(); }, 200);
+          setTimeout(function () { if (current === 0 && details && !details.value) { try { details.focus(); } catch (e) {} } }, 200);
         }
         function draw() {
           var q = inp.value.trim().toLowerCase(), list = [], i;
@@ -1529,6 +1491,13 @@
         inp.addEventListener('focus', draw);
         inp.addEventListener('blur', function () { setTimeout(hide, 220); });
       });
+    })();
+    /* Stairs chips fill the two access fields */
+    (function () {
+      var rows = [].slice.call(form.querySelectorAll('[name="tll-stairs"]')), pa = form.querySelector('[data-acc="pickup"]'), da = form.querySelector('[data-acc="delivery"]');
+      if (!rows.length || !pa || !da) return;
+      function sync() { var v = (rows.filter(function (r) { return r.checked; })[0] || {}).value || 'none'; pa.value = (v === 'pickup' || v === 'both') ? 'Stairs' : 'Ground floor'; da.value = (v === 'delivery' || v === 'both') ? 'Stairs' : 'Ground floor'; }
+      rows.forEach(function (r) { r.addEventListener('change', sync); }); sync();
     })();
     /* Stairs: ask how many flights only when Stairs is picked */
     var flightSync = [];
@@ -2063,7 +2032,7 @@
   .tll .tll-hq__title svg { width:22px; height:22px; color:#16a34a; }
   .tll-hq__sub { margin:0; padding:4px 10px; border-radius:999px; background:#dcfce7; color:#166534; font-size:.74rem; font-weight:800; white-space:nowrap; }
   .tll-hq .tll-progress { background:var(--b1); }
-  .tll-hq .tll-progress span { width:25%; background:linear-gradient(90deg, var(--b5), var(--b6)); }
+  .tll-hq .tll-progress span { width:50%; background:linear-gradient(90deg, var(--b5), var(--b6)); }
   .tll-hq .tll-form__step-label { font-size:.72rem; color:var(--mut); }
   .tll-hq .tll-step { gap:11px; }
   .tll-hq .tll-step legend { margin-bottom:10px; font-size:1.15rem; font-weight:900; line-height:1.2; color:var(--b9); }
@@ -2111,7 +2080,7 @@
   .tll-hq .tll-form__fine { font-size:.76rem; }
   /* Premium quote card, 2026-12-02 (presentation only) */
   .tll-hq { box-shadow:0 30px 70px rgba(3,12,34,.5), 0 2px 0 rgba(255,255,255,.5) inset, 0 0 0 6px rgba(143,180,255,.2); }
-  .tll-stepper { list-style:none; margin:-5px 0 0; padding:0; display:none; grid-template-columns:repeat(4, 1fr); gap:6px; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#93a1ba; }
+  .tll-stepper { list-style:none; margin:-5px 0 0; padding:0; display:none; grid-template-columns:repeat(2, 1fr); gap:6px; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#93a1ba; }
   .tll-form.has-stepper .tll-stepper { display:grid; }
   .tll-stepper li { display:flex; align-items:center; gap:5px; margin:0; min-width:0; white-space:nowrap; transition:color .2s ease; }
   .tll-stepper i { flex:0 0 auto; width:14px; height:14px; border-radius:50%; border:2px solid #cbd6ea; background:#fff; transition:all .2s ease; }
@@ -2338,6 +2307,12 @@
     .tll-hq .tll-form__nav .tll-btn { min-height:58px; }
     .tll-hq .tll-step legend { font-size:1.3rem; }
   }
+  .tll-hq .tll-tell { margin-top:2px; }
+  .tll-hq .tll-when span, .tll-hq .tll-stairs span { min-height:42px; font-size:.8rem; }
+  .tll-textus { display:flex; align-items:center; justify-content:center; gap:8px; margin:-4px 0 0; padding:10px 12px; border-radius:12px; background:#f0fdf4; color:#166534; font-size:.86rem; text-decoration:none; }
+  .tll-textus svg { width:20px; height:20px; flex:0 0 auto; }
+  .tll-textus b { color:#14532d; }
+  @media (min-width: 900px) { .tll-textus { display:none; } }
 {% endstylesheet %}
 
 {% schema %}
