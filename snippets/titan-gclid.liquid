@@ -1,0 +1,22 @@
+{%- comment -%}
+  Titan (2026-12-09): remembers the Google Ads click id (gclid) for 90 days and adds it as a hidden
+  contact[gclid] field to every contact form, so a booked job can be reported back to Google Ads.
+  No personal data; the gclid is Google's own click token. Nothing is sent anywhere except with the form.
+{%- endcomment -%}
+<script>
+(function(){
+  try{
+    var k='titan_gclid', q=new URLSearchParams(location.search), g=q.get('gclid')||q.get('gbraid')||q.get('wbraid');
+    if(g){ localStorage.setItem(k, JSON.stringify({v:g, t:Date.now()})); }
+    var s=null; try{ s=JSON.parse(localStorage.getItem(k)||'null'); }catch(e){}
+    if(!s||!s.v||Date.now()-s.t>90*864e5) return;
+    function add(f){
+      if(f.querySelector('input[name="contact[gclid]"]')) return;
+      var i=document.createElement('input'); i.type='hidden'; i.name='contact[gclid]'; i.value=s.v; f.appendChild(i);
+    }
+    function all(){ document.querySelectorAll('form[action*="/contact"]').forEach(add); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', all); else all();
+    new MutationObserver(all).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+})();
+</script>

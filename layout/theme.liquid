@@ -131,6 +131,7 @@
     {% render 'search-modal' %}
 
     {%- if template.name == 'index' -%}{% render 'titan-quote-truck' %}{%- endif -%}
+    {% render 'titan-gclid' %}
 
     {%- assign titan_lean = false -%}
     {%- if template.name == 'page' or template.name == 'index' -%}{%- assign titan_lean = true -%}{%- endif -%}
