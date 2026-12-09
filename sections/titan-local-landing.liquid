@@ -1260,7 +1260,7 @@
       if (moveOut) { moveOut.disabled = !m; moveOut.value = m; }
       if (moveExtra) moveExtra.hidden = !m;
       if (!m) [].slice.call(form.querySelectorAll('[name="tll-boxes"]')).forEach(function (r) { r.checked = false; });
-      if (itemsLegend) { var rf = field('pickup_suburb'), rt = field('delivery_suburb'); itemsLegend.textContent = m ? 'Tell us about your move' : (rf && rt ? 'What are we moving from ' + rf + ' to ' + rt + '?' : 'What are we moving?'); }
+      if (itemsLegend) { var rf = ((field('pickup_suburb') || {}).value || '').trim(), rt = ((field('delivery_suburb') || {}).value || '').trim(); itemsLegend.textContent = m ? 'Tell us about your move' : (rf && rt ? 'What are we moving from ' + rf + ' to ' + rt + '?' : 'What are we moving?'); }
       if (itemsLabel) itemsLabel.textContent = m ? 'Big items coming with you (tap all that apply)' : 'Or tap to add';
       if (details) details.placeholder = m ? 'e.g. queen bed, sofa, 15 boxes' : 'e.g. 3-seater sofa, queen bed';
     }
