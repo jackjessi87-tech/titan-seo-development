@@ -401,13 +401,19 @@
                 <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ icon_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ s.phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
                 <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from {{ s.open_hour }}am.</p>
               </div>
-              <p class="tll-field__hint">Any stairs? <small>(optional)</small></p>
-              <div class="tll-options tll-options--4 tll-stairs" data-stairs>
-                <label><input type="radio" name="tll-stairs" value="none" checked><span>No stairs</span></label>
-                <label><input type="radio" name="tll-stairs" value="pickup"><span>At pickup</span></label>
-                <label><input type="radio" name="tll-stairs" value="delivery"><span>At drop-off</span></label>
-                <label><input type="radio" name="tll-stairs" value="both"><span>Both ends</span></label>
+              <div class="tll-stairs2">
+                <div class="tll-stairs2__row"><span class="tll-field__hint">Stairs at pickup?</span>
+                  <div class="tll-options tll-options--2 tll-stairs" data-stairs="pickup">
+                    <label><input type="radio" name="tll-stairs-pickup" value="no" checked><span>No</span></label>
+                    <label><input type="radio" name="tll-stairs-pickup" value="yes"><span>Yes</span></label>
+                  </div></div>
+                <div class="tll-stairs2__row"><span class="tll-field__hint">Stairs at drop-off?</span>
+                  <div class="tll-options tll-options--2 tll-stairs" data-stairs="delivery">
+                    <label><input type="radio" name="tll-stairs-delivery" value="no" checked><span>No</span></label>
+                    <label><input type="radio" name="tll-stairs-delivery" value="yes"><span>Yes</span></label>
+                  </div></div>
               </div>
+              <label class="tll-field"><span>Access note <small>(optional)</small></span><input type="text" name="contact[access_note]" placeholder="e.g. lift at both ends, 2 flights at pickup" autocomplete="off"></label>
               <input type="hidden" name="contact[pickup_access]" value="Ground floor" data-acc="pickup">
               <input type="hidden" name="contact[delivery_access]" value="Ground floor" data-acc="delivery">
               <label class="tll-field"><span>Your name</span>
@@ -1492,12 +1498,13 @@
         inp.addEventListener('blur', function () { setTimeout(hide, 220); });
       });
     })();
-    /* Stairs chips fill the two access fields */
+    /* Stairs yes/no per side fill the two access fields */
     (function () {
-      var rows = [].slice.call(form.querySelectorAll('[name="tll-stairs"]')), pa = form.querySelector('[data-acc="pickup"]'), da = form.querySelector('[data-acc="delivery"]');
-      if (!rows.length || !pa || !da) return;
-      function sync() { var v = (rows.filter(function (r) { return r.checked; })[0] || {}).value || 'none'; pa.value = (v === 'pickup' || v === 'both') ? 'Stairs' : 'Ground floor'; da.value = (v === 'delivery' || v === 'both') ? 'Stairs' : 'Ground floor'; }
-      rows.forEach(function (r) { r.addEventListener('change', sync); }); sync();
+      var pa = form.querySelector('[data-acc="pickup"]'), da = form.querySelector('[data-acc="delivery"]');
+      if (!pa || !da) return;
+      function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r && r.value === 'yes' ? 'Stairs' : 'Ground floor'; }
+      function sync() { pa.value = val('tll-stairs-pickup'); da.value = val('tll-stairs-delivery'); }
+      [].forEach.call(form.querySelectorAll('[name="tll-stairs-pickup"],[name="tll-stairs-delivery"]'), function (r) { r.addEventListener('change', sync); }); sync();
     })();
     /* Stairs: ask how many flights only when Stairs is picked */
     var flightSync = [];
@@ -2309,6 +2316,12 @@
   }
   .tll-hq .tll-tell { margin-top:2px; }
   .tll-hq .tll-when span, .tll-hq .tll-stairs span { min-height:42px; font-size:.8rem; }
+  .tll-stairs2 { display:grid; gap:8px; }
+  .tll-stairs2__row { display:grid; grid-template-columns:1fr 150px; align-items:center; gap:10px; }
+  .tll-stairs2__row .tll-field__hint { margin:0; }
+  .tll-stairs2 .tll-options--2 { gap:6px; }
+  .tll-hq .tll-stairs2 .tll-options span { min-height:38px; }
+  .tll-field span small { font-weight:600; color:#64748b; }
   .tll-textus { display:flex; align-items:center; justify-content:center; gap:8px; margin:-4px 0 0; padding:10px 12px; border-radius:12px; background:#f0fdf4; color:#166534; font-size:.86rem; text-decoration:none; }
   .tll-textus svg { width:20px; height:20px; flex:0 0 auto; }
   .tll-textus b { color:#14532d; }
