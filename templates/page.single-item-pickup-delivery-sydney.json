@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Couches & sofas",
+            "text": "Lounges, sofa beds and modulars, wrapped and carried in.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Beds & mattresses",
+            "text": "Bed frames, bases and mattresses delivered to the right room.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Appliances moved upright with trolleys and straps.",
+            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Dining tables & wardrobes",
+            "text": "Heavy, awkward pieces handled by two movers.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace purchases",
+            "text": "We collect your find from the seller and bring it home.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "bolt",
+            "title": "Same-day single items",
+            "text": "Need it moved today? Call before midday and we'll check.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "No minimum job size",
+            "text": "One item is a normal job for us, not an inconvenience."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Stairs and lifts included in the plan",
+            "text": "Tell us about stairs or a lift at each end and we'll bring the right gear."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Anywhere in Sydney",
+            "text": "From the Northern Beaches to Campbelltown and Penrith to Bondi."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "Placed where you want it",
+            "text": "We carry your item inside to the room you choose, not just to the door."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you really pick up just one item?",
+            "answer": "<p>Yes. Single item pickups are most of our work. Two men and a mini truck collect one couch, fridge, bed or table and deliver it anywhere in Sydney. There is no minimum job size.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does it cost to move one item in Sydney?",
+            "answer": "<p>It depends on the item, stairs or lift at each end, the distance and timing. We give a fixed price before you book.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do a same-day pickup and delivery?",
+            "answer": "<p>Often, yes. Message or call before midday and we will tell you the earliest time today. If today is full, we offer the first slot tomorrow, 7 days a week.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Will you carry it inside?",
+            "answer": "<p>Yes. We carry your item inside and place it in the room you choose.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect an item I bought online or on Marketplace?",
+            "answer": "<p>Yes. Send us the seller's or store's suburb and we'll arrange the pickup.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my item?",
+            "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas and lounges moved safely."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washing Machine Delivery",
+            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "description": "Heavy appliances moved upright."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Marketplace Pickup & Delivery",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "description": "We collect from the seller for you."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item or a few items",
+            "theirs": "Whole house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "One fixed price before we start",
+            "theirs": "Hourly rate with a minimum booking"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "Yes, we collect from the seller or store",
+            "theirs": "Not usually"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Crew and gear",
+            "ours": "Two men, a mini truck, blankets, trolleys and straps",
+            "theirs": "Large truck and crew"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Sydney",
+        "phone": "0469 717 535",
+        "service_type": "Single item pickup and delivery, two men and a mini truck",
+        "parent_label": "",
+        "parent_url": "",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Same-day single item pickups available now",
+        "live_closed": "Book now for tomorrow",
+        "live_fallback": "Same-day pickup and delivery available",
+        "kicker": "Two men and a mini truck · one item · same day",
+        "heading": "Single Item Pickup &amp; Delivery <em>Same Day</em>",
+        "subheading": "Two men and a mini truck for one item. A couch, fridge, washing machine, bed or table picked up and delivered across Sydney, often the same day. No minimum job size, one fixed price before we start.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "No minimum job size",
+        "trust_2": "Same-day pickup and delivery",
+        "hero_image": "shopify://shop_images/titan-two-movers-truck-hero.webp",
+        "hero_alt": "Two men and a mini truck from Titan Express ready for a same-day single item pickup and delivery in Sydney",
+        "hero_badge_title": "Two men, a mini truck, one item",
+        "hero_badge_text": "Two movers · blankets · trolleys · straps",
+        "intents_eyebrow": "What's your one item?",
+        "intents_heading": "Single Items We Pick Up and Deliver Every Day",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Why Most Removalists Don't Want Your One Item. And Why We Do.",
+        "local_body": "<p>Many removalists have a minimum booking of several hours, so moving one couch can cost as much as a small move. We built Titan Express around <strong>single items and small jobs</strong>, so one piece gets a fair, fixed price.</p><p>Send us the item, both suburbs and any stairs, and we'll come back with a price fast.</p>",
+        "steps_heading": "Same-Day Pickup and Delivery in 3 Steps",
+        "step_1_title": "Send a photo and suburbs",
+        "step_1_text": "Tell us the item, pickup and delivery suburbs and any stairs or lift. It takes about a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply with one fixed price and the earliest time we can come, often today.",
+        "step_3_title": "Two men pick it up",
+        "step_3_text": "Wrapped in blankets, strapped in the mini truck and carried into the room you choose.",
+        "gallery_heading": "Single Item Jobs Around Sydney",
+        "gallery_alt": "Titan Express two men and a mini truck on a single item pickup in Sydney",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Same-Day Pickup and Delivery Across Sydney",
+        "nearby_intro": "Two men and a mini truck for single items in every Sydney region, 7 days a week.",
+        "nearby_suburbs": "Inner West, Eastern Suburbs, Sydney CBD, North Shore, Northern Beaches, Hills District, Parramatta, Western Sydney, Canterbury-Bankstown, South West Sydney, St George, Sutherland Shire",
+        "price_heading": "What Affects the Cost of a Single Item Pickup?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Single Item Pickup Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Single Item Pickup and Delivery: Your Questions Answered",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need one item picked up today?",
+        "quick_answer": "<p>Titan Express sends two men and a mini truck to pick up and deliver a single item anywhere in Sydney, often the same day, 7 days a week from 7am to 7pm. Couches, fridges, washing machines, beds, tables and Marketplace buys. No minimum job size and one fixed price before we start. Call 0469 717 535 or send your suburbs and a photo for a quick price.</p>",
+        "compare_heading": "Two Men and a Mini Truck vs a Full Removalist",
+        "compare_intro": "Moving just one item? Here is why a single item pickup is the better fit.",
+        "compare_us_label": "Titan single item pickup",
+        "compare_them_label": "Full removalist booking"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
