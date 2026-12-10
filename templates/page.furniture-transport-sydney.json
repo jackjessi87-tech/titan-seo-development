@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Couches & lounges",
+            "text": "Sofas, modulars and sofa beds transported wrapped and carried in.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch transport"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Mattresses & beds",
+            "text": "Mattresses, bases and bed frames moved upright and kept clean.",
+            "url": "/pages/bed-mattress-delivery-sydney",
+            "link_label": "Mattress transport"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Appliances transported upright on trolleys with straps.",
+            "url": "/pages/fridge-delivery-sydney",
+            "link_label": "Fridge transport"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Tables, desks & wardrobes",
+            "text": "Heavy, awkward pieces carried out, transported and set down where you want.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace & Gumtree buys",
+            "text": "We collect from the seller and transport it to your door.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "bolt",
+            "title": "Same-day transport",
+            "text": "Need it moved today? Call before midday and we'll check.",
+            "url": "/pages/same-day-furniture-delivery-sydney",
+            "link_label": "Same-day delivery"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "One item or a few",
+            "text": "A single couch or a small load is a normal job for us."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Stairs and lifts planned for",
+            "text": "Tell us about stairs or a lift at each end and we bring the right gear."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Any two Sydney addresses",
+            "text": "Home to home, seller to you, store to home or into storage."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "Carried in, not left at the door",
+            "text": "We place your furniture in the room you choose."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture transport cost in Sydney?",
+            "answer": "<p>It depends on the item, the distance between the two addresses, stairs or a lift at either end and the timing. Send a photo and both suburbs, or call 0469 717 535, and you get one fixed price before you book. There is no hourly meter.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you transport just one piece of furniture?",
+            "answer": "<p>Yes. One couch, fridge, mattress or table is most of our work. There is no minimum job size.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you transport furniture today?",
+            "answer": "<p>Often, yes. Message or call before midday and we will tell you the earliest time we can do today. If today is full, we offer the first slot tomorrow, 7 days a week.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you carry it inside at both ends?",
+            "answer": "<p>Yes. We carry the furniture out of the pickup address and into the room you choose at the delivery address, including stairs and lifts when you tell us about them.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you transport furniture I bought second-hand?",
+            "answer": "<p>Yes. Send us the seller's suburb and a pickup time. We collect it from the seller and transport it to your door.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my item?",
+            "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Furniture Pickup & Delivery Sydney",
+            "url": "/pages/furniture-pickup-delivery-sydney",
+            "description": "Collected and delivered across Sydney."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Small Removals Sydney",
+            "url": "/pages/small-removals-sydney",
+            "description": "A few items or a small home moved."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Man With A Van Sydney",
+            "url": "/pages/man-with-a-van-sydney",
+            "description": "Van, driver and help lifting."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Price",
+            "ours": "One fixed price for the whole job",
+            "theirs": "Van hire, fuel, tolls and your time"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Lifting",
+            "ours": "Done for you, stairs and lifts included",
+            "theirs": "You find a helper and lift it yourself"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Protection",
+            "ours": "Blankets, straps and trolleys",
+            "theirs": "Whatever you bring"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Timing",
+            "ours": "Often the same day, 7 days, 7am to 7pm",
+            "theirs": "Pickup and return the van yourself"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Placement",
+            "ours": "Carried into the room you choose",
+            "theirs": "You carry it in"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Sydney",
+        "phone": "0469 717 535",
+        "service_type": "Furniture transport across Sydney",
+        "parent_label": "",
+        "parent_url": "",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Furniture transport available today",
+        "live_closed": "Book now for tomorrow",
+        "live_fallback": "Furniture transport available 7 days",
+        "kicker": "Furniture transport · one item or a few · 7 days",
+        "heading": "Furniture Transport <em>Sydney</em>",
+        "subheading": "Need a couch, fridge, mattress, bed or table transported from one Sydney address to another? We collect it, wrap it in blankets, strap it in the truck and carry it into the room you choose. One fixed price before we start, 7 days a week.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Fixed price before we start",
+        "trust_2": "Wrapped, strapped, carried in",
+        "hero_image": "shopify://shop_images/titan-two-movers-truck-hero.webp",
+        "hero_alt": "Titan Express truck loaded for a furniture transport job across Sydney",
+        "hero_badge_title": "Door to door furniture transport",
+        "hero_badge_text": "Blankets · trolleys · straps · carried in",
+        "intents_eyebrow": "What needs transporting?",
+        "intents_heading": "Furniture We Transport Across Sydney Every Day",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Furniture Transport Without the Full Removalist Price",
+        "local_body": "<p>Most removalists quote by the hour with a minimum booking, so transporting one couch or a fridge across Sydney can cost as much as a small move. Titan Express is built for <strong>single items and small loads</strong>: you tell us what it is and where it is going, and you get one fixed price for the whole job.</p><p>We transport furniture between homes, from a seller to your door, from a store to your home or into storage, anywhere in Sydney from 7am to 7pm, 7 days a week.</p>",
+        "steps_heading": "Furniture Transport in 3 Steps",
+        "step_1_title": "Send a photo and both suburbs",
+        "step_1_text": "Tell us the item, where it is now, where it is going and any stairs or lift. A quick photo helps.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply with one fixed price and the earliest time we can come, often the same day.",
+        "step_3_title": "We transport it",
+        "step_3_text": "Wrapped in moving blankets, strapped in the truck and carried into the room you choose at the other end.",
+        "gallery_heading": "Furniture Transport Jobs Around Sydney",
+        "gallery_alt": "Titan Express transporting furniture across Sydney",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Transport Across Sydney",
+        "nearby_intro": "We transport furniture between every Sydney region, 7 days a week from 7am to 7pm.",
+        "nearby_suburbs": "Inner West, Eastern Suburbs, Sydney CBD, North Shore, Northern Beaches, Hills District, Parramatta, Western Sydney, Canterbury-Bankstown, South West Sydney, St George, Sutherland Shire",
+        "price_heading": "What Affects the Cost of Furniture Transport?",
+        "price_text": "No hourly meter. We quote a fixed price based on the item, the distance, stairs or lifts and the timing. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Furniture Transport Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Furniture Transport Sydney: Your Questions Answered",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture transported in Sydney?",
+        "quick_answer": "<p>Titan Express transports furniture and appliances between any two Sydney addresses, 7 days a week from 7am to 7pm. Couches, fridges, washing machines, mattresses, beds and tables are wrapped in blankets, strapped in the truck and carried into the room you choose. You get one fixed price before we start. Call 0469 717 535 or send your suburbs and a photo for a quick price.</p>",
+        "compare_heading": "Titan Furniture Transport vs Hiring a Van Yourself",
+        "compare_intro": "Thinking of hiring a van or ute and doing it yourself? Here is how it compares.",
+        "compare_us_label": "Titan furniture transport",
+        "compare_them_label": "Hire a van and do it yourself"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

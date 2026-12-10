@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Move a couch",
+            "text": "Sofas, lounges and modulars carried out, wrapped and moved.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch movers"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Move a fridge or washer",
+            "text": "Appliances moved upright with trolleys and straps.",
+            "url": "/pages/fridge-movers-sydney",
+            "link_label": "Fridge movers"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Move a mattress or bed",
+            "text": "Mattresses, bases and bed frames moved to the right room.",
+            "url": "/pages/bed-mattress-delivery-sydney",
+            "link_label": "Bed & mattress"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Move a table or wardrobe",
+            "text": "Heavy, awkward pieces handled by experienced movers.",
+            "url": "",
+            "link_label": ""
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Pick up something you bought",
+            "text": "We collect from the seller or store and bring it home.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "bolt",
+            "title": "Move it today",
+            "text": "Need it done today? Call before midday and we'll check.",
+            "url": "/pages/same-day-furniture-delivery-sydney",
+            "link_label": "Same-day moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "No minimum job size",
+            "text": "One couch or one fridge is a normal job for us."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Stairs, lifts and tight corners",
+            "text": "Tell us about them and we bring the right gear and plan the carry."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Anywhere in Sydney",
+            "text": "Within the same house, across the street or across the city."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "Placed where you want it",
+            "text": "We carry your furniture into the room you choose, not just to the door."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does it cost to hire someone to move a couch or fridge in Sydney?",
+            "answer": "<p>It depends on the item, the distance, stairs or a lift at either end and the timing. Send a photo and both suburbs, or call 0469 717 535, and you get one fixed price before you book.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I hire you for just one item?",
+            "answer": "<p>Yes. Moving one couch, fridge, mattress or table is most of our work. There is no minimum job size.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move it today?",
+            "answer": "<p>Often, yes. Message or call before midday and we will tell you the earliest time we can do today. If today is full, we offer the first slot tomorrow, 7 days a week.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to help lift?",
+            "answer": "<p>No. Our movers do the lifting, carrying and loading. Just show us where it is and where you want it.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move furniture between rooms or within the same building?",
+            "answer": "<p>Yes. Short moves within a home or building, moves across the street and moves across Sydney all get a fixed price.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my item?",
+            "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Single Item Pickup & Delivery",
+            "url": "/pages/single-item-pickup-delivery-sydney",
+            "description": "One item, no minimum job size."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Furniture Transport Sydney",
+            "url": "/pages/furniture-transport-sydney",
+            "description": "Door to door across Sydney."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Small Removals Sydney",
+            "url": "/pages/small-removals-sydney",
+            "description": "A few items or a small home moved."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item or a few items",
+            "theirs": "Whole house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "One fixed price before we start",
+            "theirs": "Hourly rate with a minimum booking"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Lifting and stairs",
+            "ours": "Done for you, gear included",
+            "theirs": "Included, at the hourly rate"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Picking up something you bought",
+            "ours": "Yes, from the seller or store",
+            "theirs": "Not usually"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Sydney",
+        "phone": "0469 717 535",
+        "service_type": "Hire someone to move furniture in Sydney",
+        "parent_label": "",
+        "parent_url": "",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Movers available today",
+        "live_closed": "Book now for tomorrow",
+        "live_fallback": "Movers available 7 days",
+        "kicker": "Hire movers for one item · couch, fridge, bed · 7 days",
+        "heading": "Hire Someone to Move Furniture <em>Sydney</em>",
+        "subheading": "Need a couch, fridge, mattress or bed moved and nobody to help lift it? Hire Titan Express for one item or a few. We lift it, wrap it, transport it and place it where you want, anywhere in Sydney. One fixed price before we start.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "No minimum job size",
+        "trust_2": "Fixed price before we start",
+        "hero_image": "shopify://shop_images/titan-two-movers-truck-hero.webp",
+        "hero_alt": "Titan Express movers carrying a couch out to the truck for a customer who hired someone to move furniture in Sydney",
+        "hero_badge_title": "Hire movers for one item",
+        "hero_badge_text": "We lift it · wrap it · move it · place it",
+        "intents_eyebrow": "What needs moving?",
+        "intents_heading": "Furniture People Hire Us to Move Every Day",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Why Hire Someone Instead of Asking a Mate With a Ute?",
+        "local_body": "<p>A couch, fridge or mattress is heavy, awkward and easy to damage on stairs or in a doorway. Our movers do this every day: they bring blankets, trolleys and straps, know how to get a lounge around a tight corner and carry it into the room you choose.</p><p>You pay <strong>one fixed price for the job</strong>, not an hourly rate with a minimum booking, so hiring us for one item makes sense.</p>",
+        "steps_heading": "Hire a Mover in 3 Steps",
+        "step_1_title": "Tell us the item and suburbs",
+        "step_1_text": "What needs moving, where it is and where it is going. Mention stairs or a lift and send a quick photo.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply with one fixed price and the earliest time we can come, often the same day.",
+        "step_3_title": "We move it",
+        "step_3_text": "Our movers lift it, wrap it in blankets, strap it in the truck and set it down where you want it.",
+        "gallery_heading": "Furniture We Have Moved Around Sydney",
+        "gallery_alt": "Titan Express movers moving furniture for a customer in Sydney",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Movers for Hire Across Sydney",
+        "nearby_intro": "Hire us for one item or a few in every Sydney region, 7 days a week from 7am to 7pm.",
+        "nearby_suburbs": "Inner West, Eastern Suburbs, Sydney CBD, North Shore, Northern Beaches, Hills District, Parramatta, Western Sydney, Canterbury-Bankstown, South West Sydney, St George, Sutherland Shire",
+        "price_heading": "What Affects the Price When You Hire Movers for One Item?",
+        "price_text": "No hourly meter. We quote a fixed price based on the item, the distance, stairs or lifts and the timing. The more you tell us, the more accurate your price.",
+        "form_heading": "Get a Fixed Price to Move Your Furniture",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Hiring Someone to Move Furniture: Your Questions Answered",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need someone to move a couch or fridge?",
+        "quick_answer": "<p>Titan Express is who Sydney hires to move one piece of furniture or a few. Couches, fridges, washing machines, mattresses, beds and tables are lifted, wrapped in blankets, transported and placed in the room you choose, anywhere in Sydney, 7 days a week from 7am to 7pm. You get one fixed price before we start. Call 0469 717 535 or send your suburbs and a photo for a quick price.</p>",
+        "compare_heading": "Hiring Titan vs a Full Removalist Booking",
+        "compare_intro": "Only one or two items to move? Here is why hiring us for the item is the better fit.",
+        "compare_us_label": "Hire Titan for the item",
+        "compare_them_label": "Full removalist booking"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
