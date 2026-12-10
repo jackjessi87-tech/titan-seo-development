@@ -360,8 +360,7 @@
           {%- else -%}
             <p class="tll-hq__title">{{ icon_bolt }}<span>Get your free quote</span></p>
             <div class="tll-proof" role="note">
-              <span class="tll-proof__av" aria-hidden="true">S</span>
-              <span class="tll-proof__who"><b>Sam, owner <span class="tll-proof__dot">&middot;</span> Titan Express</b><small>Fixed price by text and email, 7 days.</small></span>
+              <span class="tll-proof__who"><b>Fixed price by text and email</b><small>Sydney, 7 days a week.</small></span>
               <span class="tll-proof__g"><span class="tll-proof__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>{{ tll_rating }}</b></span>
             </div>
             {%- if form.errors -%}
@@ -423,7 +422,7 @@
               <input type="hidden" name="contact[delivery_access]" value="Ground floor" data-acc="delivery">
               <label class="tll-field"><span>Your name</span>
                 <input type="text" name="contact[name]" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
-              <label class="tll-field"><span>Mobile <small>(Sam texts your price here)</small></span>
+              <label class="tll-field"><span>Mobile <small>(your price comes by text)</small></span>
                 <input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="04" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Email <small>(a written copy of your price)</small></span>
                 <input type="email" name="contact[email]" autocomplete="email" inputmode="email" enterkeyhint="send" required></label>
@@ -2366,7 +2365,7 @@
   .tll-stairs2__row { grid-template-columns:1fr 156px; }
   .tll-sug__b { min-height:44px; }
   /* proof strip: owner + Google rating */
-  .tll-hq .tll-proof { display:grid; grid-template-columns:38px minmax(0,1fr); column-gap:10px; row-gap:8px; align-items:center; margin:0; padding:0 0 12px; border-bottom:1px solid #e2e8f3; }
+  .tll-hq .tll-proof { display:grid; grid-template-columns:minmax(0,1fr); column-gap:0; row-gap:8px; align-items:center; margin:0; padding:0 0 12px; border-bottom:1px solid #e2e8f3; }
   .tll-proof__av { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:#071a3d; color:#fff; font-weight:900; font-size:1rem; letter-spacing:.02em; }
   .tll-proof__who { min-width:0; }
   .tll-proof__who b { display:block; font-size:.9rem; font-weight:800; line-height:1.2; color:#071a3d; }
