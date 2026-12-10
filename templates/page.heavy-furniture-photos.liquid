@@ -2,18 +2,18 @@
 .thp{max-width:900px;margin:0 auto;padding:32px 16px 56px;font-family:inherit;color:#14213d}
 .thp h1{font-size:30px;line-height:1.2;margin:0 0 10px}
 .thp p.lead{font-size:17px;line-height:1.55;margin:0 0 24px;color:#334}
-.thp .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.thp figure{margin:0;background:#f4f6fa;border-radius:12px;overflow:hidden}
-.thp figure img{display:block;width:100%;height:280px;object-fit:cover}
+.thp .thp-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px;width:100%}
+.thp figure{display:block;width:100%;min-width:0;margin:0;background:#f4f6fa;border-radius:12px;overflow:hidden}
+.thp figure img{display:block;width:100% !important;max-width:100%;height:280px;object-fit:cover}
 .thp figcaption{padding:10px 14px;font-size:15px;line-height:1.4}
 .thp ul{margin:26px 0;padding-left:20px;font-size:16px;line-height:1.7}
 .thp .cta{display:inline-block;background:#1f4fd1;color:#fff;padding:14px 24px;border-radius:10px;font-weight:700;text-decoration:none;font-size:17px}
-@media(max-width:640px){.thp .grid{grid-template-columns:1fr}.thp figure img{height:240px}.thp h1{font-size:25px}}
+@media(max-width:640px){.thp .thp-grid{grid-template-columns:minmax(0,1fr) !important}.thp figure img{height:240px}.thp h1{font-size:25px}}
 </style>
 <div class="thp">
   <h1>How we move heavy timber furniture</h1>
   <p class="lead">A few recent jobs from Titan Express. Solid timber wardrobes and sideboards are wrapped in padded moving blankets and plastic film before they leave the room, then moved by two of our team with a trolley.</p>
-  <div class="grid">
+  <div class="thp-grid">
     <figure><img src="{{ 'titan-antique-sideboard-before.jpg' | asset_url }}" alt="Antique carved timber sideboard before wrapping" loading="lazy"><figcaption>Antique carved sideboard, before wrapping</figcaption></figure>
     <figure><img src="{{ 'titan-antique-sideboard-wrapped.jpg' | asset_url }}" alt="Sideboard wrapped in padded blankets and plastic film" loading="lazy"><figcaption>The same sideboard, wrapped in padded blankets and film</figcaption></figure>
     <figure><img src="{{ 'titan-wardrobe-wrapped-blankets.jpg' | asset_url }}" alt="Large timber wardrobe fully wrapped in blankets and film" loading="lazy"><figcaption>Large timber wardrobe, fully wrapped</figcaption></figure>
