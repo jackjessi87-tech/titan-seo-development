@@ -208,6 +208,27 @@
             "ours": "Two movers, blankets, straps and trolleys",
             "theirs": "Bigger crew and truck than small jobs need"
           }
+        },
+        "faq_seo1212_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you move from Bankstown to other parts of Sydney?",
+            "answer": "<p>Yes. Bankstown to the Inner West, Parramatta, the Sutherland Shire, the city or the North Shore is everyday work for us. You get a fixed price before we start, based on the items, the two suburbs and any stairs.</p>"
+          }
+        },
+        "faq_seo1212_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move me in or out of a unit near Bankstown station?",
+            "answer": "<p>Yes. Let us know the floor, whether there is a lift, and if the building needs a lift booking or has a loading dock. We plan the timing around it so the move runs smoothly.</p>"
+          }
+        },
+        "faq_seo1212_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you pick up from Bankstown Central or a local seller?",
+            "answer": "<p>Yes. We collect from shops at Bankstown Central and from Marketplace or Gumtree sellers in Bankstown, Yagoona, Greenacre and nearby, then deliver to your place the same day where we can.</p>"
+          }
         }
       },
       "block_order": [
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1212_1",
+        "faq_seo1212_2",
+        "faq_seo1212_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Bankstown",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Bankstown",
-        "local_body": "<p>Bankstown has unit blocks near the station and family homes. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Bankstown Central.</p><p>With the M5, Hume Highway and Canterbury Road close by, we can often reach Bankstown the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Bankstown has unit blocks near the station and family homes. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Bankstown Central.</p><p>With the M5, Hume Highway and Canterbury Road close by, we can often reach Bankstown the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs around Bankstown:</strong> an assembled two-person infrared sauna carried down two flights of stairs in Bass Hill and up to a unit in Bankstown, and a large modular corner sofa with chaise and ottoman collected from Picnic Point. Our base is in Punchbowl, one suburb over, so Bankstown is on our doorstep.</p><p>Need something else in the area? See <a href=\"/pages/furniture-delivery-bankstown\">furniture delivery in Bankstown</a>, <a href=\"/pages/man-and-van-bankstown\">man and van Bankstown</a> or <a href=\"/pages/removalists-punchbowl\">removalists in Punchbowl</a>.</p>",
         "steps_heading": "Book a Removalist in Bankstown in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

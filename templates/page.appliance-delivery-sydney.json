@@ -106,7 +106,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you move dishwashers, dryers and freezers?",
-            "answer": "<p>Yes. We move all common household appliances.</p>"
+            "answer": "<p>Yes. We move dishwashers, clothes dryers, chest and upright freezers, ovens, microwaves and other household appliances. Each one is wrapped, strapped and carried in to the room you choose.</p>"
           }
         },
         "faq_3": {
@@ -127,7 +127,7 @@
           "type": "faq",
           "settings": {
             "question": "Can you collect a second hand fridge from Marketplace?",
-            "answer": "<p>Yes. Send the seller's suburb and a photo and we collect it.</p>"
+            "answer": "<p>Yes. Send the seller's suburb and a photo of the fridge. We collect it, keep it upright and deliver it to your place, often the same day.</p>"
           }
         },
         "faq_6": {
@@ -208,6 +208,27 @@
             "ours": "Two movers, blankets, straps and trolleys",
             "theirs": "Bigger crew and truck than small jobs need"
           }
+        },
+        "faq_seo1212_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move a washer and dryer together?",
+            "answer": "<p>Yes. We move both in one trip. If they are stacked, tell us when you book, and have them disconnected and drained before we arrive.</p>"
+          }
+        },
+        "faq_seo1212_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move an appliance up or down stairs?",
+            "answer": "<p>Yes. Tell us how many flights and whether there is a tight turn or landing. We use an appliance trolley and straps, and we check the route before we lift.</p>"
+          }
+        },
+        "faq_seo1212_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver appliances to units and apartments?",
+            "answer": "<p>Yes. Let us know the floor, the lift and any loading dock or lift booking rules, and we will plan the delivery around them.</p>"
+          }
         }
       },
       "block_order": [
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1212_1",
+        "faq_seo1212_2",
+        "faq_seo1212_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Appliances We Deliver",
         "local_eyebrow": "Local know-how",
         "local_heading": "Appliances Need the Right Handling",
-        "local_body": "<p>Fridges should travel upright and washing machines need their drum secured, so we move whitegoods on an appliance trolley and strap them in the van.</p><p>We carry them in and place them where you want them. Connecting plumbing or gas is not included, so have the old appliance disconnected before we arrive.</p>",
+        "local_body": "<p>Fridges should travel upright and washing machines need their drum secured, so we move whitegoods on an appliance trolley and strap them in the van.</p><p>We carry them in and place them where you want them. Connecting plumbing or gas is not included, so have the old appliance disconnected before we arrive.</p><p><strong>Recent appliance jobs:</strong> a 9 kg clothes dryer from Blakehurst to Carlingford, a washing machine moved from Castle Hill to Merrylands along with two sofas, a 450-litre fridge from Randwick to Cromer, and a double-door fridge from Crows Nest to McMahons Point.</p><p>Moving just a fridge? Our <a href=\"/pages/fridge-delivery-sydney\">fridge delivery</a> page explains how we keep it upright and safe. For washers, see <a href=\"/pages/washing-machine-delivery-sydney\">washing machine delivery</a>.</p>",
         "steps_heading": "Book Appliance Delivery in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

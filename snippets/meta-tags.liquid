@@ -29,6 +29,12 @@
     assign page_title = 'Furniture Delivery Service Sydney | Pickup & Delivery | Titan Express'
     assign page_description = 'Local furniture pickup and delivery across Sydney, 7 days. Couches, fridges, beds, IKEA and Marketplace buys, often same day. Rated 5.0 on Google.'
   endif
+  comment
+    2026-12-12 SEO: near-duplicate fridge pages; point Google at the main one (both still used as ad landing pages)
+  endcomment
+  if request.path == '/pages/fridge-movers-sydney'
+    assign canonical_url = shop.url | append: '/pages/fridge-delivery-sydney'
+  endif
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'

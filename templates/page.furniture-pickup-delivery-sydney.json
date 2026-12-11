@@ -208,6 +208,13 @@
             "ours": "Two movers, blankets, straps and trolleys",
             "theirs": "Bigger crew and truck than small jobs need"
           }
+        },
+        "faq_seo1212_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you do small furniture pickup and delivery?",
+            "answer": "<p>Yes. Small furniture is most of our work: a bedside table, a desk, an armchair, a dining set, a bookshelf or a few boxes. There is no minimum job size, and you get a fixed price before we start.</p>"
+          }
         }
       },
       "block_order": [
@@ -227,6 +234,7 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1212_1",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +270,7 @@
         "intents_heading": "Furniture Collection and Delivery Jobs We Do Every Day",
         "local_eyebrow": "Local know-how",
         "local_heading": "How Our Furniture Pickup Service Works",
-        "local_body": "<p>Most of our jobs are <strong>one item or a small load</strong>: a couch from a Marketplace seller, a bed from a store, a fridge from a friend's place. We collect it, wrap it in blankets, strap it in the van and place it in the room you choose.</p><p>You get a <strong>fixed price before we start</strong>, based on the item, the two suburbs and any stairs or lifts. No hourly meter, no surprises.</p>",
+        "local_body": "<p>Most of our jobs are <strong>one item or a small load</strong>: a couch from a Marketplace seller, a bed from a store, a fridge from a friend's place. We collect it, wrap it in blankets, strap it in the van and place it in the room you choose.</p><p>You get a <strong>fixed price before we start</strong>, based on the item, the two suburbs and any stairs or lifts. No hourly meter, no surprises.</p><p><strong>Recent pickups and deliveries:</strong> a large modular corner sofa from Picnic Point, a fridge, bed frame, mattress and study table from Potts Point to Marrickville, a 9 kg dryer from Blakehurst to Carlingford, and a 516-litre fridge bought from a seller in Rosebery and delivered to Kogarah.</p>",
         "steps_heading": "Book a Furniture Pickup in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
