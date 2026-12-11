@@ -177,6 +177,8 @@
       "address": {"@type": "PostalAddress", "streetAddress": {{ s.street | json }}, "addressLocality": {{ s.locality | json }}, "addressRegion": "NSW", "postalCode": {{ s.postcode | json }}, "addressCountry": "AU"},
       "areaServed": [{"@type": "City", "name": "Sydney"}{%- for b in areas -%},{"@type": "Place", "name": {{ b.settings.title | append: ', NSW' | json }}}{%- endfor -%}],
       "priceRange": "$$",
+      "hasMap": "https://maps.google.com/?cid=1568429248109187940",
+      "sameAs": ["https://maps.google.com/?cid=1568429248109187940"],
       "makesOffer": [
         {%- for b in services -%}{"@type": "Offer", "itemOffered": {"@type": "Service", "name": {{ b.settings.title | json }}, "url": {{ shop.url | append: b.settings.url | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
       ]
