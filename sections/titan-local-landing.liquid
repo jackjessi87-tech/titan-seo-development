@@ -334,8 +334,8 @@
           <img class="tll-hero__img tll-hero__img--job" src="{{ job_asset | asset_url }}" style="object-position:{{ job_pos }}" width="800" height="680" loading="eager" fetchpriority="high" alt="{{ hero_alt_final | escape }}">
         {%- elsif home_img != blank -%}
           {%- assign hero_alt_final = home_alt | append: alt_tail -%}
-          {%- comment -%} 12 Dec 2026 speed: server-cropped 16:9 (the photo box is 2:1 on phones), half the bytes {%- endcomment -%}
-          <img class="tll-hero__img" src="{{ home_img | image_url: width: 720, height: 405, crop: 'center' }}" srcset="{{ home_img | image_url: width: 480, height: 270, crop: 'center' }} 480w, {{ home_img | image_url: width: 720, height: 405, crop: 'center' }} 720w, {{ home_img | image_url: width: 960, height: 540, crop: 'center' }} 960w, {{ home_img | image_url: width: 1280, height: 720, crop: 'center' }} 1280w" sizes="(min-width: 900px) 46vw, 100vw" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" alt="{{ hero_alt_final | escape }}">
+          {%- comment -%} 12 Dec 2026 speed: server-cropped 3:2 (photo box is 2:1 on phones, 3:2 on desktop), half the bytes {%- endcomment -%}
+          <img class="tll-hero__img" src="{{ home_img | image_url: width: 720, height: 480, crop: 'center' }}" srcset="{{ home_img | image_url: width: 480, height: 320, crop: 'center' }} 480w, {{ home_img | image_url: width: 720, height: 480, crop: 'center' }} 720w, {{ home_img | image_url: width: 960, height: 640, crop: 'center' }} 960w, {{ home_img | image_url: width: 1280, height: 853, crop: 'center' }} 1280w" sizes="(min-width: 900px) 46vw, 100vw" width="1280" height="853" loading="eager" fetchpriority="high" decoding="async" alt="{{ hero_alt_final | escape }}">
         {%- elsif hero_asset != blank -%}
           {%- assign hero_alt_final = hero_asset_alt | append: alt_tail -%}
           <img class="tll-hero__img" src="{{ hero_asset | asset_url }}" width="900" height="1120" loading="eager" fetchpriority="high" alt="{{ hero_alt_final | escape }}">
@@ -343,7 +343,7 @@
           {%- assign hero_alt = s.hero_alt | default: s.hero_image.alt | default: page.title -%}
           {%- unless hero_alt contains area -%}{%- assign hero_alt = hero_alt | append: ' in ' | append: area -%}{%- endunless -%}
           {%- assign hero_alt_final = hero_alt -%}
-<img class="tll-hero__img" src="{{ s.hero_image | image_url: width: 720, height: 405, crop: 'center' }}" srcset="{{ s.hero_image | image_url: width: 480, height: 270, crop: 'center' }} 480w, {{ s.hero_image | image_url: width: 720, height: 405, crop: 'center' }} 720w, {{ s.hero_image | image_url: width: 960, height: 540, crop: 'center' }} 960w, {{ s.hero_image | image_url: width: 1280, height: 720, crop: 'center' }} 1280w" sizes="(min-width: 900px) 46vw, 100vw" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" alt="{{ hero_alt | escape }}">
+<img class="tll-hero__img" src="{{ s.hero_image | image_url: width: 720, height: 480, crop: 'center' }}" srcset="{{ s.hero_image | image_url: width: 480, height: 320, crop: 'center' }} 480w, {{ s.hero_image | image_url: width: 720, height: 480, crop: 'center' }} 720w, {{ s.hero_image | image_url: width: 960, height: 640, crop: 'center' }} 960w, {{ s.hero_image | image_url: width: 1280, height: 853, crop: 'center' }} 1280w" sizes="(min-width: 900px) 46vw, 100vw" width="1280" height="853" loading="eager" fetchpriority="high" decoding="async" alt="{{ hero_alt | escape }}">
         {%- endif -%}
         <span class="tlh-tag"><i></i>Same-day pickups today</span>
         <span class="tlh-ribbon">Wrapped &middot; On time &middot; No surprises</span>
