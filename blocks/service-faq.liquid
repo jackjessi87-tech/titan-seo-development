@@ -49,6 +49,28 @@
       ]
     }
   </script>
+{%- elsif page.handle == 'areas-we-serve' -%}
+  {%- comment -%}
+    block.blocks is empty here on the live store, so the loop above prints nothing.
+    areas-we-serve gets its FAQPage written out by hand instead. It must match the
+    7 visible questions and answers in templates/page.areas-we-serve.json word for
+    word: change both together.
+  {%- endcomment -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do you cover my suburb?", "acceptedAnswer": {"@type": "Answer", "text": "We cover all of Greater Sydney, from the Northern Beaches to the Sutherland Shire and from the Eastern Suburbs out to Penrith and Campbelltown. Send your pickup and delivery suburbs in a quote request and we'll confirm availability."}},
+        {"@type": "Question", "name": "Does it cost more if my suburbs are far apart?", "acceptedAnswer": {"@type": "Answer", "text": "Distance is one factor, along with the items, stairs or lifts, parking and timing. We quote a fixed price for your exact pickup and delivery suburbs, so you know the full cost before you book."}},
+        {"@type": "Question", "name": "Can you do same-day pickups anywhere in Sydney?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Same-day availability depends on that day's schedule, so the earlier you send your request, the better the chance we can fit you in today."}},
+        {"@type": "Question", "name": "Do you handle apartments with stairs or lifts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell us how many flights of stairs there are, or whether a lift needs booking, at both addresses. We bring straps, trolleys and blankets for tight stairwells and lifts."}},
+        {"@type": "Question", "name": "What about parking and loading zones?", "acceptedAnswer": {"@type": "Answer", "text": "Let us know if there's a driveway, a loading dock or only street parking. In busy areas like the CBD, Surry Hills or Bondi, a note about parking helps us plan the job and keep your price accurate."}},
+        {"@type": "Question", "name": "How do you protect my furniture?", "acceptedAnswer": {"@type": "Answer", "text": "Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our insurance request form."}},
+        {"@type": "Question", "name": "How do I get a price?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in the quote form on this page or call 0469 717 535. Include both suburbs, the items, stairs or lift details and your preferred date, and we'll reply with a fixed price."}}
+      ]
+    }
+  </script>
 {%- endif -%}
 
 {% stylesheet %}

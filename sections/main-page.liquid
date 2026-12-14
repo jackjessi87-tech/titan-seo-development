@@ -19,6 +19,10 @@
   </div>
 </div>
 
+{%- if page.handle == 'contact' -%}
+  {% render 'titan-business-schema' %}
+{%- endif -%}
+
 {% schema %}
 {
   "name": "t:names.page",

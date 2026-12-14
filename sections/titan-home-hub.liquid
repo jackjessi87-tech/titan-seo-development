@@ -175,6 +175,7 @@
       "description": {{ s.qa_text | strip_html | strip | json }},
       {%- if settings.logo -%}"logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},{%- endif -%}
       "address": {"@type": "PostalAddress", "streetAddress": {{ s.street | json }}, "addressLocality": {{ s.locality | json }}, "addressRegion": "NSW", "postalCode": {{ s.postcode | json }}, "addressCountry": "AU"},
+      "geo": {"@type": "GeoCoordinates", "latitude": -33.9269, "longitude": 151.0608},
       "areaServed": [{"@type": "City", "name": "Sydney"}{%- for b in areas -%},{"@type": "Place", "name": {{ b.settings.title | append: ', NSW' | json }}}{%- endfor -%}],
       "priceRange": "$$",
       "hasMap": "https://maps.google.com/?cid=1568429248109187940",

@@ -1,0 +1,21 @@
+{%- doc -%}
+  MovingCompany JSON-LD for pages that have no business block of their own
+  (contact, areas-we-serve). Same @id, name, phone and address as the block in
+  sections/titan-local-landing.liquid, so Google reads it as the same business.
+  No opening hours (not picked yet) and no Facebook link (Page not working).
+{%- enddoc -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "@id": {{ shop.url | append: '/#business' | json }},
+  "name": {{ shop.name | json }},
+  "url": {{ shop.url | json }},
+  "telephone": "+61469717535",
+  "priceRange": "$$",
+  "address": {"@type": "PostalAddress", "streetAddress": "48 Dudley St", "addressLocality": "Punchbowl", "addressRegion": "NSW", "postalCode": "2195", "addressCountry": "AU"},
+  "geo": {"@type": "GeoCoordinates", "latitude": -33.9269, "longitude": 151.0608},
+  "hasMap": "https://maps.google.com/?cid=1568429248109187940",
+  "sameAs": ["https://maps.google.com/?cid=1568429248109187940"]
+}
+</script>

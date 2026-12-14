@@ -29,13 +29,6 @@
   assign service_link_blocks = section.blocks | where: 'type', 'service_link'
   assign area_link_blocks = section.blocks | where: 'type', 'area_link'
   assign social_link_blocks = section.blocks | where: 'type', 'social_link'
-
-  assign has_legal_links = false
-  if section.settings.legal_menu != blank
-    if section.settings.legal_menu.links.size > 0
-      assign has_legal_links = true
-    endif
-  endif
 %}
 
 {%- comment -%}
@@ -156,6 +149,18 @@
       </div>
     </div>
 
+    {%- comment -%} 4b. More ways we help: ad pages that had no links from the rest of the site. Hard-coded like the lists above. {%- endcomment -%}
+    <nav class="titan-footer__more" aria-label="More ways we help">
+      <h2 class="titan-footer__heading">More ways we help</h2>
+      <ul class="titan-footer__more-list" role="list">
+        {%- assign ft_more_links = 'Pickup & Delivery Service|/pages/pickup-and-delivery-service-sydney,Van and Driver Hire|/pages/van-and-driver-hire-sydney,Movers With a Van|/pages/two-men-and-a-van-sydney,Furniture Courier|/pages/furniture-courier-sydney,Bulky Item Delivery|/pages/bulky-item-delivery-sydney,Fridge Delivery|/pages/fridge-delivery-sydney,Dining Table & Desk Delivery|/pages/dining-table-delivery-sydney,Furniture Transport|/pages/furniture-transport-sydney' | split: ',' -%}
+        {%- for it in ft_more_links -%}
+          {%- assign itp = it | split: '|' -%}
+          <li class="titan-footer__list-item"><a class="titan-footer__link" href="{{ itp[1] }}">{{ itp[0] | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
     {%- comment -%} 5. Trust and review area {%- endcomment -%}
     {%- if has_rating -%}
       <div class="titan-footer__trust-row">
@@ -206,17 +211,18 @@
         &copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name | escape }}. All rights reserved.
       </p>
 
-      {%- if has_legal_links -%}
-        <nav class="titan-footer__legal-nav" aria-label="Legal">
-          <ul class="titan-footer__legal-list" role="list">
-            {%- for link in section.settings.legal_menu.links -%}
-              <li>
-                <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-              </li>
-            {%- endfor -%}
-          </ul>
-        </nav>
-      {%- endif -%}
+      {%- comment -%} Hard-coded: the Legal menu setting lives in footer-group.json, which does not sync from GitHub. {%- endcomment -%}
+      <nav class="titan-footer__legal-nav" aria-label="Legal">
+        <ul class="titan-footer__legal-list" role="list">
+          {%- assign ft_legal_links = 'Contact|/pages/contact,Privacy Policy|/policies/privacy-policy,Terms and Conditions|/pages/terms-and-conditions,Request insurance|/pages/insurance-request' | split: ',' -%}
+          {%- for it in ft_legal_links -%}
+            {%- assign itp = it | split: '|' -%}
+            <li>
+              <a href="{{ itp[1] }}"{% if request.path == itp[1] %} aria-current="page"{% endif %}>{{ itp[0] | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
 
       {%- if section.settings.show_back_to_top -%}
         <button type="button" class="titan-footer__back-to-top" data-titan-footer-top>
@@ -463,6 +469,24 @@
   .titan-footer__icon svg {
     width: 100%;
     height: 100%;
+  }
+
+  .titan-footer__more {
+    padding-block: 32px;
+    border-bottom: 1px solid var(--tf-border);
+  }
+
+  .titan-footer__more .titan-footer__heading {
+    margin-bottom: 16px;
+  }
+
+  .titan-footer__more-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
   }
 
   .titan-footer__trust-row {

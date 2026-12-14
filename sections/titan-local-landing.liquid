@@ -977,6 +977,49 @@
 
   {{ cstrip | replace: '%%T%%', 'Still have a question? Ask us on the phone.' }}
 
+  {%- comment -%}
+    Related services: hand-picked sister pages, keyed by page handle, so pages
+    that had no links from the rest of the site get one. Items: label|url|line, joined by ';'.
+  {%- endcomment -%}
+  {%- liquid
+    case page.handle
+      when 'single-item-delivery-sydney'
+        assign tll_rel = 'Single Item Pickup & Delivery|/pages/single-item-pickup-delivery-sydney|One item collected and delivered across Sydney.'
+      when 'single-item-pickup-delivery-sydney'
+        assign tll_rel = 'Single Item Delivery Sydney|/pages/single-item-delivery-sydney|One item, delivered anywhere in Sydney.'
+      when 'couch-delivery-sydney'
+        assign tll_rel = 'Same-Day Couch Delivery|/pages/same-day-couch-delivery-sydney|Couch pickup and delivery, often the same day.'
+      when 'same-day-couch-delivery-sydney'
+        assign tll_rel = 'Couch Delivery Sydney|/pages/couch-delivery-sydney|Sofas and couches moved with care across Sydney.'
+      when 'ikea-pickup-delivery-sydney'
+        assign tll_rel = 'IKEA Tempe Pickup & Delivery|/pages/ikea-tempe-pickup-delivery|Collected from IKEA Tempe and delivered to your door.'
+      when 'ikea-tempe-pickup-delivery'
+        assign tll_rel = 'IKEA Pickup & Delivery Sydney|/pages/ikea-pickup-delivery-sydney|Pickup from any Sydney IKEA, delivered to your door.'
+      when 'appliance-delivery-sydney'
+        assign tll_rel = 'Appliance Pickup & Delivery|/pages/appliance-pickup-delivery-sydney|Fridges, washers and dryers collected and delivered.'
+      when 'appliance-pickup-delivery-sydney'
+        assign tll_rel = 'Appliance Delivery Sydney|/pages/appliance-delivery-sydney|Fridges, washers and whitegoods delivered across Sydney.'
+      when 'furniture-pickup-delivery-sydney'
+        assign tll_rel = 'Furniture Collection Service|/pages/furniture-collection-service-sydney|Furniture collected from a seller, store or home.;Furniture Movers Sydney|/pages/furniture-movers-sydney|Careful furniture movers for one item or a few.;Hire Someone to Move Furniture|/pages/hire-someone-to-move-furniture-sydney|Help moving one heavy item or a few.'
+      when 'removalists-eastern-suburbs', 'removalists-glebe'
+        assign tll_rel = 'Furniture Delivery Darlinghurst|/pages/furniture-delivery-darlinghurst|Sofa, fridge and Marketplace pickups in Darlinghurst.'
+      else
+        assign tll_rel = ''
+    endcase
+    assign tll_rel_items = tll_rel | split: ';'
+  -%}
+  {%- if tll_rel != blank -%}
+    <section class="tll-section tll-wrap" aria-labelledby="tll-rel-{{ uid }}">
+      <h2 id="tll-rel-{{ uid }}" class="tll-h2">Related services</h2>
+      <ul class="tll-links" role="list">
+        {%- for it in tll_rel_items -%}
+          {%- assign itp = it | split: '|' -%}
+          <li><a href="{{ itp[1] }}"><strong>{{ itp[0] | escape }}</strong><span>{{ itp[2] | escape }}</span>{{ icon_arrow }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
   {%- comment -%} Related pages {%- endcomment -%}
   {%- if links.size > 0 -%}
     <section class="tll-section tll-wrap" aria-labelledby="tll-links-{{ uid }}">

@@ -26,6 +26,11 @@
   assign areas = block_settings.areas_served | split: ','
 %}
 
+{%- comment -%} areas-we-serve has no business block of its own; give it the same one the landing pages use. {%- endcomment -%}
+{%- if page.handle == 'areas-we-serve' -%}
+  {% render 'titan-business-schema' %}
+{%- endif -%}
+
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
