@@ -2,9 +2,8 @@
   titan-chat — Titan Express live chat widget (15 Dec 2026).
   Rendered once from layout/theme.liquid as a direct child of <body>, so it shows on every page.
   One green round launcher sits exactly where the WhatsApp bubble sits (same offsets, same lifts above
-  the bottom bars, same hide cases). Tapping it opens a small choice card: "Chat with Sam now" (the chat
-  panel) or "WhatsApp us". When a chat already exists on this device the launcher opens the panel directly
-  and carries an unread badge. With settings.titan_chat_url empty the launcher is a plain WhatsApp link.
+  the bottom bars, same hide cases). Tapping it opens the chat panel directly (the WhatsApp choice card was removed at Sam's word on 16 Dec 2026).
+  When a chat already exists on this device the launcher carries an unread badge. With settings.titan_chat_url empty the launcher is a plain WhatsApp link.
   Backend: Sam's Google Apps Script web app (JSON over text/plain POST, GET ?action=poll for polling).
   Photos go through window.TitanPhotos.upload(variant, file) from snippets/titan-photo-upload.liquid.
   Theme settings (config/settings_schema.json, group "Titan live chat"):
@@ -61,16 +60,6 @@
   data-variant="{{ txc_variant | escape }}"
 >
   <div class="txc-dock">
-    <div class="txc-choice" id="txc-choice" role="group" aria-label="How would you like to chat?" hidden>
-      <button type="button" class="txc-choice__btn" data-txc-choose-chat>
-        <span class="txc-choice__ic txc-choice__ic--chat">{{ txc_chat_icon }}</span>
-        <span class="txc-choice__t"><b>Chat with Sam now</b><small>Reply comes back right here</small></span>
-      </button>
-      <a class="txc-choice__btn" href="{{ txc_wa }}" target="_blank" rel="noopener" data-txc-choose-wa>
-        <span class="txc-choice__ic txc-choice__ic--wa">{{ txc_wa_icon }}</span>
-        <span class="txc-choice__t"><b>WhatsApp us</b><small>Opens in a new tab</small></span>
-      </a>
-    </div>
     <button
       type="button"
       class="txc-launch"
@@ -752,11 +741,7 @@
   /* ---------- open / close ---------- */
   function showForm() { formEl.hidden = false; thread.hidden = true; }
   function showThread() { formEl.hidden = true; thread.hidden = false; }
-  function hideChoice() { if (!choice.hidden) { choice.hidden = true; launch.setAttribute('aria-expanded', 'false'); } }
-  function showChoice() {
-    choice.hidden = false; launch.setAttribute('aria-expanded', 'true');
-    var first = choice.querySelector('button'); if (first) first.focus();
-  }
+  function hideChoice() {}
   function openPanel() {
     if (isOpen) return;
     isOpen = true;
@@ -791,14 +776,8 @@
   launch.addEventListener('click', function (e) {
     e.preventDefault();
     if (isOpen) { closePanel(); return; }
-    if (S) openPanel();
-    else if (choice.hidden) showChoice();
-    else hideChoice();
+    openPanel();
   });
-  $('[data-txc-choose-chat]').addEventListener('click', function () { openPanel(); });
-  $('[data-txc-choose-wa]').addEventListener('click', function () { hideChoice(); });
-  document.addEventListener('click', function (e) { if (!choice.hidden && !dock.contains(e.target)) hideChoice(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !choice.hidden) { hideChoice(); launch.focus(); } });
   closeBtn.addEventListener('click', closePanel);
 
   /* Esc closes; Tab stays inside the dialog */
