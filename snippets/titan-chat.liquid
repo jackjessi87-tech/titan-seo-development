@@ -185,12 +185,12 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 12px;
-    border: 1px solid #dfe6f3;
+    padding: 11px 15px;
+    border: 1px solid #0f1f3d;
     border-radius: 999px;
-    background: #fff;
-    color: #1b2a4a;
-    font: 600 13px/1 Inter, var(--font-body--family, sans-serif);
+    background: #1b2a4a;
+    color: #fff;
+    font: 700 14px/1 Inter, var(--font-body--family, sans-serif);
     white-space: nowrap;
     box-shadow: 0 6px 18px rgba(10, 42, 99, 0.16);
     cursor: pointer;
@@ -203,8 +203,8 @@
   @media (max-width: 359px) { .txc-cap__x { display: none; } }
   .txc-launch {
     position: relative;
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -218,7 +218,11 @@
     box-shadow: 0 6px 18px rgba(10, 42, 99, 0.28), 0 2px 6px rgba(0, 0, 0, 0.16);
     -webkit-tap-highlight-color: transparent;
   }
-  .txc-launch svg { width: 28px; height: 28px; display: block; }
+  .txc-launch svg { width: 32px; height: 32px; display: block; }
+  /* Soft green ring that breathes out of the bubble, so it catches the eye without moving the page */
+  .txc-launch::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) { .txc-launch::after { animation: txc-ring 2.6s ease-out infinite; } }
+  @keyframes txc-ring { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); } 55% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
   .txc-launch--wa { background: #25D366; }
   .txc-launch--wa svg { width: 30px; height: 30px; }
   .txc-launch:hover { background: #16a34a; color: #fff; }
@@ -306,8 +310,8 @@
       right: calc(24px + env(safe-area-inset-right, 0px));
       bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     }
-    .txc-launch { width: 56px; height: 56px; }
-    .txc-launch svg { width: 30px; height: 30px; }
+    .txc-launch { width: 64px; height: 64px; }
+    .txc-launch svg { width: 34px; height: 34px; }
     .txc-launch--wa svg { width: 32px; height: 32px; }
     /* Product pages: centred 600px sticky add-to-cart bar at bottom 20px, about 74px tall */
     body:has(.sticky-add-to-cart__bar[data-stuck='true']) .txc-dock {
@@ -320,8 +324,6 @@
     body:has(.floating-quote-bar:not(.floating-quote-bar--hidden)) .txc-dock {
       bottom: calc(81px + env(safe-area-inset-bottom, 0px));
     }
-    /* The bar hides while #main-quote is on screen: hide too, so the form fields stay clear */
-    body:has(.floating-quote-bar--hidden) .txc-dock { display: none; }
     /* Product pages: sticky add-to-cart bar, about 74px tall */
     body:has(.sticky-add-to-cart__bar[data-stuck='true']) .txc-dock {
       bottom: calc(86px + env(safe-area-inset-bottom, 0px));
@@ -333,9 +335,8 @@
     body:has(.tll-dock) .txc-dock {
       bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     }
-    /* Hide while the quote form is in use, like the dock, so it never covers fields or Next/Send */
-    body:has(.tll.is-typing) .txc-dock,
-    body:has(.tll.is-quoting) .txc-dock { display: none; }
+    /* Hide only while the customer is typing in the quote form (keyboard up), so it never covers Next/Send */
+    body:has(.tll.is-typing) .txc-dock { display: none; }
   }
 
   /* Homepage phones: sit above the sticky call bar (.tho-callbar, fixed bottom 0, about 77px tall, hidden from 900px) */
@@ -345,8 +346,7 @@
       bottom: calc(93px + env(safe-area-inset-bottom, 0px));
     }
   }
-  /* Homepage hero quote card on screen: hide like the call bar, at every width */
-  html.thq-in-view .txc-dock { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* Homepage: the launcher stays on screen from the first scroll, quote card in view or not (Sam, 16 Dec) */
   /* Chat panel open: the launcher steps aside, and so do the other fixed bars/bubbles
      (.tho-callbar z-index 60, .tho-msg 70, .tll-dock 40, .floating-quote-bar) so nothing sits over the composer */
   html.txc-open .txc-dock { display: none; }
