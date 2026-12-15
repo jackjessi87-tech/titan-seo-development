@@ -5,6 +5,9 @@
   the bottom bars, same hide cases). Tapping it opens the chat panel directly (the WhatsApp choice card was removed at Sam's word on 16 Dec 2026).
   When a chat already exists on this device the launcher carries an unread badge. With settings.titan_chat_url empty the launcher is a plain WhatsApp link.
   Backend: Sam's Google Apps Script web app (JSON over text/plain POST, GET ?action=poll for polling).
+  Poll answers carry typing:boolean (three-dot "Sam is typing" bubble) and seen:boolean ("Seen" under the customer's
+  last message). Polling is adaptive: 2 s for 60 s after the customer starts or sends (and while Sam is typing),
+  5 s while the panel is open, 20 s while it is closed; nothing else calls the backend (16 Dec 2026).
   Photos go through window.TitanPhotos.upload(variant, file) from snippets/titan-photo-upload.liquid.
   Theme settings (config/settings_schema.json, group "Titan live chat"):
     titan_chat_enabled, titan_chat_url, titan_chat_photo_variant, titan_chat_hours
@@ -123,6 +126,7 @@
 
     <div class="txc-thread" hidden>
       <div class="txc-msgs" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <p class="txc-sr" role="status" data-txc-typing-sr></p>
       <div class="txc-closed" hidden>
         <p>Sam has closed this chat. Need a hand with something else?</p>
         <button type="button" class="txc-btn txc-btn--ghost txc-new">Start a new chat</button>
@@ -445,6 +449,17 @@
   .txc-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .txc-pic:focus-visible { outline: 2px solid #2f7bff; outline-offset: 1px; }
   .txc-time { font-size: 11.5px; color: #5a6782; padding: 0 4px; }
+  /* "Sam is typing": one bubble on Sam's side with three dots, same look as his message bubbles */
+  .txc-typing .txc-bub { display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 12px 14px; }
+  .txc-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; opacity: 0.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .txc-dot { animation: txc-dot 1.2s ease-in-out infinite; }
+    .txc-dot:nth-child(2) { animation-delay: 0.2s; }
+    .txc-dot:nth-child(3) { animation-delay: 0.4s; }
+  }
+  @keyframes txc-dot { 0%, 70%, 100% { opacity: 0.35; transform: none; } 35% { opacity: 1; transform: translateY(-3px); } }
+  /* "Seen" under the customer's last message once Sam has opened the chat */
+  .txc-seen { font-size: 11.5px; color: #5a6782; text-align: right; padding: 0 4px; margin-top: -6px; }
   .txc-retry { border: 0; background: transparent; color: #b42318; font: inherit; font-size: 13px; font-weight: 700; min-height: 32px; padding: 4px 6px; cursor: pointer; text-align: right; border-radius: 8px; }
   .txc-retry:hover { background: #fff1f0; }
   .txc-note { font-size: 13px; color: #5a6782; background: #f6f8fb; border: 1px dashed #dfe6f3; border-radius: 10px; padding: 8px 10px; margin: 0 0 0 36px; }
@@ -499,6 +514,9 @@
   var msgs = [], seen = {}, pending = [];
   var status = 'open', isOpen = false, timer = null, inflight = false, loadedAll = false;
   var lastActive = Date.now(), lastFocus = null, startBusy = false, awayNoted = false;
+  var burstUntil = 0, typingRow = null, seenRow = null; /* fast-poll window end, "Sam is typing" row, "Seen" line */
+  var samIn = false; /* set by absorb() when a Sam message was added in this response */
+  var typingSr = $('[data-txc-typing-sr]'); /* screen-reader status line, announced once per typing spell */
 
   function load() {
     try {
@@ -576,6 +594,7 @@
       var m = norm(raw);
       if (seen[m.id]) return;
       seen[m.id] = 1; msgs.push(m); added++;
+      if (m.from !== 'customer') { samIn = true; setTyping(false); } /* Sam's reply ends "Sam is typing" */
       if (m.from !== 'customer' && m.ts > prevLast && !isOpen) fresh++;
       if (S && m.ts > (S.last_ts || 0)) S.last_ts = m.ts;
       place(bubble(m));
@@ -612,7 +631,36 @@
     return row;
   }
   function note(text) { var n = el('p', 'txc-note'); n.textContent = text; return n; }
-  /* insert in time order: after the last message whose ts <= this one (notes and pending rows carry no ts) */
+  /* "Sam is typing" bubble: one row kept at the bottom while poll says typing:true */
+  function setTyping(on) {
+    if (!on) { if (typingRow) { typingRow.remove(); typingRow = null; if (typingSr) typingSr.textContent = ''; } return; }
+    if (!typingRow) {
+      typingRow = el('div', 'txc-msg txc-msg--them txc-typing');
+      typingRow.setAttribute('aria-hidden', 'true'); /* the live log would re-announce each re-append; the status line says it once */
+      if (typingSr) typingSr.textContent = 'Sam is typing';
+      var av = el('span', 'txc-av txc-av--sm'); av.textContent = 'S'; av.setAttribute('aria-hidden', 'true'); typingRow.appendChild(av);
+      var body = el('div', 'txc-msg__body'), b = el('div', 'txc-bub');
+      b.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 3; i++) b.appendChild(el('span', 'txc-dot'));
+      var t = el('span', 'txc-time'); t.textContent = 'Sam is typing';
+      body.appendChild(b); body.appendChild(t); typingRow.appendChild(body);
+    }
+    if (typingRow !== msgsEl.lastElementChild) { msgsEl.appendChild(typingRow); scrollDown(); }
+  }
+  /* "Seen" line: under the last message when poll says seen:true and that message is the customer's */
+  function setSeen(on) {
+    if (seenRow) { seenRow.remove(); seenRow = null; }
+    if (!on) return;
+    var kids = msgsEl.children, last = null;
+    for (var i = kids.length - 1; i >= 0; i--) {
+      if (kids[i].classList.contains('txc-msg--pending')) return; /* a sending/failed row is below: Sam has not got it */
+      if (kids[i].getAttribute('data-ts') !== null) { last = kids[i]; break; }
+    }
+    if (!last || !last.classList.contains('txc-msg--me')) return;
+    seenRow = el('p', 'txc-seen'); seenRow.textContent = 'Seen';
+    msgsEl.insertBefore(seenRow, last.nextSibling);
+  }
+  /* insert in time order: after the last message whose ts <= this one (notes, Seen, typing and pending rows carry no ts) */
   function place(node) {
     var ts = Number(node.getAttribute('data-ts'));
     var kids = msgsEl.children;
@@ -621,7 +669,7 @@
       if (kt === null) continue;
       if (Number(kt) <= ts) {
         var nx = k.nextElementSibling;
-        if (nx && nx.classList.contains('txc-note')) nx = nx.nextElementSibling;
+        while (nx && (nx.classList.contains('txc-note') || nx.classList.contains('txc-seen'))) nx = nx.nextElementSibling;
         msgsEl.insertBefore(node, nx);
         return;
       }
@@ -636,7 +684,7 @@
     msgsEl.appendChild(node);
   }
   function scrollDown() { msgsEl.scrollTop = msgsEl.scrollHeight; }
-  function clearThread() { msgs = []; seen = {}; pending = []; awayNoted = false; loadedAll = false; msgsEl.textContent = ''; }
+  function clearThread() { msgs = []; seen = {}; pending = []; awayNoted = false; loadedAll = false; typingRow = null; seenRow = null; msgsEl.textContent = ''; }
 
   /* ---------- badge / status ---------- */
   function updateBadge() {
@@ -649,26 +697,37 @@
     status = st === 'closed' ? 'closed' : 'open';
     closedBox.hidden = status !== 'closed';
     compWrap.hidden = status === 'closed';
-    if (status === 'closed') { clearTimeout(timer); timer = null; }
+    if (status === 'closed') { clearTimeout(timer); timer = null; setTyping(false); }
   }
 
   /* ---------- polling ---------- */
+  /* adaptive: 2 s for 60 s after the customer starts or sends (and while Sam is typing), 5 s open, 20 s closed */
+  function burst() { burstUntil = Date.now() + 60000; }
+  function interval() {
+    if (!isOpen) return 20000;
+    return (Date.now() < burstUntil || typingRow) ? 2000 : 5000;
+  }
   function schedule() {
     clearTimeout(timer); timer = null;
     if (!S || status === 'closed' || document.hidden) return;
     if (Date.now() - lastActive > IDLE) return;
-    timer = setTimeout(poll, isOpen ? 4000 : 20000);
+    timer = setTimeout(poll, interval());
   }
   function poll() {
     if (!S) return;
     if (inflight) { schedule(); return; }
     inflight = true;
     var after = loadedAll ? (S.last_ts || 0) : 0;
+    var incr = loadedAll; /* history load: old Sam messages must not hide live dots */
     get('action=poll&chat=' + encodeURIComponent(S.chat) + '&after=' + encodeURIComponent(after)).then(function (j) {
       loadedAll = true;
       if (j.status) setStatus(j.status);
+      samIn = false;
       absorb(j.messages);
+      setTyping(j.typing === true && status !== 'closed' && !(incr && samIn)); /* a fresh reply ends the dots even if the flag lags a tick */
+      setSeen(j.seen === true);
     }).catch(function (err) {
+      setTyping(false); /* no fresh word from the backend: drop the dots (and the 2 s cadence) */
       /* the backend no longer knows this chat: drop it so the device can start a fresh one */
       var c = (err && err.code) || '';
       if (/^(not_found|bad_chat|no_chat|unknown_chat|forbidden)$/.test(c)) resetChat();
@@ -837,7 +896,7 @@
       dl('titan_chat_start');
       formPics.reset(); formEl.reset(); setStart('Start chat');
       try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
-      schedule();
+      burst(); schedule();
     }).catch(function (err) {
       var c = (err && err.code) || '';
       if (c === 'no_text') fieldErr('text', 'Tell us what needs moving, or add a photo');
@@ -867,7 +926,10 @@
     if (compPics.busy() || (!text && !photos.length)) return;
     ta.value = ''; grow(); compPics.reset(); syncSend();
     var row = pendingRow(text, photos);
-    msgsEl.appendChild(row); scrollDown();
+    setSeen(false); /* the message under "Seen" is no longer the last one */
+    msgsEl.appendChild(row);
+    if (typingRow) msgsEl.appendChild(typingRow); /* keep the dots at the bottom */
+    scrollDown();
     sendMsg({ text: text, photos: photos, row: row });
   }
   function pendingRow(text, photos) {
@@ -886,8 +948,9 @@
     post({ action: 'send', chat: S.chat, text: job.text, photos: job.photos, after: S.last_ts || 0 }).then(function (j) {
       row.remove();
       absorb(j.messages);
+      setSeen(false); /* Sam has not read this one yet; the next poll says when he has */
       dl('titan_chat_message');
-      schedule();
+      burst(); schedule();
     }).catch(function (err) {
       row.classList.add('is-fail');
       if (t) t.hidden = true;
