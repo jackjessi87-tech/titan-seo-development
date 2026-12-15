@@ -138,5 +138,7 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% unless titan_lean %}{% render 'quick-add-modal' %}{% endunless %}
     {% endif %}
+
+    {% render 'titan-whatsapp-button' %}
   </body>
 </html>
