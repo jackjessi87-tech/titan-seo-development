@@ -7,8 +7,15 @@
   Backend: Sam's Google Apps Script web app (JSON over text/plain POST, GET ?action=poll for polling).
   Poll answers carry typing:boolean (three-dot "Sam is typing" bubble) and seen:boolean ("Seen" under the customer's
   last message). Polling is adaptive: 2 s for 60 s after the customer starts or sends (and while Sam is typing),
-  5 s while the panel is open, 20 s while it is closed; nothing else calls the backend (16 Dec 2026).
+  5 s while the panel is open, 20 s while it is closed, 15 s while the tab is hidden (stops 10 min after the last activity);
+  nothing else calls the backend (16 Dec 2026). Every send carries a msg_id and every start a nonce, kept across a retry tap,
+  so a lost response never stores the message (or the chat) twice.
   Photos go through window.TitanPhotos.upload(variant, file) from snippets/titan-photo-upload.liquid.
+  Intake (16 Dec 2026): start/send/poll answers carry intake:{active, step, done, chips[]}; non-empty chips render as
+  tappable quick answers (.txc-chips) above the composer, a tap sends that text like a typed message.
+  Sam's reply (from:'sam', live, not history) plays a short WebAudio chime + vibrate, and flashes the tab title while the
+  page is hidden; the speaker button in the header mutes sound/vibration (localStorage "titan-chat-mute").
+  Closed launcher shows a caption pill "Live chat · Live quote" to its left (only "Live chat" under 360px).
   Theme settings (config/settings_schema.json, group "Titan live chat"):
     titan_chat_enabled, titan_chat_url, titan_chat_photo_variant, titan_chat_hours
   localStorage: "titan-chat-v1" = {chat, name, last_ts, unread, saved} for 7 days; reads "titan_gclid" (set by titan-gclid).
@@ -63,14 +70,15 @@
   data-variant="{{ txc_variant | escape }}"
 >
   <div class="txc-dock">
+    <span class="txc-cap" aria-hidden="true"><span class="txc-cap__dot"></span><span class="txc-cap__t">Live chat</span><span class="txc-cap__x"> · Live quote</span></span>
     <button
       type="button"
       class="txc-launch"
       aria-haspopup="dialog"
       aria-expanded="false"
       aria-controls="txc-panel"
-      aria-label="Chat with Titan Express"
-      title="Chat with us"
+      aria-label="Live chat with Titan Express"
+      title="Live chat"
     >
       {{ txc_chat_icon }}
       <span class="txc-badge" aria-hidden="true" hidden></span>
@@ -84,6 +92,9 @@
         <p class="txc-head__name">Sam - Titan Express</p>
         <p class="txc-head__sub">Usually replies in minutes, {{ txc_hours | escape }}</p>
       </div>
+      <button type="button" class="txc-mute" aria-label="Sound on, tap to turn off" aria-pressed="false" title="Notification sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="txc-mute__on" d="M16.5 9.5a3.5 3.5 0 0 1 0 5M18.8 7a7 7 0 0 1 0 10"/><path class="txc-mute__off" d="M16 9l5 6M21 9l-5 6"/></svg>
+      </button>
       <button type="button" class="txc-close" aria-label="Close chat">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -108,7 +119,7 @@
       </div>
       <div class="txc-field">
         <label class="txc-label" for="txc-text">What do you need moved?</label>
-        <textarea class="txc-input txc-text" id="txc-text" name="text" rows="3" maxlength="1500" placeholder="The items, and from which suburb to which" aria-describedby="txc-err-text"></textarea>
+        <textarea class="txc-input txc-text" id="txc-text" name="text" rows="3" maxlength="1500" placeholder="The items, e.g. a 3-seater sofa or a fridge" aria-describedby="txc-err-text"></textarea>
         <p class="txc-err" id="txc-err-text" data-txc-err="text" hidden></p>
       </div>
       <div class="txc-pp txc-pp--form" data-txc-pp>
@@ -132,6 +143,7 @@
         <button type="button" class="txc-btn txc-btn--ghost txc-new">Start a new chat</button>
       </div>
       <div class="txc-comp-wrap" data-txc-pp>
+        <div class="txc-chips" role="group" aria-label="Quick answers" hidden></div>
         <div class="txc-pp__grid txc-pp__grid--strip" data-pp-grid></div>
         <p class="txc-pp__msg" data-pp-msg hidden></p>
         <div class="txc-comp">
@@ -162,11 +174,33 @@
     right: calc(16px + env(safe-area-inset-right, 0px));
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
     font-family: Inter, var(--font-body--family, sans-serif);
     color: #1b2a4a;
   }
+  /* Caption pill left of the closed launcher: pulsing green dot + "Live chat · Live quote" */
+  .txc-cap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid #dfe6f3;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b2a4a;
+    font: 600 13px/1 Inter, var(--font-body--family, sans-serif);
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(10, 42, 99, 0.16);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .txc-cap[hidden] { display: none; }
+  .txc-cap__dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+  @media (prefers-reduced-motion: no-preference) { .txc-cap__dot { animation: txc-pulse 1.6s ease-out infinite; } }
+  @keyframes txc-pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); } 70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+  @media (max-width: 359px) { .txc-cap__x { display: none; } }
   .txc-launch {
     position: relative;
     width: 52px;
@@ -304,22 +338,14 @@
     body:has(.tll.is-quoting) .txc-dock { display: none; }
   }
 
-  /* Homepage: stack above the "Message us" bubble (which sits above the call bar on phones) */
+  /* Homepage phones: sit above the sticky call bar (.tho-callbar, fixed bottom 0, about 77px tall, hidden from 900px) */
   @media (max-width: 899px) {
-    body:has(.tho-msg) .txc-dock {
+    body:has(.tho-callbar) .txc-dock {
       right: calc(16px + env(safe-area-inset-right, 0px));
-      bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(93px + env(safe-area-inset-bottom, 0px));
     }
   }
-  @media (min-width: 900px) {
-    body:has(.tho-msg) .txc-dock {
-      right: calc(24px + env(safe-area-inset-right, 0px));
-      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-    }
-  }
-  /* The bubble's panel grows upward over this spot while open */
-  body:has(.tho-msg.is-open) .txc-dock { display: none; }
-  /* Homepage hero quote card on screen: hide like the call bar and bubble, at every width */
+  /* Homepage hero quote card on screen: hide like the call bar, at every width */
   html.thq-in-view .txc-dock { opacity: 0; visibility: hidden; pointer-events: none; }
   /* Chat panel open: the launcher steps aside, and so do the other fixed bars/bubbles
      (.tho-callbar z-index 60, .tho-msg 70, .tll-dock 40, .floating-quote-bar) so nothing sits over the composer */
@@ -383,6 +409,14 @@
   .txc-close:hover { background: #eaf2ff; }
   .txc-close:focus-visible { outline: 2px solid #2f7bff; outline-offset: 1px; }
   .txc-close svg { width: 22px; height: 22px; }
+  /* Sound toggle: speaker, waves when on, cross when muted */
+  .txc-mute { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #5a6782; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-mute:hover { background: #eaf2ff; color: #1b2a4a; }
+  .txc-mute:focus-visible { outline: 2px solid #2f7bff; outline-offset: 1px; }
+  .txc-mute svg { width: 20px; height: 20px; }
+  .txc-mute .txc-mute__off { display: none; }
+  .txc-mute.is-muted .txc-mute__on { display: none; }
+  .txc-mute.is-muted .txc-mute__off { display: block; }
 
   /* Step 1: pre-chat form */
   .txc-form { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -467,6 +501,12 @@
   .txc-closed[hidden] { display: none; }
   .txc-comp-wrap { flex: 0 0 auto; border-top: 1px solid #dfe6f3; background: #fff; }
   .txc-comp-wrap[hidden] { display: none; }
+  /* Quick answers for the current intake question, above the composer */
+  .txc-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 0; }
+  .txc-chips[hidden] { display: none; }
+  .txc-chip { min-height: 36px; padding: 6px 12px; border: 1px solid #2f7bff; border-radius: 999px; background: #eaf2ff; color: #2f7bff; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-chip:hover { background: #dbe8ff; }
+  .txc-chip:focus-visible { outline: 2px solid #1b2a4a; outline-offset: 2px; }
   .txc-comp { display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px; }
   .txc-ta { flex: 1; min-width: 0; min-height: 44px; max-height: 120px; padding: 11px 12px; border: 1px solid #dfe6f3; border-radius: 12px; background: #fff; color: #1b2a4a; font: inherit; font-size: 16px; line-height: 1.35; resize: none; -webkit-appearance: none; appearance: none; }
   .txc-ta::placeholder { color: #94a3b8; }
@@ -508,6 +548,7 @@
   var formEl = $('.txc-form'), startBtn = $('.txc-start'), formErr = $('.txc-form-err');
   var thread = $('.txc-thread'), msgsEl = $('.txc-msgs'), closedBox = $('.txc-closed'), newBtn = $('.txc-new');
   var compWrap = $('.txc-comp-wrap'), ta = $('.txc-ta'), sendBtn = $('.txc-send');
+  var chipsEl = $('.txc-chips'), cap = $('.txc-cap'), muteBtn = $('.txc-mute');
 
   /* ---------- state ---------- */
   var S = load();            /* {chat, name, last_ts, unread, saved} or null */
@@ -517,6 +558,10 @@
   var burstUntil = 0, typingRow = null, seenRow = null; /* fast-poll window end, "Sam is typing" row, "Seen" line */
   var samIn = false; /* set by absorb() when a Sam message was added in this response */
   var typingSr = $('[data-txc-typing-sr]'); /* screen-reader status line, announced once per typing spell */
+  var muted = false, actx = null, flashId = null, title0 = ''; /* chime/vibrate off switch, AudioContext, title-flash interval */
+  var intakeStep = 0, sending = 0, startNonce = ''; /* highest intake step seen (stale polls ignored), sends in flight, retry-safe start id */
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); } /* backend CLIENT_ID_RE: 6-40 of [a-z0-9_-] */
+  try { muted = localStorage.getItem('titan-chat-mute') === '1'; } catch (e) {}
 
   function load() {
     try {
@@ -588,13 +633,15 @@
     var text = String(m.text == null ? '' : m.text);
     return { id: String(m.msg_id || (ts + ':' + from + ':' + text.slice(0, 40))), ts: ts, from: from, text: text, photos: cleanPhotos(m.photos) };
   }
-  function absorb(list) {
-    var prevLast = (S && S.last_ts) || 0, added = 0, fresh = 0;
+  /* live: messages that arrived after the history load (a chime for Sam's, never for 'auto' or history) */
+  function absorb(list, live) {
+    var prevLast = (S && S.last_ts) || 0, added = 0, fresh = 0, samNew = false;
     (list || []).forEach(function (raw) {
       var m = norm(raw);
       if (seen[m.id]) return;
       seen[m.id] = 1; msgs.push(m); added++;
       if (m.from !== 'customer') { samIn = true; setTyping(false); } /* Sam's reply ends "Sam is typing" */
+      if (live && m.from === 'sam') samNew = true;
       if (m.from !== 'customer' && m.ts > prevLast && !isOpen) fresh++;
       if (S && m.ts > (S.last_ts || 0)) S.last_ts = m.ts;
       place(bubble(m));
@@ -605,8 +652,86 @@
       if (S) { S.unread = isOpen ? 0 : (S.unread || 0) + fresh; save(); }
       updateBadge();
       scrollDown();
+      if (samNew) notify();
     }
     return added;
+  }
+  /* ---------- Sam replied: chime + vibrate (unless muted) + tab title flash while hidden ---------- */
+  function audioCtx() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended' && actx.resume) actx.resume();
+    } catch (e) { return null; }
+    return actx;
+  }
+  function chime() {
+    var c = audioCtx(); if (!c) return;
+    var t = c.currentTime, g = c.createGain();
+    g.gain.setValueAtTime(0.15, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    g.connect(c.destination);
+    [[880, 0, 0.13], [1174.66, 0.12, 0.25]].forEach(function (n) { /* two soft sine notes, A5 then D6 */
+      var o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(n[0], t);
+      o.connect(g); o.start(t + n[1]); o.stop(t + n[2]);
+    });
+  }
+  function flash() {
+    if (flashId || !document.hidden) return;
+    title0 = document.title;
+    flashId = setInterval(function () { document.title = document.title === title0 ? 'New message from Sam' : title0; }, 1200);
+  }
+  function unflash() {
+    if (!flashId) return;
+    clearInterval(flashId); flashId = null; document.title = title0;
+  }
+  function notify() {
+    if (!muted) {
+      try { chime(); } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+    }
+    try { flash(); } catch (e) {}
+  }
+  function drawMute() {
+    if (!muteBtn) return;
+    muteBtn.classList.toggle('is-muted', muted);
+    muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', muted ? 'Sound off, tap to turn on' : 'Sound on, tap to turn off');
+  }
+  if (muteBtn) muteBtn.addEventListener('click', function () {
+    muted = !muted; drawMute();
+    try { if (muted) localStorage.setItem('titan-chat-mute', '1'); else localStorage.removeItem('titan-chat-mute'); } catch (e) {}
+    if (!muted) audioCtx(); /* a tap unlocks audio for later chimes */
+  });
+  drawMute();
+
+  /* ---------- intake quick answers (chips) above the composer ---------- */
+  function setChips(list) {
+    if (!chipsEl) return;
+    chipsEl.textContent = '';
+    list = Array.isArray(list) ? list : [];
+    if (!list.length || status === 'closed') { chipsEl.hidden = true; return; }
+    list.slice(0, 6).forEach(function (txt) {
+      txt = String(txt).trim(); if (!txt) return;
+      var b = el('button', 'txc-chip'); b.type = 'button'; b.textContent = txt;
+      b.addEventListener('click', function () {
+        if (!S || status === 'closed') return;
+        setChips([]); sendText(txt, []);
+        try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } /* the tapped button is gone: keep focus inside the dialog */
+      });
+      chipsEl.appendChild(b);
+    });
+    chipsEl.hidden = !chipsEl.firstChild;
+  }
+  /* fromPoll: a poll that lands while a send is in flight is stale, and so is any response for an earlier step */
+  function applyIntake(j, fromPoll) {
+    if (!j || !j.intake) return;
+    var step = Number(j.intake.step) || 0;
+    if (step < intakeStep) return;
+    intakeStep = step;
+    if (fromPoll && sending) return;
+    setChips(j.intake.chips);
   }
   function bubble(m) {
     var row = el('div', 'txc-msg txc-msg--' + (m.from === 'customer' ? 'me' : 'them'));
@@ -684,32 +809,35 @@
     msgsEl.appendChild(node);
   }
   function scrollDown() { msgsEl.scrollTop = msgsEl.scrollHeight; }
-  function clearThread() { msgs = []; seen = {}; pending = []; awayNoted = false; loadedAll = false; typingRow = null; seenRow = null; msgsEl.textContent = ''; }
+  function clearThread() { msgs = []; seen = {}; pending = []; awayNoted = false; loadedAll = false; typingRow = null; seenRow = null; intakeStep = 0; msgsEl.textContent = ''; setChips([]); }
 
   /* ---------- badge / status ---------- */
   function updateBadge() {
     var n = (S && S.unread) || 0;
     badge.hidden = !n;
     badge.textContent = n > 9 ? '9+' : String(n);
-    launch.setAttribute('aria-label', n ? 'Chat with Titan Express, ' + n + ' new message' + (n === 1 ? '' : 's') : 'Chat with Titan Express');
+    launch.setAttribute('aria-label', n ? 'Live chat with Titan Express, ' + n + ' new message' + (n === 1 ? '' : 's') : 'Live chat with Titan Express');
   }
   function setStatus(st) {
     status = st === 'closed' ? 'closed' : 'open';
     closedBox.hidden = status !== 'closed';
     compWrap.hidden = status === 'closed';
-    if (status === 'closed') { clearTimeout(timer); timer = null; setTyping(false); }
+    if (status === 'closed') { clearTimeout(timer); timer = null; setTyping(false); setChips([]); }
   }
 
   /* ---------- polling ---------- */
-  /* adaptive: 2 s for 60 s after the customer starts or sends (and while Sam is typing), 5 s open, 20 s closed */
+  /* adaptive: 2 s for 60 s after the customer starts or sends (and while Sam is typing), 5 s open, 20 s closed,
+     15 s while the page is hidden (so a reply still chimes in a background tab; stops 10 min after the last activity) */
   function burst() { burstUntil = Date.now() + 60000; }
   function interval() {
+    if (document.hidden) return 15000;
     if (!isOpen) return 20000;
     return (Date.now() < burstUntil || typingRow) ? 2000 : 5000;
   }
   function schedule() {
     clearTimeout(timer); timer = null;
-    if (!S || status === 'closed' || document.hidden) return;
+    if (!S || status === 'closed') return;
+    if (document.hidden && Date.now() - lastActive > 10 * 60e3) return;
     if (Date.now() - lastActive > IDLE) return;
     timer = setTimeout(poll, interval());
   }
@@ -723,7 +851,8 @@
       loadedAll = true;
       if (j.status) setStatus(j.status);
       samIn = false;
-      absorb(j.messages);
+      absorb(j.messages, incr);
+      applyIntake(j, true);
       setTyping(j.typing === true && status !== 'closed' && !(incr && samIn)); /* a fresh reply ends the dots even if the flag lags a tick */
       setSeen(j.seen === true);
     }).catch(function (err) {
@@ -741,8 +870,9 @@
     if (isOpen) showForm();
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { clearTimeout(timer); timer = null; }
-    else if (S && status !== 'closed' && Date.now() - lastActive <= IDLE) poll();
+    if (document.hidden) { schedule(); return; } /* slow background poll instead of a full stop */
+    try { unflash(); } catch (e) {} /* back on the tab: title restored */
+    if (S && status !== 'closed' && Date.now() - lastActive <= IDLE) poll();
   });
 
   /* ---------- photo picker (form + composer share this) ---------- */
@@ -807,6 +937,7 @@
     lastFocus = document.activeElement;
     hideChoice();
     panel.hidden = false;
+    if (cap) cap.hidden = true;
     document.documentElement.classList.add('txc-open');
     launch.setAttribute('aria-expanded', 'true');
     if (S) {
@@ -825,6 +956,7 @@
     if (!isOpen) return;
     isOpen = false;
     panel.hidden = true;
+    if (cap) cap.hidden = false;
     document.documentElement.classList.remove('txc-open');
     launch.setAttribute('aria-expanded', 'false');
     schedule();
@@ -834,9 +966,11 @@
 
   launch.addEventListener('click', function (e) {
     e.preventDefault();
+    if (!muted) audioCtx(); /* user gesture: unlock audio so a later chime can play */
     if (isOpen) { closePanel(); return; }
     openPanel();
   });
+  if (cap) cap.addEventListener('click', function () { if (!muted) audioCtx(); openPanel(); });
   closeBtn.addEventListener('click', closePanel);
 
   /* Esc closes; Tab stays inside the dialog */
@@ -885,13 +1019,16 @@
       var photos = formPics.urls();
       if (!text && !photos.length) { var err = new Error('no_text'); err.code = 'no_text'; throw err; }
       setStart('Starting…');
-      return post({ action: 'start', name: name, phone: phone, email: email, page: location.href, text: text, photos: photos, gclid: gclid(), tz: tz() });
+      if (!startNonce) startNonce = uid('n'); /* kept across a retry tap: the backend answers with the same chat */
+      return post({ action: 'start', name: name, phone: phone, email: email, page: location.href, text: text, photos: photos, gclid: gclid(), tz: tz(), nonce: startNonce });
     }).then(function (j) {
+      startNonce = '';
       S = { chat: String(j.chat), name: name, last_ts: 0, unread: 0, saved: Date.now() };
       save();
       clearThread(); loadedAll = true; setStatus('open');
       showThread();
-      absorb(j.messages);
+      absorb(j.messages, false);
+      applyIntake(j);
       S.unread = 0; save(); updateBadge();
       dl('titan_chat_start');
       formPics.reset(); formEl.reset(); setStart('Start chat');
@@ -925,12 +1062,16 @@
     var text = ta.value.trim().slice(0, MAX_TEXT), photos = compPics.urls();
     if (compPics.busy() || (!text && !photos.length)) return;
     ta.value = ''; grow(); compPics.reset(); syncSend();
+    sendText(text, photos);
+  }
+  /* typed message or chip: pending row, then the send */
+  function sendText(text, photos) {
     var row = pendingRow(text, photos);
     setSeen(false); /* the message under "Seen" is no longer the last one */
     msgsEl.appendChild(row);
     if (typingRow) msgsEl.appendChild(typingRow); /* keep the dots at the bottom */
     scrollDown();
-    sendMsg({ text: text, photos: photos, row: row });
+    sendMsg({ text: text, photos: photos, row: row, msg_id: uid('w') }); /* one id per message: a retry is deduped by the backend */
   }
   function pendingRow(text, photos) {
     var row = bubble({ from: 'customer', ts: Date.now(), text: text, photos: photos });
@@ -945,13 +1086,17 @@
     var old = row.querySelector('.txc-retry'); if (old) old.remove();
     if (t) { t.hidden = false; t.textContent = 'Sending…'; }
     lastActive = Date.now();
-    post({ action: 'send', chat: S.chat, text: job.text, photos: job.photos, after: S.last_ts || 0 }).then(function (j) {
+    sending++;
+    post({ action: 'send', chat: S.chat, text: job.text, photos: job.photos, after: S.last_ts || 0, msg_id: job.msg_id }).then(function (j) {
+      sending--;
       row.remove();
-      absorb(j.messages);
+      absorb(j.messages, true);
+      applyIntake(j);
       setSeen(false); /* Sam has not read this one yet; the next poll says when he has */
       dl('titan_chat_message');
       burst(); schedule();
     }).catch(function (err) {
+      sending--;
       row.classList.add('is-fail');
       if (t) t.hidden = true;
       var b = el('button', 'txc-retry'); b.type = 'button';
