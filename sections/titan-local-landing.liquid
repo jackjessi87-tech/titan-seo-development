@@ -355,7 +355,8 @@
               {{ icon_shield }}
               <h3>Your fixed price is on its way!</h3>
               <p>{{ s.form_success }}</p>
-              <a class="tll-photo-cta" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
+              <p class="tll-gotphotos" data-got-photos hidden></p>
+              <a class="tll-photo-cta" data-photo-cta href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
               <a class="tll-btn tll-btn--call tll-shine" href="tel:{{ phone_intl }}"><span class="tll-btn__icon tll-ringer">{{ icon_phone }}</span><span class="tll-btn__label"><small>Need {{ svc_esc }} today?</small><span class="tll-dial" aria-label="{{ s.phone }}">{{ dial }}</span></span>{{ icon_thin }}</a>
             </div>
           {%- else -%}
@@ -364,9 +365,23 @@
               <div class="tll-form__error" tabindex="-1" autofocus>{{ form.errors | default_errors }}</div>
             {%- endif -%}
 
+            {%- comment -%} 15 Dec 2026: Driva-style header, back arrow left, step title centred, "1 of 4" right, thin bar under {%- endcomment -%}
+            <div class="tll-stephead" data-stephead>
+              <button type="button" class="tll-stephead__back" data-back aria-label="Back to the previous step" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <p class="tll-stephead__title" data-step-title aria-live="polite">What are we moving?</p>
+              <p class="tll-stephead__n" data-step-label>1 of 4</p>
+            </div>
             <div class="tll-progress" aria-hidden="true"><span data-progress></span></div>
-            <ol class="tll-stepper" data-stepper aria-hidden="true"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg></i>Your job</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></i>Your price</li></ol>
-            <div class="tll-hq__meta"><p class="tll-form__step-label" data-step-label aria-live="polite"></p><p class="tll-hq__sub">30 seconds &middot; No obligation</p></div>
+
+            <fieldset class="tll-step" data-step="items">
+              <legend>What are we moving?</legend>
+              <label class="tll-field tll-tell"><span class="tll-tell__label"><b data-details-label>What are we moving?</b></span>
+                <textarea name="contact[body]" rows="2" placeholder="e.g. 3-seater sofa, queen bed" required data-details></textarea></label>
+              <input type="hidden" value="" data-body-out>
+              <div data-photo-box></div>
+              <input type="hidden" name="contact[photos]" value="" data-photos>
+              <p class="tll-note">A photo of the item helps Sam give you an exact price.</p>
+            </fieldset>
 
             <fieldset class="tll-step" data-step="route">
               <legend>Where from, and where to?</legend>
@@ -380,9 +395,6 @@
                 {%- assign subs = 'Pyrmont,Glebe,Ryde,Chatswood,Ultimo,Sydney CBD,Surry Hills,Newtown,Redfern,Waterloo,Zetland,Alexandria,Balmain,Leichhardt,Marrickville,Enmore,Erskineville,North Sydney,Crows Nest,Neutral Bay,Mosman,Lane Cove,St Leonards,Macquarie Park,North Ryde,West Ryde,Meadowbank,Eastwood,Epping,Rhodes,Concord,Five Dock,Drummoyne,Burwood,Strathfield,Ashfield,Homebush,Bondi,Bondi Junction,Paddington,Randwick,Coogee,Kensington,Kingsford,Maroubra,Mascot,Rosebery,Botany,Woolloomooloo,Wolli Creek,Rockdale,Kogarah,Hurstville,Earlwood,Campsie,Canterbury,Belmore,Lakemba,Punchbowl,Roselands,Bankstown,Padstow,Revesby,Greenacre,Chullora,Auburn,Lidcombe,Silverwater,Granville,Merrylands,Guildford,Parramatta,Westmead,Northmead,Wentworthville,Toongabbie,Rosehill,Telopea,Carlingford,Pennant Hills,Hornsby,Pymble,St Ives,Manly,Dee Why,Brookvale,Mona Vale,Miranda,Caringbah,Cronulla,Sutherland,Sylvania,Blacktown,Seven Hills,Doonside,Rooty Hill,Mount Druitt,Whalan,St Marys,Penrith,Emu Plains,Glenmore Park,Quakers Hill,Schofields,Riverstone,Marsden Park,Richmond,Windsor,Fairfield,Cabramatta,Smithfield,Wetherill Park,Villawood,Liverpool,Casula,Ingleburn,Minto,Campbelltown,Leppington,Oran Park,Narellan,Camden,Abbotsford,Allawah,Annandale,Arncliffe,Artarmon,Ashbury,Asquith,Avalon Beach,Balgowlah,Banksia,Bardwell Park,Bass Hill,Baulkham Hills,Beaconsfield,Beecroft,Bella Vista,Bellevue Hill,Belfield,Belrose,Berala,Beverly Hills,Bexley,Birchgrove,Birrong,Blakehurst,Bligh Park,Bonnyrigg,Bossley Park,Bow Bowing,Brighton-Le-Sands,Bronte,Cabarita,Cammeray,Camperdown,Canada Bay,Canley Heights,Canley Vale,Carlton,Castle Hill,Castlecrag,Centennial Park,Cherrybrook,Chester Hill,Chippendale,Chipping Norton,Chiswick,Clovelly,Collaroy,Concord West,Condell Park,Cremorne,Croydon,Croydon Park,Darling Point,Darlinghurst,Darlington,Denistone,Double Bay,Dover Heights,Dulwich Hill,Dundas,Dural,Eastgardens,Eastlakes,Edgecliff,Edmondson Park,Elizabeth Bay,Engadine,Ermington,Erskine Park,Eschol Park,Fairlight,Forest Lodge,Forestville,Frenchs Forest,Freshwater,Gladesville,Glenfield,Glenwood,Gordon,Gregory Hills,Greystanes,Gymea,Haberfield,Harris Park,Haymarket,Hillsdale,Homebush West,Hornsby Heights,Hoxton Park,Hunters Hill,Hurlstone Park,Jannali,Kellyville,Kellyville Ridge,Killara,Kings Langley,Kingsgrove,Kingswood,Kirrawee,Kirribilli,Lalor Park,Lane Cove North,Lavender Bay,Lewisham,Lilyfield,Lindfield,Little Bay,Londonderry,Macquarie Fields,Malabar,Manly Vale,Marsfield,Matraville,McMahons Point,Menai,Millers Point,Milsons Point,Minchinbury,Moorebank,Mortdale,Mortlake,Mount Annan,Narrabeen,Narraweena,Narwee,Naremburn,Newington,Newport,Nirimba Fields,Normanhurst,North Bondi,North Parramatta,North Rocks,North Strathfield,Northbridge,Oatlands,Oatley,Old Toongabbie,Oyster Bay,Pagewood,Panania,Peakhurst,Pendle Hill,Penshurst,Petersham,Picnic Point,Potts Point,Prestons,Prospect,Putney,Queens Park,Queenscliff,Ramsgate,Regents Park,Riverwood,Rose Bay,Roseville,Rouse Hill,Rozelle,Rushcutters Bay,Russell Lea,Rydalmere,Sans Souci,Seaforth,Sefton,South Hurstville,South Wentworthville,Spring Farm,St Clair,St Peters,Stanhope Gardens,Stanmore,Summer Hill,Sydenham,Sydney Olympic Park,Tamarama,Tempe,Terrey Hills,The Ponds,The Rocks,Thornleigh,Turramurra,Turrella,Vaucluse,Wahroonga,Waitara,Wakeley,Wareemba,Warrawee,Warriewood,Warwick Farm,Waverley,Waverton,Wentworth Point,West Pennant Hills,West Pymble,Westleigh,Wiley Park,Willoughby,Winston Hills,Wollstonecraft,Woollahra,Woolwich,Woolooware,Yagoona,Yennora,Cambridge Park,Werrington,Jordan Springs,Cranebrook,Box Hill,Eastern Creek,Arndell Park,Horsley Park,Austral,Denham Court,Harrington Park,Elderslie,Bradbury,Leumeah,Raby,Glen Alpine,Rosemeadow,Ambarvale,IKEA Tempe,IKEA Rhodes,IKEA Marsden Park,Costco Auburn,Costco Marsden Park,Costco Casula' | split: ',' -%}
                 {%- for sb in subs -%}<option value="{{ sb }}">{%- endfor -%}
               </datalist>
-              <label class="tll-field tll-tell"><span class="tll-tell__label"><b data-details-label>What are we moving?</b></span>
-                <textarea name="contact[body]" rows="2" placeholder="e.g. 3-seater sofa, queen bed" required data-details></textarea></label>
-              <input type="hidden" value="" data-body-out>
               <p class="tll-field__hint">When? <small>(optional)</small></p>
               <div class="tll-options tll-options--4 tll-when">
                 <label><input type="radio" name="contact[when]" value="Today"><span>Today</span></label>
@@ -390,18 +402,11 @@
                 <label><input type="radio" name="contact[when]" value="This week"><span>This week</span></label>
                 <label><input type="radio" name="contact[when]" value="Flexible"><span>Flexible</span></label>
               </div>
+              <p class="tll-note">Suburbs are enough, the address comes later.</p>
             </fieldset>
 
-            
-
-            <fieldset class="tll-step" data-step="contact">
-              <legend>Where should we send your fixed price?</legend>
-              <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
-              <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
-              <div class="tll-fast" data-fast hidden>
-                <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ icon_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ s.phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
-                <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from {{ s.open_hour }}am.</p>
-              </div>
+            <fieldset class="tll-step" data-step="access">
+              <legend>Any stairs?</legend>
               <div class="tll-stairs2">
                 <div class="tll-stairs2__row"><span class="tll-field__hint">Stairs at pickup?</span>
                   <div class="tll-options tll-options--2 tll-stairs" data-stairs="pickup">
@@ -414,9 +419,20 @@
                     <label><input type="radio" name="tll-stairs-delivery" value="yes"><span>Yes</span></label>
                   </div></div>
               </div>
-              <label class="tll-field"><span>Access note <small>(optional)</small></span><input type="text" name="contact[access_note]" placeholder="e.g. lift at both ends, 2 flights at pickup" autocomplete="off"></label>
+              <label class="tll-field"><span>Access note <small>(optional)</small></span><input type="text" name="contact[access_note]" placeholder="e.g. lift at both ends, 2 flights at pickup" autocomplete="off" enterkeyhint="next"></label>
               <input type="hidden" name="contact[pickup_access]" value="Ground floor" data-acc="pickup">
               <input type="hidden" name="contact[delivery_access]" value="Ground floor" data-acc="delivery">
+              <p class="tll-note">Lifts count as no stairs.</p>
+            </fieldset>
+
+            <fieldset class="tll-step" data-step="contact">
+              <legend>Where should we send your price?</legend>
+              <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
+              <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
+              <div class="tll-fast" data-fast hidden>
+                <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ icon_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ s.phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
+                <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from {{ s.open_hour }}am.</p>
+              </div>
               <label class="tll-field"><span>Your name</span>
                 <input type="text" name="contact[name]" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
               <label class="tll-field"><span>Mobile <small>(your price comes by text)</small></span>
@@ -424,15 +440,15 @@
               <label class="tll-field"><span>Email <small>(a written copy of your price)</small></span>
                 <input type="email" name="contact[email]" autocomplete="email" inputmode="email" enterkeyhint="send" required></label>
               <button type="button" class="tll-typo" data-typo hidden></button>
+              <p class="tll-note tll-note--fine">{{ icon_shield }}Your details are only used for your quote. No spam.</p>
             </fieldset>
 
             <p class="tll-form__steperr" data-step-error role="alert" hidden></p>
             <div class="tll-form__nav">
-              <button type="button" class="tll-btn tll-btn--ghost" data-back hidden>Back</button>
               <button type="button" class="tll-btn tll-btn--primary" data-next hidden><span data-next-label>Next</span> {{ icon_arrow }}</button>
-              <button type="submit" class="tll-btn tll-btn--primary" data-submit>{{ s.form_button }} {{ icon_arrow }}</button>
+              <button type="submit" class="tll-btn tll-btn--primary" data-submit><span data-submit-label>{{ s.form_button }}</span> {{ icon_arrow }}</button>
             </div>
-            <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of what I need moved.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Prefer to text? <b>Send a photo to {{ s.phone }}</b></span></a>
+            <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, I need a quote for a move.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span>Prefer to text? <b>{{ s.phone }}</b></span></a>
             <ul class="tll-trustrow" role="list">
               <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ tll_rating }}</li>
               <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Wrapped in blankets &amp; strapped</li>
@@ -444,7 +460,6 @@
               <blockquote data-says-text>&ldquo;Sam was brilliant - communication, punctuality, service all excellent.&rdquo;</blockquote>
               <figcaption><b data-says-name>Murray G.</b> &middot; Google review</figcaption>
             </figure>
-            <p class="tll-form__fine">{{ icon_shield }}Your details are only used for your quote. No spam.</p>
             <p class="tll-form__id">Titan Express &middot; Sydney, 7 days &middot; <a href="tel:{{ phone_intl }}">{{ s.phone }}</a></p>
           {%- endif -%}
         {%- endform -%}
@@ -1143,6 +1158,8 @@
 }
 </script>
 
+{%- comment -%} 15 Dec 2026: shared photo picker (shrinks photos in the browser, stores them in this store, links go into contact[photos]) {%- endcomment -%}
+{% render 'titan-photo-upload' %}
 <script>
   (function () {
     var root = document.getElementById('tll-{{ uid }}');
@@ -1170,8 +1187,21 @@
     /* Hero quote form: one question per step */
     var form = root.querySelector('.tll-form');
     var card = root.querySelector('.tll-hq');
-    var KEY = 'tll-quote-v2';
-    if (form && form.querySelector('.tll-form__success')) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+    var KEY = 'tll-quote-v3', PKEY = 'tll-photos-v1';
+    var okBox = form && form.querySelector('.tll-form__success');
+    if (okBox) {
+      try { sessionStorage.removeItem(KEY); } catch (e) {}
+      /* Sent with photos: thank them for the photos instead of asking for one by text */
+      try {
+        var got = window.TitanPhotos ? TitanPhotos.saved(PKEY) : [], gotEl = okBox.querySelector('[data-got-photos]'), cta = okBox.querySelector('[data-photo-cta]');
+        if (got.length && gotEl) {
+          gotEl.textContent = 'Got your ' + got.length + ' photo' + (got.length === 1 ? '' : 's') + ', thanks!';
+          gotEl.hidden = false;
+          if (cta) cta.hidden = true;
+          TitanPhotos.clear(PKEY);
+        }
+      } catch (e) {}
+    }
     var quoteLinks = [].slice.call(root.querySelectorAll('a[href="#tll-quote-{{ uid }}"]'));
     function toCard() {
       if (!card) return;
@@ -1192,11 +1222,15 @@
     var submit = form.querySelector('[data-submit]');
     var bar = form.querySelector('[data-progress]');
     var label = form.querySelector('[data-step-label]');
-    var stepper = form.querySelector('[data-stepper]');
+    var head = form.querySelector('[data-stephead]');
+    var title = form.querySelector('[data-step-title]');
+    var TITLES = { items: 'What are we moving?', route: 'Where from, and where to?', access: 'Any stairs?', contact: 'Where should we send your price?' };
     var nextLabel = form.querySelector('[data-next-label]');
-    var NEXT_LABELS = ['Last step: your price'];
-    if (stepper) form.classList.add('has-stepper');
+    var submitLabel = form.querySelector('[data-submit-label]');
     var err = form.querySelector('[data-step-error]');
+    /* Photo picker (shared snippet): links land in contact[photos] as they finish uploading */
+    var photoInput = form.querySelector('[data-photos]');
+    var photos = (window.TitanPhotos && photoInput) ? TitanPhotos.mount(form.querySelector('[data-photo-box]'), { variant: {{ s.photo_variant | default: '' | json }}, input: photoInput, key: PKEY, phone: {{ s.phone | json }}, max: 4 }) : null;
     var details = form.querySelector('[data-details]');
     var bodyOut = form.querySelector('[data-body-out]');
     var chips = [].slice.call(form.querySelectorAll('[data-items] input'));
@@ -1288,12 +1322,13 @@
     function check(i) {
       clearErr();
       var k = steps[i].getAttribute('data-step');
-      if (k === 'route') {
+      if (k === 'items') {
+        var note = details ? details.value.trim() : '';
+        if (!note) return fail('Please tell us what you need moved.', details);
+      } else if (k === 'route') {
         var from = field('pickup_suburb'), to = field('delivery_suburb');
         if (!from.value.trim()) return fail('Please enter the pickup suburb.', from);
         if (!to.value.trim()) return fail('Please enter the delivery suburb.', to);
-        var note = details ? details.value.trim() : '';
-        if (!note) return fail('Please tell us what you need moved.', details);
       } else if (k === 'contact') {
         var nm = field('name'), ph = field('phone'), em = field('email');
         if (!nm.value.trim()) return fail('Please enter your name.', nm);
@@ -1315,9 +1350,9 @@
       next.hidden = last;
       submit.hidden = !last;
       if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
-      if (stepper) [].forEach.call(stepper.children, function (li, n) { li.className = n < i ? 'is-done' : (n === i ? 'is-on' : ''); });
-      if (nextLabel) nextLabel.textContent = NEXT_LABELS[i] || 'Next';
-      if (label) label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+      if (title) title.textContent = TITLES[steps[i].getAttribute('data-step')] || '';
+      if (nextLabel) nextLabel.textContent = 'Next';
+      if (label) label.textContent = (i + 1) + ' of ' + steps.length;
       if (recap && last) {
         var bits = [field('pickup_suburb').value.trim() + ' to ' + field('delivery_suburb').value.trim()];
         var it = items(), mv = move();
@@ -1338,7 +1373,7 @@
     /* After Next or Back, bring the step and its button onto the screen */
     function settle() {
       try {
-        var anchor = (bar && bar.parentNode) || card || form;
+        var anchor = head || (bar && bar.parentNode) || card || form;
         var nav = form.querySelector('.tll-form__nav');
         var h = window.innerHeight || document.documentElement.clientHeight;
         if (anchor.getBoundingClientRect().top < 0 || (nav && nav.getBoundingClientRect().bottom > h - 6)) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1376,7 +1411,8 @@
     next.addEventListener('click', function () { if (check(current)) show(current + 1, true); });
     back.addEventListener('click', function () { clearErr(); show(current - 1, true); });
     var edit = form.querySelector('[data-edit]');
-    if (edit) edit.addEventListener('click', function () { clearErr(); show(0, true); });
+    var routeIdx = 0; steps.forEach(function (st, n) { if (st.getAttribute('data-step') === 'route') routeIdx = n; });
+    if (edit) edit.addEventListener('click', function () { clearErr(); show(routeIdx, true); });
     /* Real Google reviews under the button, one at a time (text copied from the homepage review blocks) */
     (function () {
       var box = form.querySelector('[data-says]'); if (!box) return;
@@ -1483,14 +1519,45 @@
     /* Shopify's anti-spam script sends the form itself after its own check and ignores preventDefault on the
        submit event, so a missing mobile used to go through with the items line empty (found 2026-12-02).
        The tap and the Enter key are stopped before a submit event exists; the submit event is guarded too. */
+    var passing = false, waiting = false, sent = false, sentTimer = null, stairsSync = function () {};
+    function stopIt(e) { if (e) { e.preventDefault(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); else e.stopPropagation(); } }
+    function unlock() { sent = false; if (sentTimer) { clearTimeout(sentTimer); sentTimer = null; } submit.classList.remove('is-sending'); }
     function guard(e) {
+      if (passing) return true;
+      /* already sending: swallow extra taps / Enter while Shopify's check runs (submit events stay exempt) */
+      if (sent && !(e && e.type === 'submit')) { stopIt(e); return false; }
       var bad = firstBad();
       if (bad > -1) {
-        if (e) { e.preventDefault(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); else e.stopPropagation(); }
+        stopIt(e);
         show(bad, false); check(bad); settle();
         return false;
       }
-      assemble(); stampStairs();
+      /* 15 Dec 2026: photos still uploading, hold the send until their links are in contact[photos], then send once */
+      if (photos && photos.busy() > 0) {
+        stopIt(e);
+        if (waiting) return false;
+        waiting = true;
+        var was = submitLabel ? submitLabel.textContent : '';
+        if (submitLabel) submitLabel.textContent = 'Finishing your photos…';
+        submit.classList.add('is-waiting'); form.classList.add('is-waiting');
+        photos.pending().then(function () {
+          waiting = false;
+          submit.classList.remove('is-waiting'); form.classList.remove('is-waiting');
+          if (submitLabel) submitLabel.textContent = was;
+          /* The customer may have gone back or changed a field meanwhile: check again, and only send from the last step */
+          var bad2 = firstBad();
+          if (bad2 > -1 || current !== steps.length - 1) {
+            show(bad2 > -1 ? bad2 : current, false); if (bad2 > -1) check(bad2);
+            return;
+          }
+          stairsSync(); assemble(); stampStairs(); save();
+          passing = true;
+          try { if (form.requestSubmit) form.requestSubmit(submit); else submit.click(); } catch (e2) { try { submit.click(); } catch (e3) {} }
+          passing = false;
+        });
+        return false;
+      }
+      stairsSync(); assemble(); stampStairs();
       return true;
     }
     submit.addEventListener('click', guard, true);
@@ -1498,7 +1565,10 @@
     form.addEventListener('submit', function (e) {
       if (!guard(e)) return;
       save();
+      sent = true;
       submit.classList.add('is-sending');
+      if (sentTimer) clearTimeout(sentTimer);
+      sentTimer = setTimeout(unlock, 10000);   /* safety valve if Shopify's check never navigates */
     });
 
     /* Suburb fields: tap-to-pick suggestions under the field (names come from the page's own list) */
@@ -1521,7 +1591,6 @@
           var other = field(idx === 0 ? 'delivery_suburb' : 'pickup_suburb');
           if (other && !other.value.trim()) { try { other.focus(); } catch (e) {} return; }
           try { inp.blur(); } catch (e) {}
-          setTimeout(function () { if (current === 0 && details && !details.value) { try { details.focus(); } catch (e) {} } }, 200);
         }
         function draw() {
           var q = inp.value.trim().toLowerCase(), list = [], i;
@@ -1545,13 +1614,15 @@
         inp.addEventListener('blur', function () { setTimeout(hide, 220); });
       });
     })();
-    /* Stairs yes/no per side fill the two access fields */
-    (function () {
+    /* Stairs yes/no per side fill the two access fields. Named so restore() and guard() can re-run it:
+       a restored radio fires no change event, so the hidden values must be recomputed before any send */
+    stairsSync = (function () {
       var pa = form.querySelector('[data-acc="pickup"]'), da = form.querySelector('[data-acc="delivery"]');
-      if (!pa || !da) return;
+      if (!pa || !da) return function () {};
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r && r.value === 'yes' ? 'Stairs' : 'Ground floor'; }
       function sync() { pa.value = val('tll-stairs-pickup'); da.value = val('tll-stairs-delivery'); }
       [].forEach.call(form.querySelectorAll('[name="tll-stairs-pickup"],[name="tll-stairs-delivery"]'), function (r) { r.addEventListener('change', sync); }); sync();
+      return sync;
     })();
     /* Stairs: ask how many flights only when Stairs is picked */
     var flightSync = [];
@@ -1617,7 +1688,7 @@
         if (!a || !form.contains(a) || /checkbox|radio/.test(a.type || '') || a.tagName === 'BUTTON') root.classList.remove('is-typing');
       }, 120);
     });
-    window.addEventListener('pageshow', function () { submit.classList.remove('is-sending'); });
+    window.addEventListener('pageshow', unlock);
     /* The call bar steps aside while the quote card is on screen, so it never covers the Next button */
     if (card && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { root.classList.toggle('is-quoting', en[0].isIntersecting && en[0].intersectionRatio > 0.2); }, { threshold: [0, 0.2, 0.5] }).observe(card);
@@ -1626,6 +1697,7 @@
     if (dateWrap && saved > -1) dateWrap.hidden = picked('when') !== 'Pick a date';
     fastSync();
     syncMove();
+    stairsSync();
     flightSync.forEach(function (fn) { fn(); });
     if (saved > -1) {
       start = form.querySelector('.tll-form__error') ? steps.length - 1 : Math.min(saved, steps.length - 1);
@@ -1812,8 +1884,6 @@
   .tll-progress { height: 6px; border-radius: 99px; background: var(--tll-soft); overflow: hidden; display: none; }
   .tll-form.is-stepped .tll-progress { display: block; }
   .tll-progress span { display: block; height: 100%; width: 33%; background: var(--tll-grad); border-radius: inherit; transition: width 0.3s ease; }
-  .tll-form__step-label { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--tll-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-  .tll-form__step-label:empty { display: none; }
   .tll-step { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; min-width: 0; }
   .tll-step[hidden] { display: none; }
   .tll-step legend { padding: 0; margin-bottom: 4px; font-size: 1.25rem; font-weight: 800; color: var(--tll-ink); }
@@ -1833,7 +1903,6 @@
   .tll-form__nav { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
   .tll-form__nav .tll-btn { flex: 1 1 auto; }
   .tll-form__nav [hidden] { display: none; }
-  .tll-form__fine { margin: 0; font-size: 0.8rem; color: var(--tll-muted); text-align: center; }
   .tll-form__error { padding: 12px 14px; border-radius: 12px; background: #fef2f2; color: #991b1b; font-weight: 600; }
   .tll-form__success { display: grid; gap: 12px; justify-items: start; }
   .tll-form__success > svg { width: 44px; height: 44px; color: var(--tll-green); }
@@ -2089,13 +2158,10 @@
   .tll-hq.is-pulse { animation:tll-hq-pulse 1.1s ease; }
   @keyframes tll-hq-pulse { 0% { box-shadow:0 24px 60px rgba(0,0,0,.4), 0 0 0 0 rgba(34,197,94,.75); } 100% { box-shadow:0 24px 60px rgba(0,0,0,.4), 0 0 0 18px rgba(34,197,94,0); } }
   .tll-hq .tll-form { gap:13px; padding:18px 16px 16px; border-radius:22px; background:transparent; box-shadow:none; }
-  .tll-hq__head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px; }
   .tll-hq__title { display:flex; align-items:center; gap:8px; margin:0; font-size:1.22rem; font-weight:900; letter-spacing:-.01em; color:var(--b9); }
   .tll .tll-hq__title svg { width:22px; height:22px; color:#16a34a; }
-  .tll-hq__sub { margin:0; padding:4px 10px; border-radius:999px; background:#dcfce7; color:#166534; font-size:.74rem; font-weight:800; white-space:nowrap; }
   .tll-hq .tll-progress { background:var(--b1); }
   .tll-hq .tll-progress span { width:50%; background:linear-gradient(90deg, var(--b5), var(--b6)); }
-  .tll-hq .tll-form__step-label { font-size:.72rem; color:var(--mut); }
   .tll-hq .tll-step { gap:11px; }
   .tll-hq .tll-step legend { margin-bottom:10px; font-size:1.15rem; font-weight:900; line-height:1.2; color:var(--b9); }
   .tll-hq .tll-field { color:var(--b9); }
@@ -2107,21 +2173,7 @@
   .tll-route .tll-field { position:relative; }
   .tll-route .tll-field::before { content:""; position:absolute; left:-26px; bottom:19px; width:14px; height:14px; border-radius:50%; border:3px solid var(--b6); background:#fff; }
   .tll-route .tll-field--to::before { border-color:#16a34a; background:#16a34a; box-shadow:0 0 0 3px #dcfce7; }
-  .tll-items { display:none; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
-  .tll-form.is-stepped .tll-items { display:grid; }
-  .tll-items--home .tll-chip span { min-height:64px; }
-  .tll-items__label { margin-top:2px; }
-  .tll-form:not(.is-stepped) .tll-items__label { display:none; }
-  .tll-home__extra { display:grid; gap:8px; }
-  .tll-home__extra[hidden] { display:none; }
-  .tll-hq .tll-chip, .tll-hq .tll-options label { position:relative; display:block; width:100%; }
-  .tll-chip input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
-  .tll-chip span { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:70px; padding:8px 4px; border:1.5px solid #d5deee; border-radius:14px; background:#fff; font-weight:700; font-size:.8rem; line-height:1.15; text-align:center; color:var(--b9); transition:border-color .15s ease, background-color .15s ease, transform .15s ease; }
-  .tll .tll-chip svg { width:26px; height:26px; color:var(--b6); stroke-width:1.8; }
-  .tll-chip input:checked + span { border-color:var(--b6); background:#eef4ff; box-shadow:inset 0 0 0 1px var(--b6); }
-  .tll-chip input:checked + span::after { content:""; position:absolute; top:6px; right:6px; width:16px; height:16px; border-radius:50%; background:var(--b6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 10px no-repeat; }
-  .tll-chip input:focus-visible + span { outline:3px solid #a9c3f5; outline-offset:2px; }
-  .tll-chip input:active + span { transform:scale(.97); }
+  .tll-hq .tll-options label { position:relative; display:block; width:100%; }
   .tll-hq .tll-options span { min-height:46px; padding:6px 4px; border-color:#d5deee; font-weight:700; font-size:.84rem; color:var(--b9); }
   .tll-hq .tll-options input:checked + span { border-color:var(--b6); background:#eef4ff; color:var(--b6); box-shadow:inset 0 0 0 1px var(--b6); }
   .tll-options--4 { grid-template-columns:repeat(2, 1fr); }
@@ -2139,19 +2191,8 @@
   .tll-hq .tll-form__nav [data-next] { background:linear-gradient(135deg, var(--b5), var(--b6)); box-shadow:0 10px 24px rgba(11,92,255,.3); }
   .tll-hq .tll-form__nav [data-submit] { background:linear-gradient(135deg, #22c55e, #16a34a); box-shadow:0 10px 24px rgba(22,163,74,.35); }
   .tll-hq .tll-form__nav [data-submit].is-sending { opacity:.7; pointer-events:none; }
-  .tll-hq .tll-form__fine { font-size:.76rem; }
   /* Premium quote card, 2026-12-02 (presentation only) */
   .tll-hq { box-shadow:0 30px 70px rgba(3,12,34,.5), 0 2px 0 rgba(255,255,255,.5) inset, 0 0 0 6px rgba(143,180,255,.2); }
-  .tll-stepper { list-style:none; margin:-5px 0 0; padding:0; display:none; grid-template-columns:repeat(2, 1fr); gap:6px; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#93a1ba; }
-  .tll-form.has-stepper .tll-stepper { display:grid; }
-  .tll-stepper li { display:flex; align-items:center; gap:5px; margin:0; min-width:0; white-space:nowrap; transition:color .2s ease; }
-  .tll-stepper i { flex:0 0 auto; width:14px; height:14px; border-radius:50%; border:2px solid #cbd6ea; background:#fff; transition:all .2s ease; }
-  .tll-stepper li.is-on { color:var(--b9); }
-  .tll-stepper li.is-on i { border-color:var(--b6); box-shadow:0 0 0 3px rgba(11,92,255,.16); background:var(--b6); }
-  .tll-stepper li.is-done { color:#15803d; }
-  .tll-stepper li.is-done i { border-color:#16a34a; background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 9px no-repeat; }
-  .tll-form.has-stepper .tll-hq__meta { position:absolute; width:1px; height:1px; min-height:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  .tll-stepper { padding-bottom:2px; }
   .tll-hq .tll-progress { height:5px; }
   .tll-hq .tll-progress span { background:linear-gradient(90deg, #22c55e, var(--b6)); transition:width .45s cubic-bezier(.2,.7,.2,1); }
   .tll-hq .tll-field input, .tll-hq .tll-field textarea { min-height:54px; background:#fbfcff; box-shadow:0 1px 0 rgba(7,26,61,.03) inset; }
@@ -2169,7 +2210,6 @@
     .tll-hq .tll-form.is-stepped .tll-step:not([hidden]) { animation:tllStepIn .28s cubic-bezier(.2,.7,.2,1) both; }
   }
   @keyframes tllStepIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
-  .tll-form__fine svg { display:inline-block; width:1em; height:1em; margin-right:5px; vertical-align:-2px; color:#16a34a; }
   .tll-trustrow { list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; font-size:.78rem; font-weight:700; color:var(--tll-ink); }
   .tll-trustrow li { display:inline-flex; align-items:center; gap:4px; margin:0; }
   .tll-trustrow__g { flex-basis:100%; justify-content:center; }
@@ -2181,7 +2221,6 @@
   .tll-options input:checked + span small { color:inherit; opacity:.85; }
   .tll-trustrow svg { width:1em; height:1em; color:#16a34a; stroke-width:3; }
   .tll-trustrow__g span { color:#f59e0b; letter-spacing:1px; font-size:.86rem; }
-  .tll-reassure { margin:0; font-size:.84rem; line-height:1.35; font-weight:600; color:#166534; }
   .tll-onway { display:flex; align-items:center; gap:10px; margin:0; padding:10px 12px; border-radius:12px; background:#f0fdf4; border:1.5px solid #86efac; color:#14532d; }
   .tll-onway > svg { width:22px; height:22px; flex-shrink:0; color:#16a34a; }
   .tll-onway span { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
@@ -2225,7 +2264,6 @@
     .tll-hq .tll-form { gap:15px; padding:26px 26px 22px; }
     .tll-hq__title { font-size:1.4rem; }
     .tll-hq .tll-step legend { font-size:1.25rem; }
-    .tll-chip span { min-height:78px; font-size:.85rem; }
   }
   /* Photo merged into the top of the quote card, three crews (2026-11-20) */
   .tll-hq { position:relative; overflow:hidden; --hq-photo:128px; }
@@ -2238,7 +2276,6 @@
   .tll.is-quoting .tll-dock { display:none; }
   .tll-hq .tll-hq__title { position:absolute; z-index:3; left:16px; right:16px; top:calc(var(--hq-photo) - 40px); color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.5); }
   .tll .tll-hq .tll-hq__title svg { color:#4ade80; }
-  .tll-hq__meta { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:24px; }
   .tll-hq .tll-form { padding-top:14px; }
   .tlh-card--big { border:2px solid var(--b9); }
   .tlh-card--big::before { content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg, var(--b9), var(--b6)); }
@@ -2257,44 +2294,15 @@
   .tll-hq .tll-progress { scroll-margin-top:14px; }
   @media (min-width: 900px) { .tll-hq .tll-progress { scroll-margin-top:84px; } }
   @media (max-width: 899px) {
-    .tll-hq .tll-chip span { min-height:58px; gap:3px; padding:6px 4px; }
-    .tll-hq .tll-items--home .tll-chip span { min-height:56px; }
-    .tll .tll-hq .tll-chip svg { width:22px; height:22px; }
     .tll-hq.tll-hq .tll-form.is-stepped .tll-field textarea { height:54px; min-height:54px; overflow-y:hidden; resize:none; }
   }
   /* 2026-12-05 easier items step: the text box leads, six clear buttons + More items, home sizes as a small row */
   .tll-tell__label { display:flex; align-items:center; gap:7px; font-size:1rem; font-weight:800; }
-  .tll .tll-tell__pen { width:18px; height:18px; color:var(--b6); transform-origin:20% 80%; }
-  .tll-tell__hint { font-size:.8rem; font-weight:600; color:#5b6b86; }
-  .tll-form:not(.is-stepped) .tll-tell__hint, .tll-form:not(.is-stepped) .tll-more, .tll-form:not(.is-stepped) .tll-home__label { display:none; }
   .tll-hq .tll-tell textarea { border-width:2px; }
-  .tll-form.is-stepped .tll-items__label { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .tll-items__count { padding:3px 10px; border-radius:999px; background:#dcfce7; color:#166534; font-size:.74rem; font-weight:800; }
-  .tll-items__count[hidden], .tll-items[hidden], .tll-more[hidden] { display:none !important; }
-  .tll .tll-chip svg .f { fill:#e8f0ff; transition:fill .15s ease; }
-  .tll .tll-chip input:checked + span svg .f { fill:#c6daff; }
-  .tll-more { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; padding:8px 12px; border:1.5px dashed #b9c8e6; border-radius:14px; background:#f7faff; color:var(--b9); font:inherit; font-weight:800; font-size:.86rem; cursor:pointer; }
-  .tll .tll-more svg { width:18px; height:18px; color:var(--b6); }
-  .tll-more small { font-weight:600; font-size:.76rem; color:#5b6b86; margin-left:4px; }
-  .tll-more:focus-visible { outline:3px solid #a9c3f5; outline-offset:2px; }
-  .tll-home__label { margin-top:2px; font-size:.84rem; color:#5b6b86; }
-  .tll-form.is-move .tll-home__label { display:none; }
-  .tll-hq.tll-hq .tll-items--home .tll-chip span { flex-direction:row; gap:6px; min-height:44px; padding:6px; font-size:.78rem; }
-  .tll.tll .tll-hq .tll-items--home .tll-chip svg { width:18px; height:18px; }
   @media (prefers-reduced-motion: no-preference) {
-    .tll-form.is-stepped .tll-step[data-step="items"]:not([hidden]) .tll-items:not(.tll-items--home) .tll-chip { animation:tllChipIn .38s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 45ms + 60ms); }
-    .tll-chip input:checked + span svg { animation:tllChipPop .42s cubic-bezier(.3,1.6,.5,1); }
-    .tll-chip input:checked + span::after { animation:tllTick .28s cubic-bezier(.3,1.6,.5,1) both; }
     .tll-form.is-stepped .tll-tell textarea:placeholder-shown:not(:focus) { animation:tllTellGlow 2.6s ease-in-out infinite; }
-    .tll-form.is-stepped .tll-tell__pen { animation:tllPen 2.6s ease-in-out infinite; }
-    .tll-items__count.is-bump { animation:tllBump .35s ease; }
   }
-  @keyframes tllChipIn { from { opacity:0; transform:translateY(10px) scale(.94); } to { opacity:1; transform:none; } }
-  @keyframes tllChipPop { 0% { transform:scale(1); } 45% { transform:scale(1.24) rotate(-7deg); } 100% { transform:scale(1); } }
-  @keyframes tllTick { from { transform:scale(0); } to { transform:scale(1); } }
   @keyframes tllTellGlow { 0%, 100% { box-shadow:0 0 0 0 rgba(11,92,255,0); } 50% { box-shadow:0 0 0 4px rgba(11,92,255,.13); border-color:#7aa7ff; } }
-  @keyframes tllPen { 0%, 70%, 100% { transform:rotate(0); } 78% { transform:rotate(-14deg); } 86% { transform:rotate(8deg); } 94% { transform:rotate(-6deg); } }
-  @keyframes tllBump { 0% { transform:scale(1); } 50% { transform:scale(1.18); } 100% { transform:scale(1); } }
   /* 2026-12-02 easier quote form: tap-to-pick suggestions, flights of stairs, shorter photo strip on short phones */
   .tll-sug { display:flex; flex-wrap:wrap; gap:6px; margin:-3px 0 0; }
   .tll-sug[hidden] { display:none; }
@@ -2302,10 +2310,6 @@
   .tll-sug__b:active { transform:scale(.97); background:#dfeaff; }
   .tll-sug__b:focus-visible { outline:3px solid #a9c3f5; outline-offset:2px; }
   .tll-route.is-sug-to::before { display:none; }
-  .tll-flights { display:grid; gap:8px; padding:10px 12px; border-radius:12px; background:var(--b0, #f5f8ff); border:1px dashed #c3d3ee; }
-  .tll-flights[hidden] { display:none; }
-  .tll-flights .tll-field__hint { font-size:.84rem; }
-  .tll-flights .tll-field__hint small { font-weight:600; color:var(--tll-muted, #64748b); }
   @media (max-width: 899px) and (max-height: 720px) { .tll-hq { --hq-photo:92px; } }
   .tll-photo-cta { position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; width:100%; box-sizing:border-box; min-height:150px; padding:22px 150px 22px 18px; gap:16px; border-radius:14px; border:1.5px solid #bfd3ff; background:linear-gradient(90deg, rgba(238,244,255,.98) 0%, rgba(238,244,255,.96) 52%, rgba(238,244,255,.35) 66%, rgba(238,244,255,0) 100%), url(/cdn/shop/t/3/assets/titan-photo-example-sofa.jpg?v=2) right center / auto 110% no-repeat #eef4ff; color:var(--b9); text-align:left; text-decoration:none; }
   .tll .tll-photo-cta svg { flex:none; width:64px; height:64px; padding:14px; box-sizing:border-box; border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(10,42,99,.18); color:var(--b6); }
@@ -2319,23 +2323,15 @@
   .tll-hq { border-radius:20px; box-shadow:0 22px 54px rgba(3,12,34,.38), 0 0 0 1px rgba(255,255,255,.55); }
   .tll-hq .tll-progress { height:4px; border-radius:999px; background:#e6ecf7; }
   .tll-hq .tll-progress span { background:var(--b6); }
-  .tll-stepper { gap:4px; font-size:.66rem; letter-spacing:.03em; color:#8b99b4; }
-  .tll-stepper li { flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; text-align:center; }
-  .tll-stepper i { display:grid; place-items:center; width:32px; height:32px; border-radius:11px; border:1.5px solid #d5deee; background:#fff; box-shadow:none; }
-  .tll-stepper i svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; color:#8b99b4; transition:color .2s ease; }
-  .tll-stepper li.is-on i { border-color:var(--b6); background:#eef4ff; box-shadow:none; }
-  .tll-stepper li.is-on i svg { color:var(--b6); }
-  .tll-stepper li.is-done i { border-color:#16a34a; background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 13px no-repeat; }
-  .tll-stepper li.is-done i svg { display:none; }
   .tll-hq .tll-step legend { font-size:1.12rem; letter-spacing:-.012em; }
   .tll-hq .tll-field__hint { font-size:.82rem; font-weight:700; color:#475569; }
   .tll-hq .tll-field input, .tll-hq .tll-field textarea { border-radius:12px; border:1.5px solid #d5deee; background:#fff; box-shadow:none; }
   .tll-hq .tll-field input:focus, .tll-hq .tll-field textarea:focus { border-color:var(--b6); box-shadow:0 0 0 3px rgba(11,92,255,.12); }
-  .tll-hq .tll-chip span, .tll-hq .tll-options span { border-radius:12px; border-color:#dbe3f0; background:#fff; box-shadow:0 1px 2px rgba(7,26,61,.04); }
+  .tll-hq .tll-options span { border-radius:12px; border-color:#dbe3f0; background:#fff; box-shadow:0 1px 2px rgba(7,26,61,.04); }
   .tll-hq .tll-options span { min-height:58px; padding:8px 4px; font-size:.8rem; font-weight:700; }
   .tll-hq .tll-options span .tll-ic { display:block; width:22px; height:22px; margin:0 auto 4px; color:#5b6b85; stroke-width:1.8; transition:color .15s ease; }
   .tll-hq .tll-options input:checked + span .tll-ic { color:var(--b6); }
-  .tll-hq .tll-options input:checked + span, .tll-hq .tll-chip input:checked + span { background:#eef4ff; border-color:var(--b6); box-shadow:inset 0 0 0 1px var(--b6); }
+  .tll-hq .tll-options input:checked + span { background:#eef4ff; border-color:var(--b6); box-shadow:inset 0 0 0 1px var(--b6); }
   .tll-hq .tll-form__nav .tll-btn { border-radius:12px; font-weight:800; }
   .tll-hq .tll-form__nav [data-next] { background:var(--b6); box-shadow:0 8px 20px rgba(11,92,255,.24); }
   .tll-hq .tll-form__nav [data-submit] { background:#16a34a; box-shadow:0 8px 20px rgba(22,163,74,.24); }
@@ -2345,14 +2341,6 @@
   .tll-hq .tll-says { border-color:#e2e8f3; }
 
   /* 2026-12-09 step 2: small icons, personal note */
-  .tll.tll .tll-hq .tll-chip svg { width:16px; height:16px; stroke-width:2; }
-  .tll.tll .tll-hq .tll-items--home .tll-chip svg { width:15px; height:15px; }
-  .tll-hq .tll-chip span { min-height:52px; gap:4px; padding:7px 4px; font-size:.8rem; }
-  .tll-sam { display:flex; align-items:center; gap:10px; margin-top:-2px; padding:9px 12px; border-radius:12px; background:#f6f8fc; border:1px solid #e2e8f3; }
-  .tll-sam__av { flex:0 0 34px; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--b6); color:#fff; font-weight:900; font-size:.95rem; letter-spacing:.02em; }
-  .tll-sam b { display:block; font-size:.86rem; font-weight:800; color:var(--b9); line-height:1.2; }
-  .tll-sam small { display:block; margin-top:1px; font-size:.75rem; font-weight:600; color:#5b6b85; line-height:1.3; }
-  .tll-form:not(.is-stepped) .tll-sam { display:none; }
 
   /* 2026-12-09 step 2 simplified at Sam's word: what's moving + access at each end, no icons; phone form edge to edge */
   .tll-hq .tll-tell__label { font-size:.95rem; font-weight:800; }
@@ -2389,12 +2377,7 @@
   .tll-hq .tlh-ribbon { display:none; }
   .tll-hq .tlh-tag { background:#fff; color:#071a3d; border:1px solid #cfd8e8; box-shadow:none; font-size:.82rem; }
   .tll-hq .tll-hq__title { text-shadow:0 1px 6px rgba(7,26,61,.6); }
-  .tll-hq .tll-hq__sub { background:#f5f8ff; color:#071a3d; border:1px solid #dbe6ff; }
-  .tll-hq .tll-form__step-label { color:#475569; }
   .tll-hq .tll-progress { background:#e6ecf7; }
-  .tll-hq .tll-stepper { color:#64748b; font-size:.82rem; letter-spacing:.02em; }
-  .tll-hq .tll-stepper i { border-color:#cfd8e8; background:#fff; }
-  .tll-hq .tll-stepper i svg { color:#64748b; }
   .tll-hq .tll-form__error, .tll-hq .tll-form__steperr { background:#fef2f2; color:#991b1b; }
   .tll-hq .tll-form__success h3 { color:#071a3d; }
   .tll-hq .tll-form__success p { color:#475569; }
@@ -2437,8 +2420,6 @@
   .tll-hq .tll-form__nav [data-submit] { background:#15803d; box-shadow:0 1px 0 #166534, 0 6px 14px rgba(22,163,74,.18); }
   .tll-hq .tll-form__nav [data-back] { border:1.5px solid #c9d4e6; }
   /* fine print, text-us line, typo helper, receipt footer */
-  .tll-hq .tll-form__fine { font-size:.82rem; color:#475569; }
-  .tll-hq .tll-form__fine svg { color:#16a34a; }
   .tll-hq .tll-textus { min-height:44px; background:#f5f8ff; border:1px solid #dbe6ff; color:#071a3d; }
   .tll-hq .tll-textus b { color:#071a3d; }
   .tll-hq .tll-textus svg { color:#16a34a; }
@@ -2449,6 +2430,88 @@
   .tll-hq { --hq-photo:210px; }
   @media (min-width: 900px) { .tll-hq { --hq-photo:320px; } }
   @media (max-width: 899px) and (max-height: 720px) { .tll-hq { --hq-photo:160px; } }
+
+  /* ===== 2026-12-15 Driva-style quote card (Sam): one question a screen, lighter palette, photo upload, helper bubbles ===== */
+  .tll-hq { --tq-ink:#1b2a4a; --tq-blue:#2f7bff; --tq-tint:#eaf2ff; --tq-tint2:#f7faff; --tq-line:#dfe6f3; --tq-line2:#c9d4e6; --tq-mut:#5a6782; --tq-panel:#f6f8fb; --tq-green:#22c55e; --tq-green2:#16a34a; color-scheme:only light; background:var(--tq-panel); color:var(--tq-ink); box-shadow:0 22px 54px rgba(3,12,34,.3), 0 0 0 1px rgba(255,255,255,.55); }
+  .tll-hq .tll-form { background:var(--tq-panel); color:var(--tq-ink); gap:12px; }
+  .tll-hq .tll-hero__media::after { background:linear-gradient(180deg, transparent, rgba(27,42,74,.82)); }
+  .tll-hq .tlh-tag { color:var(--tq-ink); border-color:var(--tq-line2); }
+  /* step header: round back arrow left, question centred, "1 of 4" right, thin bar under it */
+  .tll-stephead { display:none; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:6px; min-height:44px; margin:0; scroll-margin-top:14px; }
+  .tll-form.is-stepped .tll-stephead { display:grid; }
+  .tll-stephead__back { grid-column:1; display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid var(--tq-line); border-radius:50%; background:#fff; color:var(--tq-ink); cursor:pointer; box-shadow:0 1px 2px rgba(27,42,74,.05); -webkit-tap-highlight-color:transparent; }
+  .tll-stephead__back[hidden] { display:grid; visibility:hidden; pointer-events:none; }
+  .tll-stephead__back:active { transform:scale(.96); }
+  .tll-stephead__back:focus-visible { outline:3px solid #a9c3f5; outline-offset:2px; }
+  .tll .tll-stephead__back svg { width:22px; height:22px; stroke-width:2.2; }
+  .tll-stephead__title { grid-column:2; margin:0; text-align:center; font-size:1.08rem; font-weight:800; line-height:1.2; letter-spacing:-.01em; color:var(--tq-ink); }
+  .tll-stephead__n { grid-column:3; margin:0; text-align:right; font-size:.78rem; font-weight:700; color:var(--tq-mut); white-space:nowrap; }
+  .tll-hq .tll-progress { height:4px; margin-top:-4px; border-radius:999px; background:#e3e9f2; scroll-margin-top:14px; }
+  .tll-hq .tll-progress span { background:var(--tq-blue); }
+  /* the header carries the question, so the fieldset legend is for screen readers and no-JS only */
+  .tll-form.is-stepped .tll-step legend { position:absolute; width:1px; height:1px; margin:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .tll-hq .tll-step { gap:12px; }
+  /* helper note under each step: soft grey assistant bubble, no avatar */
+  .tll-note { position:relative; margin:2px 0 0; padding:10px 14px; border-radius:14px 14px 14px 4px; background:#eef1f6; border:1px solid #e3e9f2; color:var(--tq-mut); font-size:.86rem; line-height:1.4; font-weight:500; }
+  .tll-note--fine { display:flex; align-items:flex-start; gap:7px; }
+  .tll .tll-note svg { flex:0 0 auto; width:1.05em; height:1.05em; margin-top:2px; color:var(--tq-green2); }
+  .tll-form:not(.is-stepped) .tll-note { display:none; }
+  /* white cards on the soft grey panel: 1px borders, 12px inputs, 14px tap cards */
+  .tll-hq .tll-field input, .tll-hq .tll-field textarea { border:1px solid var(--tq-line2); border-radius:12px; background:#fff; color:var(--tq-ink); -webkit-text-fill-color:var(--tq-ink); caret-color:var(--tq-blue); box-shadow:0 1px 2px rgba(27,42,74,.04); }
+  .tll-hq .tll-tell textarea { border-width:1px; }
+  .tll-hq .tll-field input:focus, .tll-hq .tll-field textarea:focus { border-color:var(--tq-blue); box-shadow:0 0 0 3px rgba(47,123,255,.16); }
+  .tll-hq .tll-field input[required]:valid:not(:focus) { border-color:#86d9a5; }
+  .tll-hq .tll-form .tll-field > span:not(.tll-tell__label), .tll-hq .tll-form .tll-field > .tll-tell__label, .tll-hq .tll-step .tll-field__hint, .tll-hq .tll-step legend, .tll-hq .tll-recap { color:var(--tq-ink); }
+  .tll-hq .tll-field span small, .tll-hq .tll-step .tll-field__hint small { color:var(--tq-mut); }
+  .tll-hq .tll-options span { border:1px solid var(--tq-line); border-radius:14px; background:#fff; color:var(--tq-ink); box-shadow:0 1px 2px rgba(27,42,74,.04); }
+  .tll-hq .tll-options input:checked + span { border-color:var(--tq-blue); background:var(--tq-tint); color:var(--tq-blue); box-shadow:inset 0 0 0 1px var(--tq-blue); }
+  .tll-hq .tll-when span, .tll-hq .tll-stairs2 .tll-options span { min-height:46px; font-size:.88rem; }
+  .tll-route::before { border-left-color:#c9d4e6; }
+  .tll-route .tll-field::before { border-color:var(--tq-blue); }
+  .tll-route .tll-field--to::before { border-color:var(--tq-green); background:var(--tq-green); box-shadow:0 0 0 3px #dcfce7; }
+  .tll-sug__b { border:1px solid #c9d8f5; background:var(--tq-tint2); color:var(--tq-ink); }
+  .tll-sug__b:active { background:var(--tq-tint); }
+  .tll-hq .tll-recap { background:var(--tq-tint2); border:1px dashed var(--tq-line2); border-radius:12px; }
+  .tll-hq .tll-recap button { color:var(--tq-blue); }
+  .tll-hq .tll-onway { border:1px solid var(--tq-line); border-left:4px solid var(--tq-green); color:var(--tq-ink); }
+  .tll-hq .tll-onway small { color:var(--tq-mut); }
+  .tll-hq .tll-typo { border-radius:12px; }
+  /* photo picker card under the items box (the snippet styles the card itself) */
+  .tll-hq [data-photo-box] { margin-top:-2px; }
+  .tll-hq [data-photo-box][hidden] { display:none; }
+  /* one full-width button: blue Next, green send; the back arrow lives in the header */
+  .tll-hq .tll-form__nav { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
+  .tll-hq .tll-form__nav [data-next], .tll-hq .tll-form__nav [data-submit] { grid-column:1 / -1; min-height:56px; border-radius:14px; color:#fff; }
+  .tll-hq .tll-form__nav [data-next] { background:var(--tq-blue); box-shadow:0 1px 0 #1f63d6, 0 8px 18px rgba(47,123,255,.22); }
+  .tll-hq .tll-form__nav [data-submit] { background:var(--tq-green); box-shadow:0 1px 0 var(--tq-green2), 0 8px 18px rgba(34,197,94,.24); }
+  .tll-hq .tll-form__nav [data-submit].is-waiting { background:#86efac; box-shadow:none; color:#14532d; cursor:progress; }
+  .tll-hq .tll-form.is-waiting [data-back], .tll-hq .tll-form.is-waiting [data-edit] { pointer-events:none; opacity:.45; }
+  /* success state: photos came through */
+  .tll-gotphotos { display:flex; align-items:center; gap:8px; width:100%; margin:0; padding:10px 12px; border-radius:12px; background:#f0fdf4; border:1px solid #86efac; color:#166534; font-size:.92rem; font-weight:700; }
+  .tll-gotphotos::before { content:""; flex:0 0 18px; width:18px; height:18px; border-radius:50%; background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat; }
+  .tll-gotphotos[hidden], .tll-photo-cta[hidden] { display:none; }
+  /* lighter trust row, review strip, text-us line, footer */
+  .tll-hq .tll-trustrow { color:var(--tq-ink); }
+  .tll-hq .tll-trustrow__g { background:#fff; border:1px solid var(--tq-line); color:var(--tq-ink); }
+  .tll-hq .tll-trustrow .tll-hl { color:#334155; border-bottom-color:#e3e9f2; }
+  .tll-hq .tll-says { background:#fff; border:1px solid var(--tq-line); border-left:3px solid #bcd3ff; border-radius:0 12px 12px 0; }
+  .tll-hq .tll-says blockquote, .tll-hq .tll-says figcaption b { color:var(--tq-ink); }
+  .tll-hq .tll-says figcaption { color:var(--tq-mut); }
+  .tll-hq .tll-textus { background:#fff; border:1px solid var(--tq-line); color:var(--tq-ink); border-radius:12px; }
+  .tll-hq .tll-textus b, .tll-hq .tll-textus svg { color:var(--tq-blue); }
+  .tll-hq .tll-form__id { border-top-color:#e3e9f2; color:var(--tq-mut); }
+  .tll-hq .tll-form__id a { color:var(--tq-blue); }
+  .tll-hq .tll-form__success h3 { color:var(--tq-ink); }
+  .tll-hq .tll-form__success p { color:var(--tq-mut); }
+  .tll-hq .tll-form__error, .tll-hq .tll-form__steperr { border-radius:12px; }
+  .tll-jobpic { box-shadow:0 0 0 1px var(--tq-line); }
+  @media (max-width: 899px) {
+    .tll-hq .tll-form { background:var(--tq-panel); }
+    .tll-hq .tll-form__nav { background:linear-gradient(180deg, rgba(246,248,251,0), var(--tq-panel) 30%); }
+    .tll-hq .tll-form__nav .tll-btn { min-height:58px; }
+    .tll-stephead__title { font-size:1.02rem; }
+  }
+  @media (min-width: 900px) { .tll-stephead, .tll-hq .tll-progress { scroll-margin-top:84px; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -2532,6 +2595,7 @@
     { "type": "text", "id": "default_pickup", "label": "Pre-filled pickup suburb", "default": "Castle Hill" },
     { "type": "text", "id": "form_button", "label": "Submit button", "default": "Get my fixed price" },
     { "type": "textarea", "id": "form_success", "label": "Success message", "default": "We'll text or email your fixed price shortly." },
+    { "type": "text", "id": "photo_variant", "label": "Photo upload carrier variant ID", "info": "Leave empty to switch photo upload off.", "default": "68154838843497" },
     { "type": "header", "content": "FAQ and links" },
     { "type": "text", "id": "faq_heading", "label": "FAQ heading" },
     { "type": "text", "id": "links_heading", "label": "Related links heading", "default": "More ways we can help" }

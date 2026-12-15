@@ -1,0 +1,936 @@
+{%- comment -%}
+  titan-chat — Titan Express live chat widget (15 Dec 2026).
+  Rendered once from layout/theme.liquid as a direct child of <body>, so it shows on every page.
+  One green round launcher sits exactly where the WhatsApp bubble sits (same offsets, same lifts above
+  the bottom bars, same hide cases). Tapping it opens a small choice card: "Chat with Sam now" (the chat
+  panel) or "WhatsApp us". When a chat already exists on this device the launcher opens the panel directly
+  and carries an unread badge. With settings.titan_chat_url empty the launcher is a plain WhatsApp link.
+  Backend: Sam's Google Apps Script web app (JSON over text/plain POST, GET ?action=poll for polling).
+  Photos go through window.TitanPhotos.upload(variant, file) from snippets/titan-photo-upload.liquid.
+  Theme settings (config/settings_schema.json, group "Titan live chat"):
+    titan_chat_enabled, titan_chat_url, titan_chat_photo_variant, titan_chat_hours
+  localStorage: "titan-chat-v1" = {chat, name, last_ts, unread, saved} for 7 days; reads "titan_gclid" (set by titan-gclid).
+  z-index 8 = var(--layer-sticky): above the WhatsApp bubble (7), below the header menu drawer and every dialog.
+  While the panel is open <html> carries class "txc-open" so other floating UI can hide.
+{%- endcomment -%}
+{%- if settings.titan_chat_enabled -%}
+{%- liquid
+  assign txc_url = settings.titan_chat_url | default: '' | strip
+  assign txc_hours = settings.titan_chat_hours | default: '' | strip
+  if txc_hours == blank
+    assign txc_hours = '7am to 7pm'
+  endif
+  assign txc_variant = settings.titan_chat_photo_variant | default: '' | strip
+  if txc_variant == blank
+    assign txc_variant = '68154838843497'
+  endif
+  assign txc_wa = 'https://wa.me/61469717535?text=Hi%20Titan%20Express%2C%20I%27d%20like%20a%20quote%20for%20a%20pickup%20and%20delivery.'
+-%}
+{%- capture txc_wa_icon -%}
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.8c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.76 10.76 0 0 1 5.23 16c0-5.96 4.85-10.8 10.81-10.8 5.95 0 10.77 4.84 10.77 10.8 0 5.95-4.82 10.8-10.77 10.8Zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.51-.16-.73.16-.21.32-.84 1.06-1.03 1.28-.19.21-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.65.15-.14.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.13-.29-.21-.61-.37Z"/></svg>
+{%- endcapture -%}
+{%- capture txc_chat_icon -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3C6.9 3 2.8 6.6 2.8 11c0 2.1.9 4 2.5 5.4L4.4 20.6a.7.7 0 0 0 1 .8l4.3-2.2c.7.2 1.5.3 2.3.3 5.1 0 9.2-3.6 9.2-8S17.1 3 12 3Zm-4 9.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>
+{%- endcapture -%}
+{%- capture txc_cam_icon -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+{%- endcapture -%}
+
+{%- if txc_url == blank -%}
+<div class="txc-dock">
+  <a
+    class="txc-launch txc-launch--wa"
+    href="{{ txc_wa }}"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with Titan Express on WhatsApp"
+    aria-describedby="txc-wa-newtab"
+    title="Chat with us on WhatsApp"
+  >
+    {{ txc_wa_icon }}
+    <span id="txc-wa-newtab" class="txc-sr">Opens in a new tab</span>
+  </a>
+</div>
+{%- else -%}
+{%- render 'titan-photo-upload' -%}
+<div
+  class="txc"
+  id="txc-root"
+  data-url="{{ txc_url | escape }}"
+  data-hours="{{ txc_hours | escape }}"
+  data-variant="{{ txc_variant | escape }}"
+>
+  <div class="txc-dock">
+    <div class="txc-choice" id="txc-choice" role="group" aria-label="How would you like to chat?" hidden>
+      <button type="button" class="txc-choice__btn" data-txc-choose-chat>
+        <span class="txc-choice__ic txc-choice__ic--chat">{{ txc_chat_icon }}</span>
+        <span class="txc-choice__t"><b>Chat with Sam now</b><small>Reply comes back right here</small></span>
+      </button>
+      <a class="txc-choice__btn" href="{{ txc_wa }}" target="_blank" rel="noopener" data-txc-choose-wa>
+        <span class="txc-choice__ic txc-choice__ic--wa">{{ txc_wa_icon }}</span>
+        <span class="txc-choice__t"><b>WhatsApp us</b><small>Opens in a new tab</small></span>
+      </a>
+    </div>
+    <button
+      type="button"
+      class="txc-launch"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="txc-panel"
+      aria-label="Chat with Titan Express"
+      title="Chat with us"
+    >
+      {{ txc_chat_icon }}
+      <span class="txc-badge" aria-hidden="true" hidden></span>
+    </button>
+  </div>
+
+  <section class="txc-panel" id="txc-panel" role="dialog" aria-modal="true" aria-label="Chat with Sam from Titan Express" tabindex="-1" hidden>
+    <header class="txc-head">
+      <span class="txc-av" aria-hidden="true">S</span>
+      <div class="txc-head__t">
+        <p class="txc-head__name">Sam - Titan Express</p>
+        <p class="txc-head__sub">Usually replies in minutes, {{ txc_hours | escape }}</p>
+      </div>
+      <button type="button" class="txc-close" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <form class="txc-form" novalidate>
+      <p class="txc-form__lead">A few quick details so Sam can reply to you here.</p>
+      <div class="txc-field">
+        <label class="txc-label" for="txc-name">Your name</label>
+        <input class="txc-input txc-name" id="txc-name" type="text" name="name" autocomplete="given-name" maxlength="40" required aria-describedby="txc-err-name">
+        <p class="txc-err" id="txc-err-name" data-txc-err="name" hidden></p>
+      </div>
+      <div class="txc-field">
+        <label class="txc-label" for="txc-phone">Mobile</label>
+        <input class="txc-input txc-phone" id="txc-phone" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx" required aria-describedby="txc-err-phone">
+        <p class="txc-err" id="txc-err-phone" data-txc-err="phone" hidden></p>
+      </div>
+      <div class="txc-field">
+        <label class="txc-label" for="txc-email">Email</label>
+        <input class="txc-input txc-email" id="txc-email" type="email" name="email" inputmode="email" autocomplete="email" required aria-describedby="txc-err-email">
+        <p class="txc-err" id="txc-err-email" data-txc-err="email" hidden></p>
+      </div>
+      <div class="txc-field">
+        <label class="txc-label" for="txc-text">What do you need moved?</label>
+        <textarea class="txc-input txc-text" id="txc-text" name="text" rows="3" maxlength="1500" placeholder="The items, and from which suburb to which" aria-describedby="txc-err-text"></textarea>
+        <p class="txc-err" id="txc-err-text" data-txc-err="text" hidden></p>
+      </div>
+      <div class="txc-pp txc-pp--form" data-txc-pp>
+        <label class="txc-pp__btn">
+          <input type="file" accept="image/*" multiple data-pp-input>
+          <span class="txc-pp__ic">{{ txc_cam_icon }}</span>
+          <span class="txc-pp__t"><b data-pp-label>Add a photo of the items</b><small>Optional, up to 4</small></span>
+        </label>
+        <div class="txc-pp__grid" data-pp-grid></div>
+        <p class="txc-pp__msg" data-pp-msg hidden></p>
+      </div>
+      <p class="txc-err txc-form-err" role="alert" hidden></p>
+      <button type="submit" class="txc-btn txc-start">Start chat</button>
+    </form>
+
+    <div class="txc-thread" hidden>
+      <div class="txc-msgs" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="txc-closed" hidden>
+        <p>Sam has closed this chat. Need a hand with something else?</p>
+        <button type="button" class="txc-btn txc-btn--ghost txc-new">Start a new chat</button>
+      </div>
+      <div class="txc-comp-wrap" data-txc-pp>
+        <div class="txc-pp__grid txc-pp__grid--strip" data-pp-grid></div>
+        <p class="txc-pp__msg" data-pp-msg hidden></p>
+        <div class="txc-comp">
+          <label class="txc-ib txc-ib--photo" title="Add a photo">
+            <input type="file" accept="image/*" multiple data-pp-input aria-label="Add a photo">
+            {{ txc_cam_icon }}
+          </label>
+          <textarea class="txc-ta" rows="1" maxlength="1500" placeholder="Type a message" aria-label="Your message"></textarea>
+          <button type="button" class="txc-ib txc-ib--send txc-send" aria-label="Send" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{%- endif -%}
+
+<style>
+  .txc-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Launcher dock: same spot and lifts as the WhatsApp bubble (.tx-wa), one layer above it */
+  .txc-dock {
+    position: fixed;
+    z-index: 8;
+    right: 16px;
+    bottom: 16px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: Inter, var(--font-body--family, sans-serif);
+    color: #1b2a4a;
+  }
+  .txc-launch {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #22c55e;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(10, 42, 99, 0.28), 0 2px 6px rgba(0, 0, 0, 0.16);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .txc-launch svg { width: 28px; height: 28px; display: block; }
+  .txc-launch--wa { background: #25D366; }
+  .txc-launch--wa svg { width: 30px; height: 30px; }
+  .txc-launch:hover { background: #16a34a; color: #fff; }
+  .txc-launch--wa:hover { background: #1ebe5a; }
+  .txc-launch:focus:not(:focus-visible) { outline: none; }
+  .txc-launch:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #0a2a63, 0 6px 18px rgba(10, 42, 99, 0.28);
+  }
+  .txc-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 11px;
+    background: #e11d48;
+    color: #fff;
+    font: 700 12px/22px Inter, var(--font-body--family, sans-serif);
+    text-align: center;
+    box-shadow: 0 0 0 2px #fff;
+    box-sizing: border-box;
+  }
+  .txc-badge[hidden] { display: none; }
+
+  /* Choice card above the launcher */
+  .txc-choice {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: min(272px, calc(100vw - 32px));
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #dfe6f3;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(27, 42, 74, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+  }
+  .txc-choice[hidden] { display: none; }
+  .txc-choice__btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #1b2a4a;
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .txc-choice__btn:hover { background: #f6f8fb; color: #1b2a4a; }
+  .txc-choice__btn:focus-visible { outline: 2px solid #2f7bff; outline-offset: 1px; }
+  .txc-choice__ic { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  .txc-choice__ic svg { width: 22px; height: 22px; }
+  .txc-choice__ic--chat { background: #2f7bff; }
+  .txc-choice__ic--wa { background: #25D366; }
+  .txc-choice__t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .txc-choice__t b { font-size: 15px; font-weight: 700; line-height: 1.25; }
+  .txc-choice__t small { font-size: 12.5px; color: #5a6782; line-height: 1.3; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .txc-launch { transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease, visibility 0.18s; }
+    .txc-launch:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(10, 42, 99, 0.32), 0 3px 8px rgba(0, 0, 0, 0.18); }
+    .txc-launch:active { transform: scale(0.96); }
+    .txc-choice { animation: txc-pop 0.16s ease-out; }
+    .txc-panel { animation: txc-in 0.2s ease-out; }
+  }
+  @keyframes txc-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes txc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 750px) {
+    .txc-dock {
+      right: calc(24px + env(safe-area-inset-right, 0px));
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+    .txc-launch { width: 56px; height: 56px; }
+    .txc-launch svg { width: 30px; height: 30px; }
+    .txc-launch--wa svg { width: 32px; height: 32px; }
+    /* Product pages: centred 600px sticky add-to-cart bar at bottom 20px, about 74px tall */
+    body:has(.sticky-add-to-cart__bar[data-stuck='true']) .txc-dock {
+      bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  /* Phone: floating quote bar (Areas We Serve, Facebook Marketplace pages), about 69px tall */
+  @media (max-width: 749px) {
+    body:has(.floating-quote-bar:not(.floating-quote-bar--hidden)) .txc-dock {
+      bottom: calc(81px + env(safe-area-inset-bottom, 0px));
+    }
+    /* The bar hides while #main-quote is on screen: hide too, so the form fields stay clear */
+    body:has(.floating-quote-bar--hidden) .txc-dock { display: none; }
+    /* Product pages: sticky add-to-cart bar, about 74px tall */
+    body:has(.sticky-add-to-cart__bar[data-stuck='true']) .txc-dock {
+      bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  /* Local landing pages: Call + Quote dock (top edge about 80px up) */
+  @media (max-width: 899px) {
+    body:has(.tll-dock) .txc-dock {
+      bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+    /* Hide while the quote form is in use, like the dock, so it never covers fields or Next/Send */
+    body:has(.tll.is-typing) .txc-dock,
+    body:has(.tll.is-quoting) .txc-dock { display: none; }
+  }
+
+  /* Homepage: stack above the "Message us" bubble (which sits above the call bar on phones) */
+  @media (max-width: 899px) {
+    body:has(.tho-msg) .txc-dock {
+      right: calc(16px + env(safe-area-inset-right, 0px));
+      bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media (min-width: 900px) {
+    body:has(.tho-msg) .txc-dock {
+      right: calc(24px + env(safe-area-inset-right, 0px));
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  /* The bubble's panel grows upward over this spot while open */
+  body:has(.tho-msg.is-open) .txc-dock { display: none; }
+  /* Homepage hero quote card on screen: hide like the call bar and bubble, at every width */
+  html.thq-in-view .txc-dock { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* Chat panel open: the launcher steps aside, and so do the other fixed bars/bubbles
+     (.tho-callbar z-index 60, .tho-msg 70, .tll-dock 40, .floating-quote-bar) so nothing sits over the composer */
+  html.txc-open .txc-dock { display: none; }
+  html.txc-open .tho-callbar,
+  html.txc-open .tho-msg,
+  html.txc-open .tll-dock,
+  html.txc-open .floating-quote-bar { display: none !important; }
+  /* Phones: the sheet covers the page, so the page behind must not scroll */
+  @media (max-width: 599px) {
+    html.txc-open body { overflow: hidden; }
+  }
+
+  /* Panel: full-screen sheet on phones, 380px card bottom-right from 600px up.
+     z-index 80: above every fixed bar in the theme (highest is .tho-msg at 70); native <dialog>s stay on top regardless */
+  .txc-panel {
+    position: fixed;
+    z-index: 80;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #1b2a4a;
+    font-family: Inter, var(--font-body--family, sans-serif);
+    font-size: 15px;
+    line-height: 1.4;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+  .txc-panel[hidden] { display: none; }
+  .txc-panel:focus { outline: none; }
+  .txc-panel *, .txc-panel *::before, .txc-panel *::after { box-sizing: border-box; }
+  .txc-panel p { margin: 0; }
+  .txc-panel svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 600px) {
+    .txc-panel {
+      inset: auto;
+      right: calc(24px + env(safe-area-inset-right, 0px));
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      width: 380px;
+      height: min(620px, 85vh);
+      padding: 0;
+      border: 1px solid #dfe6f3;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(27, 42, 74, 0.22), 0 2px 8px rgba(27, 42, 74, 0.08);
+      overflow: hidden;
+    }
+  }
+
+  .txc-head { display: flex; align-items: center; gap: 12px; padding: 12px 10px 12px 16px; border-bottom: 1px solid #dfe6f3; background: #f6f8fb; flex: 0 0 auto; }
+  .txc-av { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: #2f7bff; color: #fff; font-weight: 800; font-size: 17px; display: grid; place-items: center; }
+  .txc-av--sm { flex-basis: 28px; width: 28px; height: 28px; font-size: 12px; align-self: flex-end; }
+  .txc-head__t { flex: 1; min-width: 0; }
+  .txc-head__name { font-weight: 800; font-size: 15px; line-height: 1.25; }
+  .txc-head__sub { font-size: 12.5px; color: #5a6782; line-height: 1.3; margin-top: 2px; }
+  .txc-close { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #1b2a4a; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-close:hover { background: #eaf2ff; }
+  .txc-close:focus-visible { outline: 2px solid #2f7bff; outline-offset: 1px; }
+  .txc-close svg { width: 22px; height: 22px; }
+
+  /* Step 1: pre-chat form */
+  .txc-form { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .txc-form[hidden] { display: none; }
+  .txc-form__lead { color: #5a6782; font-size: 14px; }
+  .txc-field { display: flex; flex-direction: column; }
+  .txc-label { font-size: 13px; font-weight: 600; color: #5a6782; margin-bottom: 4px; }
+  .txc-input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #dfe6f3; border-radius: 12px; background: #fff; color: #1b2a4a; font: inherit; font-size: 16px; line-height: 1.35; -webkit-appearance: none; appearance: none; }
+  .txc-input::placeholder { color: #94a3b8; }
+  .txc-input:focus { outline: none; border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47, 123, 255, 0.16); }
+  .txc-input.is-bad { border-color: #f0a5a5; background: #fff8f8; }
+  textarea.txc-input { resize: vertical; min-height: 76px; }
+  .txc-err { color: #b42318; font-size: 13px; margin-top: 5px; }
+  .txc-err[hidden] { display: none; }
+  .txc-btn { width: 100%; min-height: 48px; padding: 10px 16px; border: 0; border-radius: 12px; background: #2f7bff; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-btn:hover { background: #1f6cf0; }
+  .txc-btn:focus-visible { outline: 2px solid #1b2a4a; outline-offset: 2px; }
+  .txc-btn:disabled { opacity: 0.6; cursor: default; }
+  .txc-btn.is-fail { background: #c2410c; }
+  .txc-btn--ghost { background: #eaf2ff; color: #2f7bff; }
+  .txc-btn--ghost:hover { background: #dbe8ff; }
+
+  /* Photo picker (form + composer) */
+  .txc-pp { display: block; }
+  .txc-pp__btn { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 12px; border: 1.5px dashed #b9c7e0; border-radius: 14px; background: #fff; color: #1b2a4a; cursor: pointer; text-align: left; }
+  .txc-pp__btn:hover { border-color: #2f7bff; background: #f7faff; }
+  .txc-pp__btn:focus-within { border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47, 123, 255, 0.16); }
+  .txc-pp__btn[hidden] { display: none; }
+  .txc-pp input[type='file'], .txc-comp-wrap input[type='file'] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .txc-pp__ic { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: #eaf2ff; color: #2f7bff; display: grid; place-items: center; }
+  .txc-pp__ic svg { width: 22px; height: 22px; }
+  .txc-pp__t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .txc-pp__t b { font-size: 14.5px; font-weight: 700; line-height: 1.25; }
+  .txc-pp__t small { font-size: 12.5px; color: #5a6782; }
+  .txc-pp__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .txc-pp__grid:empty { display: none; }
+  .txc-pp__grid--strip { grid-template-columns: repeat(4, 56px); margin: 0; padding: 8px 10px 0; }
+  .txc-pp__ph { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #eef2f8; border: 1px solid #dfe6f3; }
+  .txc-pp__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .txc-pp__ph--busy img { opacity: 0.45; }
+  .txc-pp__ph--busy::after { content: ''; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; border: 3px solid #cfe0ff; border-top-color: #2f7bff; border-radius: 50%; animation: txc-spin 0.8s linear infinite; }
+  .txc-pp__x { position: absolute; top: 3px; right: 3px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(7, 26, 61, 0.72); color: #fff; font-size: 16px; line-height: 26px; text-align: center; cursor: pointer; padding: 0; }
+  .txc-pp__msg { margin: 8px 0 0; font-size: 13px; color: #7c2d12; background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px; padding: 8px 10px; }
+  .txc-comp-wrap .txc-pp__msg { margin: 8px 10px 0; }
+  .txc-pp__msg[hidden] { display: none; }
+  @keyframes txc-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .txc-pp__ph--busy::after { animation: none; border-top-color: #cfe0ff; } }
+
+  /* Step 2: thread */
+  .txc-thread { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .txc-thread[hidden] { display: none; }
+  .txc-msgs { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 12px 8px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
+  .txc-msg { display: flex; align-items: flex-end; gap: 8px; max-width: 100%; }
+  .txc-msg--me { justify-content: flex-end; }
+  .txc-msg__body { display: flex; flex-direction: column; gap: 4px; max-width: 84%; min-width: 0; }
+  .txc-msg--me .txc-msg__body { align-items: flex-end; }
+  .txc-bub { padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: #f6f8fb; border: 1px solid #dfe6f3; color: #1b2a4a; font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .txc-msg--me .txc-bub { background: #2f7bff; border-color: #2f7bff; color: #fff; border-radius: 14px 14px 4px 14px; }
+  .txc-msg--pending .txc-bub { opacity: 0.65; }
+  .txc-msg.is-fail .txc-bub { opacity: 1; background: #fff1f0; border-color: #f0a5a5; color: #1b2a4a; }
+  .txc-pics { display: grid; grid-template-columns: repeat(auto-fill, 72px); gap: 6px; }
+  .txc-msg--me .txc-pics { justify-content: end; }
+  .txc-pic { display: block; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; border: 1px solid #dfe6f3; background: #eef2f8; }
+  .txc-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .txc-pic:focus-visible { outline: 2px solid #2f7bff; outline-offset: 1px; }
+  .txc-time { font-size: 11.5px; color: #5a6782; padding: 0 4px; }
+  .txc-retry { border: 0; background: transparent; color: #b42318; font: inherit; font-size: 13px; font-weight: 700; min-height: 32px; padding: 4px 6px; cursor: pointer; text-align: right; border-radius: 8px; }
+  .txc-retry:hover { background: #fff1f0; }
+  .txc-note { font-size: 13px; color: #5a6782; background: #f6f8fb; border: 1px dashed #dfe6f3; border-radius: 10px; padding: 8px 10px; margin: 0 0 0 36px; }
+  .txc-closed { padding: 12px 16px 16px; border-top: 1px solid #dfe6f3; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #5a6782; }
+  .txc-closed[hidden] { display: none; }
+  .txc-comp-wrap { flex: 0 0 auto; border-top: 1px solid #dfe6f3; background: #fff; }
+  .txc-comp-wrap[hidden] { display: none; }
+  .txc-comp { display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px; }
+  .txc-ta { flex: 1; min-width: 0; min-height: 44px; max-height: 120px; padding: 11px 12px; border: 1px solid #dfe6f3; border-radius: 12px; background: #fff; color: #1b2a4a; font: inherit; font-size: 16px; line-height: 1.35; resize: none; -webkit-appearance: none; appearance: none; }
+  .txc-ta::placeholder { color: #94a3b8; }
+  .txc-ta:focus { outline: none; border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47, 123, 255, 0.16); }
+  .txc-ib { position: relative; flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; margin: 0; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-ib svg { width: 22px; height: 22px; }
+  .txc-ib--photo { background: #eaf2ff; color: #2f7bff; }
+  .txc-ib--photo:hover { background: #dbe8ff; }
+  .txc-ib--photo:focus-within { outline: 2px solid #2f7bff; outline-offset: 1px; }
+  .txc-ib--send { background: #2f7bff; color: #fff; }
+  .txc-ib--send:hover { background: #1f6cf0; }
+  .txc-ib--send:disabled { opacity: 0.45; cursor: default; }
+  .txc-ib--send:focus-visible { outline: 2px solid #1b2a4a; outline-offset: 2px; }
+
+  @media print { .txc-dock, .txc-panel { display: none; } }
+</style>
+
+{%- if txc_url != blank -%}
+<script>
+(function () {
+  var root = document.getElementById('txc-root');
+  if (!root || root.__txc) return;
+  root.__txc = 1;
+
+  var URL_ = root.getAttribute('data-url') || '';
+  var HOURS = root.getAttribute('data-hours') || '7am to 7pm';
+  var VARIANT = root.getAttribute('data-variant') || '';
+  var KEY = 'titan-chat-v1';
+  var WEEK = 7 * 864e5;
+  var IDLE = 3 * 36e5;
+  var MAX_PHOTOS = 4;
+  var MAX_TEXT = 1500;
+
+  function $(sel, el) { return (el || root).querySelector(sel); }
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+
+  var dock = $('.txc-dock'), launch = $('.txc-launch'), badge = $('.txc-badge'), choice = $('.txc-choice');
+  var panel = $('.txc-panel'), closeBtn = $('.txc-close');
+  var formEl = $('.txc-form'), startBtn = $('.txc-start'), formErr = $('.txc-form-err');
+  var thread = $('.txc-thread'), msgsEl = $('.txc-msgs'), closedBox = $('.txc-closed'), newBtn = $('.txc-new');
+  var compWrap = $('.txc-comp-wrap'), ta = $('.txc-ta'), sendBtn = $('.txc-send');
+
+  /* ---------- state ---------- */
+  var S = load();            /* {chat, name, last_ts, unread, saved} or null */
+  var msgs = [], seen = {}, pending = [];
+  var status = 'open', isOpen = false, timer = null, inflight = false, loadedAll = false;
+  var lastActive = Date.now(), lastFocus = null, startBusy = false, awayNoted = false;
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && s.chat && s.saved && Date.now() - s.saved < WEEK) return s;
+    } catch (e) {}
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    return null;
+  }
+  function save() {
+    try {
+      if (S) { S.saved = Date.now(); localStorage.setItem(KEY, JSON.stringify({ chat: S.chat, name: S.name, last_ts: S.last_ts || 0, unread: S.unread || 0, saved: S.saved })); }
+      else localStorage.removeItem(KEY);
+    } catch (e) {}
+  }
+  function gclid() {
+    try {
+      var s = JSON.parse(localStorage.getItem('titan_gclid') || 'null');
+      if (s && s.v && Date.now() - s.t < 90 * 864e5) return String(s.v);
+    } catch (e) {}
+    try { var q = new URLSearchParams(location.search); return q.get('gclid') || q.get('gbraid') || q.get('wbraid') || ''; } catch (e) { return ''; }
+  }
+  function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+  function dl(ev) { try { (window.dataLayer = window.dataLayer || []).push({ event: ev }); } catch (e) {} }
+
+  /* ---------- Sydney time ---------- */
+  var fmtT = null, fmtD = null, fmtH = null;
+  try {
+    fmtT = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit', hour12: true });
+    fmtD = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' });
+    fmtH = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hour12: false });
+  } catch (e) {}
+  function isAway() {
+    var h;
+    try { h = parseInt(fmtH.format(new Date()), 10); if (h === 24) h = 0; } catch (e) { h = new Date().getHours(); }
+    if (isNaN(h)) h = new Date().getHours();
+    return h < 7 || h >= 19;
+  }
+  function when(ts) {
+    var d = new Date(ts);
+    try {
+      var t = fmtT.format(d).replace(/\s?([ap])\.?m\.?/i, ' $1m').toLowerCase();
+      return fmtD.format(d) === fmtD.format(new Date()) ? t : fmtD.format(d) + ', ' + t;
+    } catch (e) { return d.toLocaleTimeString(); }
+  }
+
+  /* ---------- network ---------- */
+  function parse(r) {
+    return r.json().then(function (j) {
+      if (!j || !j.ok) { var e = new Error((j && j.error) || ('http_' + r.status)); e.code = (j && j.error) || ''; throw e; }
+      return j;
+    });
+  }
+  function post(body) {
+    return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), credentials: 'omit' }).then(parse);
+  }
+  function get(query) {
+    return fetch(URL_ + (URL_.indexOf('?') > -1 ? '&' : '?') + query, { method: 'GET', credentials: 'omit' }).then(parse);
+  }
+
+  /* ---------- messages ---------- */
+  function cleanPhotos(p) {
+    if (typeof p === 'string') p = p.split(/\s+/);
+    return (p || []).filter(function (u) { return /^https:\/\/cdn\.shopify\.com\//.test(String(u)); }).slice(0, MAX_PHOTOS);
+  }
+  function norm(m) {
+    var from = m.from === 'sam' || m.from === 'auto' ? m.from : 'customer';
+    var ts = Number(m.ts_ms) || Date.now();
+    var text = String(m.text == null ? '' : m.text);
+    return { id: String(m.msg_id || (ts + ':' + from + ':' + text.slice(0, 40))), ts: ts, from: from, text: text, photos: cleanPhotos(m.photos) };
+  }
+  function absorb(list) {
+    var prevLast = (S && S.last_ts) || 0, added = 0, fresh = 0;
+    (list || []).forEach(function (raw) {
+      var m = norm(raw);
+      if (seen[m.id]) return;
+      seen[m.id] = 1; msgs.push(m); added++;
+      if (m.from !== 'customer' && m.ts > prevLast && !isOpen) fresh++;
+      if (S && m.ts > (S.last_ts || 0)) S.last_ts = m.ts;
+      place(bubble(m));
+      if (m.from === 'auto' && !awayNoted && Date.now() - m.ts < 12 * 36e5 && isAway()) { awayNoted = true; placeAfter(note('Sam is away right now (' + HOURS + '), he\'ll text you on your mobile first thing'), m.ts); }
+    });
+    if (added) {
+      lastActive = Date.now();
+      if (S) { S.unread = isOpen ? 0 : (S.unread || 0) + fresh; save(); }
+      updateBadge();
+      scrollDown();
+    }
+    return added;
+  }
+  function bubble(m) {
+    var row = el('div', 'txc-msg txc-msg--' + (m.from === 'customer' ? 'me' : 'them'));
+    row.setAttribute('data-ts', String(m.ts));
+    if (m.from !== 'customer') { var av = el('span', 'txc-av txc-av--sm'); av.textContent = 'S'; av.setAttribute('aria-hidden', 'true'); row.appendChild(av); }
+    var body = el('div', 'txc-msg__body');
+    if (m.text) { var b = el('div', 'txc-bub'); b.textContent = m.text; body.appendChild(b); }
+    if (m.photos.length) {
+      var g = el('div', 'txc-pics');
+      m.photos.forEach(function (u, i) {
+        var a = el('a', 'txc-pic'); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+        var im = el('img'); im.src = u; im.alt = 'Photo ' + (i + 1) + ', opens in a new tab'; im.loading = 'lazy';
+        a.appendChild(im); g.appendChild(a);
+      });
+      body.appendChild(g);
+    }
+    var t = el('time', 'txc-time');
+    try { t.dateTime = new Date(m.ts).toISOString(); } catch (e) {}
+    t.textContent = (m.from === 'customer' ? 'You' : 'Sam') + ' · ' + when(m.ts);
+    body.appendChild(t);
+    row.appendChild(body);
+    return row;
+  }
+  function note(text) { var n = el('p', 'txc-note'); n.textContent = text; return n; }
+  /* insert in time order: after the last message whose ts <= this one (notes and pending rows carry no ts) */
+  function place(node) {
+    var ts = Number(node.getAttribute('data-ts'));
+    var kids = msgsEl.children;
+    for (var i = kids.length - 1; i >= 0; i--) {
+      var k = kids[i], kt = k.getAttribute('data-ts');
+      if (kt === null) continue;
+      if (Number(kt) <= ts) {
+        var nx = k.nextElementSibling;
+        if (nx && nx.classList.contains('txc-note')) nx = nx.nextElementSibling;
+        msgsEl.insertBefore(node, nx);
+        return;
+      }
+    }
+    msgsEl.insertBefore(node, msgsEl.firstChild);
+  }
+  function placeAfter(node, ts) {
+    var kids = msgsEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].getAttribute('data-ts') === String(ts)) { msgsEl.insertBefore(node, kids[i].nextSibling); return; }
+    }
+    msgsEl.appendChild(node);
+  }
+  function scrollDown() { msgsEl.scrollTop = msgsEl.scrollHeight; }
+  function clearThread() { msgs = []; seen = {}; pending = []; awayNoted = false; loadedAll = false; msgsEl.textContent = ''; }
+
+  /* ---------- badge / status ---------- */
+  function updateBadge() {
+    var n = (S && S.unread) || 0;
+    badge.hidden = !n;
+    badge.textContent = n > 9 ? '9+' : String(n);
+    launch.setAttribute('aria-label', n ? 'Chat with Titan Express, ' + n + ' new message' + (n === 1 ? '' : 's') : 'Chat with Titan Express');
+  }
+  function setStatus(st) {
+    status = st === 'closed' ? 'closed' : 'open';
+    closedBox.hidden = status !== 'closed';
+    compWrap.hidden = status === 'closed';
+    if (status === 'closed') { clearTimeout(timer); timer = null; }
+  }
+
+  /* ---------- polling ---------- */
+  function schedule() {
+    clearTimeout(timer); timer = null;
+    if (!S || status === 'closed' || document.hidden) return;
+    if (Date.now() - lastActive > IDLE) return;
+    timer = setTimeout(poll, isOpen ? 4000 : 20000);
+  }
+  function poll() {
+    if (!S) return;
+    if (inflight) { schedule(); return; }
+    inflight = true;
+    var after = loadedAll ? (S.last_ts || 0) : 0;
+    get('action=poll&chat=' + encodeURIComponent(S.chat) + '&after=' + encodeURIComponent(after)).then(function (j) {
+      loadedAll = true;
+      if (j.status) setStatus(j.status);
+      absorb(j.messages);
+    }).catch(function (err) {
+      /* the backend no longer knows this chat: drop it so the device can start a fresh one */
+      var c = (err && err.code) || '';
+      if (/^(not_found|bad_chat|no_chat|unknown_chat|forbidden)$/.test(c)) resetChat();
+    }).then(function () { inflight = false; schedule(); });
+  }
+  /* forget the stored chat and show the start form (name kept) */
+  function resetChat() {
+    var name = S && S.name;
+    S = null; save(); clearThread(); setStatus('open'); updateBadge();
+    if (name && !$('.txc-name').value) $('.txc-name').value = name;
+    if (isOpen) showForm();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { clearTimeout(timer); timer = null; }
+    else if (S && status !== 'closed' && Date.now() - lastActive <= IDLE) poll();
+  });
+
+  /* ---------- photo picker (form + composer share this) ---------- */
+  function picker(box, onChange) {
+    var input = box.querySelector('[data-pp-input]'), grid = box.querySelector('[data-pp-grid]'), msgEl = box.querySelector('[data-pp-msg]');
+    var btn = box.querySelector('.txc-pp__btn'), lbl = box.querySelector('[data-pp-label]');
+    var items = [], pend = [], q = Promise.resolve(); /* one upload at a time: each does /cart/add.js then /cart/change.js */
+    function say(t) { msgEl.textContent = t || ''; msgEl.hidden = !t; }
+    function busy() { return items.filter(function (it) { return it.state === 'busy'; }).length; }
+    function urls() { return items.filter(function (it) { return it.state === 'ok'; }).map(function (it) { return it.url; }); }
+    function draw() {
+      grid.textContent = '';
+      items.forEach(function (it, i) {
+        var ph = el('div', 'txc-pp__ph' + (it.state === 'busy' ? ' txc-pp__ph--busy' : ''));
+        if (it.state === 'busy') ph.setAttribute('aria-label', 'Uploading photo ' + (i + 1));
+        var im = el('img'); im.src = it.obj; im.alt = 'Your photo ' + (i + 1); ph.appendChild(im);
+        var x = el('button', 'txc-pp__x'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+        x.addEventListener('click', function () { it.dead = true; items.splice(items.indexOf(it), 1); try { URL.revokeObjectURL(it.obj); } catch (e) {} draw(); });
+        ph.appendChild(x); grid.appendChild(ph);
+      });
+      if (btn) btn.hidden = items.length >= MAX_PHOTOS;
+      if (lbl) lbl.textContent = busy() ? 'Uploading…' : items.length ? 'Add another photo' : 'Add a photo of the items';
+      if (onChange) onChange(urls(), busy());
+    }
+    input.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(input.files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name); });
+      input.value = ''; say('');
+      var room = MAX_PHOTOS - items.length;
+      if (files.length > room) { files = files.slice(0, Math.max(0, room)); say('Up to ' + MAX_PHOTOS + ' photos per message. You can send more in the next one.'); }
+      files.forEach(function (f) {
+        var it = { obj: URL.createObjectURL(f), url: '', state: 'busy', dead: false };
+        items.push(it);
+        var up = q.then(function () {
+          return (window.TitanPhotos && typeof window.TitanPhotos.upload === 'function') ? window.TitanPhotos.upload(VARIANT, f) : Promise.reject(new Error('no uploader'));
+        });
+        q = up.then(null, function () {}); /* a failed photo must not block the next one */
+        var p = up.then(function (u) { it.url = u; it.state = 'ok'; }, function () {
+          if (!it.dead) { items.splice(items.indexOf(it), 1); say('That photo didn\'t upload. Try it again, or send it in the chat after.'); }
+        }).then(draw);
+        pend.push(p);
+      });
+      draw();
+    });
+    draw();
+    return {
+      urls: urls, busy: busy,
+      pending: function () { return Promise.all(pend.slice()).then(function () {}); },
+      reset: function () { items.forEach(function (it) { try { URL.revokeObjectURL(it.obj); } catch (e) {} }); items = []; pend = []; say(''); draw(); }
+    };
+  }
+  var formPics = picker($('.txc-pp--form'));
+  var compPics = picker(compWrap, function () { syncSend(); });
+  syncSend();
+
+  /* ---------- open / close ---------- */
+  function showForm() { formEl.hidden = false; thread.hidden = true; }
+  function showThread() { formEl.hidden = true; thread.hidden = false; }
+  function hideChoice() { if (!choice.hidden) { choice.hidden = true; launch.setAttribute('aria-expanded', 'false'); } }
+  function showChoice() {
+    choice.hidden = false; launch.setAttribute('aria-expanded', 'true');
+    var first = choice.querySelector('button'); if (first) first.focus();
+  }
+  function openPanel() {
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    hideChoice();
+    panel.hidden = false;
+    document.documentElement.classList.add('txc-open');
+    launch.setAttribute('aria-expanded', 'true');
+    if (S) {
+      showThread();
+      S.unread = 0; save(); updateBadge();
+      lastActive = Date.now();
+      poll();
+    } else showForm();
+    requestAnimationFrame(function () {
+      var f = S ? (status === 'closed' ? newBtn : ta) : $('.txc-name');
+      try { (f || panel).focus({ preventScroll: true }); } catch (e) { (f || panel).focus(); }
+      scrollDown();
+    });
+  }
+  function closePanel() {
+    if (!isOpen) return;
+    isOpen = false;
+    panel.hidden = true;
+    document.documentElement.classList.remove('txc-open');
+    launch.setAttribute('aria-expanded', 'false');
+    schedule();
+    var f = (lastFocus && lastFocus !== document.body && document.contains(lastFocus) && !panel.contains(lastFocus)) ? lastFocus : launch;
+    try { f.focus({ preventScroll: true }); } catch (e) { try { f.focus(); } catch (e2) {} }
+  }
+
+  launch.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (isOpen) { closePanel(); return; }
+    if (S) openPanel();
+    else if (choice.hidden) showChoice();
+    else hideChoice();
+  });
+  $('[data-txc-choose-chat]').addEventListener('click', function () { openPanel(); });
+  $('[data-txc-choose-wa]').addEventListener('click', function () { hideChoice(); });
+  document.addEventListener('click', function (e) { if (!choice.hidden && !dock.contains(e.target)) hideChoice(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !choice.hidden) { hideChoice(); launch.focus(); } });
+  closeBtn.addEventListener('click', closePanel);
+
+  /* Esc closes; Tab stays inside the dialog */
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.slice.call(panel.querySelectorAll('button:not([disabled]), [href], input:not([type="hidden"]), textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (x) { return !x.hidden && x.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- step 1: start ---------- */
+  function normPhone(v) {
+    var p = String(v || '').replace(/[\s\-().]/g, '');
+    if (/^\+61/.test(p)) p = '0' + p.slice(3);
+    else if (/^61\d{9}$/.test(p)) p = '0' + p.slice(2);
+    return p;
+  }
+  function fieldErr(name, text) {
+    var pEl = formEl.querySelector('[data-txc-err="' + name + '"]'), inp = $('.txc-' + name);
+    if (pEl) { pEl.textContent = text || ''; pEl.hidden = !text; }
+    if (inp) { inp.classList.toggle('is-bad', !!text); if (text) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+  }
+  function clearErrs() { ['name', 'phone', 'email', 'text'].forEach(function (n) { fieldErr(n, ''); }); formErr.hidden = true; formErr.textContent = ''; }
+  function setStart(text, fail) { startBtn.textContent = text; startBtn.classList.toggle('is-fail', !!fail); }
+  ['name', 'phone', 'email', 'text'].forEach(function (n) {
+    var inp = $('.txc-' + n); if (inp) inp.addEventListener('input', function () { fieldErr(n, ''); if (startBtn.classList.contains('is-fail')) setStart('Start chat'); });
+  });
+  formEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (startBusy) return;
+    var name = $('.txc-name').value.trim(), phone = normPhone($('.txc-phone').value), email = $('.txc-email').value.trim(), text = $('.txc-text').value.trim().slice(0, MAX_TEXT);
+    clearErrs();
+    var bad = [];
+    if (name.length < 2 || name.length > 40) { fieldErr('name', 'Your name, please (2 to 40 letters)'); bad.push('name'); }
+    if (!/^04\d{8}$/.test(phone)) { fieldErr('phone', 'An Australian mobile, like 0412 345 678'); bad.push('phone'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldErr('email', 'An email we can reach you on'); bad.push('email'); }
+    if (!text && !formPics.urls().length && !formPics.busy()) { fieldErr('text', 'Tell us what needs moving, or add a photo'); bad.push('text'); }
+    if (bad.length) { var fb = $('.txc-' + bad[0]); if (fb) fb.focus(); return; }
+    startBusy = true; startBtn.disabled = true;
+    setStart(formPics.busy() ? 'Uploading photo…' : 'Starting…');
+    formPics.pending().then(function () {
+      var photos = formPics.urls();
+      if (!text && !photos.length) { var err = new Error('no_text'); err.code = 'no_text'; throw err; }
+      setStart('Starting…');
+      return post({ action: 'start', name: name, phone: phone, email: email, page: location.href, text: text, photos: photos, gclid: gclid(), tz: tz() });
+    }).then(function (j) {
+      S = { chat: String(j.chat), name: name, last_ts: 0, unread: 0, saved: Date.now() };
+      save();
+      clearThread(); loadedAll = true; setStatus('open');
+      showThread();
+      absorb(j.messages);
+      S.unread = 0; save(); updateBadge();
+      dl('titan_chat_start');
+      formPics.reset(); formEl.reset(); setStart('Start chat');
+      try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+      schedule();
+    }).catch(function (err) {
+      var c = (err && err.code) || '';
+      if (c === 'no_text') fieldErr('text', 'Tell us what needs moving, or add a photo');
+      else if (/name/.test(c)) fieldErr('name', 'Your name, please (2 to 40 letters)');
+      else if (/phone|mobile/.test(c)) fieldErr('phone', 'An Australian mobile, like 0412 345 678');
+      else if (/email/.test(c)) fieldErr('email', 'An email we can reach you on');
+      else if (c === 'slow_down') { formErr.textContent = 'Lots of messages at once. Give it a minute and try again.'; formErr.hidden = false; }
+      if (c === 'no_text' || /name|phone|mobile|email/.test(c)) setStart('Start chat');
+      else setStart('Couldn\'t send, tap to retry', true);
+    }).then(function () { startBusy = false; startBtn.disabled = false; });
+  });
+
+  /* ---------- step 2: composer ---------- */
+  function syncSend() {
+    if (!compPics) return; /* picker() calls onChange from its first draw(), before compPics is assigned */
+    sendBtn.disabled = !(ta.value.trim() || compPics.urls().length) || compPics.busy() > 0;
+  }
+  function grow() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; }
+  ta.addEventListener('input', function () { syncSend(); grow(); });
+  ta.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submitComp(); }
+  });
+  sendBtn.addEventListener('click', submitComp);
+  function submitComp() {
+    if (!S || status === 'closed') return;
+    var text = ta.value.trim().slice(0, MAX_TEXT), photos = compPics.urls();
+    if (compPics.busy() || (!text && !photos.length)) return;
+    ta.value = ''; grow(); compPics.reset(); syncSend();
+    var row = pendingRow(text, photos);
+    msgsEl.appendChild(row); scrollDown();
+    sendMsg({ text: text, photos: photos, row: row });
+  }
+  function pendingRow(text, photos) {
+    var row = bubble({ from: 'customer', ts: Date.now(), text: text, photos: photos });
+    row.removeAttribute('data-ts');
+    row.classList.add('txc-msg--pending');
+    var t = row.querySelector('.txc-time'); if (t) t.textContent = 'Sending…';
+    return row;
+  }
+  function sendMsg(job) {
+    var row = job.row, t = row.querySelector('.txc-time');
+    row.classList.remove('is-fail');
+    var old = row.querySelector('.txc-retry'); if (old) old.remove();
+    if (t) { t.hidden = false; t.textContent = 'Sending…'; }
+    lastActive = Date.now();
+    post({ action: 'send', chat: S.chat, text: job.text, photos: job.photos, after: S.last_ts || 0 }).then(function (j) {
+      row.remove();
+      absorb(j.messages);
+      dl('titan_chat_message');
+      schedule();
+    }).catch(function (err) {
+      row.classList.add('is-fail');
+      if (t) t.hidden = true;
+      var b = el('button', 'txc-retry'); b.type = 'button';
+      b.textContent = (err && err.code === 'slow_down') ? 'Lots of messages at once. Wait a minute, then tap to retry' : 'Couldn\'t send, tap to retry';
+      b.addEventListener('click', function () { sendMsg(job); });
+      row.querySelector('.txc-msg__body').appendChild(b);
+      scrollDown();
+    });
+  }
+
+  /* closed chat: start a fresh one */
+  newBtn.addEventListener('click', function () {
+    resetChat();
+    showForm();
+    try { $('.txc-name').focus({ preventScroll: true }); } catch (e) {}
+  });
+
+  /* ---------- boot ---------- */
+  updateBadge();
+  if (S) setTimeout(poll, 1500);
+})();
+</script>
+{%- endif -%}
+{%- endif -%}
