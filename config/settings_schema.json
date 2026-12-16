@@ -2284,40 +2284,5 @@
         "default": "equal-width-buttons"
       }
     ]
-  },
-  {
-    "name": "Titan live chat",
-    "settings": [
-      {
-        "type": "paragraph",
-        "content": "Floating green chat bubble, bottom right on every page. Leave the chat URL empty to show only the WhatsApp link."
-      },
-      {
-        "type": "checkbox",
-        "id": "titan_chat_enabled",
-        "label": "Show the chat bubble",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "titan_chat_url",
-        "label": "Chat web app URL",
-        "info": "The Google Apps Script /exec URL from the Titan live chat deployment. Empty = WhatsApp link only."
-      },
-      {
-        "type": "text",
-        "id": "titan_chat_photo_variant",
-        "label": "Photo upload variant ID",
-        "default": "68154838843497",
-        "info": "Carrier variant the photo uploader adds and removes from the cart."
-      },
-      {
-        "type": "text",
-        "id": "titan_chat_hours",
-        "label": "Reply hours",
-        "default": "7am to 7pm",
-        "info": "Shown under Sam's name in the chat header and in the after-hours note."
-      }
-    ]
   }
 ]

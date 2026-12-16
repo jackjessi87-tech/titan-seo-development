@@ -109,7 +109,7 @@
       </div>
       <div class="tho-topcall">{{ callbtn | replace: '%%LBL%%', 'Call now &middot; fixed price on the phone' }}</div>
       <div class="thq tho-quote" id="instant-quote">
-        {%- render 'titan-home-quote-card', phone: s.phone, phone_intl: phone_intl, uid: section.id, photo_variant: s.photo_variant -%}
+        {%- render 'titan-home-quote-card', phone: s.phone, phone_intl: phone_intl, uid: section.id -%}
       </div>
       <div class="tho-more">
         {{ callbtn | replace: '%%LBL%%', 'Call your Sydney removalist team' }}
@@ -575,7 +575,6 @@
   "settings": [
     { "type": "text", "id": "phone", "label": "Phone", "default": "0469 717 535" },
     { "type": "text", "id": "quote_anchor", "label": "Quote button link", "default": "#instant-quote" },
-    { "type": "text", "id": "photo_variant", "label": "Photo upload carrier variant ID", "info": "Leave empty to switch photo upload off.", "default": "68154838843497" },
     { "type": "range", "id": "open_hour", "label": "Open from (hour)", "min": 0, "max": 23, "step": 1, "default": 7 },
     { "type": "range", "id": "close_hour", "label": "Open until (hour)", "min": 1, "max": 24, "step": 1, "default": 19 },
     { "type": "text", "id": "live_open", "label": "Status during hours", "default": "Taking same-day bookings now" },

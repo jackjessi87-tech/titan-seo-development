@@ -354,11 +354,7 @@
           "selected_variant_hover_border_color": "#1a1a1a"
         }
       }
-    },
-    "titan_chat_enabled": true,
-    "titan_chat_url": "https://script.google.com/macros/s/AKfycbwE5gZ2vIlloJORDilgFFRwzBHQgGC6JPouMZLB3b5Xl50HfOcMf_xyHXKrEz8fzEPS/exec",
-    "titan_chat_photo_variant": "68154838843497",
-    "titan_chat_hours": "7am to 7pm"
+    }
   },
   "presets": {
     "Horizon": {
