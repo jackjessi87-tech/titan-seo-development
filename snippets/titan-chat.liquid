@@ -1,0 +1,1129 @@
+{%- comment -%}
+  titan-chat v2 - Titan Express live chat widget (16 Dec 2026). Drop-in for snippets/titan-chat.liquid.
+  Rendered once from layout/theme.liquid as a direct child of <body>.
+
+  Same theme settings as v1 (group "Titan live chat"): titan_chat_enabled, titan_chat_url,
+  titan_chat_photo_variant, titan_chat_hours. Same backend (Code.next.gs): start / send / poll.
+  Install: in layout/theme.liquid REPLACE the line  render 'titan-whatsapp-button'  with  render 'titan-chat'.
+  With the chat switched off, the settings group missing, or titan_chat_url empty, this snippet renders
+  snippets/titan-whatsapp-button instead, so there is only ever ONE round button and ONE WhatsApp number file.
+
+  Page weight: the whole snippet (about 60 KB raw, about 17 KB gzipped) is still in every page's HTML, but only
+  the 52px launcher, its CSS and a ~3 KB boot script RUN on page load. The rest is inert until the first tap:
+    <template id="txc-css">      panel CSS, attached on first use
+    <template id="txc-pp">       snippets/titan-photo-upload (window.TitanPhotos), attached on the first photo pick
+                                 (if that snippet is missing the Photo button and "Add a photo" chip are hidden)
+    <script type="text/plain" id="txc-mod">  the chat itself, run on first use
+  A device with a chat from the last 24 h does ONE small poll from the boot script per page view (no chat code
+  loaded); the chat code loads only when Sam has a new reply to preview, a message is waiting to be sent, or the
+  backend says the chat is gone. A chat Sam closed is never checked in the background.
+  The launcher never covers a quote form: it is hidden while any quote form (.tll-form, .thq-form, .tqf-cform,
+  .txq-cform, .tbc-form, .tir-form, [data-q-form], #instant-quote, #main-quote, or any form with a phone field)
+  is on screen, while any field outside the chat has focus (keyboard up), and on the same theme hooks the
+  WhatsApp button used (.tll.is-quoting/.is-typing, html.thq-in-view, .floating-quote-bar--hidden, .tho-msg.is-open).
+  It sits above the Call/Quote bars with the WhatsApp offsets. It never opens by itself and never plays a sound
+  before the customer has tapped it on that page.
+
+  Flow: the customer writes first (or taps Sofa / Fridge / Marketplace pickup); then one small card asks first
+  name, mobile and email (start_ needs all three) and the chat starts with everything they wrote.
+  After that the backend's intake questions run with their quick-answer chips (stable, redrawn only on change).
+  Auto texts are labelled "Titan Express"; only Sam's own replies say "Sam".
+  localStorage: "titan-chat-v1" = {chat, name, last_ts, unread, saved, act, pk, status, out} for 7 days (same key as
+  v1, so a chat carries over; out = messages not yet confirmed by the backend, re-sent with the same msg_id on the
+  next good poll or page load); "titan-chat-pre" = what the customer wrote before giving details (1 day);
+  "titan-chat-mute". While the panel is open <html> carries class "txc-open".
+{%- endcomment -%}
+{%- liquid
+  assign txc_url = settings.titan_chat_url | default: '' | strip
+  assign txc_on = false
+  if settings.titan_chat_enabled and txc_url != blank
+    assign txc_on = true
+  endif
+-%}
+{%- if txc_on == false -%}
+{%- render 'titan-whatsapp-button' -%}
+{%- else -%}
+{%- liquid
+  assign txc_hours = settings.titan_chat_hours | default: '' | strip
+  if txc_hours == blank
+    assign txc_hours = '7am to 7pm'
+  endif
+  assign txc_variant = settings.titan_chat_photo_variant | default: '' | strip
+  if txc_variant == blank
+    assign txc_variant = '68154838843497'
+  endif
+-%}
+<div class="txc" id="txc-root" data-url="{{ txc_url | escape }}" data-hours="{{ txc_hours | escape }}" data-variant="{{ txc_variant | escape }}">
+  <div class="txc-dock is-away">
+    <div class="txc-row">
+      <button type="button" class="txc-tag" hidden>Chat with Sam</button>
+      <button type="button" class="txc-launch" aria-haspopup="dialog" aria-expanded="false" aria-controls="txc-panel" aria-label="Chat with Sam from Titan Express">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3C6.9 3 2.8 6.6 2.8 11c0 2.1.9 4 2.5 5.4L4.4 20.6a.7.7 0 0 0 1 .8l4.3-2.2c.7.2 1.5.3 2.3.3 5.1 0 9.2-3.6 9.2-8S17.1 3 12 3Zm-4 9.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>
+        <span class="txc-badge" aria-hidden="true" hidden></span>
+      </button>
+    </div>
+  </div>
+</div>
+<style>
+  /* Launcher only: the panel CSS is in <template id="txc-css"> and attached on first use */
+  .txc-dock { position: fixed; z-index: 8; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-family: Inter, var(--font-body--family, sans-serif); transition: opacity .2s ease, visibility .2s, transform .2s ease; }
+  .txc-dock.is-away { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
+  .txc-row { display: flex; align-items: center; gap: 8px; }
+  .txc-launch { position: relative; width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #16a34a; color: #fff; cursor: pointer; text-decoration: none; box-shadow: 0 4px 14px rgba(10, 42, 99, .25); -webkit-tap-highlight-color: transparent; }
+  .txc-launch svg { width: 28px; height: 28px; }
+  .txc-launch:hover { background: #15803d; color: #fff; }
+  .txc-launch:focus-visible, .txc-tag:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #0a2a63; }
+  .txc-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e11d48; color: #fff; font: 700 12px/20px Inter, var(--font-body--family, sans-serif); text-align: center; box-shadow: 0 0 0 2px #fff; box-sizing: border-box; }
+  .txc-tag { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #1b2a4a; color: #fff; font: 700 14px/1 Inter, var(--font-body--family, sans-serif); white-space: nowrap; cursor: pointer; box-shadow: 0 4px 14px rgba(10, 42, 99, .2); }
+  .txc [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .txc-launch.is-new { animation: txc-hello 1.6s ease-out 1; }
+    @keyframes txc-hello { 0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .5), 0 4px 14px rgba(10, 42, 99, .25); } 70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0), 0 4px 14px rgba(10, 42, 99, .25); } 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0), 0 4px 14px rgba(10, 42, 99, .25); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .txc-dock { transition: none; } }
+  @media (min-width: 750px) {
+    .txc-dock { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    .txc-launch { width: 56px; height: 56px; }
+    body:has(.sticky-add-to-cart__bar[data-stuck='true']) .txc-dock { bottom: calc(106px + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (max-width: 749px) {
+    body:has(.floating-quote-bar:not(.floating-quote-bar--hidden)) .txc-dock { bottom: calc(81px + env(safe-area-inset-bottom, 0px)); }
+    body:has(.floating-quote-bar--hidden) .txc-dock { display: none; }
+    body:has(.sticky-add-to-cart__bar[data-stuck='true']) .txc-dock { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (max-width: 899px) {
+    body:has(.tll-dock) .txc-dock { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+    body:has(.tho-callbar) .txc-dock { bottom: calc(93px + env(safe-area-inset-bottom, 0px)); }
+    body:has(.tho-msg) .txc-dock { bottom: calc(158px + env(safe-area-inset-bottom, 0px)); }
+    body:has(.tll.is-typing) .txc-dock { display: none; }
+  }
+  /* phones: away while the landing form is in view. Tablets use the boot script's overlap check instead */
+  @media (max-width: 599px) { body:has(.tll.is-quoting) .txc-dock { display: none; } }
+  @media (min-width: 900px) { body:has(.tho-msg) .txc-dock { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+  /* separate rules: a browser without :has() drops a whole selector list, so keep :has() on its own */
+  html.thq-in-view .txc-dock, html.txc-open .txc-dock { display: none; }
+  body:has(.tho-msg.is-open) .txc-dock { display: none; }
+  @media (max-width: 399px) { .txc-tag { display: none !important; } }
+  @media print { .txc { display: none; } }
+</style>
+<template id="txc-css"><style>
+  .txc-panel { position: fixed; z-index: 80; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #1b2a4a; font-family: Inter, var(--font-body--family, sans-serif); font-size: 15px; line-height: 1.4; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); box-sizing: border-box; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  .txc-panel:focus { outline: none; }
+  .txc-panel *, .txc-panel *::before, .txc-panel *::after { box-sizing: border-box; }
+  .txc-panel p { margin: 0; }
+  .txc-panel svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 600px) {
+    .txc-panel { top: auto; left: auto; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 380px; height: min(620px, calc(100vh - 48px)); padding: 0; border: 1px solid #dfe6f3; border-radius: 16px; box-shadow: 0 24px 60px rgba(27, 42, 74, .22), 0 2px 8px rgba(27, 42, 74, .08); overflow: hidden; }
+  }
+  @media (max-width: 599px) { html.txc-open, html.txc-open body { overflow: hidden; } }
+  html.txc-open .tho-callbar, html.txc-open .tho-msg, html.txc-open .tll-dock, html.txc-open .floating-quote-bar { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) { .txc-panel { animation: txc-in .18s ease-out; } }
+  @keyframes txc-in { from { opacity: 0; } to { opacity: 1; } }
+  .txc-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  .txc-head { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 14px; background: #0a2a63; color: #fff; }
+  .txc-av { position: relative; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: #2f7bff; color: #fff; font-weight: 800; font-size: 17px; display: grid; place-items: center; }
+  .txc-av i { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: #94a3b8; border: 2px solid #0a2a63; }
+  .txc-av.is-on i { background: #22c55e; }
+  .txc-head__t { flex: 1; min-width: 0; }
+  .txc-head__name { font-weight: 800; font-size: 15.5px; line-height: 1.25; }
+  .txc-head__sub { font-size: 13px; color: #c7d7f5; line-height: 1.3; margin-top: 1px; }
+  .txc-hb { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-hb:hover { background: rgba(255, 255, 255, .12); }
+  .txc-hb:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .txc-hb svg { width: 22px; height: 22px; }
+  .txc-mute .txc-off, .txc-mute.is-muted .txc-on { display: none; }
+  .txc-mute.is-muted .txc-off { display: inline; }
+  .txc-trust { flex: 0 0 auto; padding: 7px 14px; background: #eef4ff; color: #1b2a4a; font-size: 12.5px; font-weight: 600; text-align: center; border-bottom: 1px solid #dfe6f3; }
+  .txc-trust b { color: #b45309; }
+  .txc-net { flex: 0 0 auto; padding: 6px 14px; background: #fff7ed; color: #7c2d12; font-size: 13px; text-align: center; border-bottom: 1px solid #fdba74; }
+  .txc-more { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; border: 0; border-bottom: 1px solid #cfe0ff; background: #eaf2ff; color: #1d4ed8; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+  .txc-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 14px 12px 8px; display: flex; flex-direction: column; gap: 10px; }
+  .txc-scroll:focus { outline: none; }
+  .txc-list { display: flex; flex-direction: column; gap: 10px; }
+  .txc-msg { display: flex; align-items: flex-end; gap: 8px; max-width: 100%; }
+  .txc-msg--me { justify-content: flex-end; }
+  .txc-mav { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; background: #2f7bff; }
+  .txc-mav--t { background: #0a2a63; }
+  .txc-body { display: flex; flex-direction: column; gap: 4px; max-width: 84%; min-width: 0; }
+  .txc-msg--me .txc-body { align-items: flex-end; }
+  .txc-bub { padding: 10px 12px; border-radius: 16px 16px 16px 4px; background: #f3f6fb; border: 1px solid #dfe6f3; font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .txc-msg--sam .txc-bub { background: #eaf2ff; border-color: #cfe0ff; }
+  .txc-msg--me .txc-bub { background: #2f7bff; border-color: #2f7bff; color: #fff; border-radius: 16px 16px 4px 16px; }
+  .txc-msg.is-pending .txc-bub { opacity: .7; }
+  .txc-msg.is-fail .txc-bub { opacity: 1; background: #fff1f0; border-color: #f0a5a5; color: #1b2a4a; }
+  .txc-pics { display: grid; grid-template-columns: repeat(auto-fill, 72px); gap: 6px; }
+  .txc-msg--me .txc-pics { justify-content: end; }
+  .txc-pic { display: block; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; border: 1px solid #dfe6f3; background: #eef2f8; }
+  .txc-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .txc-time { font-size: 12px; color: #5a6782; padding: 0 4px; }
+  .txc-typing .txc-bub { display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 12px 14px; }
+  .txc-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; opacity: .5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .txc-dot { animation: txc-dot 1.2s ease-in-out infinite; }
+    .txc-dot:nth-child(2) { animation-delay: .2s; }
+    .txc-dot:nth-child(3) { animation-delay: .4s; }
+  }
+  @keyframes txc-dot { 0%, 70%, 100% { opacity: .35; transform: none; } 35% { opacity: 1; transform: translateY(-3px); } }
+  .txc-seen { font-size: 12px; color: #5a6782; text-align: right; padding: 0 4px; margin-top: -6px; }
+  .txc-retry { align-self: flex-end; border: 0; background: transparent; color: #b42318; font: inherit; font-size: 13px; font-weight: 700; min-height: 44px; padding: 4px 6px; cursor: pointer; text-align: right; border-radius: 8px; }
+
+  /* Details card (before the chat starts) */
+  .txc-card { margin: 0 0 0 36px; padding: 12px; border: 1px solid #dfe6f3; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 18px rgba(27, 42, 74, .06); }
+  .txc-f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #3b4a6b; }
+  .txc-in { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #cfd9ea; border-radius: 12px; background: #fff; color: #1b2a4a; font: inherit; font-size: 16px; font-weight: 400; -webkit-appearance: none; appearance: none; }
+  .txc-in:focus { outline: none; border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47, 123, 255, .16); }
+  .txc-in[aria-invalid='true'] { border-color: #e48a8a; background: #fff8f8; }
+  .txc-err { color: #b42318; font-size: 13px; font-weight: 500; }
+  .txc-fine { font-size: 12.5px; color: #5a6782; }
+  .txc-btn { width: 100%; min-height: 48px; padding: 10px 16px; border: 0; border-radius: 12px; background: #2f7bff; color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-btn:hover { background: #1f6cf0; }
+  .txc-btn:focus-visible { outline: 2px solid #1b2a4a; outline-offset: 2px; }
+  .txc-btn:disabled { opacity: .65; cursor: default; }
+  .txc-btn--ghost { background: #eaf2ff; color: #1d4ed8; }
+  .txc-btn--ghost:hover { background: #dbe8ff; }
+  .txc-closed { flex: 0 0 auto; padding: 12px 14px 14px; border-top: 1px solid #dfe6f3; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #5a6782; }
+
+  /* Footer: chips, photo strip, composer */
+  .txc-foot { flex: 0 0 auto; border-top: 1px solid #dfe6f3; background: #fff; }
+  .txc-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 0; }
+  .txc-chip { min-height: 44px; padding: 8px 14px; border: 1.5px solid #2f7bff; border-radius: 999px; background: #fff; color: #1d4ed8; font: inherit; font-size: 14.5px; font-weight: 700; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-chip:hover { background: #eaf2ff; }
+  .txc-chip:focus-visible { outline: 2px solid #1b2a4a; outline-offset: 2px; }
+  .txc-chip--ph { border-color: #16a34a; color: #15803d; }
+  .txc-strip { display: flex; gap: 8px; padding: 8px 10px 0; }
+  .txc-ph { position: relative; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: #eef2f8; border: 1px solid #dfe6f3; }
+  .txc-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .txc-ph.is-busy img { opacity: .45; }
+  .txc-ph.is-busy::after { content: ''; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; border: 3px solid #cfe0ff; border-top-color: #2f7bff; border-radius: 50%; animation: txc-spin .8s linear infinite; }
+  @keyframes txc-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .txc-ph.is-busy::after { animation: none; } }
+  .txc-ph__x { position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(7, 26, 61, .75); color: #fff; font-size: 16px; line-height: 26px; text-align: center; cursor: pointer; padding: 0; }
+  .txc-ppmsg { margin: 8px 10px 0; font-size: 13px; color: #7c2d12; background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px; padding: 8px 10px; }
+  .txc-comp { display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px; }
+  .txc-photo { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 52px; min-height: 46px; padding: 4px 0; border-radius: 12px; background: #eaf2ff; color: #1d4ed8; font-size: 11.5px; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-photo svg { width: 22px; height: 22px; }
+  .txc-photo:hover { background: #dbe8ff; }
+  .txc-photo:focus-within { outline: 2px solid #2f7bff; outline-offset: 1px; }
+  .txc-photo input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .txc-ta { flex: 1; min-width: 0; min-height: 46px; max-height: 120px; padding: 12px; border: 1px solid #cfd9ea; border-radius: 12px; background: #fff; color: #1b2a4a; font: inherit; font-size: 16px; line-height: 1.3; resize: none; -webkit-appearance: none; appearance: none; }
+  .txc-ta:focus { outline: none; border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47, 123, 255, .16); }
+  .txc-send { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #2f7bff; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .txc-send svg { width: 22px; height: 22px; }
+  .txc-send:disabled { opacity: .4; cursor: default; }
+  .txc-send:focus-visible { outline: 2px solid #1b2a4a; outline-offset: 2px; }
+
+  /* Sam's reply preview above the closed launcher */
+  .txc-peek { display: flex; align-items: flex-start; max-width: min(280px, calc(100vw - 32px)); background: #fff; color: #1b2a4a; border: 1px solid #dfe6f3; border-radius: 14px; box-shadow: 0 12px 30px rgba(27, 42, 74, .18); }
+  .txc-peek__b { flex: 1; min-width: 0; min-height: 44px; padding: 10px 4px 10px 12px; border: 0; background: transparent; color: inherit; font: 500 14px/1.35 Inter, var(--font-body--family, sans-serif); text-align: left; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .txc-peek__x { flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; color: #5a6782; font-size: 20px; cursor: pointer; }
+</style></template>
+{%- capture txc_pp -%}{%- render 'titan-photo-upload' -%}{%- endcapture -%}
+<template id="txc-pp">{%- unless txc_pp contains 'Liquid error' -%}{{ txc_pp }}{%- endunless -%}</template>
+<script type="text/plain" id="txc-mod">
+(function () {
+  var root = document.getElementById('txc-root');
+  if (!root || root.__txc) return;
+
+  var URL_ = root.getAttribute('data-url') || '';
+  var HOURS = root.getAttribute('data-hours') || '7am to 7pm';
+  var VARIANT = root.getAttribute('data-variant') || '';
+  var KEY = 'titan-chat-v1', PRE = 'titan-chat-pre', MUTE = 'titan-chat-mute';
+  var WEEK = 7 * 864e5, DAY = 864e5, MAX_PHOTOS = 4, MAX_TEXT = 1500;
+  var START_CHIPS = ['Sofa', 'Fridge', 'Marketplace pickup', 'Something else'];
+  var de = document.documentElement;
+  var dock = root.querySelector('.txc-dock'), launch = root.querySelector('.txc-launch'), badge = root.querySelector('.txc-badge');
+
+  var css = document.getElementById('txc-css');
+  if (css && css.content) document.head.appendChild(css.content.cloneNode(true));
+
+  var CAM = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  root.insertAdjacentHTML('beforeend',
+    '<section class="txc-panel" id="txc-panel" role="dialog" aria-modal="true" aria-labelledby="txc-title" aria-describedby="txc-sub" tabindex="-1" hidden>' +
+      '<header class="txc-head">' +
+        '<span class="txc-av" aria-hidden="true">S<i></i></span>' +
+        '<div class="txc-head__t"><p class="txc-head__name" id="txc-title">Sam at Titan Express</p><p class="txc-head__sub" id="txc-sub"></p></div>' +
+        '<button type="button" class="txc-hb txc-mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="txc-on" d="M16.5 9.5a3.5 3.5 0 0 1 0 5M18.8 7a7 7 0 0 1 0 10"/><path class="txc-off" d="M16 9l5 6M21 9l-5 6"/></svg></button>' +
+        '<button type="button" class="txc-hb txc-x" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+      '</header>' +
+      '<p class="txc-trust">Fixed price · Cling wrapped · <b>5.0★</b> on Google</p>' +
+      '<p class="txc-net" role="status" hidden></p>' +
+      '<button type="button" class="txc-more" hidden>Tap to check for replies</button>' +
+      '<div class="txc-scroll" tabindex="-1">' +
+        '<div class="txc-intro"></div>' +
+        '<div class="txc-list" role="log" aria-live="polite" aria-relevant="additions"></div>' +
+      '</div>' +
+      '<p class="txc-sr" role="status" data-typing-sr></p>' +
+      '<div class="txc-closed" hidden><p>Sam has closed this chat. Need a hand with something else?</p><button type="button" class="txc-btn txc-btn--ghost txc-new">Start a new chat</button></div>' +
+      '<div class="txc-foot">' +
+        '<div class="txc-chips" role="group" aria-label="Quick answers" hidden></div>' +
+        '<div class="txc-strip" hidden></div>' +
+        '<p class="txc-ppmsg" role="status" hidden></p>' +
+        '<div class="txc-comp">' +
+          '<label class="txc-photo">' + CAM + '<span data-ph-label>Photo</span><input type="file" accept="image/*" multiple aria-label="Add a photo of the items"></label>' +
+          '<label class="txc-sr" for="txc-ta">Your message</label>' +
+          '<textarea class="txc-ta" id="txc-ta" rows="1" maxlength="1500" placeholder="Type a message" enterkeyhint="send" autocomplete="off"></textarea>' +
+          '<button type="button" class="txc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>' +
+        '</div>' +
+      '</div>' +
+    '</section>');
+
+  function $(s, r) { return (r || root).querySelector(s); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  var panel = $('.txc-panel'), sub = $('#txc-sub'), av = $('.txc-av'), muteBtn = $('.txc-mute'), closeBtn = $('.txc-x');
+  var net = $('.txc-net'), scroller = $('.txc-scroll'), intro = $('.txc-intro'), list = $('.txc-list'), typingSr = $('[data-typing-sr]');
+  var closedBox = $('.txc-closed'), newBtn = $('.txc-new'), foot = $('.txc-foot'), chipsEl = $('.txc-chips');
+  var strip = $('.txc-strip'), ppMsg = $('.txc-ppmsg'), phLabel = $('[data-ph-label]'), fileIn = $('.txc-photo input');
+  var ta = $('.txc-ta'), sendBtn = $('.txc-send'), more = $('.txc-more'), photoBtn = $('.txc-photo');
+
+  /* ---------- storage ---------- */
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.chat && s.saved && Date.now() - s.saved < WEEK) return s; } catch (e) {}
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    return null;
+  }
+  function save() {
+    try {
+      if (S) {
+        S.saved = Date.now();
+        localStorage.setItem(KEY, JSON.stringify({ chat: S.chat, name: S.name, last_ts: S.last_ts || 0, unread: S.unread || 0, saved: S.saved, act: S.act || 0, pk: S.pk || 0, status: status, out: S.out || [] }));
+      }
+      else localStorage.removeItem(KEY);
+    } catch (e) {}
+  }
+  function loadPre() {
+    try { var p = JSON.parse(localStorage.getItem(PRE) || 'null'); if (p && p.m && p.m.length && Date.now() - p.at < DAY) return p; } catch (e) {}
+    return { m: [], at: 0 };
+  }
+  function savePre() {
+    try { if (pre.m.length) { pre.at = Date.now(); localStorage.setItem(PRE, JSON.stringify(pre)); } else localStorage.removeItem(PRE); } catch (e) {}
+  }
+
+  var status = 'open';
+  var S = load(), pre = S ? { m: [], at: 0 } : loadPre();
+  if (S && !Array.isArray(S.out)) S.out = [];
+  var seen = {}, isOpen = false, timer = null, inflight = false, loadedAll = false;
+  var burstUntil = 0, typingRow = null, seenRow = null, samIn = false, fails = 0;
+  var intakeStep = 0, sending = 0, failed = [], chipKey = null, lastFocus = null;
+  var muted = false, actx = null, flashId = null, title0 = '';
+  var card = null, askRow = null, startBusy = false, nonce = '';
+  var jobs = {}, pinned = true, samAt = 0, knownName = '';
+  /* photo uploader present? (snippets/titan-photo-upload rendered into <template id="txc-pp">) */
+  var ppTpl = document.getElementById('txc-pp');
+  var canPhoto = !!window.TitanPhotos || !!(ppTpl && ppTpl.content && ppTpl.content.querySelector('script'));
+  try { muted = localStorage.getItem(MUTE) === '1'; } catch (e) {}
+
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function touch() { if (S) S.act = Date.now(); }
+  function dl(ev) { try { (window.dataLayer = window.dataLayer || []).push({ event: ev }); } catch (e) {} }
+  function gclid() {
+    try { var s = JSON.parse(localStorage.getItem('titan_gclid') || 'null'); if (s && s.v && Date.now() - s.t < 90 * DAY) return String(s.v); } catch (e) {}
+    try { var q = new URLSearchParams(location.search); return q.get('gclid') || q.get('gbraid') || q.get('wbraid') || ''; } catch (e) { return ''; }
+  }
+  function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+
+  /* ---------- Sydney time + reply hours ---------- */
+  var fmtT = null, fmtD = null, fmtH = null;
+  try {
+    fmtT = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit', hour12: true });
+    fmtD = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' });
+    fmtH = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hour12: false });
+  } catch (e) {}
+  var H = (function () {
+    var m = /(\d{1,2})(?::\d{2})?\s*(am|pm)\D+(\d{1,2})(?::\d{2})?\s*(am|pm)/i.exec(HOURS);
+    if (!m) return { from: 7, to: 19, label: '7am' };
+    return { from: (+m[1] % 12) + (/p/i.test(m[2]) ? 12 : 0), to: (+m[3] % 12) + (/p/i.test(m[4]) ? 12 : 0), label: m[1] + m[2].toLowerCase() };
+  })();
+  function hourNow() {
+    var h = NaN;
+    try { h = parseInt(fmtH.format(new Date()), 10); if (h === 24) h = 0; } catch (e) {}
+    return isNaN(h) ? new Date().getHours() : h;
+  }
+  function openNow() { var h = hourNow(); return h >= H.from && h < H.to; }
+  function when(ts) {
+    var d = new Date(ts);
+    try {
+      var t = fmtT.format(d).replace(/\s?([ap])\.?m\.?/i, ' $1m').toLowerCase();
+      return fmtD.format(d) === fmtD.format(new Date()) ? t : fmtD.format(d) + ', ' + t;
+    } catch (e) { return d.toLocaleTimeString(); }
+  }
+  /* Sam replied or was typing in the last 15 minutes: he is here, whatever the clock says */
+  function samLive() { return Date.now() - samAt < 15 * 60e3; }
+  function drawHead() {
+    var live = samLive(), on = live || openNow();
+    av.classList.toggle('is-on', on);
+    sub.textContent = live && !openNow() ? 'Sam is online now' : on ? 'Sam usually replies within a few minutes' : 'Back at ' + H.label + ', he\'ll text your price first thing';
+  }
+  function drawHours() {
+    drawHead();
+    var on = samLive() || openNow();
+    intro.textContent = '';
+    intro.appendChild(bubble({ from: 'auto', ts: 0, text: on
+      ? 'Hi! What needs moving? Tap one below or type the items. A photo helps too.'
+      : 'Hi! Sam\'s offline until ' + H.label + ', but leave the details and he\'ll text your price first thing. What needs moving?', photos: [] }, true));
+  }
+
+  /* ---------- network ---------- */
+  function req(url, opt) {
+    var ac = null, t = null;
+    try { ac = new AbortController(); opt.signal = ac.signal; t = setTimeout(function () { ac.abort(); }, 25000); } catch (e) {}
+    opt.credentials = 'omit';
+    return fetch(url, opt).then(function (r) {
+      return r.json().then(null, function () { return { ok: false, error: 'http_' + r.status }; });
+    }, function () { return { ok: false, error: 'network' }; }).then(function (j) {
+      if (t) clearTimeout(t);
+      if (!j || !j.ok) { var e = new Error((j && j.error) || 'server'); e.code = (j && j.error) || 'server'; throw e; }
+      return j;
+    });
+  }
+  function post(body) { return req(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }); }
+  function get(q) { return req(URL_ + (URL_.indexOf('?') > -1 ? '&' : '?') + q, { method: 'GET' }); }
+  var RETRYABLE = /^(network|busy|server|http_\d+)$/;
+
+  /* ---------- messages ---------- */
+  function cleanPhotos(p) {
+    if (typeof p === 'string') p = p.split(/\s+/);
+    return (p || []).filter(function (u) { return /^https:\/\/cdn\.shopify\.com\//.test(String(u)); }).slice(0, MAX_PHOTOS);
+  }
+  function norm(m) {
+    var from = m.from === 'sam' || m.from === 'auto' ? m.from : 'customer';
+    var ts = Number(m.ts_ms) || Date.now();
+    var text = String(m.text == null ? '' : m.text);
+    return { id: String(m.msg_id || (ts + ':' + from + ':' + text.slice(0, 40))), ts: ts, from: from, text: text, photos: cleanPhotos(m.photos) };
+  }
+  /* Auto texts are from "Titan Express", so they do not open with "Sam here" */
+  function shown(m) { return m.from === 'auto' ? m.text.replace(/^(Hey [^,.!?\n]{1,40}), Sam here\. /, '$1! ') : m.text; }
+  function bubble(m, noTime) {
+    var me = m.from === 'customer';
+    var row = el('div', 'txc-msg txc-msg--' + (me ? 'me' : m.from));
+    if (m.ts) row.setAttribute('data-ts', String(m.ts));
+    if (!me) { var a = el('span', 'txc-mav' + (m.from === 'sam' ? '' : ' txc-mav--t'), m.from === 'sam' ? 'S' : 'T'); a.setAttribute('aria-hidden', 'true'); row.appendChild(a); }
+    var body = el('div', 'txc-body');
+    var who = me ? 'You' : m.from === 'sam' ? 'Sam' : 'Titan Express';
+    if (m.text) { var b = el('div', 'txc-bub', shown(m)); body.appendChild(b); }
+    if (m.photos.length) {
+      var g = el('div', 'txc-pics');
+      m.photos.forEach(function (u, i) {
+        var l = el('a', 'txc-pic'); l.href = u; l.target = '_blank'; l.rel = 'noopener';
+        var im = el('img'); im.src = u; im.alt = 'Photo ' + (i + 1) + ', opens in a new tab'; im.loading = 'lazy'; im.decoding = 'async';
+        l.appendChild(im); g.appendChild(l);
+      });
+      body.appendChild(g);
+    }
+    var t = el('span', 'txc-time', noTime ? who : who + ' · ' + when(m.ts));
+    body.appendChild(t);
+    row.appendChild(body);
+    return row;
+  }
+  /* insert in time order after the last row whose ts <= this one (rows without ts: pending, Seen, typing, card) */
+  function place(node) {
+    var ts = Number(node.getAttribute('data-ts')), kids = list.children;
+    for (var i = kids.length - 1; i >= 0; i--) {
+      var kt = kids[i].getAttribute('data-ts');
+      if (kt === null) continue;
+      if (Number(kt) <= ts) {
+        var nx = kids[i].nextElementSibling;
+        while (nx && nx.classList.contains('txc-seen')) nx = nx.nextElementSibling;
+        list.insertBefore(node, nx); return;
+      }
+    }
+    list.insertBefore(node, list.firstChild);
+  }
+  function nearBottom() { return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 80; }
+  function scrollDown() { scroller.scrollTop = scroller.scrollHeight; pinned = true; }
+  /* pinned = the customer has not scrolled up: keep the newest line in view when the footer (chips, photo tray) grows */
+  scroller.addEventListener('scroll', function () { pinned = nearBottom(); }, { passive: true });
+  if (window.ResizeObserver) { try { new ResizeObserver(function () { if (isOpen && pinned) scrollDown(); }).observe(foot); } catch (e) {} }
+
+  /* live = arrived after the history load: only then can it chime / preview */
+  function absorb(arr, live) {
+    var prevLast = (S && S.last_ts) || 0, added = 0, fresh = 0, lastSam = null, stick = pinned || nearBottom(), head = false;
+    (arr || []).forEach(function (raw) {
+      var m = norm(raw);
+      if (m.from === 'customer' && jobs[m.id]) done(jobs[m.id]);   /* our waiting message reached Sam: drop the pending copy */
+      if (seen[m.id]) return;
+      seen[m.id] = 1; added++;
+      if (m.from !== 'customer') { samIn = true; setTyping(false); }
+      if (m.from === 'sam' && m.ts > samAt) { samAt = m.ts; head = true; }
+      if (m.from === 'sam' && m.ts > prevLast) { if (!isOpen) fresh++; if (live) lastSam = m; }
+      if (S && m.ts > (S.last_ts || 0)) S.last_ts = m.ts;
+      place(bubble(m));
+    });
+    if (added) {
+      if (S) { touch(); S.unread = isOpen ? 0 : (S.unread || 0) + fresh; save(); }
+      updateBadge();
+      if (stick || live) scrollDown();
+      if (lastSam) { notify(); if (!isOpen) peek(lastSam); }
+    }
+    if (head) drawHead();
+    return added;
+  }
+  function setTyping(on) {
+    if (!on) { if (typingRow) { typingRow.remove(); typingRow = null; typingSr.textContent = ''; } return; }
+    if (Date.now() - samAt > 60e3) { samAt = Date.now(); drawHead(); }
+    if (!typingRow) {
+      typingRow = el('div', 'txc-msg txc-msg--sam txc-typing');
+      typingRow.setAttribute('aria-hidden', 'true');
+      typingSr.textContent = 'Sam is typing';
+      var a = el('span', 'txc-mav', 'S'); typingRow.appendChild(a);
+      var body = el('div', 'txc-body'), b = el('div', 'txc-bub');
+      for (var i = 0; i < 3; i++) b.appendChild(el('span', 'txc-dot'));
+      body.appendChild(b); body.appendChild(el('span', 'txc-time', 'Sam is typing')); typingRow.appendChild(body);
+    }
+    if (typingRow !== list.lastElementChild) { var st = pinned || nearBottom(); list.appendChild(typingRow); if (st) scrollDown(); }
+  }
+  function setSeen(on) {
+    if (seenRow) { seenRow.remove(); seenRow = null; }
+    if (!on) return;
+    var kids = list.children, last = null;
+    for (var i = kids.length - 1; i >= 0; i--) {
+      if (kids[i].classList.contains('is-pending')) return;
+      if (kids[i].getAttribute('data-ts') !== null) { last = kids[i]; break; }
+    }
+    if (!last || !last.classList.contains('txc-msg--me')) return;
+    seenRow = el('p', 'txc-seen', 'Seen');
+    list.insertBefore(seenRow, last.nextSibling);
+  }
+  function clearThread() {
+    seen = {}; loadedAll = false; typingRow = null; seenRow = null; intakeStep = 0; card = null; askRow = null;
+    list.textContent = ''; typingSr.textContent = ''; setChips([]);
+  }
+
+  /* ---------- chips: redrawn only when the list changes ---------- */
+  function setChips(arr) {
+    arr = (Array.isArray(arr) ? arr : []).map(function (x) { return String(x).trim(); }).filter(Boolean).slice(0, 4);
+    if (status === 'closed') arr = [];
+    var k = arr.join('\n');
+    if (k === chipKey) return;
+    chipKey = k;
+    var had = chipsEl.contains(document.activeElement), stick = pinned || nearBottom();
+    chipsEl.textContent = '';
+    arr.forEach(function (txt) {
+      var b = el('button', 'txc-chip' + (txt === 'Add a photo' ? ' txc-chip--ph' : ''), txt); b.type = 'button';
+      b.addEventListener('click', function () { chip(txt); });
+      chipsEl.appendChild(b);
+    });
+    chipsEl.hidden = !arr.length;
+    if (stick) scrollDown();
+    if (had) { try { scroller.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function chip(txt) {
+    if (txt === 'Add a photo') { fileIn.click(); return; }
+    if (!S && txt === 'Something else') { ta.placeholder = 'e.g. a queen bed and a desk'; try { ta.focus(); } catch (e) {} return; }
+    if (S && status === 'closed') return;
+    setChips([]);
+    if (!S) addPre(txt, [], false); else sendText(txt, []);
+  }
+  function applyIntake(j, fromPoll) {
+    if (!j || !j.intake) return;
+    var step = Number(j.intake.step) || 0;
+    if (step < intakeStep) return;
+    intakeStep = step;
+    if (fromPoll && sending) return;
+    var c = j.intake.active ? (j.intake.chips || []) : [];
+    if (j.intake.active && step === 4 && canPhoto) c = ['Add a photo'].concat(c);
+    setChips(c);
+  }
+
+  /* ---------- badge, peek, sound ---------- */
+  function updateBadge() {
+    var n = (S && S.unread) || 0;
+    if (badge) { badge.hidden = !n; badge.textContent = n > 9 ? '9+' : String(n); }
+    launch.setAttribute('aria-label', n ? 'Chat with Sam from Titan Express, ' + n + ' new message' + (n === 1 ? '' : 's') : 'Chat with Sam from Titan Express');
+  }
+  var peekEl = el('div', 'txc-peek'), peekT = null; peekEl.hidden = true;
+  var peekB = el('button', 'txc-peek__b'); peekB.type = 'button';
+  var peekX = el('button', 'txc-peek__x', '×'); peekX.type = 'button'; peekX.setAttribute('aria-label', 'Dismiss');
+  peekEl.appendChild(peekB); peekEl.appendChild(peekX); dock.insertBefore(peekEl, dock.firstChild);
+  peekB.addEventListener('click', function () { unlockAudio(); open(); });
+  peekX.addEventListener('click', function () { peekEl.hidden = true; });
+  function peek(m) {
+    if (!S || (S.pk && S.pk >= m.ts)) return;
+    S.pk = m.ts; save();
+    peekB.textContent = 'Sam: ' + (m.text ? m.text.split('\n')[0].slice(0, 120) : 'sent a photo');
+    peekEl.hidden = false;
+    clearTimeout(peekT); peekT = setTimeout(function () { peekEl.hidden = true; }, 15000); /* the badge stays */
+  }
+  function unlockAudio() {
+    if (muted) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended' && actx.resume) actx.resume();
+    } catch (e) {}
+  }
+  function chime() {
+    if (!actx || actx.state !== 'running') return; /* only after the customer has tapped the chat on this page */
+    var t = actx.currentTime, g = actx.createGain();
+    g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3); g.connect(actx.destination);
+    [[880, 0, 0.13], [1174.66, 0.12, 0.28]].forEach(function (n) { var o = actx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(n[0], t); o.connect(g); o.start(t + n[1]); o.stop(t + n[2]); });
+  }
+  function notify() {
+    if (!muted && actx) {
+      try { chime(); } catch (e) {}
+      try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([100, 60, 100]); } catch (e) {}
+    }
+    if (document.hidden && !flashId) {
+      title0 = document.title;
+      flashId = setInterval(function () { document.title = document.title === title0 ? 'New message from Sam' : title0; }, 1200);
+    }
+  }
+  function unflash() { if (flashId) { clearInterval(flashId); flashId = null; document.title = title0; } }
+  function drawMute() {
+    muteBtn.classList.toggle('is-muted', muted);
+    muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', muted ? 'Sound is off, tap to turn on' : 'Sound is on, tap to turn off');
+  }
+  muteBtn.addEventListener('click', function () {
+    muted = !muted; drawMute();
+    try { if (muted) localStorage.setItem(MUTE, '1'); else localStorage.removeItem(MUTE); } catch (e) {}
+    unlockAudio();
+  });
+  drawMute();
+
+  /* ---------- status + connection ---------- */
+  function setStatus(st) {
+    var was = status;
+    status = st === 'closed' ? 'closed' : 'open';
+    if (S && was !== status) save();
+    closedBox.hidden = status !== 'closed';
+    foot.hidden = status === 'closed';
+    if (status === 'closed') { clearTimeout(timer); timer = null; setTyping(false); setChips([]); }
+  }
+  function netOk() { fails = 0; net.hidden = true; }
+  function netFail() {
+    fails++;
+    if (isOpen && (fails >= 2 || navigator.onLine === false)) {
+      net.textContent = navigator.onLine === false ? 'No signal. We\'ll reconnect as soon as you\'re back.' : 'Reconnecting…';
+      net.hidden = false;
+    }
+  }
+
+  /* ---------- polling: fast while open, slower as it goes quiet, stops after 30 quiet minutes ---------- */
+  /* Each poll is one Apps Script run: open 2 s just after a send or while Sam types, 5 s for 2 min, 15 s to 10 min,
+     then 30 s; closed panel 30 s, hidden tab 60 s. A failing connection never polls faster than a healthy one. */
+  function burst() { burstUntil = Date.now() + 60000; }
+  function interval() {
+    var base, idle = Date.now() - ((S && S.act) || 0);
+    if (document.hidden) base = 60000;
+    else if (!isOpen) base = 30000;
+    else if (Date.now() < burstUntil || typingRow) base = 2000;
+    else base = idle < 2 * 60e3 ? 5000 : idle < 10 * 60e3 ? 15000 : 30000;
+    return fails ? Math.max(base, [2000, 5000, 10000, 20000][Math.min(fails - 1, 3)]) : base;
+  }
+  function schedule() {
+    clearTimeout(timer); timer = null;
+    if (!S || status === 'closed') return;
+    if (navigator.onLine === false) return;      /* no signal: the 'online' event picks it up again */
+    var idle = Date.now() - (S.act || 0);
+    if (!isOpen && idle > 30 * 60e3) return;     /* closed: only for 30 min after the last activity */
+    if (document.hidden && idle > 10 * 60e3) return;
+    if (isOpen && idle > 30 * 60e3) { more.hidden = false; return; }   /* open but quiet: stop, one tap checks again */
+    timer = setTimeout(poll, interval());
+  }
+  more.addEventListener('click', function () { more.hidden = true; touch(); save(); poll(); });
+  /* failed sends go again by themselves once the backend answers (same msg_id: the backend drops repeats) */
+  function resendFailed() {
+    failed.slice().forEach(function (job) {
+      if (job.busy || !(RETRYABLE.test(job.code || '') || (job.code === 'slow_down' && Date.now() - (job.failAt || 0) > 60000))) return;
+      job.tries = 0; sendMsg(job);
+    });
+  }
+  function poll() {
+    if (!S) return;
+    if (inflight) { schedule(); return; }
+    inflight = true;
+    var hist = isOpen && !loadedAll, chat = S.chat;
+    more.hidden = true;
+    get('action=poll&chat=' + encodeURIComponent(chat) + '&after=' + (hist ? 0 : (S.last_ts || 0))).then(function (j) {
+      if (!S || S.chat !== chat) return;
+      netOk();
+      if (failed.length) resendFailed();
+      if (hist) loadedAll = true;
+      if (j.status) setStatus(j.status);
+      samIn = false;
+      absorb(j.messages, !hist);
+      applyIntake(j, true);
+      setTyping(j.typing === true && status !== 'closed' && !samIn);
+      setSeen(j.seen === true);
+      drawHead();
+    }).catch(function (err) {
+      setTyping(false);
+      if (!S || S.chat !== chat) return;
+      if (/^(not_found|bad_chat|no_chat|unknown_chat|forbidden)$/.test((err && err.code) || '')) { resetChat('gone'); return; }
+      netFail();
+    }).then(function () { inflight = false; schedule(); });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { schedule(); return; }
+    unflash();
+    if (S && status !== 'closed' && (isOpen || Date.now() - (S.act || 0) < 30 * 60e3)) poll();
+  });
+  window.addEventListener('online', function () {
+    net.hidden = true; fails = 0;
+    if (S) { resendFailed(); poll(); }
+  });
+  window.addEventListener('offline', function () { if (isOpen) { net.textContent = 'No signal. We\'ll reconnect as soon as you\'re back.'; net.hidden = false; } });
+
+  /* ---------- photos (window.TitanPhotos, attached on the first pick) ---------- */
+  function ensurePhotos() {
+    if (window.TitanPhotos) return;
+    var t = document.getElementById('txc-pp');
+    if (!t || !t.content) return;
+    Array.prototype.forEach.call(t.content.childNodes, function (n) {
+      if (n.nodeName === 'SCRIPT') { var s = document.createElement('script'); s.textContent = n.textContent; document.head.appendChild(s); }
+      else if (n.nodeName === 'STYLE') document.head.appendChild(n.cloneNode(true));
+    });
+    if (!window.TitanPhotos) noPhotos();
+  }
+  /* no uploader on this site (snippet missing): no Photo button, no "Add a photo" chip */
+  function noPhotos() {
+    canPhoto = false; photoBtn.hidden = true;
+    if (chipKey && chipKey.indexOf('Add a photo') > -1) { var c = chipKey.split('\n').filter(function (x) { return x !== 'Add a photo'; }); chipKey = null; setChips(c); }
+  }
+  if (!canPhoto) photoBtn.hidden = true;
+  var items = [], q = Promise.resolve();
+  function busyN() { return items.filter(function (it) { return it.state === 'busy'; }).length; }
+  function urls() { return items.filter(function (it) { return it.state === 'ok'; }).map(function (it) { return it.url; }); }
+  function sayPh(t) { ppMsg.textContent = t || ''; ppMsg.hidden = !t; }
+  function drawPics() {
+    var stick = pinned || nearBottom();
+    strip.textContent = '';
+    items.forEach(function (it, i) {
+      var ph = el('div', 'txc-ph' + (it.state === 'busy' ? ' is-busy' : ''));
+      var im = el('img'); im.src = it.obj; im.alt = it.state === 'busy' ? 'Uploading photo ' + (i + 1) : 'Your photo ' + (i + 1); ph.appendChild(im);
+      var x = el('button', 'txc-ph__x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+      x.addEventListener('click', function () { it.dead = true; items.splice(items.indexOf(it), 1); try { URL.revokeObjectURL(it.obj); } catch (e) {} drawPics(); });
+      ph.appendChild(x); strip.appendChild(ph);
+    });
+    strip.hidden = !items.length;
+    var b = busyN();
+    phLabel.textContent = b ? 'Uploading' : 'Photo';
+    syncSend();
+    if (stick && isOpen) scrollDown();
+  }
+  function resetPics() { items.forEach(function (it) { try { URL.revokeObjectURL(it.obj); } catch (e) {} }); items = []; drawPics(); }
+  fileIn.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fileIn.files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name); });
+    fileIn.value = ''; sayPh('');
+    if (!files.length) return;
+    ensurePhotos();
+    var room = MAX_PHOTOS - items.length;
+    if (files.length > room) { files = files.slice(0, Math.max(0, room)); sayPh('Up to ' + MAX_PHOTOS + ' photos per message. Send these, then add more.'); }
+    files.forEach(function (f) {
+      var it = { obj: URL.createObjectURL(f), url: '', state: 'busy', dead: false };
+      items.push(it);
+      var up = q.then(function () {
+        return (window.TitanPhotos && typeof window.TitanPhotos.upload === 'function') ? window.TitanPhotos.upload(VARIANT, f) : Promise.reject(new Error('no uploader'));
+      });
+      q = up.then(null, function () {});
+      up.then(function (u) { it.url = u; it.state = 'ok'; }, function () {
+        if (!it.dead) { items.splice(items.indexOf(it), 1); sayPh('That photo didn\'t upload. Try again, or text it to Sam later.'); }
+      }).then(drawPics);
+    });
+    drawPics();
+  });
+
+  /* ---------- composer ---------- */
+  function syncSend() { sendBtn.disabled = !(ta.value.trim() || urls().length) || busyN() > 0; }
+  function grow() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; }
+  ta.addEventListener('input', function () { syncSend(); grow(); });
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submitComp(); } });
+  sendBtn.addEventListener('click', submitComp);
+  function submitComp() {
+    if (S && status === 'closed') return;
+    var text = ta.value.trim().slice(0, MAX_TEXT), photos = urls();
+    if (busyN() || (!text && !photos.length)) return;
+    var typed = document.activeElement === ta;
+    ta.value = ''; grow(); resetPics(); syncSend();
+    if (!S) addPre(text, photos, typed); else sendText(text, photos);
+  }
+
+  /* ---------- before the chat starts: what they wrote + one details card ---------- */
+  function localRow(m) {
+    var row = bubble({ from: 'customer', ts: 0, text: m.text, photos: cleanPhotos(m.photos) }, true);
+    row.classList.add('is-local');
+    row.querySelector('.txc-time').textContent = 'You · not sent yet';
+    return row;
+  }
+  function addPre(text, photos, typed) {
+    pre.m.push({ text: text, photos: photos }); savePre();
+    list.appendChild(localRow(pre.m[pre.m.length - 1]));
+    showCard();
+    setChips([]);
+    var nameIn = card.querySelector('[name=name]');
+    if (typed && !nameIn.value) { try { nameIn.focus({ preventScroll: true }); } catch (e) { nameIn.focus(); } }
+    requestAnimationFrame(function () { card.scrollIntoView({ block: 'nearest' }); scrollDown(); });
+  }
+  function showCard() {
+    if (!askRow) askRow = bubble({ from: 'auto', ts: 0, text: 'Thanks! Where should Sam send your price?', photos: [] }, true);
+    if (!card) {
+      card = el('form', 'txc-card'); card.noValidate = true;
+      card.innerHTML =
+        '<label class="txc-f">First name<input class="txc-in" name="name" autocomplete="given-name" autocapitalize="words" maxlength="40" aria-describedby="txc-e-name"></label><p class="txc-err" id="txc-e-name" hidden></p>' +
+        '<label class="txc-f">Mobile<input class="txc-in" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx" aria-describedby="txc-e-phone"></label><p class="txc-err" id="txc-e-phone" hidden></p>' +
+        '<label class="txc-f">Email<input class="txc-in" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="txc-e-email"></label><p class="txc-err" id="txc-e-email" hidden></p>' +
+        '<p class="txc-fine">Only used to send your price.</p>' +
+        '<p class="txc-err" data-form-err role="alert" hidden></p>' +
+        '<button type="submit" class="txc-btn">Send to Sam</button>';
+      if (knownName) card.querySelector('[name=name]').value = knownName;
+      card.addEventListener('submit', startChat);
+      card.addEventListener('input', function (e) { if (e.target.name) fieldErr(e.target.name, ''); });
+    }
+    list.appendChild(askRow);
+    list.appendChild(card);
+  }
+  function normPhone(v) {
+    var p = String(v || '').replace(/[\s\-().]/g, '');
+    if (/^\+?61/.test(p)) p = '0' + p.replace(/^\+?61/, '');
+    if (/^4\d{8}$/.test(p)) p = '0' + p;
+    return p;
+  }
+  function fieldErr(name, text) {
+    var p = card && card.querySelector('#txc-e-' + name), inp = card && card.querySelector('[name=' + name + ']');
+    if (p) { p.textContent = text || ''; p.hidden = !text; }
+    if (inp) { if (text) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+    return inp;
+  }
+  function formErr(text) { var p = card.querySelector('[data-form-err]'); p.textContent = text || ''; p.hidden = !text; }
+  var ERR = { name: 'Your first name, please', phone: 'An Australian mobile, like 0412 345 678', email: 'An email for your price, like name@example.com' };
+  function startChat(e) {
+    if (e) e.preventDefault();
+    if (startBusy) return;
+    var f = card, btn = f.querySelector('button[type=submit]');
+    var name = f.querySelector('[name=name]').value.trim(), phone = normPhone(f.querySelector('[name=phone]').value), email = f.querySelector('[name=email]').value.trim().toLowerCase();
+    formErr(''); var bad = null;
+    [['name', name.length >= 2], ['phone', /^04\d{8}$/.test(phone)], ['email', /^[^\s@<>"'()]+@[^\s@<>"'()]+\.[^\s@<>"'()]{2,}$/.test(email)]].forEach(function (c) {
+      var i = fieldErr(c[0], c[1] ? '' : ERR[c[0]]);
+      if (!c[1] && !bad) bad = i;
+    });
+    if (bad) { bad.focus(); return; }
+    var text = pre.m.map(function (m) { return m.text; }).filter(Boolean).join('\n').slice(0, MAX_TEXT);
+    var photos = [];
+    pre.m.forEach(function (m) { (m.photos || []).forEach(function (u) { if (photos.length < MAX_PHOTOS && photos.indexOf(u) < 0) photos.push(u); }); });
+    if (!text && !photos.length) { formErr('Tell us what needs moving first, in the box below.'); return; }
+    var typed = f.contains(document.activeElement);
+    startBusy = true; btn.disabled = true; btn.textContent = 'Sending…';
+    if (!nonce) nonce = uid('n');
+    var tries = 0;
+    (function go() {
+      post({ action: 'start', name: name, phone: phone, email: email, page: location.href, text: text, photos: photos, gclid: gclid(), tz: tz(), nonce: nonce }).then(function (j) {
+        nonce = ''; startBusy = false;
+        S = { chat: String(j.chat), name: name, last_ts: 0, unread: 0, saved: Date.now(), act: Date.now(), pk: 0 };
+        save();
+        pre = { m: [], at: 0 }; savePre();
+        clearThread(); loadedAll = true; setStatus('open');
+        absorb(j.messages, false);
+        applyIntake(j);
+        S.unread = 0; save(); updateBadge(); netOk();
+        dl('titan_chat_start');
+        if (typed) { try { ta.focus({ preventScroll: true }); } catch (e2) {} }
+        scrollDown();
+        burst(); schedule();
+      }, function (err) {
+        var c = (err && err.code) || '';
+        if (RETRYABLE.test(c) && tries < 2 && navigator.onLine !== false) { tries++; setTimeout(go, 1500 * tries); return; }
+        startBusy = false; btn.disabled = false; btn.textContent = 'Send to Sam';
+        if (c === 'name' || c === 'phone' || c === 'email') { var i = fieldErr(c, ERR[c]); if (i) i.focus(); }
+        else if (c === 'empty') formErr('Tell us what needs moving first, in the box below.');
+        else if (c === 'slow_down') formErr('Lots of chats right now. Give it a minute and tap Send again.');
+        else formErr(navigator.onLine === false ? 'No signal right now. Tap Send again when you\'re back online.' : 'Couldn\'t reach Sam just now. Tap Send to try again.');
+      });
+    })();
+  }
+  function renderPre() {
+    pre.m.forEach(function (m) { list.appendChild(localRow(m)); });
+    if (pre.m.length) showCard(); else setChips(START_CHIPS);
+  }
+
+  /* ---------- after the chat starts ---------- */
+  /* Every message waits in S.out (localStorage) until the backend has it, so a lost signal, a reload or another
+     page never drops it. It goes again with the same msg_id, so Sam never gets it twice. */
+  function pendingRow(text, photos) {
+    var row = bubble({ from: 'customer', ts: Date.now(), text: text, photos: cleanPhotos(photos) });
+    row.removeAttribute('data-ts');
+    row.classList.add('is-pending');
+    list.appendChild(row);
+    if (typingRow) list.appendChild(typingRow);
+    return row;
+  }
+  function sendText(text, photos) {
+    setSeen(false);
+    var job = { text: text, photos: photos, row: pendingRow(text, photos), id: uid('w'), tries: 0, at: Date.now() };
+    jobs[job.id] = job;
+    S.out = (S.out || []).concat([{ id: job.id, text: text, photos: photos, at: job.at }]); save();
+    scrollDown();
+    sendMsg(job);
+  }
+  function done(job) {
+    delete jobs[job.id];
+    var i = failed.indexOf(job); if (i > -1) failed.splice(i, 1);
+    if (job.row) job.row.remove();
+    if (S && S.out && S.out.length) { S.out = S.out.filter(function (o) { return o.id !== job.id; }); save(); }
+  }
+  function restoreOut() {
+    (S.out || []).forEach(function (o) {
+      if (!o || !o.id || jobs[o.id]) return;
+      var job = { text: String(o.text || ''), photos: cleanPhotos(o.photos), row: pendingRow(String(o.text || ''), o.photos), id: o.id, tries: 0, at: Number(o.at) || 0 };
+      jobs[job.id] = job;
+      if (Date.now() - job.at > DAY) failJob(job, 'old'); else sendMsg(job);   /* a day-old message waits for a tap */
+    });
+  }
+  function failJob(job, c) {
+    var row = job.row, t = row.querySelector('.txc-time'), body = row.querySelector('.txc-body');
+    job.code = c; job.failAt = Date.now();
+    row.classList.add('is-fail'); t.hidden = true;
+    if (failed.indexOf(job) < 0) failed.push(job);
+    var old = row.querySelector('.txc-retry'); if (old) old.remove();
+    var b = el('button', 'txc-retry', c === 'slow_down' ? 'Lots of messages at once. Wait a minute, then tap to send'
+      : c === 'old' ? 'Not sent yet. Tap to send'
+      : navigator.onLine === false ? 'No signal. It will send when you\'re back online (or tap)' : 'Couldn\'t send yet. We\'ll keep trying, or tap');
+    b.type = 'button';
+    b.addEventListener('click', function () { job.tries = 0; sendMsg(job); });
+    body.appendChild(b);
+    if (pinned) scrollDown();
+  }
+  function sendMsg(job) {
+    if (!S || job.busy || !jobs[job.id]) return;
+    job.busy = true;
+    var row = job.row, t = row.querySelector('.txc-time');
+    row.classList.remove('is-fail');
+    var old = row.querySelector('.txc-retry'); if (old) old.remove();
+    t.hidden = false; t.textContent = 'Sending…';
+    touch(); sending++;
+    var chat = S.chat;
+    post({ action: 'send', chat: chat, text: job.text, photos: job.photos, after: S.last_ts || 0, msg_id: job.id }).then(function (j) {
+      sending--; job.busy = false;
+      if (!S || S.chat !== chat) return;
+      done(job); netOk();
+      absorb(j.messages, true);
+      applyIntake(j);
+      setSeen(false);
+      dl('titan_chat_message');
+      burst(); schedule();
+      if (failed.length) resendFailed();
+    }, function (err) {
+      sending--;
+      var c = (err && err.code) || '';
+      if (!S || S.chat !== chat || !jobs[job.id]) { job.busy = false; return; }
+      if (c === 'no_chat') { job.busy = false; resetChat('gone'); return; }
+      if (RETRYABLE.test(c) && job.tries < 3 && navigator.onLine !== false) {
+        var d = [1500, 4000, 9000][job.tries++];
+        setTimeout(function () { job.busy = false; if (S && S.chat === chat && jobs[job.id]) sendMsg(job); }, d);
+        return;
+      }
+      job.busy = false;
+      if (RETRYABLE.test(c)) netFail();
+      failJob(job, c);
+    });
+  }
+  /* reason 'gone': the backend no longer has this chat. Nothing the customer wrote is lost: unsent messages move
+     back to the details card and one line says what happened. */
+  function resetChat(reason) {
+    var keep = [];
+    if (S && S.name) knownName = S.name;
+    if (S) (S.out || []).forEach(function (o) { if (o && (o.text || (o.photos && o.photos.length))) keep.push({ text: String(o.text || ''), photos: cleanPhotos(o.photos) }); });
+    jobs = {}; failed = []; more.hidden = true;
+    clearTimeout(timer); timer = null;
+    S = null; save(); clearThread(); setStatus('open'); updateBadge(); peekEl.hidden = true; netOk();
+    pre = { m: keep.length ? keep : loadPre().m, at: 0 }; savePre();
+    if (reason) list.appendChild(bubble({ from: 'auto', ts: 0, photos: [], text: pre.m.length
+      ? 'That chat has ended, so this isn\'t sent yet. Add your details below and Sam will pick it up.'
+      : 'That chat has ended. Send a new message and Sam will pick it up.' }, true));
+    renderPre();
+    if (isOpen) scrollDown();
+  }
+  newBtn.addEventListener('click', function () { resetChat(); try { scroller.focus({ preventScroll: true }); } catch (e) {} });
+
+  /* ---------- open / close, keyboard-safe on phones ---------- */
+  var vv = window.visualViewport;
+  function fit() {
+    if (!isOpen) return;
+    if (!vv || window.innerWidth >= 600) { panel.style.height = ''; panel.style.transform = ''; return; }
+    var st = pinned || nearBottom();
+    panel.style.height = Math.round(vv.height) + 'px';
+    panel.style.transform = vv.offsetTop ? 'translateY(' + Math.round(vv.offsetTop) + 'px)' : '';
+    if (st) scrollDown();
+  }
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    peekEl.hidden = true;
+    drawHours();
+    panel.hidden = false;
+    de.classList.add('txc-open');
+    launch.setAttribute('aria-expanded', 'true');
+    if (root.__draw) root.__draw();
+    if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+    window.addEventListener('resize', fit);
+    fit();
+    if (S) { S.unread = 0; touch(); save(); updateBadge(); poll(); }
+    dl('titan_chat_open');
+    /* focus the dialog itself, not a field: no keyboard until the customer taps the box */
+    requestAnimationFrame(function () { try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); } scrollDown(); });
+  }
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    panel.hidden = true;
+    de.classList.remove('txc-open');
+    launch.setAttribute('aria-expanded', 'false');
+    if (vv) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); }
+    window.removeEventListener('resize', fit);
+    if (root.__draw) root.__draw();
+    schedule();
+    var f = (lastFocus && lastFocus !== document.body && document.contains(lastFocus) && !panel.contains(lastFocus)) ? lastFocus : launch;
+    try { f.focus({ preventScroll: true }); } catch (e) {}
+  }
+  closeBtn.addEventListener('click', close);
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.slice.call(panel.querySelectorAll('button:not([disabled]), [href], input:not([type="hidden"]), textarea'))
+      .filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- boot ---------- */
+  drawHours();
+  updateBadge();
+  if (S) { status = S.status === 'closed' ? 'closed' : 'open'; setStatus(status); restoreOut(); } else renderPre();
+  root.__txc = {
+    toggle: function () { unlockAudio(); if (isOpen) close(); else open(); },
+    open: function () { unlockAudio(); open(); },
+    /* stored chat, module loaded on idle: one quiet check for a reply from Sam (badge + preview), then the closed-panel cadence */
+    wake: function () { if (S && !isOpen && document.visibilityState !== 'hidden') poll(); }
+  };
+})();
+</script>
+<script>
+/* titan-chat boot: keeps the launcher off the quote forms, loads the chat on the first tap */
+(function () {
+  var root = document.getElementById('txc-root');
+  if (!root || root.__b) return;
+  root.__b = 1;
+  var de = document.documentElement, dock = root.querySelector('.txc-dock'), launch = root.querySelector('.txc-launch'), tag = root.querySelector('.txc-tag'), row = root.querySelector('.txc-row');
+  var QS = '.tll-form,.thq-form,.tqf-cform,.txq-cform,.tbc-form,.tir-form,[data-q-form],#instant-quote,#main-quote';
+  var watched = [], io = null, io2 = null, inView = 0, typing = false, ready = false, tagDone = false, said = false;
+  /* Quote, Call, SMS and Book buttons/links in the page (not the fixed Call/Quote bars): hide while one is in the
+     bottom 40% of the screen, where the launcher sits */
+  var CTA = /quote|fixed price|get (?:a |my |your )?price|\bbook\b|availability/i, TEL = /^(tel|sms):/i;
+  function fixedUp(n) { for (; n && n !== document.body; n = n.parentElement) { var p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return false; }
+  function ss(k, v) { try { if (v) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function field(t) {
+    if (!t || !t.tagName || root.contains(t)) return false;
+    if (t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT') return true;
+    return t.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|hidden|range|file|image|color)$/i.test(t.type || '');
+  }
+  /* Phones (under 600px): away while any quote form or CTA is near. Tablets and desktops: away only while one of
+     them actually sits under the launcher, so the chat can still be reached on pages where the form is always in view. */
+  function hit() {
+    if (!inView) return false;
+    if (window.innerWidth < 600) return true;
+    var d = row.getBoundingClientRect(), p = 16;
+    /* hidden by a theme hook (display:none): use the corner the launcher can occupy (right edge, lowest ~230px) */
+    if (!d.width) d = { left: window.innerWidth - 96, right: window.innerWidth, top: window.innerHeight - 230, bottom: window.innerHeight };
+    return watched.some(function (x) {
+      if (!x.__txcIn || !x.isConnected) return false;
+      var r = x.getBoundingClientRect();
+      return r.width && r.left < d.right + p && r.right > d.left - p && r.top < d.bottom + p && r.bottom > d.top - p;
+    });
+  }
+  var raf = 0;
+  function soon() { if (!raf && inView && window.innerWidth >= 600) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
+  function draw() {
+    var away = !ready || hit() || typing || de.classList.contains('txc-open');
+    dock.classList.toggle('is-away', away);
+    if (!away && !said) { said = true; if (!ss('txc-hi')) { ss('txc-hi', '1'); launch.classList.add('is-new'); } }
+    if (!away && !tagDone && tag) {
+      tagDone = true;
+      if (!ss('txc-tag') && window.innerWidth >= 400) { ss('txc-tag', '1'); tag.hidden = false; setTimeout(function () { tag.hidden = true; }, 6000); }
+    }
+  }
+  root.__draw = draw;
+  function scan() {
+    if (!('IntersectionObserver' in window)) return;
+    var cb = function (es) {
+      es.forEach(function (e) { e.target.__txcIn = e.isIntersecting; });
+      inView = watched.filter(function (x) { return x.__txcIn && x.isConnected; }).length;
+      draw();
+    };
+    if (!io) { io = new IntersectionObserver(cb); io2 = new IntersectionObserver(cb, { rootMargin: '-60% 0px 0px 0px' }); }
+    var found = Array.prototype.slice.call(document.querySelectorAll(QS));
+    Array.prototype.forEach.call(document.querySelectorAll('form'), function (f) { if (f.querySelector('input[type="tel"]')) found.push(f); });
+    found.forEach(function (x) { if (watched.indexOf(x) < 0 && !root.contains(x)) { watched.push(x); io.observe(x); } });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href],button'), function (x) {
+      var h = x.getAttribute('href') || '';
+      if (watched.indexOf(x) > -1 || root.contains(x) || !(TEL.test(h) || CTA.test((x.textContent || '') + ' ' + h)) || x.closest('form') || fixedUp(x)) return;
+      watched.push(x); io2.observe(x);
+    });
+  }
+  document.addEventListener('focusin', function (e) { if (field(e.target)) { typing = true; draw(); } });
+  document.addEventListener('focusout', function () { setTimeout(function () { typing = field(document.activeElement); draw(); }, 250); });
+  scan();
+  function go() { setTimeout(function () { scan(); ready = true; draw(); setTimeout(scan, 3000); }, 500); }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+
+  if (!root.getAttribute('data-url') || !launch || launch.tagName !== 'BUTTON') return;
+  function mod() {
+    if (!root.__txc) {
+      var src = document.getElementById('txc-mod');
+      if (src) { var s = document.createElement('script'); s.textContent = src.textContent; document.head.appendChild(s); }
+    }
+    return root.__txc || null;
+  }
+  function tap(e) { e.preventDefault(); if (tag) tag.hidden = true; var m = mod(); if (m) m.toggle(); }
+  launch.addEventListener('click', tap);
+  if (tag) tag.addEventListener('click', tap);
+  /* A chat already on this device: show the stored badge now. Once the page is idle, ONE small poll checks for a
+     reply from Sam (chats active in the last 24 h, never one Sam closed). The chat code loads only when there is
+     something to show or send: a new reply from Sam, a message still waiting to go, or a chat the backend no longer has.
+     For 30 min after the last activity the check repeats every 30 s while the page is visible. */
+  var KEY = 'titan-chat-v1', url = root.getAttribute('data-url'), ct = null, lastCheck = 0;
+  function rd() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.chat && s.saved && Date.now() - s.saved < 6048e5 ? s : null; } catch (e) { return null; } }
+  function wake() { var m = mod(); if (m) m.wake(); }
+  function again(ms, s) { clearTimeout(ct); ct = null; if (Date.now() - (s.act || s.saved) < 18e5) ct = setTimeout(check, ms); }
+  function check() {
+    clearTimeout(ct); ct = null;
+    if (root.__txc) return;                          /* chat code loaded: it polls by itself */
+    var s = rd();
+    if (!s || s.status === 'closed') return;
+    if (s.out && s.out.length) { wake(); return; }   /* a message is still waiting to be sent */
+    if (Date.now() - (s.act || s.saved) > 864e5 || document.hidden || navigator.onLine === false) return;
+    lastCheck = Date.now();
+    fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 'action=poll&chat=' + encodeURIComponent(s.chat) + '&after=' + (Number(s.last_ts) || 0), { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (root.__txc) return;
+        var s2 = rd();
+        if (!s2 || s2.chat !== s.chat) return;
+        if (!j || !j.ok) { if (j && j.error === 'no_chat') wake(); else again(60000, s2); return; }
+        var last = Number(s2.last_ts) || 0, pk = Number(s2.pk) || 0;
+        if ((j.messages || []).some(function (m) { var t = Number(m.ts_ms) || 0; return m.from === 'sam' && t > last && t > pk; })) { wake(); return; }
+        if (j.status === 'closed') { s2.status = 'closed'; try { localStorage.setItem(KEY, JSON.stringify(s2)); } catch (e) {} return; }
+        again(30000, s2);
+      }, function () { var s3 = rd(); if (s3) again(60000, s3); });
+  }
+  try {
+    var s0 = rd();
+    if (s0) {
+      var b = root.querySelector('.txc-badge'), n = Number(s0.unread) || 0;
+      if (b && n) { b.hidden = false; b.textContent = n > 9 ? '9+' : String(n); }
+      var idle = function () { if (window.requestIdleCallback) window.requestIdleCallback(check, { timeout: 4000 }); else check(); };
+      if (document.readyState === 'complete') setTimeout(idle, 2500);
+      else window.addEventListener('load', function () { setTimeout(idle, 2000); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && !root.__txc && Date.now() - lastCheck > 20000) check(); });
+    }
+  } catch (e) {}
+})();
+</script>
+{%- endif -%}

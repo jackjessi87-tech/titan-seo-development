@@ -1,0 +1,119 @@
+{%- comment -%}
+  titan-photo-upload — shared "Add photos" picker for the Titan quote forms (15 Dec 2026).
+  Shopify's contact form cannot carry files, so each photo is shrunk in the browser (max 1600 px, JPEG)
+  and stored in Titan's own Shopify store as a line-item file upload: added to the cart on a carrier
+  variant, the cdn.shopify.com link read back, then the line removed straight away. The links go into
+  the form's hidden contact[photos] field, so the enquiry email (and the Titan alerts watcher) carry them.
+  No outside service. Render once per page, then in JS:
+    var api = TitanPhotos.mount(boxEl, { variant: '68154838843497', input: hiddenInputEl, key: 'tll-photos-v1', phone: '0469 717 535', max: 4 });
+    api.pending()  -> Promise that resolves when every queued upload has finished (await before submit)
+    api.urls()     -> array of links;  api.count() -> links + uploads in flight
+{%- endcomment -%}
+<style>
+.tpu{display:block;font-family:Inter,var(--font-body--family,sans-serif);color:#1b2a4a}
+.tpu__btn{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 16px;border:1.5px dashed #b9c7e0;border-radius:14px;background:#fff;color:#1b2a4a;cursor:pointer;text-align:left;box-sizing:border-box;transition:border-color .15s,background .15s,transform .1s}
+.tpu__btn:hover{border-color:#2f7bff;background:#f7faff}
+.tpu__btn:active{transform:scale(.99)}
+.tpu__btn:focus-within{outline:none;border-color:#2f7bff;box-shadow:0 0 0 3px rgba(47,123,255,.16)}
+.tpu__btn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.tpu__ic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#eaf2ff;color:#2f7bff;display:grid;place-items:center}
+.tpu__ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tpu__t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tpu__t b{font-size:1rem;font-weight:700;line-height:1.25}
+.tpu__t small{font-size:.86rem;color:#5a6782;line-height:1.3}
+.tpu__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tpu__grid:empty{display:none}
+.tpu__ph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eef2f8;border:1px solid #e1e8f3}
+.tpu__ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tpu__ph--busy::after{content:"";position:absolute;inset:0;margin:auto;width:22px;height:22px;border:3px solid #cfe0ff;border-top-color:#2f7bff;border-radius:50%;animation:tpu-spin .8s linear infinite}
+.tpu__x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(7,26,61,.72);color:#fff;font-size:16px;line-height:26px;text-align:center;cursor:pointer;padding:0}
+.tpu__ok{position:absolute;left:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center}
+.tpu__ok svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tpu__msg{margin:8px 0 0;font-size:.88rem;color:#7c2d12;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:8px 10px}
+.tpu__msg[hidden]{display:none}
+.tpu__btn[hidden]{display:none}
+@keyframes tpu-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tpu__ph--busy::after{animation:none}}
+</style>
+<script>
+window.TitanPhotos = window.TitanPhotos || (function () {
+  var CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function shrink(file) {
+    return new Promise(function (res) {
+      if (!/^image\//.test(file.type) || /gif$/i.test(file.type)) return res(file);
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        try {
+          var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+          c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+          c.toBlob(function (b) { res(b ? new File([b], 'photo.jpg', { type: 'image/jpeg' }) : file); }, 'image/jpeg', 0.82);
+        } catch (e) { res(file); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); res(file); };
+      img.src = url;
+    });
+  }
+  function upload(variant, file) {
+    return shrink(file).then(function (f) {
+      if (f.size > 18 * 1024 * 1024) throw new Error('too big');
+      var fd = new FormData(); fd.append('id', variant); fd.append('quantity', '1'); fd.append('properties[Photo]', f, f.name || 'photo.jpg');
+      return fetch('/cart/add.js', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    }).then(function (r) { if (!r.ok) throw new Error('upload ' + r.status); return r.json(); }).then(function (j) {
+      var url = j && j.properties && j.properties.Photo;
+      /* take the carrier line straight back out of the cart (one retry so a $ line never lingers) */
+      var drop = function () { return fetch('/cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: j.key, quantity: 0 }) }).then(function (r) { if (!r.ok) throw new Error('change ' + r.status); }); };
+      var out = drop().catch(function () { return new Promise(function (r) { setTimeout(r, 1200); }).then(drop).catch(function () {}); });
+      return out.then(function () { if (!/^https:\/\/cdn\.shopify\.com\//.test(url || '')) throw new Error('no link'); return url; });
+    });
+  }
+  function mount(box, o) {
+    o = o || {};
+    var variant = String(o.variant || '').trim(), MAX = o.max || 4, key = o.key || '', phone = o.phone || '0469 717 535';
+    var urls = [], busy = 0, queue = Promise.resolve(), pend = [];
+    if (!box || !variant) { if (box) box.hidden = true; return { pending: function () { return Promise.resolve(); }, urls: function () { return []; }, count: function () { return 0; }, busy: function () { return 0; } }; }
+    try { if (key) { var s = JSON.parse(sessionStorage.getItem(key) || 'null'); if (s && s.t && Date.now() - s.t < 432e5 && s.u) urls = s.u.filter(function (u) { return /^https:\/\/cdn\.shopify\.com\//.test(u); }).slice(0, MAX); } } catch (e) {}
+    box.classList.add('tpu');
+    box.innerHTML = '<label class="tpu__btn"><input type="file" accept="image/*" multiple><span class="tpu__ic">' + CAM + '</span><span class="tpu__t"><b data-tpu-label>' + esc(o.label || 'Add photos of the items') + '</b><small>' + esc(o.hint || 'Optional · helps Sam price it exactly') + '</small></span></label><div class="tpu__grid" data-tpu-grid></div><p class="tpu__msg" data-tpu-msg hidden></p>';
+    var inp = box.querySelector('input'), grid = box.querySelector('[data-tpu-grid]'), msgEl = box.querySelector('[data-tpu-msg]'), lbl = box.querySelector('[data-tpu-label]'), btn = box.querySelector('.tpu__btn');
+    function save() { try { if (key) sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), u: urls })); } catch (e) {} }
+    function sync() {
+      if (o.input) o.input.value = urls.join(' ');
+      var html = urls.map(function (u, i) { return '<div class="tpu__ph"><img src="' + esc(u) + '" alt="Your photo ' + (i + 1) + '" loading="lazy"><span class="tpu__ok">' + TICK + '</span><button type="button" class="tpu__x" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">&times;</button></div>'; }).join('');
+      for (var b = 0; b < busy; b++) html += '<div class="tpu__ph tpu__ph--busy" aria-label="Uploading"></div>';
+      grid.innerHTML = html;
+      btn.hidden = urls.length + busy >= MAX;
+      lbl.textContent = busy ? 'Uploading…' : urls.length ? 'Add another photo' : (o.label || 'Add photos of the items');
+      if (o.onChange) o.onChange(urls.slice(), busy);
+    }
+    function msg(t) { msgEl.textContent = t || ''; msgEl.hidden = !t; }
+    inp.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(inp.files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name); });
+      inp.value = ''; msg('');
+      var room = MAX - urls.length - busy;
+      if (files.length > room) { files = files.slice(0, Math.max(0, room)); msg('Up to ' + MAX + ' photos here. You can text us any others on ' + phone + '.'); }
+      files.forEach(function (file) {
+        busy++;
+        var p = queue = queue.then(function () { return upload(variant, file); }).then(function (u) { urls.push(u); save(); },
+          function () { msg('One photo did not upload. No problem, you can text it to ' + phone + ' after sending.'); })
+          .then(function () { busy--; sync(); });
+        pend.push(p);
+      });
+      sync();
+    });
+    grid.addEventListener('click', function (e) { var b = e.target.closest('.tpu__x'); if (!b) return; urls.splice(+b.getAttribute('data-i'), 1); save(); sync(); });
+    sync();
+    return {
+      pending: function () { return Promise.all(pend.slice()).then(function () {}); },
+      urls: function () { return urls.slice(); },
+      count: function () { return urls.length + busy; },
+      busy: function () { return busy; }
+    };
+  }
+  function saved(key) { try { var s = JSON.parse(sessionStorage.getItem(key) || 'null'); return (s && s.t && Date.now() - s.t < 432e5 && s.u) || []; } catch (e) { return []; } }
+  function clear(key) { try { sessionStorage.removeItem(key); } catch (e) {} }
+  return { mount: mount, saved: saved, clear: clear, upload: function (variant, file) { return upload(String(variant || '').trim(), file); } };
+})();
+</script>
