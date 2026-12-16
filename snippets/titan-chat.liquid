@@ -173,7 +173,15 @@
 
   /* Details card (before the chat starts) */
   .txc-card { margin: 0 0 0 36px; padding: 12px; border: 1px solid #dfe6f3; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 18px rgba(27, 42, 74, .06); }
-  .txc-f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #3b4a6b; }
+  .txc-f { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; color: #1b2a4a; }
+  /* Phones (Sam 16 Dec): details card = the only thing on screen; keyboard up = no trust strip / sub line */
+  @media (max-width: 599px) {
+    .txc-panel.is-card .txc-foot { display: none; }
+    .txc-panel.is-card .txc-card { margin-left: 0; gap: 8px; }
+    .txc-panel.is-kb .txc-trust, .txc-panel.is-kb .txc-head__sub, .txc-panel.is-kb .txc-mute { display: none; }
+    .txc-panel.is-kb .txc-head { padding-top: 4px; padding-bottom: 4px; }
+    .txc-panel.is-kb .txc-av { flex-basis: 32px; width: 32px; height: 32px; font-size: 14px; }
+  }
   .txc-in { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #cfd9ea; border-radius: 12px; background: #fff; color: #1b2a4a; font: inherit; font-size: 16px; font-weight: 400; -webkit-appearance: none; appearance: none; }
   .txc-in:focus { outline: none; border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47, 123, 255, .16); }
   .txc-in[aria-invalid='true'] { border-color: #e48a8a; background: #fff8f8; }
@@ -765,9 +773,9 @@
     if (!card) {
       card = el('form', 'txc-card'); card.noValidate = true;
       card.innerHTML =
-        '<label class="txc-f">First name<input class="txc-in" name="name" autocomplete="given-name" autocapitalize="words" maxlength="40" aria-describedby="txc-e-name"></label><p class="txc-err" id="txc-e-name" hidden></p>' +
+        '<label class="txc-f">First name<input class="txc-in" name="name" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="e.g. Sarah" aria-describedby="txc-e-name"></label><p class="txc-err" id="txc-e-name" hidden></p>' +
         '<label class="txc-f">Mobile<input class="txc-in" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx" aria-describedby="txc-e-phone"></label><p class="txc-err" id="txc-e-phone" hidden></p>' +
-        '<label class="txc-f">Email<input class="txc-in" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="txc-e-email"></label><p class="txc-err" id="txc-e-email" hidden></p>' +
+        '<label class="txc-f">Email<input class="txc-in" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-describedby="txc-e-email"></label><p class="txc-err" id="txc-e-email" hidden></p>' +
         '<p class="txc-fine">Only used to send your price.</p>' +
         '<p class="txc-err" data-form-err role="alert" hidden></p>' +
         '<button type="submit" class="txc-btn">Send to Sam</button>';
@@ -944,10 +952,12 @@
   var vv = window.visualViewport;
   function fit() {
     if (!isOpen) return;
-    if (!vv || window.innerWidth >= 600) { panel.style.height = ''; panel.style.transform = ''; return; }
+    if (!vv || window.innerWidth >= 600) { panel.style.height = ''; panel.style.transform = ''; panel.classList.remove('is-kb'); return; }
     var st = pinned || nearBottom();
     panel.style.height = Math.round(vv.height) + 'px';
     panel.style.transform = vv.offsetTop ? 'translateY(' + Math.round(vv.offsetTop) + 'px)' : '';
+    panel.classList.toggle('is-kb', vv.height < window.innerHeight - 150);
+    if (showField()) return;
     if (st) scrollDown();
   }
   function open() {
@@ -981,6 +991,17 @@
     var f = (lastFocus && lastFocus !== document.body && document.contains(lastFocus) && !panel.contains(lastFocus)) ? lastFocus : launch;
     try { f.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* the field being typed in stays in view above the keyboard */
+  function showField() {
+    var a = document.activeElement;
+    if (!a || !a.classList || !a.classList.contains('txc-in') || !panel.contains(a)) return false;
+    setTimeout(function () { try { a.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
+    return true;
+  }
+  panel.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('txc-in')) setTimeout(showField, 320); });
+  function syncCard() { panel.classList.toggle('is-card', !!(card && card.isConnected)); }
+  if (window.MutationObserver) { try { new MutationObserver(syncCard).observe(list, { childList: true }); } catch (e) {} }
+  syncCard();
   closeBtn.addEventListener('click', close);
   panel.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
