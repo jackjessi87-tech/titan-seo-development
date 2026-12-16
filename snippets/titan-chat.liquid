@@ -28,10 +28,23 @@
   name, mobile and email (start_ needs all three) and the chat starts with everything they wrote.
   After that the backend's intake questions run with their quick-answer chips (stable, redrawn only on change).
   Auto texts are labelled "Titan Express"; only Sam's own replies say "Sam".
-  localStorage: "titan-chat-v1" = {chat, name, last_ts, unread, saved, act, pk, status, out} for 7 days (same key as
+  localStorage: "titan-chat-v1" = {chat, last_ts, unread, saved, act, pk, status, out} for 7 days (same key as
   v1, so a chat carries over; out = messages not yet confirmed by the backend, re-sent with the same msg_id on the
   next good poll or page load); "titan-chat-pre" = what the customer wrote before giving details (1 day);
   "titan-chat-mute". While the panel is open <html> carries class "txc-open".
+  Livefix 16 Dec night (mystery-shopper fixes): no name/mobile/email is ever kept on the device or pre-filled, a
+  chat closed while the customer was away opens as a fresh chat ("Your last chat was closed."), https links and
+  titanexpress.com.au links in messages are tappable (built as DOM nodes), and a reply from Sam while the intro
+  says he is offline adds one "Sam's here now" line.
+  Livefix review fixes (16 Dec, about 11pm): a chat Sam closed while the customer still had his last reply unread
+  opens with that reply on screen (read only, "Start a new chat"), badge and preview kept, also after a reload;
+  closed while away and nothing unread = fresh chat, also when a check was already on its way as they tapped; a
+  check that began before a send never wipes the chat that send reopened, and words typed since the panel opened
+  survive a reset; "Sam's here now" also shows when the typing dots appear; links in a failed (pink) message are
+  blue; link finder takes titanexpress.com.au?x / #x and balanced brackets, skips titanexpress.com.au.other.com;
+  intro mentions cling wrap; phones hide the launcher for Call/Quote/Book buttons only when one comes within 24px
+  of it (quote forms still hide it whenever on screen); caption on the first 3 pages of a visit (12 s), never
+  after the chat has been tapped (sessionStorage "txc-used").
 {%- endcomment -%}
 {%- liquid
   assign txc_url = settings.titan_chat_url | default: '' | strip
@@ -160,6 +173,11 @@
   .txc-pic { display: block; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; border: 1px solid #dfe6f3; background: #eef2f8; }
   .txc-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .txc-time { font-size: 12px; color: #5a6782; padding: 0 4px; }
+  .txc-bub a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .txc-msg--me .txc-bub a { color: #fff; }
+  .txc-msg.is-fail .txc-bub a { color: #1d4ed8; }
+  .txc-sys { align-self: center; max-width: 90%; padding: 0 8px; font-size: 12.5px; color: #5a6782; text-align: center; }
+  .txc-intro .txc-sys { display: block; margin: 0 auto 10px; }
   .txc-typing .txc-bub { display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 12px 14px; }
   .txc-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; opacity: .5; }
   @media (prefers-reduced-motion: no-preference) {
@@ -298,7 +316,7 @@
     try {
       if (S) {
         S.saved = Date.now();
-        localStorage.setItem(KEY, JSON.stringify({ chat: S.chat, name: S.name, last_ts: S.last_ts || 0, unread: S.unread || 0, saved: S.saved, act: S.act || 0, pk: S.pk || 0, status: status, out: S.out || [] }));
+        localStorage.setItem(KEY, JSON.stringify({ chat: S.chat, last_ts: S.last_ts || 0, unread: S.unread || 0, saved: S.saved, act: S.act || 0, pk: S.pk || 0, status: status, out: S.out || [] }));
       }
       else localStorage.removeItem(KEY);
     } catch (e) {}
@@ -319,7 +337,18 @@
   var intakeStep = 0, sending = 0, failed = [], chipKey = null, lastFocus = null;
   var muted = false, actx = null, flashId = null, title0 = '';
   var card = null, askRow = null, startBusy = false, nonce = '';
-  var jobs = {}, pinned = true, samAt = 0, knownName = '';
+  var jobs = {}, pinned = true, samAt = 0;
+  /* closedNote: this chat replaced one Sam closed while the customer was away; closedLive: Sam closed it while
+     the panel was open (only then the closed screen shows); introOff: the intro says Sam is offline; hereShown:
+     the "Sam's here now" line is already in this thread */
+  var closedNote = false, closedLive = false, introOff = false, hereShown = false;
+  /* openAt: when the panel last opened (messages typed since then survive a reset); sendSeq: counts send posts, so a
+     check that began before a send does not wipe the chat that send has just reopened; pollAgain: a check was asked
+     for while one was still on its way */
+  var openAt = 0, sendSeq = 0, pollAgain = false;
+  /* openChecked: a check that began after the panel opened has come back, so the customer has been looking at an
+     up-to-date thread (only then a close from Sam shows the closed screen instead of a fresh chat) */
+  var openChecked = false;
   /* photo uploader present? (snippets/titan-photo-upload rendered into <template id="txc-pp">) */
   var ppTpl = document.getElementById('txc-pp');
   var canPhoto = !!window.TitanPhotos || !!(ppTpl && ppTpl.content && ppTpl.content.querySelector('script'));
@@ -369,10 +398,12 @@
   function drawHours() {
     drawHead();
     var on = samLive() || openNow();
+    introOff = !on;
     intro.textContent = '';
+    if (closedNote) intro.appendChild(el('p', 'txc-sys', 'Your last chat was closed.'));
     intro.appendChild(bubble({ from: 'auto', ts: 0, text: on
-      ? 'Hi! What needs moving? Tap one below or type the items. A photo helps too.'
-      : 'Hi! Sam\'s offline until ' + H.label + ', but leave the details and he\'ll text your price first thing. What needs moving?', photos: [] }, true));
+      ? 'Hi! Everything we move gets cling wrapped. What needs moving? Tap one below or type the items, and a photo helps too.'
+      : 'Hi! Sam\'s offline until ' + H.label + ', but leave the details and he\'ll text your price first thing. Everything gets cling wrapped. What needs moving?', photos: [] }, true));
   }
 
   /* ---------- network ---------- */
@@ -412,7 +443,7 @@
     if (!me) { var a = el('span', 'txc-mav' + (m.from === 'sam' ? '' : ' txc-mav--t'), m.from === 'sam' ? 'S' : 'T'); a.setAttribute('aria-hidden', 'true'); row.appendChild(a); }
     var body = el('div', 'txc-body');
     var who = me ? 'You' : m.from === 'sam' ? 'Sam' : 'Titan Express';
-    if (m.text) { var b = el('div', 'txc-bub', shown(m)); body.appendChild(b); }
+    if (m.text) { var b = el('div', 'txc-bub'); linkify(b, shown(m)); body.appendChild(b); }
     if (m.photos.length) {
       var g = el('div', 'txc-pics');
       m.photos.forEach(function (u, i) {
@@ -426,6 +457,38 @@
     body.appendChild(t);
     row.appendChild(body);
     return row;
+  }
+  /* Links in a message: https://... and titanexpress.com.au/... (no scheme) become tappable, built with DOM nodes and
+     textContent only. http:// and anything else stays plain text. An email like sam@titanexpress.com.au is not a link. */
+  /* titanexpress.com.au may be followed by a path, ?query or #part; "titanexpress.com.au.other.com" is not a link */
+  var LINK_RE = /https:\/\/[^\s<>"'`]+|(?:www\.)?titanexpress\.com\.au(?![\w-]|\.[\w-])(?:[\/?#][^\s<>"'`]*)?/gi;
+  /* sentence punctuation after a link is not part of it; a closing bracket is kept when it closes one in the link */
+  function trimLink(raw) {
+    for (;;) {
+      var c = raw.charAt(raw.length - 1);
+      if (c === ')' && raw.split(')').length > raw.split('(').length) { raw = raw.slice(0, -1); continue; }
+      if (c && '.,!?;:\'"]}>'.indexOf(c) > -1) { raw = raw.slice(0, -1); continue; }
+      return raw;
+    }
+  }
+  function linkify(node, text) {
+    var at = 0, mm;
+    LINK_RE.lastIndex = 0;
+    while ((mm = LINK_RE.exec(text))) {
+      var raw = mm[0], i = mm.index;
+      if (!/^https:/i.test(raw) && i > 0 && /[\w@.\/\-]/.test(text.charAt(i - 1))) continue;
+      raw = trimLink(raw);
+      var href = /^https:\/\//i.test(raw) ? raw : 'https://' + raw, u = null;
+      try { u = new URL(href); } catch (e) {}
+      if (!u || u.protocol !== 'https:' || !u.hostname || raw.length < 9) continue;
+      if (i > at) node.appendChild(document.createTextNode(text.slice(at, i)));
+      var a = document.createElement('a');
+      a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = raw;
+      node.appendChild(a);
+      at = i + raw.length;
+      LINK_RE.lastIndex = at;
+    }
+    if (at < text.length) node.appendChild(document.createTextNode(text.slice(at)));
   }
   /* insert in time order after the last row whose ts <= this one (rows without ts: pending, Seen, typing, card) */
   function place(node) {
@@ -459,7 +522,9 @@
       if (m.from === 'sam' && m.ts > samAt) { samAt = m.ts; head = true; }
       if (m.from === 'sam' && m.ts > prevLast) { if (!isOpen) fresh++; if (live) lastSam = m; }
       if (S && m.ts > (S.last_ts || 0)) S.last_ts = m.ts;
-      place(bubble(m));
+      var row = bubble(m);
+      place(row);
+      if (m.from === 'sam' && Date.now() - m.ts < 15 * 60e3) hereLine(row);
     });
     if (added) {
       if (S) { touch(); S.unread = isOpen ? 0 : (S.unread || 0) + fresh; save(); }
@@ -470,9 +535,20 @@
     if (head) drawHead();
     return added;
   }
+  /* the intro says "Sam's offline until 7am" but Sam is replying or typing: one small line so the intro and the
+     header ("Sam is online now") agree. Before a reply row, or (typing) after everything already in the thread. */
+  function hereLine(before) {
+    if (!introOff || hereShown) return;
+    hereShown = true;
+    var p = el('p', 'txc-sys txc-here', 'Sam\'s here now');
+    if (before) { list.insertBefore(p, before); return; }
+    p.setAttribute('data-ts', String((S && S.last_ts) || 0));
+    place(p);
+  }
   function setTyping(on) {
     if (!on) { if (typingRow) { typingRow.remove(); typingRow = null; typingSr.textContent = ''; } return; }
     if (Date.now() - samAt > 60e3) { samAt = Date.now(); drawHead(); }
+    hereLine(null);
     if (!typingRow) {
       typingRow = el('div', 'txc-msg txc-msg--sam txc-typing');
       typingRow.setAttribute('aria-hidden', 'true');
@@ -490,14 +566,14 @@
     var kids = list.children, last = null;
     for (var i = kids.length - 1; i >= 0; i--) {
       if (kids[i].classList.contains('is-pending')) return;
-      if (kids[i].getAttribute('data-ts') !== null) { last = kids[i]; break; }
+      if (kids[i].getAttribute('data-ts') !== null && !kids[i].classList.contains('txc-sys')) { last = kids[i]; break; }
     }
     if (!last || !last.classList.contains('txc-msg--me')) return;
     seenRow = el('p', 'txc-seen', 'Seen');
     list.insertBefore(seenRow, last.nextSibling);
   }
   function clearThread() {
-    seen = {}; loadedAll = false; typingRow = null; seenRow = null; intakeStep = 0; card = null; askRow = null;
+    seen = {}; loadedAll = false; typingRow = null; seenRow = null; intakeStep = 0; card = null; askRow = null; hereShown = false;
     list.textContent = ''; typingSr.textContent = ''; setChips([]);
   }
 
@@ -644,28 +720,46 @@
   }
   function poll() {
     if (!S) return;
-    if (inflight) { schedule(); return; }
-    inflight = true;
-    var hist = isOpen && !loadedAll, chat = S.chat;
+    if (inflight) { pollAgain = true; return; }   /* runs again as soon as this one lands (e.g. the history load on open) */
+    inflight = true; pollAgain = false;
+    /* onScreen: the whole thread was in front of the customer when this check began */
+    var hist = isOpen && !loadedAll, chat = S.chat, onScreen = isOpen && loadedAll && openChecked, wasOpen = isOpen && openAt, prevLast = S.last_ts || 0, seq0 = sendSeq;
     more.hidden = true;
-    get('action=poll&chat=' + encodeURIComponent(chat) + '&after=' + (hist ? 0 : (S.last_ts || 0))).then(function (j) {
+    get('action=poll&chat=' + encodeURIComponent(chat) + '&after=' + (hist ? 0 : prevLast)).then(function (j) {
       if (!S || S.chat !== chat) return;
       netOk();
       if (failed.length) resendFailed();
+      var st = j.status;
+      /* a message went out while this check was on its way: a send reopens a closed chat, so this "closed" is stale */
+      if (st === 'closed' && status !== 'closed' && (sending > 0 || sendSeq !== seq0)) st = '';
+      if (st === 'closed' && status !== 'closed') {
+        /* Sam closed it. Keep the thread on screen, read only, when the customer has not seen Sam's last reply yet
+           or was looking at the thread when this check began. Otherwise a fresh chat, not a dead screen. */
+        var news = (j.messages || []).some(function (m) { return m.from === 'sam' && (Number(m.ts_ms) || 0) > prevLast; });
+        closedLive = onScreen || news || (S.unread || 0) > 0;
+        if (!closedLive && isOpen) { resetChat('closed'); return; }
+      }
       if (hist) loadedAll = true;
-      if (j.status) setStatus(j.status);
+      if (wasOpen && isOpen && wasOpen === openAt) openChecked = true;   /* began after this open */
+      if (st) setStatus(st);
       samIn = false;
       absorb(j.messages, !hist);
       applyIntake(j, true);
       setTyping(j.typing === true && status !== 'closed' && !samIn);
       setSeen(j.seen === true);
       drawHead();
+      /* closed while the panel is shut and nothing unread: no badge or preview for a chat that will open fresh.
+         An unread reply from Sam keeps its badge and preview, and the chat opens with it (closed screen + history). */
+      if (status === 'closed' && !isOpen && !closedLive) { S.unread = 0; save(); updateBadge(); peekEl.hidden = true; }
     }).catch(function (err) {
       setTyping(false);
       if (!S || S.chat !== chat) return;
       if (/^(not_found|bad_chat|no_chat|unknown_chat|forbidden)$/.test((err && err.code) || '')) { resetChat('gone'); return; }
       netFail();
-    }).then(function () { inflight = false; schedule(); });
+    }).then(function () {
+      inflight = false;
+      if (pollAgain && S) { pollAgain = false; poll(); } else { pollAgain = false; schedule(); }
+    });
   }
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { schedule(); return; }
@@ -779,7 +873,6 @@
         '<p class="txc-fine">Only used to send your price.</p>' +
         '<p class="txc-err" data-form-err role="alert" hidden></p>' +
         '<button type="submit" class="txc-btn">Send to Sam</button>';
-      if (knownName) card.querySelector('[name=name]').value = knownName;
       card.addEventListener('submit', startChat);
       card.addEventListener('input', function (e) { if (e.target.name) fieldErr(e.target.name, ''); });
     }
@@ -822,10 +915,11 @@
     (function go() {
       post({ action: 'start', name: name, phone: phone, email: email, page: location.href, text: text, photos: photos, gclid: gclid(), tz: tz(), nonce: nonce }).then(function (j) {
         nonce = ''; startBusy = false;
-        S = { chat: String(j.chat), name: name, last_ts: 0, unread: 0, saved: Date.now(), act: Date.now(), pk: 0 };
+        S = { chat: String(j.chat), last_ts: 0, unread: 0, saved: Date.now(), act: Date.now(), pk: 0 };
         save();
         pre = { m: [], at: 0 }; savePre();
-        clearThread(); loadedAll = true; setStatus('open');
+        clearThread(); loadedAll = true; openChecked = isOpen; setStatus('open');
+        if (closedNote) { closedNote = false; drawHours(); }
         absorb(j.messages, false);
         applyIntake(j);
         S.unread = 0; save(); updateBadge(); netOk();
@@ -898,7 +992,7 @@
   }
   function sendMsg(job) {
     if (!S || job.busy || !jobs[job.id]) return;
-    job.busy = true;
+    job.busy = true; sendSeq++;
     var row = job.row, t = row.querySelector('.txc-time');
     row.classList.remove('is-fail');
     var old = row.querySelector('.txc-retry'); if (old) old.remove();
@@ -932,15 +1026,24 @@
   }
   /* reason 'gone': the backend no longer has this chat. Nothing the customer wrote is lost: unsent messages move
      back to the details card and one line says what happened. */
+  /* reason 'closed': Sam closed it while the customer was away. A fresh chat opens with one small line. Anything
+     typed since the panel opened this time (same person, still here) comes back as "not sent yet" above the details
+     card; anything older that was left unsent is dropped (shared phones). No name, mobile or email is carried into
+     any new chat. */
   function resetChat(reason) {
     var keep = [];
-    if (S && S.name) knownName = S.name;
-    if (S) (S.out || []).forEach(function (o) { if (o && (o.text || (o.photos && o.photos.length))) keep.push({ text: String(o.text || ''), photos: cleanPhotos(o.photos) }); });
+    if (S) (S.out || []).forEach(function (o) {
+      if (!o || !(o.text || (o.photos && o.photos.length))) return;
+      if (reason === 'closed' && !(isOpen && Number(o.at) >= openAt)) return;
+      keep.push({ text: String(o.text || ''), photos: cleanPhotos(o.photos) });
+    });
     jobs = {}; failed = []; more.hidden = true;
     clearTimeout(timer); timer = null;
     S = null; save(); clearThread(); setStatus('open'); updateBadge(); peekEl.hidden = true; netOk();
+    closedLive = false; closedNote = reason === 'closed';
     pre = { m: keep.length ? keep : loadPre().m, at: 0 }; savePre();
-    if (reason) list.appendChild(bubble({ from: 'auto', ts: 0, photos: [], text: pre.m.length
+    drawHours();
+    if (reason === 'gone') list.appendChild(bubble({ from: 'auto', ts: 0, photos: [], text: pre.m.length
       ? 'That chat has ended, so this isn\'t sent yet. Add your details below and Sam will pick it up.'
       : 'That chat has ended. Send a new message and Sam will pick it up.' }, true));
     renderPre();
@@ -962,9 +1065,12 @@
   }
   function open() {
     if (isOpen) return;
-    isOpen = true;
+    isOpen = true; openAt = Date.now(); openChecked = false;
     lastFocus = document.activeElement;
     peekEl.hidden = true;
+    /* closed while away and nothing new from Sam: open fresh. With an unread reply from Sam (closedLive) the thread
+       opens read only with "Sam has closed this chat" and a Start a new chat button. */
+    if (S && status === 'closed' && !closedLive) resetChat('closed');
     drawHours();
     panel.hidden = false;
     de.classList.add('txc-open');
@@ -981,6 +1087,7 @@
   function close() {
     if (!isOpen) return;
     isOpen = false;
+    closedLive = false;
     panel.hidden = true;
     de.classList.remove('txc-open');
     launch.setAttribute('aria-expanded', 'false');
@@ -1017,7 +1124,10 @@
   /* ---------- boot ---------- */
   drawHours();
   updateBadge();
-  if (S) { status = S.status === 'closed' ? 'closed' : 'open'; setStatus(status); restoreOut(); } else renderPre();
+  /* a returning visitor never lands on a dead closed chat; only an unread reply from Sam keeps the closed thread */
+  if (S && S.status === 'closed' && (S.unread || 0) > 0) { closedLive = true; setStatus('closed'); }
+  else if (S && S.status === 'closed') resetChat('closed');
+  else if (S) { setStatus('open'); restoreOut(); } else renderPre();
   root.__txc = {
     toggle: function () { unlockAudio(); if (isOpen) close(); else open(); },
     open: function () { unlockAudio(); open(); },
@@ -1045,22 +1155,25 @@
     if (t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT') return true;
     return t.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|hidden|range|file|image|color)$/i.test(t.type || '');
   }
-  /* Phones (under 600px): away while any quote form or CTA is near. Tablets and desktops: away only while one of
-     them actually sits under the launcher, so the chat can still be reached on pages where the form is always in view. */
+  /* Phones (under 600px): away while any quote form is on screen, and while a Call/Quote/Book button comes within
+     24px of the launcher. Tablets and desktops: away only while a form or button actually sits under the launcher,
+     so the chat can still be reached on pages where the form is always in view. (Before 16 Dec night phones also
+     hid for any button in the bottom 40% of the screen: about 7 of 33 scroll points on the landing page.) */
   function hit() {
     if (!inView) return false;
-    if (window.innerWidth < 600) return true;
-    var d = row.getBoundingClientRect(), p = 16;
+    var phone = window.innerWidth < 600;
+    var d = row.getBoundingClientRect(), p = phone ? 24 : 16;
     /* hidden by a theme hook (display:none): use the corner the launcher can occupy (right edge, lowest ~230px) */
     if (!d.width) d = { left: window.innerWidth - 96, right: window.innerWidth, top: window.innerHeight - 230, bottom: window.innerHeight };
     return watched.some(function (x) {
       if (!x.__txcIn || !x.isConnected) return false;
+      if (phone && x.__txcForm) return true;
       var r = x.getBoundingClientRect();
       return r.width && r.left < d.right + p && r.right > d.left - p && r.top < d.bottom + p && r.bottom > d.top - p;
     });
   }
   var raf = 0;
-  function soon() { if (!raf && inView && window.innerWidth >= 600) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }
+  function soon() { if (!raf && inView) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }
   window.addEventListener('scroll', soon, { passive: true });
   window.addEventListener('resize', soon);
   function draw() {
@@ -1069,7 +1182,9 @@
     if (!away && !said) { said = true; if (!ss('txc-hi')) { ss('txc-hi', '1'); launch.classList.add('is-new'); } }
     if (!away && !tagDone && tag) {
       tagDone = true;
-      if (!ss('txc-tag') && window.innerWidth >= 340) { ss('txc-tag', '1'); txcCapHours(); tag.hidden = false; setTimeout(function () { tag.hidden = true; }, 10000); }
+      /* the caption shows on the first 3 pages of a visit for 12 s each, never again once the chat has been tapped */
+      var seenN = Number(ss('txc-tag')) || 0;
+      if (seenN < 3 && !ss('txc-used') && window.innerWidth >= 340) { ss('txc-tag', String(seenN + 1)); txcCapHours(); tag.hidden = false; setTimeout(function () { tag.hidden = true; }, 12000); }
     }
   }
   /* Caption line 2 follows Sydney time: 7am-7pm 'get your price fast', after hours 'price first thing 7am' */
@@ -1091,7 +1206,7 @@
     if (!io) { io = new IntersectionObserver(cb); io2 = new IntersectionObserver(cb, { rootMargin: '-60% 0px 0px 0px' }); }
     var found = Array.prototype.slice.call(document.querySelectorAll(QS));
     Array.prototype.forEach.call(document.querySelectorAll('form'), function (f) { if (f.querySelector('input[type="tel"]')) found.push(f); });
-    found.forEach(function (x) { if (watched.indexOf(x) < 0 && !root.contains(x)) { watched.push(x); io.observe(x); } });
+    found.forEach(function (x) { if (watched.indexOf(x) < 0 && !root.contains(x)) { x.__txcForm = true; watched.push(x); io.observe(x); } });
     Array.prototype.forEach.call(document.querySelectorAll('a[href],button'), function (x) {
       var h = x.getAttribute('href') || '';
       if (watched.indexOf(x) > -1 || root.contains(x) || !(TEL.test(h) || CTA.test((x.textContent || '') + ' ' + h)) || x.closest('form') || fixedUp(x)) return;
@@ -1112,7 +1227,7 @@
     }
     return root.__txc || null;
   }
-  function tap(e) { e.preventDefault(); if (tag) tag.hidden = true; var m = mod(); if (m) m.toggle(); }
+  function tap(e) { e.preventDefault(); if (tag) tag.hidden = true; ss('txc-used', '1'); var m = mod(); if (m) m.toggle(); }
   launch.addEventListener('click', tap);
   if (tag) tag.addEventListener('click', tap);
   /* A chat already on this device: show the stored badge now. Once the page is idle, ONE small poll checks for a
@@ -1140,7 +1255,15 @@
         if (!j || !j.ok) { if (j && j.error === 'no_chat') wake(); else again(60000, s2); return; }
         var last = Number(s2.last_ts) || 0, pk = Number(s2.pk) || 0;
         if ((j.messages || []).some(function (m) { var t = Number(m.ts_ms) || 0; return m.from === 'sam' && t > last && t > pk; })) { wake(); return; }
-        if (j.status === 'closed') { s2.status = 'closed'; try { localStorage.setItem(KEY, JSON.stringify(s2)); } catch (e) {} return; }
+        /* closed: the badge goes, unless a reply from Sam (seen on an earlier page) is still unread; the chat then
+           opens with that reply on screen */
+        if (j.status === 'closed') {
+          s2.status = 'closed'; delete s2.name;
+          var un = Number(s2.unread) || 0; s2.unread = un;
+          try { localStorage.setItem(KEY, JSON.stringify(s2)); } catch (e) {}
+          var bb = root.querySelector('.txc-badge'); if (bb && !un) bb.hidden = true;
+          return;
+        }
         again(30000, s2);
       }, function () { var s3 = rd(); if (s3) again(60000, s3); });
   }
@@ -1148,7 +1271,7 @@
     var s0 = rd();
     if (s0) {
       var b = root.querySelector('.txc-badge'), n = Number(s0.unread) || 0;
-      if (b && n) { b.hidden = false; b.textContent = n > 9 ? '9+' : String(n); }
+      if (b && n) { b.hidden = false; b.textContent = n > 9 ? '9+' : String(n); }   /* closed + unread = Sam's last reply not seen yet */
       var idle = function () { if (window.requestIdleCallback) window.requestIdleCallback(check, { timeout: 4000 }); else check(); };
       if (document.readyState === 'complete') setTimeout(idle, 2500);
       else window.addEventListener('load', function () { setTimeout(idle, 2000); });
