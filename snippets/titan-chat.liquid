@@ -347,6 +347,11 @@
     }
   }
   /* Homepage: the launcher stays on screen from the first scroll, quote card in view or not (Sam, 16 Dec) */
+  /* Phones, quote form on screen: bubble only, no caption pill, so the pill never sits on the form's Next/Send button */
+  @media (max-width: 899px) {
+    body:has(.tll.is-quoting) .txc-cap,
+    html.thq-in-view .txc-cap { display: none; }
+  }
   /* Chat panel open: the launcher steps aside, and so do the other fixed bars/bubbles
      (.tho-callbar z-index 60, .tho-msg 70, .tll-dock 40, .floating-quote-bar) so nothing sits over the composer */
   html.txc-open .txc-dock { display: none; }
