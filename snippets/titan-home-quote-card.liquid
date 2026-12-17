@@ -1,312 +1,481 @@
 {%- doc -%}
-  Titan Express homepage quote card (the form itself), rendered inside the homepage hero.
-  Shopify contact form, three short steps with JS; without JS every field shows and it still submits.
-  Styles live in sections/titan-home-quote.liquid (.thq-*).
+  Titan Express homepage quote card, rendered inside the homepage hero.
+  2026-12-17: now the SAME two-step form as the landing pages (sections/titan-local-landing.liquid): same
+  questions, labels, stepper, checks and thank-you. It uses that section's own classes (.tll-hq, .tll-form ...),
+  whose styles are already in the theme stylesheet on every page, so this file adds no CSS. The script below is a
+  copy of the landing card's script without the parts this form has no use for; the comments are kept there.
+  Change both together. Shopify's own script re-sends the form and ignores preventDefault on submit, so guard()
+  also runs on the button tap and the Enter key.
+  One difference from the landing script: syncStairs() also runs after saved answers are put back and again just
+  before sending, so a restored "Stairs: Yes" is not posted as "Ground floor".
+  Shopify contact form; without JS every field shows and it still submits.
+  contact[source] must stay "Homepage all-in-one quote" (the inbox tooling keys on it).
+  The thq-nav / thq-btn--primary classes are only hooks for the truck lane (snippets/titan-quote-truck.liquid).
 
   @param {string} phone - display phone number
   @param {string} phone_intl - phone in +61 form for tel: links
   @param {string} uid - unique id suffix
 {%- enddoc -%}
-<div class="thq-card" data-thq id="thq-form-{{ uid }}">
-  {%- assign thq_img = images['titan-two-movers-truck-hero.webp'] -%}
-  {%- if thq_img != blank -%}
-    <div class="thq-photo">
-      {{ thq_img | image_url: width: 900 | image_tag: alt: 'Two Titan Express removalists loading a wrapped sofa into the truck in Sydney', loading: 'eager', fetchpriority: 'high', widths: '360, 540, 720, 900, 1200', sizes: '(min-width: 1180px) 570px, (min-width: 900px) 48vw, calc(100vw - 32px)' }}
-      <span class="thq-photo__tag"><i></i>Same-day pickups today</span>
-      <span class="thq-photo__t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Get your fixed price</span>
+{%- assign thq_img = images['titan-two-movers-truck-hero.webp'] -%}
+{%- capture i_phone -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>{%- endcapture -%}
+{%- capture i_arrow -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endcapture -%}
+{%- capture dial -%}{%- assign chars = phone | split: '' -%}{%- for c in chars -%}{%- if c == ' ' -%}&nbsp;{%- else -%}<span style="animation-delay:{{ forloop.index0 | times: 0.09 }}s">{{ c }}</span>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+<div class="tll" data-thq data-open-hour="7" data-close-hour="19">
+  <div class="tll-hq" id="thq-form-{{ uid }}">
+    <div class="tll-hero__media tll-hq__photo"{%- if thq_img == blank %} style="background:#071a3d"{%- endif -%}>
+      {%- if thq_img != blank -%}
+        {{ thq_img | image_url: width: 900 | image_tag: class: 'tll-hero__img', alt: 'Two Titan Express removalists loading a wrapped sofa into the truck in Sydney', loading: 'eager', fetchpriority: 'high', widths: '360, 540, 720, 900, 1200', sizes: '(min-width: 1180px) 570px, (min-width: 900px) 48vw, 100vw' }}
+      {%- endif -%}
+      <span class="tlh-tag"><i></i>Same-day pickups today</span>
     </div>
-  {%- endif -%}
-  {%- form 'contact', id: 'home-quote', class: 'thq-form' -%}
-    {%- if form.posted_successfully? -%}
-      <div class="thq-done" role="status" tabindex="-1">
-        <div class="thq-done__icon" aria-hidden="true">&#10003;</div>
-        <h3>Your fixed price is on its way!</h3>
-        <p>Sam will text and email your fixed price, usually within minutes (7am to 7pm). Need it moved today? Call <a href="tel:{{ phone_intl }}">{{ phone }}</a>.</p>
-        <a class="thq-done__photo" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
-      </div>
-    {%- else -%}
-      {%- if form.errors -%}<div class="thq-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    {%- form 'contact', id: 'home-quote', class: 'tll-form' -%}
       <input type="hidden" name="contact[source]" value="Homepage all-in-one quote">
-      <input type="hidden" name="contact[items]" value="" data-thq-items>
-
-      <div class="thq-progress" aria-hidden="true"><div class="thq-progress__bar" data-thq-bar></div></div>
-
-      <fieldset class="thq-step is-active" data-step="1">
-        <legend class="thq-legend"><span class="thq-n">1</span>Your job</legend>
-
-        <p class="thq-label">What kind of move?</p>
-        <div class="thq-types" data-thq-types>
-          <label><input type="radio" name="contact[move_type]" value="House or unit move"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h6v5"/></svg><b>House or unit move</b><small>Removalists</small></span></label>
-          <label><input type="radio" name="contact[move_type]" value="A few items" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><b>A few items</b><small>Small move</small></span></label>
-          <label><input type="radio" name="contact[move_type]" value="Single item delivery"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg><b>Single item</b><small>Delivery</small></span></label>
-          <label><input type="radio" name="contact[move_type]" value="Marketplace or store pickup"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>Pickup &amp; deliver</b><small>Marketplace, store</small></span></label>
+      {%- if form.posted_successfully? -%}
+        <div class="tll-form__success" tabindex="-1" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>Your fixed price is on its way!</h3>
+          <p>Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.</p>
+          <a class="tll-photo-cta" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
+          <a class="tll-btn tll-btn--call tll-shine" href="tel:{{ phone_intl }}"><span class="tll-btn__icon tll-ringer">{{ i_phone }}</span><span class="tll-btn__label"><small>Need it moved today?</small><span class="tll-dial" aria-label="{{ phone }}">{{ dial }}</span></span><svg class="tll-thin" viewBox="0 0 30 14" aria-hidden="true"><path d="M1 7h27M22 1l6 6-6 6"/></svg></a>
         </div>
+      {%- else -%}
+        <p class="tll-hq__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Get your free quote</span></p>
+        {%- if form.errors -%}
+          <div class="tll-form__error" tabindex="-1" autofocus>{{ form.errors | default_errors }}</div>
+        {%- endif -%}
 
-        <div class="thq-beds" data-thq-beds>
-          <p class="thq-label">How many bedrooms?</p>
-          <div class="thq-seg thq-seg--sm">
-            {%- assign beds = 'Studio,1 bed,2 beds,3 beds,4+ beds' | split: ',' -%}
-            {%- for b in beds -%}<label><input type="radio" name="contact[bedrooms]" value="{{ b }}"><span><b>{{ b }}</b></span></label>{%- endfor -%}
+        <div class="tll-progress" aria-hidden="true"><span data-progress></span></div>
+        <ol class="tll-stepper" data-stepper aria-hidden="true"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg></i>Your job</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></i>Your price</li></ol>
+        <div class="tll-hq__meta"><p class="tll-form__step-label" data-step-label aria-live="polite"></p><p class="tll-hq__sub">30 seconds &middot; No obligation</p></div>
+
+        <fieldset class="tll-step" data-step="route">
+          <legend>Where from, and where to?</legend>
+          <div class="tll-route">
+            <label class="tll-field"><span>Pickup suburb</span>
+              <input type="text" name="contact[pickup_suburb]" placeholder="e.g. Pyrmont" list="thq-subs-{{ uid }}" autocomplete="off" autocapitalize="words" enterkeyhint="next" required data-from></label>
+            <label class="tll-field tll-field--to"><span>Delivery suburb</span>
+              <input type="text" name="contact[delivery_suburb]" placeholder="e.g. Chatswood" list="thq-subs-{{ uid }}" autocomplete="off" autocapitalize="words" enterkeyhint="next" required data-to></label>
           </div>
-        </div>
-
-        <div class="thq-smart">
-          <label class="thq-smart__lbl" for="thq-desc-{{ uid }}">Tell us what needs moving</label>
-          <div class="thq-smart__box">
-            <svg class="thq-smart__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-            <textarea id="thq-desc-{{ uid }}" name="contact[body]" rows="3" data-thq-body aria-describedby="thq-desc-tip-{{ uid }}"></textarea>
-            <span class="thq-smart__ph" data-thq-ph aria-hidden="true"></span>
+          <datalist id="thq-subs-{{ uid }}">
+            {%- assign subs = 'Pyrmont,Glebe,Ryde,Chatswood,Ultimo,Sydney CBD,Surry Hills,Newtown,Redfern,Waterloo,Zetland,Alexandria,Balmain,Leichhardt,Marrickville,Enmore,Erskineville,North Sydney,Crows Nest,Neutral Bay,Mosman,Lane Cove,St Leonards,Macquarie Park,North Ryde,West Ryde,Meadowbank,Eastwood,Epping,Rhodes,Concord,Five Dock,Drummoyne,Burwood,Strathfield,Ashfield,Homebush,Bondi,Bondi Junction,Paddington,Randwick,Coogee,Kensington,Kingsford,Maroubra,Mascot,Rosebery,Botany,Woolloomooloo,Wolli Creek,Rockdale,Kogarah,Hurstville,Earlwood,Campsie,Canterbury,Belmore,Lakemba,Punchbowl,Roselands,Bankstown,Padstow,Revesby,Greenacre,Chullora,Auburn,Lidcombe,Silverwater,Granville,Merrylands,Guildford,Parramatta,Westmead,Northmead,Wentworthville,Toongabbie,Rosehill,Telopea,Carlingford,Pennant Hills,Hornsby,Pymble,St Ives,Manly,Dee Why,Brookvale,Mona Vale,Miranda,Caringbah,Cronulla,Sutherland,Sylvania,Blacktown,Seven Hills,Doonside,Rooty Hill,Mount Druitt,Whalan,St Marys,Penrith,Emu Plains,Glenmore Park,Quakers Hill,Schofields,Riverstone,Marsden Park,Richmond,Windsor,Fairfield,Cabramatta,Smithfield,Wetherill Park,Villawood,Liverpool,Casula,Ingleburn,Minto,Campbelltown,Leppington,Oran Park,Narellan,Camden,Abbotsford,Allawah,Annandale,Arncliffe,Artarmon,Ashbury,Asquith,Avalon Beach,Balgowlah,Banksia,Bardwell Park,Bass Hill,Baulkham Hills,Beaconsfield,Beecroft,Bella Vista,Bellevue Hill,Belfield,Belrose,Berala,Beverly Hills,Bexley,Birchgrove,Birrong,Blakehurst,Bligh Park,Bonnyrigg,Bossley Park,Bow Bowing,Brighton-Le-Sands,Bronte,Cabarita,Cammeray,Camperdown,Canada Bay,Canley Heights,Canley Vale,Carlton,Castle Hill,Castlecrag,Centennial Park,Cherrybrook,Chester Hill,Chippendale,Chipping Norton,Chiswick,Clovelly,Collaroy,Concord West,Condell Park,Cremorne,Croydon,Croydon Park,Darling Point,Darlinghurst,Darlington,Denistone,Double Bay,Dover Heights,Dulwich Hill,Dundas,Dural,Eastgardens,Eastlakes,Edgecliff,Edmondson Park,Elizabeth Bay,Engadine,Ermington,Erskine Park,Eschol Park,Fairlight,Forest Lodge,Forestville,Frenchs Forest,Freshwater,Gladesville,Glenfield,Glenwood,Gordon,Gregory Hills,Greystanes,Gymea,Haberfield,Harris Park,Haymarket,Hillsdale,Homebush West,Hornsby Heights,Hoxton Park,Hunters Hill,Hurlstone Park,Jannali,Kellyville,Kellyville Ridge,Killara,Kings Langley,Kingsgrove,Kingswood,Kirrawee,Kirribilli,Lalor Park,Lane Cove North,Lavender Bay,Lewisham,Lilyfield,Lindfield,Little Bay,Londonderry,Macquarie Fields,Malabar,Manly Vale,Marsfield,Matraville,McMahons Point,Menai,Millers Point,Milsons Point,Minchinbury,Moorebank,Mortdale,Mortlake,Mount Annan,Narrabeen,Narraweena,Narwee,Naremburn,Newington,Newport,Nirimba Fields,Normanhurst,North Bondi,North Parramatta,North Rocks,North Strathfield,Northbridge,Oatlands,Oatley,Old Toongabbie,Oyster Bay,Pagewood,Panania,Peakhurst,Pendle Hill,Penshurst,Petersham,Picnic Point,Potts Point,Prestons,Prospect,Putney,Queens Park,Queenscliff,Ramsgate,Regents Park,Riverwood,Rose Bay,Roseville,Rouse Hill,Rozelle,Rushcutters Bay,Russell Lea,Rydalmere,Sans Souci,Seaforth,Sefton,South Hurstville,South Wentworthville,Spring Farm,St Clair,St Peters,Stanhope Gardens,Stanmore,Summer Hill,Sydenham,Sydney Olympic Park,Tamarama,Tempe,Terrey Hills,The Ponds,The Rocks,Thornleigh,Turramurra,Turrella,Vaucluse,Wahroonga,Waitara,Wakeley,Wareemba,Warrawee,Warriewood,Warwick Farm,Waverley,Waverton,Wentworth Point,West Pennant Hills,West Pymble,Westleigh,Wiley Park,Willoughby,Winston Hills,Wollstonecraft,Woollahra,Woolwich,Woolooware,Yagoona,Yennora,Cambridge Park,Werrington,Jordan Springs,Cranebrook,Box Hill,Eastern Creek,Arndell Park,Horsley Park,Austral,Denham Court,Harrington Park,Elderslie,Bradbury,Leumeah,Raby,Glen Alpine,Rosemeadow,Ambarvale,IKEA Tempe,IKEA Rhodes,IKEA Marsden Park,Costco Auburn,Costco Marsden Park,Costco Casula' | split: ',' -%}
+            {%- for sb in subs -%}<option>{{ sb }}{%- endfor -%}
+          </datalist>
+          <label class="tll-field tll-tell"><span class="tll-tell__label"><b data-details-label>What are we moving?</b></span>
+            <textarea name="contact[body]" rows="2" placeholder="e.g. 3-seater sofa, queen bed" required data-details></textarea></label>
+          <p class="tll-field__hint">When? <small>(optional)</small></p>
+          <div class="tll-options tll-options--4 tll-when">
+            <label><input type="radio" name="contact[when]" value="Today"><span>Today</span></label>
+            <label><input type="radio" name="contact[when]" value="Tomorrow"><span>Tomorrow</span></label>
+            <label><input type="radio" name="contact[when]" value="This week"><span>This week</span></label>
+            <label><input type="radio" name="contact[when]" value="Flexible"><span>Flexible</span></label>
           </div>
-          <p class="thq-smart__tip" id="thq-desc-tip-{{ uid }}" data-thq-detected>Type it your way. We'll pick out the items for you.</p>
-        </div>
+        </fieldset>
 
-        <button type="button" class="thq-btn thq-btn--primary" data-next>Next: suburbs and timing <span aria-hidden="true">&rarr;</span></button>
-      </fieldset>
-
-      <fieldset class="thq-step" data-step="2">
-        <legend class="thq-legend"><span class="thq-n">2</span>Where and when</legend>
-
-
-        <div class="thq-chips" data-thq-chips hidden>
-          {%- assign items = 'Sofa / lounge,Bed & mattress,Fridge,Washer / dryer,Table & chairs,Wardrobe / drawers,Boxes,Marketplace item,Other' | split: ',' -%}
-          {%- for it in items -%}<button type="button" class="thq-chip" aria-pressed="false" data-item="{{ it }}">{{ it }}</button>{%- endfor -%}
-        </div>
-
-        <div class="thq-row">
-          <label class="thq-field"><span>Pickup suburb</span>
-            <input type="text" name="contact[pickup_suburb]" placeholder="e.g. Pyrmont" autocomplete="off" required data-thq-from></label>
-          <label class="thq-field"><span>Delivery suburb</span>
-            <input type="text" name="contact[delivery_suburb]" placeholder="e.g. Ryde" autocomplete="off" required data-thq-to></label>
-        </div>
-
-        <p class="thq-label">Stairs or lift?</p>
-        <div class="thq-seg thq-seg--sm">
-          {%- assign acc = 'Ground floor,Stairs,Lift' | split: ',' -%}
-          {%- for a in acc -%}<label><input type="radio" name="contact[stairs_or_lift]" value="{{ a }}" {% if a == 'Stairs' %}data-v="Stairs" {% endif %}{% if forloop.first %}checked{% endif %}><span><b>{{ a }}</b></span></label>{%- endfor -%}
-        </div>
-        <div data-thq-floors hidden>
-          <p class="thq-label">How many floors up? <small>(optional)</small></p>
-          <div class="thq-seg thq-seg--sm">
-            <label><input type="radio" name="thq-floors" value="1 floor up"><span><b>1 floor up</b></span></label>
-            <label><input type="radio" name="thq-floors" value="2 floors up"><span><b>2 floors up</b></span></label>
-            <label><input type="radio" name="thq-floors" value="3 or more floors up"><span><b>3 or more</b></span></label>
+        <fieldset class="tll-step" data-step="contact">
+          <legend>Where should we send your fixed price?</legend>
+          <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
+          <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
+          <div class="tll-fast" data-fast hidden>
+            <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ i_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
+            <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from 7am.</p>
           </div>
-        </div>
+          <div class="tll-stairs2">
+            <div class="tll-stairs2__row"><span class="tll-field__hint">Stairs at pickup?</span>
+              <div class="tll-options tll-options--2 tll-stairs" data-stairs="pickup">
+                <label><input type="radio" name="tll-stairs-pickup" value="no" checked><span>No</span></label>
+                <label><input type="radio" name="tll-stairs-pickup" value="yes"><span>Yes</span></label>
+              </div></div>
+            <div class="tll-stairs2__row"><span class="tll-field__hint">Stairs at drop-off?</span>
+              <div class="tll-options tll-options--2 tll-stairs" data-stairs="delivery">
+                <label><input type="radio" name="tll-stairs-delivery" value="no" checked><span>No</span></label>
+                <label><input type="radio" name="tll-stairs-delivery" value="yes"><span>Yes</span></label>
+              </div></div>
+          </div>
+          <label class="tll-field"><span>Access note <small>(optional)</small></span><input type="text" name="contact[access_note]" placeholder="e.g. lift at both ends, 2 flights at pickup" autocomplete="off"></label>
+          <input type="hidden" name="contact[pickup_access]" value="Ground floor" data-acc="pickup">
+          <input type="hidden" name="contact[delivery_access]" value="Ground floor" data-acc="delivery">
+          <label class="tll-field"><span>Your name</span>
+            <input type="text" name="contact[name]" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
+          <label class="tll-field"><span>Mobile <small>(your price comes by text)</small></span>
+            <input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="04" enterkeyhint="next" required></label>
+          <label class="tll-field"><span>Email <small>(a written copy of your price)</small></span>
+            <input type="email" name="contact[email]" autocomplete="email" inputmode="email" enterkeyhint="send" required></label>
+          <button type="button" class="tll-typo" data-typo hidden></button>
+        </fieldset>
 
-        <p class="thq-label">When?</p>
-        <div class="thq-seg thq-seg--sm" data-thq-when>
-          {%- assign wh = 'Today,Tomorrow,This week,Pick a date' | split: ',' -%}
-          {%- for w in wh -%}<label><input type="radio" name="contact[when]" value="{{ w }}" {% if forloop.index == 2 %}checked{% endif %}><span><b>{{ w }}</b></span></label>{%- endfor -%}
+        <p class="tll-form__steperr" data-step-error role="alert" hidden></p>
+        <div class="tll-form__nav thq-nav">
+          <button type="button" class="tll-btn tll-btn--ghost" data-back hidden>Back</button>
+          <button type="button" class="tll-btn tll-btn--primary thq-btn--primary" data-next hidden><span data-next-label>Next</span> {{ i_arrow }}</button>
+          <button type="submit" class="tll-btn tll-btn--primary" data-submit>Get my fixed price {{ i_arrow }}</button>
         </div>
-        <label class="thq-field thq-date" data-thq-date><span>Date</span><input type="date" name="contact[preferred_date]"></label>
-        <p class="thq-label">Best time of day? <small>(optional)</small></p>
-        <div class="thq-seg thq-seg--sm">
-          {%- assign tods = 'Morning,Midday,Afternoon,Evening,Flexible' | split: ',' -%}
-          {%- for t in tods -%}<label><input type="radio" name="contact[time_of_day]" value="{{ t }}"><span><b>{{ t }}</b></span></label>{%- endfor -%}
-        </div>
-        <a class="thq-fast" data-thq-fast hidden href="tel:{{ phone_intl }}"><b>Need it fast? Call Sam now</b><small>{{ phone }} &middot; the quickest way to lock in a time</small></a>
-
-        <div class="thq-nav">
-          <button type="button" class="thq-btn thq-btn--ghost" data-back>Back</button>
-          <button type="button" class="thq-btn thq-btn--primary" data-next>Next: your details <span aria-hidden="true">&rarr;</span></button>
-        </div>
-      </fieldset>
-
-      <fieldset class="thq-step" data-step="3">
-        <legend class="thq-legend"><span class="thq-n">3</span>Where should we send your price?</legend>
-        <div class="thq-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="thq-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
-        <label class="thq-field"><span>Your name</span>
-          <input type="text" name="contact[name]" autocomplete="name" required></label>
-        <div class="thq-row">
-          <label class="thq-field"><span>Mobile</span>
-            <input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="04" required></label>
-          <label class="thq-field"><span>Email</span>
-            <input type="email" name="contact[email]" autocomplete="email" required></label>
-        </div>
-        <div class="thq-nav">
-          <button type="button" class="thq-btn thq-btn--ghost" data-back>Back</button>
-          <button type="submit" class="thq-btn thq-btn--primary">Get my fixed price</button>
-        </div>
-      </fieldset>
-      <p class="thq-fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Wrapped &amp; protected &middot; On time &middot; Professional movers &middot; Fixed price, no surprises</p>
-    {%- endif -%}
-  {%- endform -%}
+        <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of what I need moved.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Prefer to text? <b>Send a photo to {{ phone }}</b></span></a>
+        <ul class="tll-trustrow" role="list">
+          <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5.0 on Google &middot; 74 reviews</li>
+          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Wrapped in blankets &amp; strapped</li>
+          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>On time</li>
+          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5 1.6 0 3 .5 4.1 1.4"/><path d="m15 18 2.2 2.2 4.3-4.7"/></svg>Same-day &amp; next-day slots</li>
+          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Fixed price, no surprises</li>
+        </ul>
+        <figure class="tll-says" data-says>
+          <blockquote data-says-text>&ldquo;Sam was brilliant - communication, punctuality, service all excellent.&rdquo;</blockquote>
+          <figcaption><b data-says-name>Murray G.</b> &middot; Google review</figcaption>
+        </figure>
+        <p class="tll-form__fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Your details are only used for your quote. No spam.</p>
+        <p class="tll-form__id">Titan Express &middot; Sydney, 7 days &middot; <a href="tel:{{ phone_intl }}">{{ phone }}</a></p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
 </div>
 
-{%- render 'titan-form-helpers' -%}
 <script>
-  (function () {
-    var card = document.querySelector('[data-thq]');
-    if (!card) return;
-    var form = card.querySelector('form'), steps = card.querySelectorAll('.thq-step');
-    var KEY = 'thq-quote-v1';
-    if (!form || !steps.length) { var d = card.querySelector('.thq-done'); if (d) { d.focus(); try { sessionStorage.removeItem(KEY); } catch (e) {} } return; }
-    card.classList.add('is-js');
-    var bar = card.querySelector('[data-thq-bar]'), live = document.querySelector('[data-thq-live]');
-    var cur = 0, picked = [], ready = false;
-    function q(sel) { return form.querySelector(sel); }
-    function radio(n) { var el = q('[name="contact[' + n + ']"]:checked'); return el ? el.value : ''; }
-    /* 2026-12-03: offer the phone when the customer taps Today or Tomorrow (7am to 7pm Sydney time) */
-    var fastEl = q('[data-thq-fast]');
-    [].slice.call(form.querySelectorAll('[name="contact[when]"]')).forEach(function (r) {
-      r.addEventListener('change', function () {
-        if (!fastEl) return;
-        var h = 12;
-        try { h = parseInt(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hour12: false }).format(new Date()), 10) % 24; } catch (e) {}
-        fastEl.hidden = !((r.value === 'Today' || r.value === 'Tomorrow') && r.checked && h >= 7 && h < 19);
+(function () {
+var root = document.querySelector('[data-thq]');
+if (!root) return;
+var form = root.querySelector('.tll-form');
+var card = root.querySelector('.tll-hq');
+var KEY = 'thq-quote-v2';
+if (form && form.querySelector('.tll-form__success')) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+if (!form) return;
+var steps = [].slice.call(form.querySelectorAll('[data-step]'));
+if (!steps.length) return;
+var back = form.querySelector('[data-back]');
+var next = form.querySelector('[data-next]');
+var submit = form.querySelector('[data-submit]');
+var bar = form.querySelector('[data-progress]');
+var label = form.querySelector('[data-step-label]');
+var stepper = form.querySelector('[data-stepper]');
+var nextLabel = form.querySelector('[data-next-label]');
+var NEXT_LABELS = ['Last step: your price'];
+if (stepper) form.classList.add('has-stepper');
+var err = form.querySelector('[data-step-error]');
+var details = form.querySelector('[data-details]');
+var recap = form.querySelector('[data-recap]');
+var recapText = form.querySelector('[data-recap-text]');
+var current = 0, quiet = false, ready = false;
+form.classList.add('is-stepped');
+form.setAttribute('novalidate', '');
+if (details) details.required = false;
+function field(n) { return form.querySelector('[name="contact[' + n + ']"]'); }
+function picked(n) { var el = form.querySelector('[name="contact[' + n + ']"]:checked'); return el ? el.value : ''; }
+function clearErr() { if (err) { err.hidden = true; err.textContent = ''; } }
+function fail(msg, el) {
+  if (quiet) return false;
+  if (err) { err.textContent = msg; err.hidden = false; }
+  if (el) { try { el.focus(); } catch (e) {} }
+  return false;
+}
+var fast = form.querySelector('[data-fast]');
+function fastSync() {
+  if (!fast) return;
+  var w = picked('when'), on = w === 'Today' || w === 'Tomorrow';
+  fast.hidden = !on;
+  if (!on) return;
+  var h = 12;
+  try { h = parseInt(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', hour12: false }).format(new Date()), 10) % 24; } catch (e) {}
+  var o = parseInt(root.dataset.openHour, 10) || 7, c = parseInt(root.dataset.closeHour, 10) || 19;
+  var isOpen = h >= o && h < c;
+  var a = fast.querySelector('[data-fast-open]'), p = fast.querySelector('[data-fast-closed]'), d = fast.querySelector('[data-fast-day]');
+  if (a) a.hidden = !isOpen;
+  if (p) p.hidden = isOpen;
+  if (d) d.textContent = w === 'Today' ? 'today' : 'for tomorrow';
+}
+form.addEventListener('change', fastSync);
+function check(i) {
+  clearErr();
+  var k = steps[i].getAttribute('data-step');
+  if (k === 'route') {
+    var from = field('pickup_suburb'), to = field('delivery_suburb');
+    if (!from.value.trim()) return fail('Please enter the pickup suburb.', from);
+    if (!to.value.trim()) return fail('Please enter the delivery suburb.', to);
+    var note = details ? details.value.trim() : '';
+    if (!note) return fail('Please tell us what you need moved.', details);
+  } else if (k === 'contact') {
+    var nm = field('name'), ph = field('phone'), em = field('email');
+    if (!nm.value.trim()) return fail('Please enter your name.', nm);
+    var dg = ph.value.replace(/\D/g, '');
+    if (dg.length < 8) return fail('Please enter your mobile number.', ph);
+    if ((/^04/.test(dg) && dg.length !== 10) || (/^614/.test(dg) && dg.length !== 11)) return fail('Please check your mobile number. It should have 10 digits.', ph);
+    if (!em.value.trim() || !em.checkValidity()) return fail('Please enter a valid email address.', em);
+  }
+  return true;
+}
+function show(i, focus) {
+  i = Math.max(0, Math.min(i, steps.length - 1));
+  current = i;
+  steps.forEach(function (st, n) { st.hidden = n !== i; });
+  if (details && details.value) grow();
+  var last = i === steps.length - 1;
+  back.hidden = i === 0;
+  next.hidden = last;
+  submit.hidden = !last;
+  if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
+  if (stepper) [].forEach.call(stepper.children, function (li, n) { li.className = n < i ? 'is-done' : (n === i ? 'is-on' : ''); });
+  if (nextLabel) nextLabel.textContent = NEXT_LABELS[i] || 'Next';
+  if (label) label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+  if (recap && last) {
+    var bits = [field('pickup_suburb').value.trim() + ' to ' + field('delivery_suburb').value.trim()];
+    var w = picked('when'); if (w) bits.push(w);
+    recapText.textContent = bits.join(' · ');
+    recap.hidden = false;
+  }
+  if (focus) {
+    var f = steps[i].querySelector('input:not([type="hidden"]), textarea');
+    if (f && f.type !== 'checkbox' && f.type !== 'radio') { try { f.focus({ preventScroll: true }); } catch (e) {} }
+    settle();
+  }
+  if (ready) save();
+}
+function settle() {
+  try {
+    var anchor = (bar && bar.parentNode) || card || form;
+    var nav = form.querySelector('.tll-form__nav');
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    if (anchor.getBoundingClientRect().top < 0 || (nav && nav.getBoundingClientRect().bottom > h - 6)) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {}
+}
+function fkey(el) {
+  var n = el.name || '';
+  return (n.indexOf('tll-') === 0 || n.indexOf('contact[') === 0) ? n : '';
+}
+function eachField(fn) {
+  [].slice.call(form.elements).forEach(function (el) {
+    if (!el.type || /hidden|submit|button|fieldset/.test(el.type)) return;
+    var k = fkey(el); if (k) fn(el, k, el.type === 'checkbox' || el.type === 'radio');
+  });
+}
+function save() {
+  try {
+    var d = { t: Date.now(), step: current, v: {}, c: [] };
+    eachField(function (el, k, tick) { if (tick) { if (el.checked) d.c.push(k + '=' + (el.getAttribute('data-v') || el.value)); } else if (el.value) d.v[k] = el.value; });
+    sessionStorage.setItem(KEY, JSON.stringify(d));
+  } catch (e) {}
+}
+function restore() {
+  try {
+    var d = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (!d || !d.v || !d.c || Date.now() - d.t > 432e5) return -1;
+    eachField(function (el, k, tick) { if (tick) el.checked = d.c.indexOf(k + '=' + (el.getAttribute('data-v') || el.value)) > -1; else if (d.v[k] != null) el.value = d.v[k]; });
+    return Math.min(d.step || 0, steps.length - 1);
+  } catch (e) { return -1; }
+}
+function grow() { if (!details || !details.offsetParent) return; try { details.style.height = 'auto'; details.style.height = (details.scrollHeight + 3) + 'px'; } catch (e) {} }
+if (details) details.addEventListener('input', grow);
+next.addEventListener('click', function () { if (check(current)) show(current + 1, true); });
+back.addEventListener('click', function () { clearErr(); show(current - 1, true); });
+var edit = form.querySelector('[data-edit]');
+if (edit) edit.addEventListener('click', function () { clearErr(); show(0, true); });
+(function () {
+  var box = form.querySelector('[data-says]'); if (!box) return;
+  var tx = box.querySelector('[data-says-text]'), nm = box.querySelector('[data-says-name]');
+  var SAYS = [
+    ['Sam was brilliant - communication, punctuality, service all excellent.', 'Murray G.'],
+    ['Great communication, prompt updates, and a smooth pickup and delivery.', 'Sudha V.'],
+    ['Reasonable prices and handled the fridge very well.', 'Saif K.'],
+    ['He showed up right on time, picked up and delivered the lounge seamlessly', 'Chandan P.'],
+    ['Sam at Titan Express quoted a fixed price with no fuss.', 'Wayne T.'],
+    ['He arranged a same-day delivery for my dining chairs at a very reasonable price.', 'Rob R.'],
+    ['Titan express were easy to deal with and able to deliver my sofa bed on the same day.', 'Hayley A.'],
+    ['I had a couch picked up and dropped off with no stress or problems', 'Melanie S.'],
+    ['Quick and easy booking. Took great care to bring in furniture.', 'Lily S.']
+  ], k = 0;
+  try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  setInterval(function () {
+    if (document.hidden || root.classList.contains('is-typing')) return;
+    k = (k + 1) % SAYS.length;
+    box.classList.add('is-out');
+    setTimeout(function () { tx.textContent = '\u201C' + SAYS[k][0] + '\u201D'; nm.textContent = SAYS[k][1]; box.classList.remove('is-out'); }, 260);
+  }, 6500);
+})();
+(function () {
+  var em0 = field('email'), typo = form.querySelector('[data-typo]');
+  if (!em0 || !typo) return;
+  var FIX = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gnail.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.comm': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'hotnail.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'outlook.con': 'outlook.com', 'outlook.co': 'outlook.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yahoo.com.a': 'yahoo.com.au', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com', 'bigpond.con': 'bigpond.com', 'bigpon.com': 'bigpond.com', 'live.com.a': 'live.com.au', 'optusnet.com.a': 'optusnet.com.au' };
+  function look() {
+    var v = em0.value.trim(); if (v !== em0.value) em0.value = v;
+    var at = v.lastIndexOf('@'), dom = at > 0 ? v.slice(at + 1).toLowerCase() : '', fix = FIX[dom];
+    if (!fix) { typo.hidden = true; return; }
+    var better = v.slice(0, at + 1) + fix;
+    typo.textContent = 'Did you mean ' + better + '? Tap to fix';
+    typo.setAttribute('data-fix', better);
+    typo.hidden = false;
+  }
+  em0.addEventListener('blur', look);
+  em0.addEventListener('input', function () { typo.hidden = true; });
+  typo.addEventListener('click', function () { em0.value = typo.getAttribute('data-fix') || em0.value; typo.hidden = true; clearErr(); try { save(); } catch (e) {} });
+})();
+form.addEventListener('input', clearErr);
+form.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' || !e.target || e.target.tagName !== 'INPUT') return;
+  if (current < steps.length - 1) { e.preventDefault(); next.click(); } else { guard(e); }
+});
+(function () {
+  if (!details) return;
+  try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  var EX = ['3-seater sofa and a fridge', 'Queen bed, mattress, 6 boxes', 'Dining table and 4 chairs', 'Washing machine and dryer'];
+  var ei = 0, ci = 0, dir = 1;
+  function tick() {
+    var s = EX[ei % EX.length];
+    if (details.value || !details.offsetParent) return setTimeout(tick, 900);
+    if (document.activeElement === details) { details.placeholder = 'e.g. ' + s; return setTimeout(tick, 900); }
+    ci += dir;
+    var wait = dir > 0 ? 55 : 22;
+    if (dir > 0 && ci >= s.length) { ci = s.length; dir = -1; wait = 1700; }
+    else if (dir < 0 && ci <= 0) { ci = 0; dir = 1; ei++; wait = 350; }
+    details.placeholder = 'e.g. ' + s.slice(0, ci) + (dir > 0 && ci < s.length ? '|' : '');
+    setTimeout(tick, wait);
+  }
+  setTimeout(tick, 900);
+})();
+function firstBad() {
+  var was = quiet, bad = -1; quiet = true;
+  for (var i = 0; i < steps.length; i++) { if (!check(i)) { bad = i; break; } }
+  quiet = was; clearErr();
+  return bad;
+}
+function guard(e) {
+  var bad = firstBad();
+  if (bad > -1) {
+    if (e) { e.preventDefault(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); else e.stopPropagation(); }
+    show(bad, false); check(bad); settle();
+    return false;
+  }
+  if (details) details.value = details.value.trim();
+  syncStairs();
+  return true;
+}
+submit.addEventListener('click', guard, true);
+window.addEventListener('submit', function (e) { if (e.target === form) guard(e); }, true);
+form.addEventListener('submit', function (e) {
+  if (!guard(e)) return;
+  save();
+  submit.classList.add('is-sending');
+});
+
+(function () {
+  var seen = {}, opts = [];
+  [].slice.call(form.querySelectorAll('datalist option')).forEach(function (o) { var v = o.value; if (v && !seen[v]) { seen[v] = 1; opts.push(v); } });
+  if (!opts.length) return;
+  var low = opts.map(function (s) { return s.toLowerCase(); });
+  [field('pickup_suburb'), field('delivery_suburb')].forEach(function (inp, idx) {
+    if (!inp) return;
+    inp.removeAttribute('list');
+    var lab = inp.parentNode, wrap = lab.parentNode;
+    var box = document.createElement('div');
+    box.className = 'tll-sug'; box.hidden = true;
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Suburb suggestions');
+    wrap.insertBefore(box, lab.nextSibling);
+    function hide() { box.hidden = true; box.innerHTML = ''; if (idx === 1) wrap.classList.remove('is-sug-to'); }
+    function pick(name) {
+      inp.value = name; hide(); clearErr(); save();
+      var other = field(idx === 0 ? 'delivery_suburb' : 'pickup_suburb');
+      if (other && !other.value.trim()) { try { other.focus(); } catch (e) {} return; }
+      try { inp.blur(); } catch (e) {}
+      setTimeout(function () { if (current === 0 && details && !details.value) { try { details.focus(); } catch (e) {} } }, 200);
+    }
+    function draw() {
+      var q = inp.value.trim().toLowerCase(), list = [], i;
+      if (q.length < 2) return hide();
+      for (i = 0; i < low.length && list.length < 5; i++) { if (low[i].indexOf(q) === 0 && low[i] !== q) list.push(opts[i]); }
+      for (i = 0; i < low.length && list.length < 5; i++) { if (low[i].indexOf(q) > 0 && low[i].indexOf(' ' + q) > -1) list.push(opts[i]); }
+      if (!list.length) return hide();
+      box.innerHTML = '';
+      list.forEach(function (name) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.className = 'tll-sug__b'; bt.textContent = name;
+        bt.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        bt.addEventListener('click', function () { pick(name); });
+        box.appendChild(bt);
       });
+      box.hidden = false;
+      if (idx === 1) wrap.classList.add('is-sug-to');
+    }
+    inp.addEventListener('input', draw);
+    inp.addEventListener('focus', draw);
+    inp.addEventListener('blur', function () { setTimeout(hide, 220); });
+  });
+})();
+function syncStairs() {
+  ['pickup', 'delivery'].forEach(function (k) {
+    var h = form.querySelector('[data-acc="' + k + '"]'), r = form.querySelector('[name="tll-stairs-' + k + '"]:checked');
+    if (h) h.value = r && r.value === 'yes' ? 'Stairs' : 'Ground floor';
+  });
+}
+form.addEventListener('change', syncStairs);
+(function () {
+  var ph = field('phone'); if (!ph) return;
+  ph.addEventListener('input', function () {
+    var v = ph.value;
+    try { if (ph.selectionStart !== v.length) return; } catch (e) {}
+    var d = v.replace(/[^\d]/g, '');
+    if (!/^04/.test(d) || d.length > 10 || v.charAt(0) === '+') return;
+    var out = d.slice(0, 4); if (d.length > 4) out += ' ' + d.slice(4, 7); if (d.length > 7) out += ' ' + d.slice(7, 10);
+    if (out !== v) ph.value = out;
+  });
+})();
+(function () {
+  var em = field('email'); if (!em) return;
+  var lab = em.parentNode, DOMS = ['gmail.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'yahoo.com', 'yahoo.com.au', 'live.com.au', 'bigpond.com'];
+  var box = document.createElement('div');
+  box.className = 'tll-sug tll-sug--mail'; box.hidden = true;
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Email endings');
+  lab.parentNode.insertBefore(box, lab.nextSibling);
+  function hide() { box.hidden = true; box.innerHTML = ''; }
+  function draw() {
+    var v = em.value.trim(), at = v.indexOf('@'), local = at > -1 ? v.slice(0, at) : v, part = at > -1 ? v.slice(at + 1).toLowerCase() : '';
+    if (local.length < 2 || v.indexOf(' ') > -1) return hide();
+    var list = DOMS.filter(function (d) { return d.indexOf(part) === 0 && d !== part; }).slice(0, 4);
+    if (!list.length) return hide();
+    box.innerHTML = '';
+    list.forEach(function (d) {
+      var bt = document.createElement('button');
+      bt.type = 'button'; bt.className = 'tll-sug__b'; bt.textContent = '@' + d;
+      bt.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      bt.addEventListener('click', function () { em.value = local + '@' + d; hide(); clearErr(); save(); });
+      box.appendChild(bt);
     });
-    function sum(k, v) { var el = live && live.querySelector('[data-sum="' + k + '"]'); if (el) el.textContent = v; }
-    function refresh() {
-      q('[data-thq-items]').value = picked.join(', ');
-      sum('items', picked.length ? picked.join(', ') : "Tap what you're moving");
-      var f = q('[data-thq-from]').value.trim(), t = q('[data-thq-to]').value.trim();
-      sum('route', (f || 'Pickup') + ' → ' + (t || 'Delivery'));
-      var w = radio('when'); var dt = q('[name="contact[preferred_date]"]').value;
-      sum('when', w === 'Pick a date' ? (dt || 'Pick a date') : w);
-      card.classList.toggle('show-date', w === 'Pick a date');
-      var mt = radio('move_type'); card.classList.toggle('is-house', mt === 'House or unit move');
-      sum('type', mt + (mt === 'House or unit move' && radio('bedrooms') ? ' · ' + radio('bedrooms') : ''));
-      sum('price', 'Fixed price sent in minutes');
-    }
-    function show(i) {
-      steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
-      cur = i; bar.style.width = ((i + 1) / steps.length * 100) + '%';
-      if (ready) save();
-    }
-    function ok(i, quiet) {
-      var fields = steps[i].querySelectorAll('input, textarea, select');
-      for (var k = 0; k < fields.length; k++) { if (!fields[k].checkValidity()) { if (!quiet) fields[k].reportValidity(); return false; } }
-      if (i === 0 && body.value.trim().length < 2 && !(radio('move_type') === 'House or unit move' && radio('bedrooms'))) {
-        if (!quiet) { det.textContent = 'Please tell us what needs moving, e.g. a sofa and a fridge.'; det.classList.remove('is-on'); det.classList.add('is-err'); try { body.focus(); } catch (e) {} }
-        return false;
-      }
-      return true;
-    }
-    /* After Next or Back, bring the step and its button onto the screen */
-    function settle() {
-      try {
-        var anchor = card.querySelector('.thq-progress') || card;
-        var nav = steps[cur].querySelector('.thq-nav') || steps[cur].querySelector('[data-next]');
-        var h = window.innerHeight || document.documentElement.clientHeight;
-        if (anchor.getBoundingClientRect().top < 0 || (nav && nav.getBoundingClientRect().bottom > h - 6)) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch (e) {}
-    }
-    /* Remember the answers in this tab, so a reload or a failed send never wipes the form */
-    function eachField(fn) {
-      [].slice.call(form.elements).forEach(function (el) {
-        if (!el.type || /hidden|submit|button|fieldset/.test(el.type) || !el.name || el.name.indexOf('contact[') !== 0) return;
-        fn(el, el.name, el.type === 'checkbox' || el.type === 'radio');
-      });
-    }
-    function save() {
-      try {
-        var d = { t: Date.now(), step: cur, v: {}, c: [] };
-        eachField(function (el, k, tick) { if (tick) { if (el.checked) d.c.push(k + '=' + (el.getAttribute('data-v') || el.value)); } else if (el.value) d.v[k] = el.value; });
-        sessionStorage.setItem(KEY, JSON.stringify(d));
-      } catch (e) {}
-    }
-    function restore() {
-      try {
-        var d = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-        if (!d || !d.v || !d.c || Date.now() - d.t > 432e5) return -1;
-        eachField(function (el, k, tick) { if (tick) el.checked = d.c.indexOf(k + '=' + (el.getAttribute('data-v') || el.value)) > -1; else if (d.v[k] != null) el.value = d.v[k]; });
-        return d.step || 0;
-      } catch (e) { return -1; }
-    }
-    card.addEventListener('click', function (e) {
-      var chip = e.target.closest('[data-item]');
-      if (chip) {
-        var v = chip.getAttribute('data-item'), on = chip.getAttribute('aria-pressed') !== 'true';
-        chip.setAttribute('aria-pressed', on);
-        picked = on ? picked.concat(v) : picked.filter(function (x) { return x !== v; });
-        refresh();
-      }
-      if (e.target.closest('[data-next]')) { if (ok(cur)) { show(cur + 1); var f1 = steps[cur].querySelector('input'); if (f1) f1.focus({ preventScroll: true }); settle(); } }
-      if (e.target.closest('[data-back]')) { show(cur - 1); settle(); }
-    });
-    var body = q('[data-thq-body]'), ph = card.querySelector('[data-thq-ph]'), det = card.querySelector('[data-thq-detected]');
-    var EX = ['3 bedroom house move from Bankstown to Parramatta, fridge and washer too', 'Just a 3-seater sofa I bought on Marketplace', 'Queen bed, mattress and a wardrobe, second floor no lift', 'IKEA order to collect from Tempe, 6 boxes and a desk', 'Fridge and washing machine to my new unit tomorrow'];
-    var ei = 0, ci = 0, del = false, typer = null;
-    function tick() {
-      if (body.value || document.activeElement === body) { ph.textContent = ''; typer = setTimeout(tick, 600); return; }
-      var s = EX[ei];
-      ci += del ? -1 : 1; ph.textContent = s.slice(0, ci);
-      var wait = del ? 18 : 45;
-      if (!del && ci >= s.length) { del = true; wait = 1700; }
-      if (del && ci <= 0) { del = false; ei = (ei + 1) % EX.length; wait = 350; }
-      typer = setTimeout(tick, wait);
-    }
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { ph.textContent = EX[0]; } else { tick(); }
-    body.addEventListener('focus', function () { ph.textContent = ''; });
-    var KW = [['Sofa / lounge', /sofa|couch|lounge|modular|recliner|chaise/i], ['Bed & mattress', /\bbeds?\b|bed ?frame|bedhead|mattress|ensemble/i], ['Fridge', /fridge|freezer/i], ['Washer / dryer', /wash|dryer|laundry/i], ['Table & chairs', /table|chair|desk/i], ['Wardrobe / drawers', /wardrobe|drawer|dresser|cabinet|tallboy|bookcase|shelf/i], ['Boxes', /box|bag|carton/i], ['Marketplace item', /marketplace|gumtree|facebook/i]];
-    function detect() {
-      var v = body.value, found = [];
-      KW.forEach(function (k) {
-        var chip = card.querySelector('[data-item="' + k[0] + '"]');
-        if (k[1].test(k[0] === 'Bed & mattress' ? v.replace(/(sofa|day)[ -]?beds?/ig, ' ') : v)) { found.push(k[0]); if (chip && chip.getAttribute('aria-pressed') !== 'true') { chip.setAttribute('aria-pressed', 'true'); chip.dataset.auto = '1'; picked.push(k[0]); } }
-        else if (chip && chip.dataset.auto === '1') { chip.setAttribute('aria-pressed', 'false'); delete chip.dataset.auto; picked = picked.filter(function (x) { return x !== k[0]; }); }
-      });
-      var house = /\b(\d|one|two|three|four)\s*(bed|bedroom|br)\b|house|unit move|apartment move|whole|full move|shifting/i.test(v);
-      if (house) { var hm = q('input[name="contact[move_type]"][value="House or unit move"]'); if (hm && !hm.checked && !body.dataset.typeTouched) { hm.checked = true; } }
-      det.innerHTML = found.length ? 'Spotted: <b>' + found.join('</b> · <b>') + '</b>' : "Type it your way. We'll pick out the items for you.";
-      det.classList.toggle('is-on', found.length > 0);
-      det.classList.remove('is-err');
-    }
-    body.addEventListener('input', function () { detect(); refresh(); });
-    card.querySelectorAll('input[name="contact[move_type]"]').forEach(function (r) {
-      r.addEventListener('change', function () {
-        body.dataset.typeTouched = '1';
-        var heavy = r.value === 'House or unit move';
-        refresh();
-      });
-    });
-    /* 2026-12-02 easier form: tap-to-pick suburbs, mobile spacing, email endings, floors up for stairs */
-    var floors = card.querySelector('[data-thq-floors]'), stairs = q('[name="contact[stairs_or_lift]"][data-v="Stairs"]');
-    function syncFloors() {
-      if (!floors || !stairs) return;
-      floors.hidden = !stairs.checked;
-      if (!stairs.checked) [].slice.call(floors.querySelectorAll('input')).forEach(function (r) { r.checked = false; });
-      var fl = floors.querySelector('input:checked');
-      stairs.value = (stairs.checked && fl) ? 'Stairs (' + fl.value + ')' : 'Stairs';
-    }
-    form.addEventListener('change', syncFloors);
-    if (window.TitanFormHelp) {
-      TitanFormHelp.suburbs([q('[data-thq-from]'), q('[data-thq-to]')]);
-      TitanFormHelp.phone(q('[name="contact[phone]"]'));
-      TitanFormHelp.email(q('[name="contact[email]"]'));
-    }
-    form.addEventListener('input', refresh);
-    form.addEventListener('change', refresh);
-    form.addEventListener('submit', function () {
-      save();
-      var b = q('[data-thq-body]');
-      var head = 'Move: ' + radio('move_type') + (radio('bedrooms') && radio('move_type') === 'House or unit move' ? ' (' + radio('bedrooms') + ')' : '') + (picked.length ? ' | Items: ' + picked.join(', ') : '');
-      if (b.value.indexOf('Move:') !== 0) b.value = head + (b.value ? ' | Customer wrote: ' + b.value : '');
-    });
-    var saved = restore(), start = 0;
-    if (saved > -1) {
-      if (body.value) { body.dataset.typeTouched = '1'; detect(); }
-      start = card.querySelector('.thq-error') ? steps.length - 1 : Math.min(saved, steps.length - 1);
-      for (var s0 = 0; s0 < start; s0++) { if (!ok(s0, true)) { start = s0; break; } }
-    }
-    syncFloors(); refresh(); show(start);
-    ready = true;
-    form.addEventListener('input', save);
-    form.addEventListener('change', save);
-    var sec = card;
-    if (sec) {
-      var ticking = false;
-      function check() {
-        ticking = false;
-        var r = sec.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
-        document.documentElement.classList.toggle('thq-in-view', r.top < h * 0.8 && r.bottom > h * 0.2);
-      }
-      function onScroll() { if (!ticking) { ticking = true; setTimeout(check, 60); } }
-      document.addEventListener('scroll', onScroll, { passive: true, capture: true });
-      window.addEventListener('resize', onScroll);
-      card.addEventListener('focusin', check);
-      check();
-    }
-  })();
+    box.hidden = false;
+  }
+  em.addEventListener('input', draw);
+  em.addEventListener('focus', draw);
+  em.addEventListener('blur', function () { setTimeout(hide, 220); });
+})();
+
+form.addEventListener('focusin', function (e) {
+  var tg = e.target;
+  if (tg && (tg.tagName === 'TEXTAREA' || (tg.tagName === 'INPUT' && !/checkbox|radio|hidden/.test(tg.type)))) root.classList.add('is-typing');
+});
+form.addEventListener('focusout', function () {
+  setTimeout(function () {
+    var a = document.activeElement;
+    if (!a || !form.contains(a) || /checkbox|radio/.test(a.type || '') || a.tagName === 'BUTTON') root.classList.remove('is-typing');
+  }, 120);
+});
+window.addEventListener('pageshow', function () { submit.classList.remove('is-sending'); });
+var saved = restore(), start = 0;
+syncStairs();
+fastSync();
+if (saved > -1) {
+  start = form.querySelector('.tll-form__error') ? steps.length - 1 : Math.min(saved, steps.length - 1);
+  quiet = true;
+  for (var s0 = 0; s0 < start; s0++) { if (!check(s0)) { start = s0; break; } }
+  quiet = false; clearErr();
+  if (details && details.value) setTimeout(grow, 0);
+}
+show(start, false);
+ready = true;
+form.addEventListener('input', save);
+form.addEventListener('change', save);
+var ticking = false;
+function inView() {
+  ticking = false;
+  var r = card.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
+  document.documentElement.classList.toggle('thq-in-view', r.top < h * 0.8 && r.bottom > h * 0.2);
+}
+function onScroll() { if (!ticking) { ticking = true; setTimeout(inView, 60); } }
+document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+window.addEventListener('resize', onScroll);
+card.addEventListener('focusin', inView);
+inView();
+})();
 </script>
