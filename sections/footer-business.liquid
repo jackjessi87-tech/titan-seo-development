@@ -288,6 +288,13 @@
 
 {% stylesheet %}
   .titan-footer {
+    /* light palette (17 Dec): !important so these win over the non-important inline custom properties on <footer> */
+    --tf-bg: #f3f6fb !important;
+    --tf-text: #0b1630 !important;
+    --tf-muted: #5a6782 !important;
+    --tf-accent: #0b5cff !important;
+    --tf-border: #dfe6f3 !important;
+    --tf-star: #f59e0b !important;
     background-color: var(--tf-bg);
     border-top: 1px solid var(--tf-border);
     color: var(--tf-text);
@@ -440,13 +447,14 @@
     font-size: 0.9375rem;
   }
 
-  .titan-footer__quote-button {
+  .titan-footer__quote-button,
+  .titan-footer a.titan-footer__quote-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 48px;
     padding: 0 28px;
-    background: linear-gradient(135deg, var(--tf-cta-a), var(--tf-cta-b));
+    background: #15803d;
     color: #ffffff;
     box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3);
     font-weight: 700;
