@@ -13,8 +13,8 @@
   assign s = section.settings
   # Google review count: change it here only. Any rating text that reads
   # ... on Google · NN reviews ... shows this number.
-  assign tll_reviews = '74'
-  assign tll_rating = s.rating_text | default: '5.0 on Google · 74 reviews'
+  assign tll_reviews = '80'
+  assign tll_rating = s.rating_text | default: '5.0 on Google · 80 reviews'
   if tll_rating contains 'on Google' and tll_rating contains 'reviews'
     assign tll_rating = tll_rating | split: '·' | first | strip | append: ' · ' | append: tll_reviews | append: ' reviews'
   endif
@@ -2475,7 +2475,7 @@
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "Castle Hill · Hills District" },
     { "type": "inline_richtext", "id": "heading", "label": "H1 (italic text shows in red)", "default": "Removalists <em>Castle Hill</em>" },
     { "type": "textarea", "id": "subheading", "label": "Subheading" },
-    { "type": "text", "id": "rating_text", "label": "Rating text (must be real)", "default": "5.0 on Google · 74 reviews" },
+    { "type": "text", "id": "rating_text", "label": "Rating text (must be real)", "default": "5.0 on Google · 80 reviews" },
     { "type": "text", "id": "trust_1", "label": "Trust point 1", "default": "Wrapped and strapped" },
     { "type": "text", "id": "trust_2", "label": "Trust point 2", "default": "Same-day available" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero photo" },
