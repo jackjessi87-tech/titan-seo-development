@@ -270,37 +270,7 @@
     </div>
   </section>
 
-  <div class="tho-msg" data-tho-msg>
-    <div class="tho-msg__panel" id="tho-msg-panel-{{ section.id }}" role="dialog" aria-label="Message us for a quote" hidden>
-      <div class="tho-msg__head">
-        <span class="tho-msg__av">{{ i_truck }}<i></i></span>
-        <div><strong>Titan Express</strong><small>Typically replies in minutes</small></div>
-        <button type="button" class="tho-msg__x" data-tho-msg-close aria-label="Close">{{ i_close }}</button>
-      </div>
-      <div class="tho-msg__body">
-        <p class="tho-msg__bubble">Hi! What would you like moved? Tap an option and send us a text. We'll reply with a fixed price.</p>
-        <div class="tho-msg__chips">
-          <a href="{{ sms_base }}{{ 'Hi Titan Express, I would like a quote for two movers and a truck. Items: ' | url_encode | replace: '+', '%20' }}">Two men &amp; truck</a>
-          <a href="{{ sms_base }}{{ 'Hi Titan Express, I would like a quote for one man and a mini truck. Item: ' | url_encode | replace: '+', '%20' }}">One man &amp; mini truck</a>
-          <a href="{{ sms_base }}{{ 'Hi Titan Express, I need a Marketplace pickup. From suburb: ' | url_encode | replace: '+', '%20' }}">Marketplace pickup</a>
-          <a href="{{ sms_base }}{{ 'Hi Titan Express, I need a fridge or washing machine moved. From: ' | url_encode | replace: '+', '%20' }}">Fridge or washer</a>
-        </div>
-        <a class="tho-msg__form" href="{{ s.quote_anchor | default: '#instant-quote' }}" data-tho-msg-close>Or use the 60-second quote form</a>
-      </div>
-    </div>
-    <button type="button" class="tho-msg__btn" data-tho-msg-open aria-expanded="false" aria-controls="tho-msg-panel-{{ section.id }}">{{ i_chat }}<span>Message us for a quote</span><i class="tho-msg__dot"></i></button>
-  </div>
-  <script>
-    (function () {
-      var w = document.querySelector('[data-tho-msg]'); if (!w) return;
-      var p = w.querySelector('.tho-msg__panel'), b = w.querySelector('[data-tho-msg-open]');
-      function set(open) { p.hidden = !open; b.setAttribute('aria-expanded', open); w.classList.toggle('is-open', open); }
-      b.addEventListener('click', function () { set(p.hidden); });
-      w.querySelectorAll('[data-tho-msg-close]').forEach(function (x) { x.addEventListener('click', function () { set(false); }); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-      setTimeout(function () { w.classList.add('is-nudge'); }, 6000);
-    })();
-  </script>
+  {%- comment -%}"Message us for a quote" chat bubble removed 17 Dec at Sam's word (WhatsApp + chat buttons off; forms only).{%- endcomment -%}
 
   <div class="tho-callbar">{{ callbtn | replace: '%%LBL%%', 'Furniture pickup &amp; delivery &middot; tap to call' }}</div>
 </div>
