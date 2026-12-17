@@ -142,7 +142,9 @@
         </address>
 
         {%- if section.settings.quote_button_url != blank -%}
-          <a class="titan-footer__quote-button" href="{{ section.settings.quote_button_url }}">
+          {%- assign tf_quote_url = section.settings.quote_button_url -%}
+          {%- if tf_quote_url contains '#main-quote' -%}{%- assign tf_quote_url = '/#instant-quote' -%}{%- endif -%}
+          <a class="titan-footer__quote-button" href="{{ tf_quote_url }}">
             {{ section.settings.quote_button_label | escape }}
           </a>
         {%- endif -%}
