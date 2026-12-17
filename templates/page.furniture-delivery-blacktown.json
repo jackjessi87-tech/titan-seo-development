@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can you stop for a pickup in Blacktown's unit blocks?",
+            "answer": "<p>The blocks around Main Street and Campbell Street have little kerb space, so we aim for a driveway, a visitor bay or a loading zone and carry the rest. Send us the block layout if you know it and we will plan the shortest carry.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you deliver to the upper floors of a unit near Blacktown station?",
+            "answer": "<p>Yes. Older blocks are three-storey walk-ups and the newer towers have a lift, which sometimes needs a booking with the building manager. Tell us the floor and whether there is a lift and we allow the right time.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you do same-day delivery in Blacktown?",
+            "answer": "<p>Often, yes. Blacktown sits between our Doonside, Seven Hills and Marsden Park jobs, so we can usually fit a pickup in the same day if you send the details early. School pick-up time slows Sunnyholt Road, so late morning is the easiest slot. For the suburb next door see <a href=\"/pages/furniture-delivery-seven-hills\">furniture delivery Seven Hills</a>.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Blacktown",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Blacktown and the Western Sydney",
-        "local_body": "<p>Blacktown has established streets plus the new north-west estates. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Westpoint Blacktown</strong>, IKEA Marsden Park, Marketplace sellers and private homes.</p><p>With the M7, M4 and Great Western Highway close by, we can reach Blacktown quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Blacktown is the biggest centre in Sydney's west, with the station and shops on Main Street, Blacktown Hospital on Blacktown Road, and Sunnyholt Road and Richmond Road running out to the newer suburbs. Close to the station it is unit blocks and townhouses; further out it is brick homes with a carport. We are in Blacktown most days and know which side streets to use when Main Street is slow.</p><p>Blacktown has established streets plus the new north-west estates. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Westpoint Blacktown</strong>, IKEA Marsden Park, Marketplace sellers and private homes.</p><p>With the M7, M4 and Great Western Highway close by, we can reach Blacktown quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Blacktown:</strong> a mattress from Blacktown to Doonside; a sofa bed from Cremorne to Kellyville.</p>",
         "steps_heading": "Book Furniture Delivery in Blacktown in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

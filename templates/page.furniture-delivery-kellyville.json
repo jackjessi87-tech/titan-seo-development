@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is there room to stop outside a Kellyville house?",
+            "answer": "<p>Almost always. Driveways in Kellyville are wide and most streets allow kerbside stopping, so we pull in at the garage and carry straight through. In North Kellyville, let us know if your street is still narrow with building work on both sides.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you take a bed or wardrobe upstairs in a two-storey Kellyville home?",
+            "answer": "<p>Yes. Most Kellyville homes have the bedrooms upstairs, so we check the stair turn and the width of the landing, wrap the piece and carry it up. Tell us the item and the floor when you book.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver to North Kellyville and the new estates?",
+            "answer": "<p>Yes. Streets off Hezlett Road and Withers Road are part of our regular Hills run, and we are used to finding newly built homes. Send the lot number or a map pin if the house number is not up yet. We also do <a href=\"/pages/furniture-delivery-rouse-hill\">furniture delivery Rouse Hill</a> next door.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Kellyville",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Kellyville and the Hills District",
-        "local_body": "<p>Kellyville has two-storey family homes and townhouses. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Kellyville Village</strong>, Rouse Hill Town Centre, Marketplace sellers and private homes.</p><p>With Windsor Road, Old Windsor Road and the M7 close by, we can reach Kellyville quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Kellyville runs from Windsor Road out to the newer streets of North Kellyville, with Samantha Riley Drive as the spine and Kellyville Metro station at the eastern edge. The housing is mostly two-storey family homes with double garages and wide driveways, so unloading is easy and the main question is which floor the bedroom furniture goes to. We fit Kellyville in with our Rouse Hill and Castle Hill runs most weeks.</p><p>Kellyville has two-storey family homes and townhouses. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Kellyville Village</strong>, Rouse Hill Town Centre, Marketplace sellers and private homes.</p><p>With Windsor Road, Old Windsor Road and the M7 close by, we can reach Kellyville quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Kellyville:</strong> a sofa bed from Cremorne to Kellyville; a mattress from Blacktown to Doonside.</p>",
         "steps_heading": "Book Furniture Delivery in Kellyville in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

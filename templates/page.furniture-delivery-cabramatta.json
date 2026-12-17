@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a pickup near Cabramatta station?",
+            "answer": "<p>Parking is tight around John Street and the station, especially at the weekend. We use a driveway, a loading zone or a quieter side street and carry the item the last stretch, so tell us which entrance your block uses.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you carry a lounge up to a third-floor walk-up in Cabramatta?",
+            "answer": "<p>Yes. The unit blocks around Cabramatta have narrow stairwells and sharp landings, so we measure the piece, wrap it and take it up carefully. Send a photo of the lounge and tell us the floor.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you also deliver to Canley Vale, Canley Heights and Fairfield?",
+            "answer": "<p>Yes. They are all a few minutes from Cabramatta and part of the same run, and Marketplace pickups from one with a drop-off in the other are common. See <a href=\"/pages/furniture-delivery-fairfield\">furniture delivery Fairfield</a> for the neighbouring page.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Cabramatta",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Cabramatta and the South-West Sydney",
-        "local_body": "<p>Cabramatta has unit blocks near the station and family homes. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Fairfield Forum</strong>, the Wetherill Park furniture warehouses, Marketplace sellers and private homes.</p><p>With the Hume Highway, the Cumberland Highway and Cabramatta Road close by, we can reach Cabramatta quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Cabramatta is built around its station and the John Street shopping strip, with Cabramatta Road and the Cumberland Highway as the main ways through. The blocks near the station and Dutton Plaza are three-storey walk-up units with tight stairwells; Canley Vale and Cabramatta West are brick homes with a carport. We know the busy streets around the shops and where to stop without blocking anyone.</p><p>Cabramatta has unit blocks near the station and family homes. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Fairfield Forum</strong>, the Wetherill Park furniture warehouses, Marketplace sellers and private homes.</p><p>With the Hume Highway, the Cumberland Highway and Cabramatta Road close by, we can reach Cabramatta quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Cabramatta:</strong> a fridge from Bankstown to Greenacre; a fridge from Liverpool to Warwick Farm; a sofa from Bondi Beach to Liverpool.</p>",
         "steps_heading": "Book Furniture Delivery in Cabramatta in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

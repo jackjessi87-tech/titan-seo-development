@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a pickup near Hornsby station or Westfield?",
+            "answer": "<p>The streets between the highway and the station are busy and mostly timed parking, so for the apartments we use the loading bay or the visitor entry and for Westfield we go to the loading dock. Houses in Hornsby and Asquith have a driveway, which is always the easiest.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you handle the outside steps and sloping blocks in Hornsby?",
+            "answer": "<p>Yes. Many Hornsby and Hornsby Heights homes sit above or below the road with a flight of steps to the front door, and the Waitara unit blocks are a mix of lifts and walk-ups. Tell us the steps and the floor and we allow the right time.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver to Hornsby from the rest of Sydney the same day?",
+            "answer": "<p>Often, yes. A bed from a southern suburb or a Marketplace sofa from the inner west can be in Hornsby the same afternoon when you send the details early. We also serve Waitara, Asquith and Wahroonga, and <a href=\"/pages/furniture-delivery-hornsby\">furniture delivery Hornsby</a> has the single-item side of things.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Hornsby",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Hornsby",
-        "local_body": "<p>Hornsby has apartments near the station and homes on sloping blocks. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Westfield Hornsby.</p><p>With the Pacific Highway, Pennant Hills Road and the M1 close by, we can often reach Hornsby the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Hornsby is where the Pacific Highway, Peats Ferry Road and the Northern and North Shore train lines meet, with Westfield Hornsby and the station on one side of the highway and Hornsby Hospital a short walk up the hill. The apartment blocks around the station and in Waitara turn over quickly, while the streets out towards Asquith and Hornsby Heights are brick homes on sloping, leafy blocks with long driveways. We come up the M1 or the highway and fit Hornsby jobs in with our upper north shore runs.</p><p>Hornsby has apartments near the station and homes on sloping blocks. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Westfield Hornsby.</p><p>With the Pacific Highway, Pennant Hills Road and the M1 close by, we can often reach Hornsby the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Hornsby:</strong> a sofa bed from Cremorne to Kellyville; a dining table from Chatswood to North Parramatta.</p>",
         "steps_heading": "Book a Removalist in Hornsby in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

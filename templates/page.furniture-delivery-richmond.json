@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you get down a long gravel driveway on a Richmond property?",
+            "answer": "<p>Yes. Acreage around Richmond and Hobartville often means gates, a gravel drive and a carry across the yard. Tell us how far the house is from the road and whether the gate is locked, and we plan for it.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "My Richmond place has a verandah and internal stairs. Is that a problem?",
+            "answer": "<p>No. Older Richmond homes have raised verandahs and a few steps at the front door, and we carry beds and sofas over them every week. Mention any narrow hallway or turning staircase when you book.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How quickly can you get to Richmond from the rest of Sydney?",
+            "answer": "<p>It depends on the day, but we run to the Hawkesbury often, usually along Windsor Road or Richmond Road, so a Marketplace pickup in the city can be in Richmond the same afternoon. We also serve Windsor and North Richmond, and <a href=\"/pages/furniture-delivery-rouse-hill\">furniture delivery Rouse Hill</a> is on the way through.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Richmond",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Richmond and the Hawkesbury",
-        "local_body": "<p>Richmond has acreage, farms and town homes in the Hawkesbury. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Richmond Marketplace</strong>, Windsor and Hawkesbury showrooms, Marketplace sellers and private homes.</p><p>With Windsor Road, Richmond Road and the Hawkesbury Valley Way close by, we can reach Richmond quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Richmond is the last stop on the Richmond line, with Windsor Street as the main shopping strip and the Hawkesbury River and the RAAF base on either side of town. Homes range from cottages near the station to acreage out towards Hobartville and Londonderry, where the driveway alone can be a few hundred metres. We allow extra time for gates, gravel and long carries out here.</p><p>Richmond has acreage, farms and town homes in the Hawkesbury. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Richmond Marketplace</strong>, Windsor and Hawkesbury showrooms, Marketplace sellers and private homes.</p><p>With Windsor Road, Richmond Road and the Hawkesbury Valley Way close by, we can reach Richmond quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Richmond:</strong> a sofa bed from Cremorne to Kellyville.</p>",
         "steps_heading": "Book Furniture Delivery in Richmond in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

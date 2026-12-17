@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you stop on the Princes Highway for a Rockdale pickup?",
+            "answer": "<p>Not during clearway hours, so we use the side street or your driveway instead. Around Rockdale Plaza and the station we keep the stop short and bring the items out to the kerb in one go.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you handle the Wolli Creek towers?",
+            "answer": "<p>Book the lift and the loading dock with your building manager and send us the window. We arrive with a trolley and blankets, load through the dock and are out before the booking ends.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you move from Rockdale to Brighton-Le-Sands or Kogarah?",
+            "answer": "<p>Yes. Both are a short drive and we price the move as one fixed job. See <a href=\"/pages/removalists-kogarah\">removalists Kogarah</a> if you are heading south.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Rockdale",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Rockdale",
-        "local_body": "<p>Rockdale has apartments and family homes near the bay. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Rockdale Plaza.</p><p>With the Princes Highway, Bay Street and General Holmes Drive close by, we can often reach Rockdale the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Rockdale sits on the Princes Highway with Rockdale Plaza at the station end and Bay Street running down to Brighton-Le-Sands and the beach. The newer towers around Wolli Creek have loading docks and booked lifts, while the streets between the highway and the bay are a mix of older homes and three-storey walk-ups. Being so close to the airport, we pass through Rockdale often.</p><p>Rockdale has apartments and family homes near the bay. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Rockdale Plaza.</p><p>With the Princes Highway, Bay Street and General Holmes Drive close by, we can often reach Rockdale the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Rockdale:</strong> a fridge from Rosebery to Kogarah; boxes from Marrickville to Liverpool.</p>",
         "steps_heading": "Book a Removalist in Rockdale in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

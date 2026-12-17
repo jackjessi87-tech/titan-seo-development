@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you park for a move in Punchbowl?",
+            "answer": "<p>Most Punchbowl homes and duplexes have a driveway, and we stop there. For the unit blocks off The Boulevarde and near the station we use the block's driveway or the closest legal spot on the side street.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do the Punchbowl unit blocks have lifts?",
+            "answer": "<p>Mostly not. They are two- and three-storey walk-ups, so tell us the floor and we carry everything down with straps and blankets. Duplexes are ground level with a few front steps at most.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How quickly can you get to a job in Punchbowl?",
+            "answer": "<p>Because we start the day here, a Punchbowl job can often be done the same day, sometimes within a couple of hours of your call. Send your items and the two addresses and we tell you the earliest time. We also look after <a href=\"/pages/removalists-lakemba\">removalists Lakemba</a> next door.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -250,7 +274,7 @@
         "live_fallback": "Same-day removals available in Punchbowl",
         "kicker": "Local removalist · Canterbury-Bankstown",
         "heading": "Removalists <em>Punchbowl</em>",
-        "subheading": "Local removalists in Punchbowl for small moves, apartments, single items and Marketplace pickups around Lakemba, Wiley Park and nearby. Fixed price, careful handling, often same day.",
+        "subheading": "Punchbowl is our home suburb, so a small move, a single item or a Marketplace pickup here is often done the same day. One fixed price, agreed before we start.",
         "rating_text": "5.0 on Google · 74 reviews",
         "trust_1": "Wrapped and strapped",
         "trust_2": "Same-day available",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Punchbowl",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Punchbowl",
-        "local_body": "<p>Punchbowl has family homes, duplexes and unit blocks. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Roselands Centre.</p><p>With Canterbury Road, Punchbowl Road and the M5 close by, we can often reach Punchbowl the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Punchbowl is where Titan Express is based, so this is the suburb we know best. The shops sit on The Boulevarde beside Punchbowl station, Punchbowl Road and Canterbury Road run through the middle, and Roselands Centre is a short drive south. Housing is mostly brick duplexes and small two-storey unit blocks, with a few older fibro homes on the bigger lots.</p><p>Punchbowl has family homes, duplexes and unit blocks. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Roselands Centre.</p><p>With Canterbury Road, Punchbowl Road and the M5 close by, we can often reach Punchbowl the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Punchbowl:</strong> a fridge from Bankstown to Greenacre; a fridge from Rosebery to Kogarah.</p>",
         "steps_heading": "Book a Removalist in Punchbowl in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

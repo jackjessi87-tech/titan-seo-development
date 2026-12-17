@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is there anywhere to stop outside the Hurstville towers?",
+            "answer": "<p>Most towers have a loading dock off the back lane or in the basement. Ask your building manager where it is and whether it needs a key or a booking, and we meet you there. If there is no dock we stop on the closest side street and use the trolley.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to book the lift for my Hurstville move?",
+            "answer": "<p>Usually, yes. Most buildings near the station want a booked window with the lift pads up. Book it, send us the time, and we plan the load around it.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move me from Hurstville to the city or the Shire?",
+            "answer": "<p>Yes. The Princes Highway and the M5 give a quick run to the city, the airport side or across to Sutherland. Send both addresses and a list of items and we come back with a fixed price.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Hurstville",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Hurstville",
-        "local_body": "<p>Hurstville has high-rise apartments near the station and family homes. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Westfield Hurstville.</p><p>With Forest Road, King Georges Road and the M5 close by, we can often reach Hurstville the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Hurstville station sits under a cluster of apartment towers, with Westfield on one side and the Forest Road shops on the other. Moving out of one of these buildings means a booked lift, a basement dock and a tight driveway, while the homes along King Georges Road and down to Penshurst are mostly brick houses with a carport. We handle both kinds of move in Hurstville.</p><p>Hurstville has high-rise apartments near the station and family homes. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Westfield Hurstville.</p><p>With Forest Road, King Georges Road and the M5 close by, we can often reach Hurstville the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Hurstville:</strong> a fridge from Rosebery to Kogarah; a fridge from Bankstown to Greenacre.</p>",
         "steps_heading": "Book a Removalist in Hurstville in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

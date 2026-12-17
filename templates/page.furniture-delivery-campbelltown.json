@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a pickup in Campbelltown?",
+            "answer": "<p>Most Campbelltown homes have a driveway or carport, so we pull up there. Around Queen Street and the station we use the loading zones or a side street and carry the short distance.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you deliver into the new apartments near Campbelltown station?",
+            "answer": "<p>Yes. The newer blocks on and around Queen Street and Broughton Street have lifts and sometimes a loading bay that needs the manager's go-ahead, so ask them before the day. Walk-ups and townhouses are fine too.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you move things from Campbelltown to the rest of Sydney and back?",
+            "answer": "<p>Yes. Fridges and furniture between Campbelltown and the north or the city are normal work for us, and the Hume Motorway and M5 make the run straightforward. We also deliver to Narellan and Camden. See our <a href=\"/pages/furniture-delivery-liverpool\">furniture delivery Liverpool</a> page for jobs further up the M5.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Campbelltown",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Campbelltown and the South-West Sydney",
-        "local_body": "<p>Campbelltown has unit blocks near the station and family homes across Macarthur. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Macarthur Square</strong>, Campbelltown Mall, Marketplace sellers and private homes.</p><p>With the M31 Hume Motorway, M5 and Narellan Road close by, we can reach Campbelltown quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Campbelltown is the heart of the Macarthur region, with Queen Street and Campbelltown Mall in the old centre, Macarthur Square and the hospital a little further south, and Narellan Road linking it all to the Hume Motorway. Newer unit blocks sit near Campbelltown station, while Ambarvale, Leumeah and Ruse are mostly single-storey brick homes. Access is usually easy here; the time is in the drive, so we book Campbelltown jobs in sensible blocks.</p><p>Campbelltown has unit blocks near the station and family homes across Macarthur. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Macarthur Square</strong>, Campbelltown Mall, Marketplace sellers and private homes.</p><p>With the M31 Hume Motorway, M5 and Narellan Road close by, we can reach Campbelltown quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Campbelltown:</strong> a fridge from Liverpool to Warwick Farm; boxes from Marrickville to Liverpool; a sofa from Bondi Beach to Liverpool.</p>",
         "steps_heading": "Book Furniture Delivery in Campbelltown in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

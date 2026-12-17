@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a delivery near Westfield Miranda?",
+            "answer": "<p>The streets around the centre have timed parking and a busy bus interchange, so we use your building's driveway or the closest legal space and keep the stop short. If you are in a townhouse complex, tell us the unit number and whether the gate needs a code.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you take fridges up stairs in Miranda units?",
+            "answer": "<p>Yes. Many of the older unit blocks off Kiora Road have no lift, so we strap the fridge to a trolley, keep it upright and take the stairs a step at a time. Tell us the floor when you send your details.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery in the Shire?",
+            "answer": "<p>Often, yes. We reach Miranda along the Princes Highway or over Captain Cook Bridge, so a morning request can usually be done that afternoon. Send your suburbs and a photo and we come back with a time.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Miranda",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Miranda and the Sutherland Shire",
-        "local_body": "<p>Miranda has units around the town centre and family homes across the Shire. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Westfield Miranda</strong>, the Taren Point and Caringbah showrooms, Marketplace sellers and private homes.</p><p>With the Kingsway, the Princes Highway and Captain Cook Bridge close by, we can reach Miranda quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Miranda is the shopping heart of the Sutherland Shire, with Westfield Miranda between the Kingsway and Kiora Road and Miranda station just across the road. The blocks around the centre are a mix of older three-storey units and newer townhouses, while President Avenue leads out to brick homes with garages and side gates. We often collect from the homemaker stores along Taren Point Road and deliver to Gymea, Caringbah and Sylvania.</p><p>Miranda has units around the town centre and family homes across the Shire. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Westfield Miranda</strong>, the Taren Point and Caringbah showrooms, Marketplace sellers and private homes.</p><p>With the Kingsway, the Princes Highway and Captain Cook Bridge close by, we can reach Miranda quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Typical jobs here:</strong> a sofa from a Marketplace seller, a fridge from a store, a bed and boxes between two units.</p>",
         "steps_heading": "Book Furniture Delivery in Miranda in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

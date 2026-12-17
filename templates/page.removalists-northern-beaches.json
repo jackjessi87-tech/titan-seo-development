@@ -49,7 +49,7 @@
             "icon": "fridge",
             "title": "Fridges and washers",
             "text": "Appliances moved upright with straps and trolleys.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -135,6 +135,27 @@
           "settings": {
             "question": "How do you protect my furniture?",
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a pickup on the Northern Beaches?",
+            "answer": "<p>Most homes from Manly to Avalon have a driveway, even if it is steep, so we pull in there and carry up or down to the door. For the unit blocks along Pittwater Road and in Dee Why and Manly we use the visitor bay or a side street, and we never stop in the clearway.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do the Manly and Dee Why apartment blocks need a lift booking?",
+            "answer": "<p>The newer ones usually do, and the older three-storey blocks have no lift at all, so we carry. Ask your building manager whether a lift booking or padding is needed for your window and send us the dock or entry instructions before the day.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What time of day is best for a move on the Beaches?",
+            "answer": "<p>Mid-morning, after the school run and before the afternoon traffic builds on the Spit Bridge and Wakehurst Parkway. Summer weekends are slow around Manly and Narrabeen, so if you can pick a weekday we will often get it done the same day. Fridges from the Brookvale stores travel upright; see <a href=\"/pages/fridge-delivery-sydney\">fridge delivery Sydney</a>.</p>"
           }
         },
         "link_1": {
@@ -235,6 +256,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -271,7 +295,7 @@
         "intents_heading": "Removals and Delivery Jobs on the Northern Beaches",
         "local_eyebrow": "Local know-how",
         "local_heading": "Beaches Moves: Steep Driveways and One Way In",
-        "local_body": "<p>The Northern Beaches has <strong>steep driveways, hillside homes and only a few roads in and out</strong>. Timing around traffic on the Spit and Wakehurst Parkway makes a real difference.</p><p>We plan the route and arrival time, bring the right gear and give you a <strong>fixed price before we start</strong>.</p>",
+        "local_body": "<p>The Northern Beaches stretch from Manly up Pittwater Road through Dee Why, Brookvale and Narrabeen to Mona Vale and Avalon, with Warringah Mall at Brookvale in the middle. The Spit Bridge, Warringah Road and Wakehurst Parkway are the only real ways in, so we plan around them; once there it is steep driveways and unit blocks near the beach. Our pages for <a href=\"/pages/furniture-delivery-dee-why\">furniture delivery Dee Why</a> and <a href=\"/pages/furniture-delivery-chatswood\">furniture delivery Chatswood</a> sit either side of the Spit, and <a href=\"/pages/removalists-hornsby\">removalists Hornsby</a> links over Mona Vale Road to the upper north shore.</p><p>The Northern Beaches has <strong>steep driveways, hillside homes and only a few roads in and out</strong>. Timing around traffic on the Spit and Wakehurst Parkway makes a real difference.</p><p>We plan the route and arrival time, bring the right gear and give you a <strong>fixed price before we start</strong>.</p><p><strong>Recent jobs on the Northern Beaches:</strong> a dining table from Chatswood to North Parramatta.</p>",
         "steps_heading": "Book a Northern Beaches Removalist in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop at a Rhodes apartment building?",
+            "answer": "<p>Every Rhodes tower has a loading dock, usually off Walker Street, Shoreline Drive or Mary Street, and that is where we go in. Ask your concierge for the dock entry and its height limit and send them to us before the day.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to book the lift for a Rhodes delivery?",
+            "answer": "<p>Yes, almost always. Rhodes and Wentworth Point buildings want a lift booking, often with padding on the walls, and the dock may only be open for a set window. Book it with the building manager and send us the time so we arrive inside it.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up from IKEA Rhodes and deliver the same day?",
+            "answer": "<p>Often, yes. Buy the items, send us the receipt and the collection time, and we collect from the click-and-collect bays and bring everything up to your apartment. See <a href=\"/pages/ikea-pickup-delivery-sydney\">IKEA delivery Sydney</a> for how it works.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Rhodes",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Rhodes and the Inner West",
-        "local_body": "<p>Rhodes has high-rise apartments, most with loading docks and shared lifts. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>IKEA Rhodes</strong>, Rhodes Waterside, Marketplace sellers and private homes.</p><p>With Concord Road, Homebush Bay Drive and the M4 close by, we can reach Rhodes quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Rhodes is a peninsula of apartment towers between Homebush Bay and the Parramatta River, with Rhodes Waterside and IKEA Rhodes at the southern end and Walker Street and Shoreline Drive threading through the residential blocks. Nearly every building has a loading dock, a booked lift and a concierge, and Wentworth Point across the Bennelong Bridge is the same. We are at IKEA Rhodes most weeks, so the click-and-collect bays and the dock entries are familiar ground.</p><p>Rhodes has high-rise apartments, most with loading docks and shared lifts. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>IKEA Rhodes</strong>, Rhodes Waterside, Marketplace sellers and private homes.</p><p>With Concord Road, Homebush Bay Drive and the M4 close by, we can reach Rhodes quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Rhodes:</strong> a dining table from Chatswood to North Parramatta; a sofa from Homebush to Neutral Bay; a wardrobe from Rhodes to Warriewood.</p>",
         "steps_heading": "Book Furniture Delivery in Rhodes in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

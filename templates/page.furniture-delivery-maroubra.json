@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is parking hard for deliveries near Maroubra Beach?",
+            "answer": "<p>It can be on summer weekends, when Marine Parade and the beach car parks fill up early. We stop as close as we can, keep the unload short and move the item straight in. A weekday morning is the easiest slot if you have the choice.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you carry furniture up the stairs of a Maroubra walk-up?",
+            "answer": "<p>Yes. The older blocks have no lift and a tight turn on each landing, so tell us the floor and send a photo of the stairwell. We check the measurements, wrap the piece and carry it up with straps.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you pick up from Pacific Square or Westfield Eastgardens?",
+            "answer": "<p>Yes. Give us the store, the collection time and a photo of the items, and we collect and deliver to your door on the same trip. If you are moving a whole room nearby, see <a href=\"/pages/removalists-randwick\">removalists Randwick</a>.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Maroubra",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Maroubra and the Eastern Suburbs",
-        "local_body": "<p>Maroubra has walk-up unit blocks and family homes close to the beach. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Pacific Square Maroubra</strong>, Westfield Eastgardens, Marketplace sellers and private homes.</p><p>With Anzac Parade, Maroubra Road and Southern Cross Drive close by, we can reach Maroubra quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Maroubra runs from Anzac Parade and Pacific Square at Maroubra Junction down Maroubra Road to the beach. Closer to the water there are art deco walk-up flats with narrow stairwells, while South Maroubra and the streets off Fitzgerald Avenue are mostly freestanding homes with driveways. A lot of our work here is a second-hand couch or bed from a seller in Randwick, Coogee or Kingsford going into a second-floor flat.</p><p>Maroubra has walk-up unit blocks and family homes close to the beach. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Pacific Square Maroubra</strong>, Westfield Eastgardens, Marketplace sellers and private homes.</p><p>With Anzac Parade, Maroubra Road and Southern Cross Drive close by, we can reach Maroubra quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>A few recent jobs around Sydney:</strong> boxes from Marrickville to Liverpool; a sofa from Bondi Beach to Liverpool.</p>",
         "steps_heading": "Book Furniture Delivery in Maroubra in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

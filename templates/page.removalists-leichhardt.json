@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is parking a problem for a pickup in Leichhardt?",
+            "answer": "<p>It can be around Norton Street and Marion Street, where parking is timed and the lanes are narrow. We find a driveway or a quiet side street near your door and carry from there, so tell us the easiest way in when you book.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you carry furniture through a Leichhardt semi with a narrow side path?",
+            "answer": "<p>Yes. Federation semis in Leichhardt and Lilyfield often have a side path too tight for a wide piece, so we go through the front and wrap the item to protect the doorframes. Mention any internal stairs or a step down to the back room.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you also move people in Annandale, Lilyfield and Haberfield?",
+            "answer": "<p>Yes. They are a few minutes from Leichhardt and part of the same inner west run, so a Marketplace pickup in one and a drop-off in another is common. The next suburb along Parramatta Road is <a href=\"/pages/removalists-ashfield\">removalists Ashfield</a>.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Leichhardt",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Leichhardt",
-        "local_body": "<p>Leichhardt has terraces, semis and townhouses. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Leichhardt Marketplace.</p><p>With Norton Street, Parramatta Road and the City West Link close by, we can often reach Leichhardt the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Leichhardt is the Italian heart of the inner west, with Norton Street's cafes and the Italian Forum at the centre, Parramatta Road along the northern edge and Marion Street and the light rail running out to Hawthorne Canal. Streets like Elswick Street and Flood Street are Federation cottages and semis with a narrow side path and a front step, while closer to Norton Street there are older unit blocks. Leichhardt MarketPlace on Marion Street is where a good share of our pickups here begin.</p><p>Leichhardt has terraces, semis and townhouses. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Leichhardt Marketplace.</p><p>With Norton Street, Parramatta Road and the City West Link close by, we can often reach Leichhardt the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Leichhardt:</strong> a sofa from Ashfield to Matraville; boxes from Marrickville to Liverpool.</p>",
         "steps_heading": "Book a Removalist in Leichhardt in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

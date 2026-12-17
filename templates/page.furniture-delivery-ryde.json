@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a pickup in Ryde?",
+            "answer": "<p>Houses in Ryde and West Ryde have driveways, so we pull in there. Around Top Ryde City and the Meadowbank towers we use the loading dock or a visitor bay, and on Victoria Road we never stop in the clearway, so tell us the side-street entry.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do the Meadowbank and West Ryde apartments need a lift booking?",
+            "answer": "<p>Most of them, yes. Shepherds Bay and the blocks around West Ryde station usually want a lift booking and protective padding arranged through the building manager. Sort that for your delivery time and send us the dock instructions.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect from Macquarie Centre or IKEA Rhodes and deliver to Ryde?",
+            "answer": "<p>Yes. Both are a short drive, so a pickup there and a drop-off in Ryde the same day is common. Send us what you bought, the collection point and your pickup window, and we will come back with a time.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Ryde",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Ryde and the Northern Suburbs",
-        "local_body": "<p>Ryde has apartment blocks around Top Ryde and Meadowbank and family homes on quiet streets. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Top Ryde City</strong>, Macquarie Centre, Marketplace sellers and private homes.</p><p>With Victoria Road, Lane Cove Road and the M2 close by, we can reach Ryde quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Ryde sits on the ridge between Victoria Road and Lane Cove Road, with Top Ryde City at the junction and Blaxland Road running down towards the river. The apartment towers at Meadowbank and around West Ryde station fill with new tenants every few months, while the streets off Quarry Road are older brick homes. For a bigger move in the area see <a href=\"/pages/removalists-ryde\">removalists Ryde</a>, and for the towers over the bridge see <a href=\"/pages/furniture-delivery-rhodes\">furniture delivery Rhodes</a>.</p><p>Ryde has apartment blocks around Top Ryde and Meadowbank and family homes on quiet streets. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Top Ryde City</strong>, Macquarie Centre, Marketplace sellers and private homes.</p><p>With Victoria Road, Lane Cove Road and the M2 close by, we can reach Ryde quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Ryde:</strong> a sofa from Homebush to Neutral Bay; a dining table from Chatswood to North Parramatta; a wardrobe from Rhodes to Warriewood.</p>",
         "steps_heading": "Book Furniture Delivery in Ryde in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

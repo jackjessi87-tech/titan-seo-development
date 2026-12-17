@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a pickup on King Street or Enmore Road in Newtown?",
+            "answer": "<p>King Street and Enmore Road are clearways for much of the day, so we never stop on them. We use the back lane or the nearest side street and carry the item the last stretch. Tell us the lane name or send a map pin and we will plan it.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you get a sofa up the stairs of a Newtown terrace?",
+            "answer": "<p>Yes. Newtown terraces have narrow halls and a tight turn at the top of the stairs, so we measure the piece, take the feet off if needed and wrap it before we carry. Send a photo of the sofa and the staircase and we will tell you straight away whether it fits.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you move students around Newtown, Camperdown and Sydney Uni?",
+            "answer": "<p>Yes, all year and especially at the start and end of semester. A room's worth of things from a share house in Newtown to a college or an apartment near Sydney Uni is a normal job for us. See <a href=\"/pages/student-removals-sydney\">student removals Sydney</a> for how it works.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Newtown",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Newtown",
-        "local_body": "<p>Newtown has terraces, share houses and small apartments. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from King Street shops.</p><p>With King Street, Enmore Road and City Road close by, we can often reach Newtown the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Newtown runs along King Street from the station down to St Peters, with Enmore Road branching off beside the station and Camperdown and Sydney Uni on the other side of the railway line. Most homes are Victorian terraces with a narrow hall, a steep staircase and a back lane, and the side streets off King Street are tight and often one way. We move students, share houses and single pieces here most weeks and know where to stop without blocking the lane.</p><p>Newtown has terraces, share houses and small apartments. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from King Street shops.</p><p>With King Street, Enmore Road and City Road close by, we can often reach Newtown the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Newtown:</strong> a sofa from Ashfield to Matraville; a fridge from Moore Park to Darlinghurst; boxes from Marrickville to Liverpool.</p>",
         "steps_heading": "Book a Removalist in Newtown in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

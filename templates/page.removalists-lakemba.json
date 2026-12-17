@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is parking a problem around Haldon Street?",
+            "answer": "<p>It is busy, especially late afternoon and on weekends. We stop in your block's driveway where there is one, or on the nearest side street, and move the heavy items first so the stop is short.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move a fridge out of a Lakemba walk-up?",
+            "answer": "<p>Yes. The blocks here have no lift and narrow stairwells, so we strap the fridge to a trolley, keep it upright and take the stairs one landing at a time. Tell us the floor when you book.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you move from Lakemba to Punchbowl or Wiley Park?",
+            "answer": "<p>Yes, those are short runs and we price them as one fixed job. Our base is in Punchbowl, so see <a href=\"/pages/removalists-punchbowl\">removalists Punchbowl</a> if your move starts there.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Lakemba",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Lakemba",
-        "local_body": "<p>Lakemba has unit blocks near the station and family homes. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Haldon Street shops.</p><p>With Canterbury Road, King Georges Road and the M5 close by, we can often reach Lakemba the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Lakemba's centre is Haldon Street, which runs from Lakemba station across Canterbury Road through a long row of shops and restaurants. The streets either side are packed with three-storey walk-up unit blocks from the 1960s and 1970s, and Wiley Park is next door. Our base is one suburb away, so Lakemba is one of the areas we reach quickest.</p><p>Lakemba has unit blocks near the station and family homes. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Haldon Street shops.</p><p>With Canterbury Road, King Georges Road and the M5 close by, we can often reach Lakemba the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Lakemba:</strong> a sofa from Ashfield to Matraville; a fridge from Bankstown to Greenacre; a fridge from Rosebery to Kogarah.</p>",
         "steps_heading": "Book a Removalist in Lakemba in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

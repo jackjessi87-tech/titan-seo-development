@@ -130,6 +130,42 @@
   </section>
   {%- endif -%}
 
+  {%- comment -%}
+    2026-12-17 SEO W2: popular pages row. Anchors are each page's primary search phrase; pages whose
+    title names a crew or vehicle show their own title. Pages that do not exist render nothing.
+  {%- endcomment -%}
+  {%- liquid
+    assign thh_pop_svc = 'furniture-delivery-service-sydney|furniture delivery service Sydney,fridge-delivery-sydney|fridge delivery Sydney,appliance-delivery-sydney|appliance delivery Sydney,same-day-furniture-delivery-sydney|same-day furniture delivery,pickup-and-delivery-service-sydney|pickup and delivery service Sydney,furniture-courier-sydney|furniture courier Sydney,furniture-delivery-cost-sydney|what affects furniture delivery cost,removalists-near-me|removalists near you,two-men-and-a-van-sydney|,van-and-driver-hire-sydney|' | split: ','
+    assign thh_pop_loc = 'furniture-delivery-ryde|furniture delivery Ryde,removalists-bankstown|removalists Bankstown,furniture-delivery-parramatta|furniture delivery Parramatta,removalists-punchbowl|removalists Punchbowl,removalists-randwick|removalists Randwick,furniture-delivery-liverpool|furniture delivery Liverpool,furniture-delivery-blacktown|furniture delivery Blacktown,furniture-delivery-bondi-junction|furniture delivery Bondi Junction,removalists-eastern-suburbs|removalists Eastern Suburbs,removalists-northern-beaches|removalists Northern Beaches' | split: ','
+  -%}
+  <section class="thh-band thh-pop" aria-labelledby="thh-pop-{{ section.id }}">
+    <div class="thh-wrap">
+      <p class="thh-eyebrow">Popular pages</p>
+      <h2 id="thh-pop-{{ section.id }}" class="thh-h2">Popular Services and Local Pages</h2>
+      <p class="thh-intro">Looking for something specific? These are the pages people ask for most.</p>
+      <h3 class="thh-h3">Services</h3>
+      <ul class="thh-chips thh-pop__list" role="list">
+        {%- for it in thh_pop_svc -%}
+          {%- assign p = it | split: '|' -%}{%- assign ph = p[0] | strip -%}
+          {%- if pages[ph].title != blank -%}
+            {%- assign pa = p[1] | default: '' -%}
+            {%- if pa == blank -%}{%- assign pa = pages[ph].title | split: '|' | first | strip -%}{%- endif -%}
+            <li><a href="{{ pages[ph].url }}">{{ pa }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      <h3 class="thh-h3">Local pages</h3>
+      <ul class="thh-chips thh-pop__list" role="list">
+        {%- for it in thh_pop_loc -%}
+          {%- assign p = it | split: '|' -%}{%- assign ph = p[0] | strip -%}
+          {%- if pages[ph].title != blank -%}
+            <li><a href="{{ pages[ph].url }}">{{ p[1] | strip }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
   {%- if faqs.size > 0 -%}
   <section class="thh-band thh-band--soft" aria-labelledby="thh-faq-{{ section.id }}">
     <div class="thh-wrap thh-faq">
@@ -272,6 +308,11 @@
   }
   .thh-price--wide .thh-h2 { margin-bottom: 8px; }
   @media (min-width: 800px) { .thh-price--wide { padding: 36px; } .thh-price--wide ul { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+  /* 2026-12-17 SEO W2: popular pages row */
+  .thh-pop .thh-h3 { margin: 18px 0 10px; font-size: 1rem; }
+  .thh-pop__list li { background: #eef4ff; border-color: #dbe6ff; padding: 8px 14px; }
+  .thh-pop__list a { color: #0b5cff; text-decoration: none; }
+  .thh-pop__list a:hover, .thh-pop__list a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 {% endstylesheet %}
 
 {% schema %}

@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can you stop for a pickup in Marrickville?",
+            "answer": "<p>Marrickville Road and Illawarra Road are busy and the shop frontages are no-stopping, so we use a side street or the lane behind. For the new apartments near Marrickville station we go to the loading bay or the visitor entry; ask your building manager where it is and send us the details.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move furniture out of a Sydenham Road warehouse or a studio?",
+            "answer": "<p>Yes. Roller doors, mezzanine stairs and freight lifts are all part of the job around Sydenham Road and Marrickville's industrial pocket. Tell us the item, how it gets to street level and whether there is a dock, and we will plan the carry.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect from IKEA Tempe and deliver to Marrickville?",
+            "answer": "<p>Yes, and it is one of our shortest runs. Buy the items, send us the receipt and the collection time, and we pick up from the click-and-collect bays and bring them up to your place. See <a href=\"/pages/ikea-tempe-pickup-delivery\">IKEA Tempe pickup and delivery</a> for the details.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Marrickville",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Marrickville",
-        "local_body": "<p>Marrickville has terraces, warehouse conversions and walk-up flats. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Marrickville Metro.</p><p>With Illawarra Road, Marrickville Road and the Princes Highway close by, we can often reach Marrickville the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Marrickville sits between the Cooks River and Sydenham, with Marrickville Road and Illawarra Road meeting at the shops, Marrickville Metro over towards Victoria Road and the old warehouses along Sydenham Road now full of breweries and studios. The streets off Addison Road are workers' cottages and terraces, while the new apartment blocks near the station and along Victoria Road have lifts and basement parking. We cross the suburb most weeks on the way between Dulwich Hill, Tempe and the IKEA at Tempe.</p><p>Marrickville has terraces, warehouse conversions and walk-up flats. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Marrickville Metro.</p><p>With Illawarra Road, Marrickville Road and the Princes Highway close by, we can often reach Marrickville the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Marrickville:</strong> a sofa from Ashfield to Matraville; boxes from Marrickville to Liverpool.</p>",
         "steps_heading": "Book a Removalist in Marrickville in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

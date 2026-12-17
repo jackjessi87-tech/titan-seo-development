@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a unit pickup in Ashfield?",
+            "answer": "<p>Liverpool Road is a clearway for much of the day, so for the blocks along it we come in from the side street or the rear lane. Most of the 1960s blocks around the station have a driveway to the carports at the back, and that is usually the shortest carry.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you carry a lounge up a 1960s walk-up in Ashfield?",
+            "answer": "<p>Yes. Three floors with no lift and a tight landing on each turn is the standard Ashfield unit, and we carry sofas, fridges and beds up them every week. Send a photo of the piece and tell us the floor so we allow the right time.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you also move people in Summer Hill, Haberfield and Croydon?",
+            "answer": "<p>Yes. They surround Ashfield and are part of the same inner west run, so a move from a Summer Hill flat to a Haberfield house is a short job for us. For the suburb to the west see <a href=\"/pages/removalists-burwood\">removalists Burwood</a>.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Removals We Do in Ashfield",
         "local_eyebrow": "Local know-how",
         "local_heading": "Your Local Removalist in Ashfield",
-        "local_body": "<p>Ashfield has Federation homes, older walk-up unit blocks and new apartments near the station. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Ashfield Mall.</p><p>With Liverpool Road and Parramatta Road close by, we can often reach Ashfield the same day. You get a fixed price before we start, with no hourly surprises.</p>",
+        "local_body": "<p>Ashfield sits on Liverpool Road halfway between the city and Strathfield, with Ashfield Mall and the station at the centre and Elizabeth Street and Frederick Street carrying the local traffic. The streets north towards Haberfield are big Federation homes with wide halls, while the blocks around the station and along Liverpool Road are 1960s and 1970s walk-up units and a growing number of new apartments. We know which blocks have a lift, which do not, and where the visitor parking hides.</p><p>Ashfield has Federation homes, older walk-up unit blocks and new apartments near the station. We're the local removalist for the jobs a big removal truck is too much for: a room or two, an apartment, a few pieces of furniture or a single item from Ashfield Mall.</p><p>With Liverpool Road and Parramatta Road close by, we can often reach Ashfield the same day. You get a fixed price before we start, with no hourly surprises.</p><p><strong>Recent jobs near Ashfield:</strong> a sofa from Ashfield to Matraville; a sofa from Homebush to Neutral Bay; boxes from Marrickville to Liverpool.</p>",
         "steps_heading": "Book a Removalist in Ashfield in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",

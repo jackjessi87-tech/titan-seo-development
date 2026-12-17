@@ -976,6 +976,8 @@
 
   {{ cstrip | replace: '%%T%%', 'Still have a question? Ask us on the phone.' }}
 
+  {%- render 'titan-nearby-links', area: area, uid: uid -%}
+
   {%- comment -%}
     Related services: hand-picked sister pages, keyed by page handle, so pages
     that had no links from the rest of the site get one. Items: label|url|line, joined by ';'.
@@ -2452,6 +2454,12 @@
   .tll-hq { --hq-photo:210px; }
   @media (min-width: 900px) { .tll-hq { --hq-photo:320px; } }
   @media (max-width: 899px) and (max-height: 720px) { .tll-hq { --hq-photo:160px; } }
+  /* 2026-12-17 SEO W1: nearby pages block (snippet titan-nearby-links) */
+  .tnl .tll-chips li { background: #eef4ff; border-color: #dbe6ff; }
+  .tnl .tll-chips a { color: #0b5cff; text-decoration: none; }
+  .tnl .tll-chips a:hover, .tnl .tll-chips a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  .tnl-svc { margin: 18px 0 0; color: #5a6782; }
+  .tnl-svc a { color: #0b5cff; text-decoration: underline; text-underline-offset: 3px; }
 {% endstylesheet %}
 
 {% schema %}

@@ -35,6 +35,50 @@
   if request.path == '/pages/fridge-movers-sydney'
     assign canonical_url = shop.url | append: '/pages/fridge-delivery-sydney'
   endif
+  comment
+    2026-12-17 SEO (W6): near-duplicate appliance page; Google is pointed at the main appliance page (still an ad landing page)
+  endcomment
+  if request.path == '/pages/fridge-washing-machine-delivery-sydney'
+    assign canonical_url = shop.url | append: '/pages/appliance-delivery-sydney'
+  endif
+  comment
+    2026-12-17 SEO (W6): titles under 60 characters and descriptions under 155 for pages whose live title ran to 80-86 characters.
+    The suburb list is explicit so furniture-delivery-service-sydney and furniture-delivery-cost-sydney are never touched.
+  endcomment
+  if request.page_type == 'page'
+    assign seo_h = request.path | remove_first: '/pages/'
+    assign seo_fd = 'bankstown,baulkham-hills,blacktown,bondi-junction,burwood,cabramatta,campbelltown,castle-hill,chatswood,darlinghurst,dee-why,doonside,fairfield,homebush,hornsby,hurstville,kellyville,liverpool,maroubra,marsden-park,merrylands,miranda,mount-druitt,parramatta,penrith,rhodes,richmond,rooty-hill,rouse-hill,ryde,seven-hills,st-marys,wetherill-park' | split: ','
+    if seo_h contains 'furniture-delivery-'
+      assign seo_sub_h = seo_h | remove_first: 'furniture-delivery-'
+      if seo_fd contains seo_sub_h
+        assign seo_words = seo_sub_h | split: '-'
+        assign seo_sub = ''
+        for w in seo_words
+          assign w_c = w | capitalize
+          assign seo_sub = seo_sub | append: ' ' | append: w_c
+        endfor
+        assign seo_sub = seo_sub | strip
+        assign page_title = 'Furniture Delivery ' | append: seo_sub | append: ', Same Day | Titan Express'
+        assign page_description = 'Furniture delivery in ' | append: seo_sub | append: ': sofas, beds, fridges and Marketplace pickups. Fixed price, careful handling, often same day. Call 0469 717 535.'
+      endif
+    endif
+    case seo_h
+      when 'removalists-marrickville'
+        assign page_title = 'Removalists Marrickville, Fixed Price | Titan Express'
+        assign page_description = 'Local removalists in Marrickville for small moves, units, single items and Marketplace pickups. Fixed price, often same day. Call 0469 717 535.'
+      when 'removalists-strathfield'
+        assign page_title = 'Removalists Strathfield, Fixed Price | Titan Express'
+        assign page_description = 'Local removalists in Strathfield for small moves, units, single items and Marketplace pickups. Fixed price, often same day. Call 0469 717 535.'
+      when 'appliance-delivery-sydney'
+        assign page_title = 'Appliance Delivery Sydney | Fridge & Washer | Titan Express'
+        assign page_description = 'Appliance delivery Sydney: fridges, washers and dryers collected and delivered upright, often same day. Fixed price before we start. Call 0469 717 535.'
+      when 'same-day-furniture-delivery-sydney'
+        assign page_title = 'Same-Day Furniture Delivery Sydney, 7 Days | Titan Express'
+        assign page_description = 'Same-day furniture delivery across Sydney, 7 days. Couches, beds, fridges, IKEA and Marketplace buys. Fixed price before we start. Call 0469 717 535.'
+      when 'removalists-punchbowl'
+        assign page_description = 'Punchbowl removalists, our home suburb. Small moves, single items and Marketplace pickups, often same day. Fixed price before we start. Call 0469 717 535.'
+    endcase
+  endif
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'

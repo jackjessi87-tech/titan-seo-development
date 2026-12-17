@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -137,6 +137,27 @@
             "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
           }
         },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a unit pickup near Merrylands station?",
+            "answer": "<p>The streets around Merrylands station and McFarlane Street are tight, so we look for a driveway or a clear kerb and carry from there. If your block has a visitor spot or a rear lane, tell us and we will use it.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Most Merrylands units are walk-ups. Can you manage the stairs?",
+            "answer": "<p>Yes. Three-storey walk-ups with no lift are the usual job in Merrylands, and we carry sofas, fridges and beds up them every week. Let us know the floor so we allow the time.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect from Stockland Merrylands or a shop on Merrylands Road?",
+            "answer": "<p>Yes. Buy the item, send us the receipt and the pickup time, and we collect from the loading area and bring it to you. We do the same from the shops along Woodville Road. See <a href=\"/pages/furniture-delivery-parramatta\">furniture delivery Parramatta</a> for the next suburb over.</p>"
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -157,7 +178,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -227,6 +248,9 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
         "link_1",
         "link_2",
         "link_3",
@@ -262,7 +286,7 @@
         "intents_heading": "Furniture Delivery Jobs Around Merrylands",
         "local_eyebrow": "Local know-how",
         "local_heading": "We Know Merrylands and the Western Sydney",
-        "local_body": "<p>Merrylands has unit blocks, townhouses and family homes. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Stockland Merrylands</strong>, Parramatta Westfield, Marketplace sellers and private homes.</p><p>With the M4, Woodville Road and Merrylands Road close by, we can reach Merrylands quickly from anywhere in Sydney and often fit your job in the same day.</p>",
+        "local_body": "<p>Merrylands is a busy pocket of western Sydney, with the shopping centre and the station at its heart and Merrylands Road and Woodville Road carrying most of the traffic. Around the station it is walk-up unit blocks and townhouses; further out it is brick homes with a side driveway. We deliver here on the way between Parramatta and Fairfield almost every week.</p><p>Merrylands has unit blocks, townhouses and family homes. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Stockland Merrylands</strong>, Parramatta Westfield, Marketplace sellers and private homes.</p><p>With the M4, Woodville Road and Merrylands Road close by, we can reach Merrylands quickly from anywhere in Sydney and often fit your job in the same day.</p><p><strong>Recent jobs near Merrylands:</strong> a fridge from Bankstown to Greenacre.</p>",
         "steps_heading": "Book Furniture Delivery in Merrylands in 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
