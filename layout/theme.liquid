@@ -139,6 +139,7 @@
       {% unless titan_lean %}{% render 'quick-add-modal' %}{% endunless %}
     {% endif %}
 
-    {% render 'titan-chat' %}
+    {%- comment -%}Live chat OFF 17 Dec at Sam's word (setup kept: snippets/titan-chat.liquid + back end). To switch on again: render 'titan-chat' here instead.{%- endcomment -%}
+    {% render 'titan-whatsapp-button' %}
   </body>
 </html>
