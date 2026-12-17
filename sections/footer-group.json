@@ -431,7 +431,7 @@
         "hours": "<p>Mon–Sun: 7am–7pm</p>",
         "service_area_line": "Sydney NSW and surrounding suburbs",
         "quote_button_label": "Get a Free Quote",
-        "quote_button_url": "/pages/couch-delivery-sydney#main-quote",
+        "quote_button_url": "/#instant-quote",
         "show_back_to_top": true,
         "enable_schema": false,
         "schema_type": "MovingCompany",

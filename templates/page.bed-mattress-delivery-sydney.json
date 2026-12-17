@@ -8,7 +8,7 @@
           "settings": {
             "icon": "sofa",
             "title": "Mattresses (single to king)",
-            "text": "Kept clean and covered, carried up stairs and placed on the base.",
+            "text": "Kept clean and wrapped, carried up stairs and placed on the base.",
             "url": "",
             "link_label": ""
           }
@@ -106,7 +106,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you deliver king and queen mattresses?",
-            "answer": "<p>Yes. All sizes, carried by two movers and kept covered.</p>"
+            "answer": "<p>Yes. All sizes, carried by two movers and kept wrapped.</p>"
           }
         },
         "faq_3": {
