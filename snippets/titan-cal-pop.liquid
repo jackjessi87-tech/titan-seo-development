@@ -1,0 +1,255 @@
+{%- comment -%} Calendar pop on a "When?" tap: Today/Tomorrow show the date on a quick card; This week opens a day picker that can add contact[preferred_date]. {%- endcomment -%}
+<style>
+.tcp{position:absolute;left:0;top:0;z-index:9990;box-sizing:border-box;width:272px;max-width:calc(100vw - 16px);padding:10px 12px 11px;border:1px solid #d5deee;border-radius:12px;background:#fff;color:#0a2a63;box-shadow:0 8px 24px rgba(10,42,99,.14);font:600 13px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:normal;text-align:left;text-transform:none;white-space:nowrap;pointer-events:none}
+.tcp.tcp--in{animation:tcpIn .14s ease-out both}
+.tcp.tcp--out{animation:tcpOut .16s ease-in both}
+.tcp .tcp__cap{color:#55627d;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tcp .tcp__wk{display:flex;margin:7px 0 9px}
+.tcp .tcp__d{flex:0 0 14.2857%;box-sizing:border-box;min-width:0;height:42px;padding-top:4px;border:1px solid transparent;border-width:1px 0;color:#0a2a63;font-size:15px;font-weight:500;text-align:center}
+.tcp .tcp__d span{display:block;margin-bottom:2px;color:#55627d;font-size:11px;font-weight:600}
+.tcp .tcp__d.is-p,.tcp .is-p span{color:#64718a;font-weight:500}
+.tcp .tcp__d.is-r{border-color:#0b5cff;background:#e8f0ff;font-weight:700}
+.tcp .tcp__d.is-a{border-left-width:1px;border-top-left-radius:8px;border-bottom-left-radius:8px}
+.tcp .tcp__d.is-z{border-right-width:1px;border-top-right-radius:8px;border-bottom-right-radius:8px}
+.tcp .tcp__ln{display:flex;min-height:16px;align-items:center;justify-content:space-between}
+.tcp .tcp__k{flex:none;margin-right:8px;color:#55627d}
+.tcp .tcp__ln b{min-width:0;overflow:hidden;font-weight:700;text-overflow:ellipsis}
+.tcp .tcp__k svg{display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;fill:none;stroke:#0b5cff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* Day picker, in flow */
+.tcp.tcp--pk{position:relative;z-index:1;width:auto;max-width:none;min-width:0;margin:0;padding:10px 0 11px;box-shadow:none;pointer-events:auto}
+.tcp--pk::after{content:"";position:absolute;left:-1px;right:-1px;top:100%;height:var(--tcp,14px)}
+.tcp--pk .tcp__cap{margin:0 12px 6px}
+.tcp--pk .tcp__wk{margin:0}
+.tcp--pk .tcp__ln{margin:8px 12px 0;white-space:normal}
+.tcp--pk .tcp__k{flex:0 1 auto}
+.tcp--pk button.tcp__d{-webkit-appearance:none;appearance:none;width:auto;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:#f5f7fb;box-shadow:inset 0 0 0 2px #fff;color:#0a2a63;font:inherit;font-size:15px;font-weight:500;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer;touch-action:manipulation}
+.tcp--pk .tcp__d.is-p{background:none;opacity:1;cursor:default}
+.tcp--pk button.tcp__d.is-r{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #0b5cff}
+.tcp--pk .tcp__d:focus-visible{outline:2px solid #0b5cff;outline-offset:-2px}
+@media (hover:hover){.tcp--pk button.tcp__d:enabled:hover{background:#e8f0ff}}
+@keyframes tcpIn{from{opacity:0}}
+@keyframes tcpOut{to{opacity:0}}
+/* No movement under reduced motion */
+@media (prefers-reduced-motion:no-preference){@keyframes tcpIn{from{opacity:0;transform:translateY(4px)}}.tcp.tcp--op{animation:tcpIn .2s ease-out}}
+</style>
+<script>
+(function () {
+try {
+if (window.__titanCalPop) return;
+window.__titanCalPop = 1;
+var MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+var DOW = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+var D = document, DAY = 864e5, PK = 'tcp tcp--pk', WK = 'This week';
+var TICK = '<span class="tcp__k"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var node = null, grp = null, t1 = 0, t2 = 0, t3 = 0, ctx = null, out = null, nap = 0;
+/* Sydney date as UTC midnight */
+function sydney() {
+var n = new Date(), k = {}, ps, i;
+try {
+ps = new Intl.DateTimeFormat('en-US', { timeZone: 'Australia/Sydney' }).formatToParts(n);
+for (i = 0; i < ps.length; i++) k[ps[i].type] = parseInt(ps[i].value, 10);
+} catch (e) {}
+if (!(k.year && k.month && k.day)) k = { year: n.getFullYear(), month: n.getMonth() + 1, day: n.getDate() };
+return Date.UTC(k.year, k.month - 1, k.day);
+}
+function rect(e) { return e.getBoundingClientRect(); }
+function rm(e) { if (e && e.parentNode) e.parentNode.removeChild(e); }
+function clear() {
+clearTimeout(t1); clearTimeout(t2);
+rm(node);
+node = null;
+}
+/* "Fri 18 Dec"; y adds the year */
+function fmt(ms, y) {
+var d = new Date(ms);
+return DOW[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + (y ? ' ' + d.getUTCFullYear() : '');
+}
+function monday(ms) { return ms - (new Date(ms).getUTCDay() + 6) % 7 * DAY; }
+function cap(m) {
+var s = new Date(m + 6 * DAY);
+m = new Date(m);
+return (m.getUTCMonth() !== s.getUTCMonth() ? MON[m.getUTCMonth()] + (m.getUTCFullYear() !== s.getUTCFullYear() ? ' ' + m.getUTCFullYear() : '') + ' &ndash; ' : '') + MON[s.getUTCMonth()] + ' ' + s.getUTCFullYear();
+}
+function cell(tag, d, c) {
+return '<' + tag + ' class="tcp__d' + c + '"><span>' + DOW[new Date(d).getUTCDay()] + '</span>' + new Date(d).getUTCDate() + '</' + tag.split(' ')[0] + '>';
+}
+function head() {
+var h = D.getElementById('header-component');
+return h ? rect(h).bottom : 0;
+}
+/* Picker after g */
+function pk(g) {
+var p = g.nextElementSibling;
+return p && !p.className.indexOf(PK) ? p : 0;
+}
+/* Scroll g back to y */
+function keep(g, y) {
+y = rect(g).top - y;
+if (y) try { window.scrollBy({ top: y, behavior: 'instant' }); } catch (e) { window.scrollBy(0, y); }
+}
+/* Today/Tomorrow: quick card */
+function show(v, t) {
+var now = sydney(), a = v === 'Tomorrow' ? now + DAY : now, mon = monday(a), cells = '', i, d, el, c, r, p, o, y, vv = window.visualViewport;
+for (i = 0; i < 7; i++) {
+d = mon + i * DAY;
+cells += cell('div', d, d === a ? ' is-r is-a is-z' : d < now ? ' is-p' : '');
+}
+clearTimeout(t1); clearTimeout(t2);
+el = node && node.parentNode ? node : D.createElement('div');
+c = el !== node;
+el.className = 'tcp';
+el.setAttribute('aria-hidden', 'true');
+el.innerHTML = '<div class="tcp__cap">' + cap(mon) + '</div><div class="tcp__wk">' + cells + '</div><div class="tcp__ln">' + TICK + v + '</span><b>' + fmt(a) + '</b></div>';
+el.style.top = el.style.left = '0';
+if (c) D.body.appendChild(el);
+node = el;
+t1 = setTimeout(function () { el.className += ' tcp--out'; }, 1140);
+t2 = setTimeout(clear, 1300);
+/* 8px above the "When?" label. No room: no card. */
+try {
+p = el.lastChild; if (p.lastChild.scrollWidth > p.lastChild.clientWidth) p.style.fontSize = '12px';
+grp = t.parentNode.parentNode; r = rect(grp);
+p = grp.previousElementSibling; y = p ? rect(p).top : r.top;
+if (y > r.top || r.top - y > 48) y = r.top;
+o = rect(el);
+y -= o.height + 8;
+if (!r.width || !o.height || y < Math.max(vv ? vv.offsetTop : 0, head()) + 8 || y + o.height > window.innerHeight - 120) return clear();
+el.style.top = Math.round(y - o.top) + 'px';
+el.style.left = Math.round(Math.max(8, Math.min(r.left + (r.width - o.width) / 2, D.documentElement.clientWidth - o.width - 8)) - o.left) + 'px';
+} catch (e) { return clear(); }
+if (c) el.className += ' tcp--in';
+return 1;
+}
+/* Mark day p.tcpS; field only with a day */
+function mark(p) {
+var s = p.tcpS, b = p.getElementsByTagName('button'), h = p.getElementsByTagName('input')[0], i, on;
+for (i = 0; i < b.length; i++) if (!b[i].disabled) {
+on = +b[i].getAttribute('data-d') === s;
+b[i].className = 'tcp__d' + (on ? ' is-r' : '');
+b[i].setAttribute('aria-pressed', on);
+}
+p.querySelector('.tcp__ln').innerHTML = s ? TICK + 'Preferred day</span><b>' + fmt(s) + '</b>' : '<span class="tcp__k">Tap your preferred day (optional)</span>';
+if (!s) return rm(h);
+if (!h) {
+h = D.createElement('input');
+h.type = 'hidden';
+h.name = 'contact[preferred_date]';
+p.appendChild(h);
+}
+h.value = fmt(s, 1);
+}
+/* This week: picker after choices g */
+function open(t, g) {
+var p = pk(g), y = rect(g).top, now = sydney(), mon = monday(now), h = '', i, d, r;
+if (!p) {
+p = D.createElement('div');
+p.setAttribute('role', 'group');
+p.setAttribute('aria-label', 'Preferred day (optional)');
+g.parentNode.insertBefore(p, g.nextSibling);
+}
+p.className = PK;
+if (!(p.tcpS >= now && p.tcpS < mon + 7 * DAY)) p.tcpS = 0;
+for (i = 0; i < 7; i++) {
+d = mon + i * DAY;
+h += cell('button type="button" data-d="' + d + '" aria-label="' + fmt(d, 1) + '"' + (d < now ? ' disabled' : ''), d, d < now ? ' is-p' : '');
+}
+p.innerHTML = '<div class="tcp__cap">' + cap(mon) + '</div><div class="tcp__wk">' + h + '</div><div class="tcp__ln" aria-live="polite"></div>';
+mark(p);
+keep(g, y);
+/* Continue on screen; "When?" below header */
+try {
+r = rect(t.form.querySelector('.tll-form__nav'));
+/* Radios reach under the picker: shield */
+p.style.cssText = '--tcp:' + Math.max(0, Math.min(rect(t).bottom, r.top) - rect(p).bottom + 1) + 'px';
+y = r.bottom - window.innerHeight;
+y = Math.min(Math.max(y > 0 ? y + 8 : y, rect(p).bottom - r.top), rect(g.previousElementSibling || g).top - 8 - Math.max(head(), 0));
+if (r.height && y > 0) window.scrollBy({ top: y, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+} catch (e) {}
+p.className = PK + ' tcp--op';
+}
+/* ok: a real tap. Flexible shows nothing. */
+function route(t, ok) {
+var v = t.value, g = t.parentNode.parentNode, p = pk(g), y;
+if (v === WK) { if (ok) { clear(); open(t, g); } return ok; }
+if (p) { y = rect(g).top; rm(p); keep(g, y); }
+if (ok && (v === 'Today' || v === 'Tomorrow')) return show(v, t);
+clear();
+}
+function tone(f, t, peak, dur) {
+var o = ctx.createOscillator(), g = ctx.createGain();
+o.frequency.setValueAtTime(f, t);
+g.gain.setValueAtTime(.0001, t);
+g.gain.exponentialRampToValueAtTime(peak, t + .015);
+g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+o.connect(g); g.connect(out);
+o.onended = function () { o.disconnect(); g.disconnect(); };
+o.start(t); o.stop(t + dur + .03);
+}
+/* D5, A5; then audio sleeps */
+function play() {
+var at = +new Date(), p;
+function ring() {
+try {
+if (ctx.state && ctx.state !== 'running') return;
+clearTimeout(t3);
+t3 = setTimeout(function () { try { nap = 1; ctx.suspend(); } catch (e) {} }, 1200);
+if (new Date() - at > 400) return;
+var t = ctx.currentTime + .02;
+tone(587.33, t, 1, .14); tone(880, t + .08, .7, .2);
+} catch (e) {}
+}
+p = (nap || (ctx.state && ctx.state !== 'running')) && ctx.resume ? ctx.resume() : 0;
+nap = 0;
+if (p && p.then) p.then(ring, ring); else ring();
+}
+function chime() {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+clearTimeout(t3);
+if (ctx) return play();
+/* First tap: paint first */
+t3 = setTimeout(function () {
+try {
+var c = new AC(), g = c.createGain();
+g.gain.value = .06;
+g.connect(c.destination);
+ctx = c; out = g;
+play();
+} catch (e) { try { ctx || c.close(); } catch (x) {} }
+}, 30);
+}
+function real(e) {
+var ua = (window.navigator || 0).userActivation;
+return e.isTrusted && (!ua || ua.isActive);
+}
+function when(t) { return t && t.type === 'radio' && t.name === 'contact[when]' && t.checked; }
+D.addEventListener('change', function (e) {
+try { if (when(e.target) && route(e.target, real(e))) chime(); } catch (x) {}
+});
+D.addEventListener('click', function (e) {
+try {
+var t = e.target, p, d, y;
+if (!real(e)) return;
+/* Choice already on: picker back */
+if (when(t)) { p = t.parentNode.parentNode; if (t.value === WK && !pk(p)) open(t, p); return; }
+if (t.tagName === 'SPAN') t = t.parentNode;
+if (t.tagName !== 'BUTTON' || t.disabled) return;
+p = t.parentNode.parentNode; d = +t.getAttribute('data-d');
+if (!d || p.className.indexOf(PK) || d < sydney() && d !== p.tcpS) return;
+p.tcpS = p.tcpS === d ? 0 : d;
+y = rect(p).top;
+mark(p);
+keep(p, y);
+} catch (x) {}
+});
+/* Form reset: picker goes */
+D.addEventListener('reset', function (e) {
+try { rm(e.target.querySelector('.tcp--pk')); } catch (x) {}
+});
+/* Outside tap: card goes */
+D.addEventListener('pointerdown', function (e) {
+try { if (node && !grp.contains(e.target)) clear(); } catch (x) {}
+}, true);
+} catch (e) {}
+})();
+</script>
