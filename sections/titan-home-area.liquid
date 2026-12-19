@@ -3,7 +3,10 @@
   Replaces the Google reviews app widget on the homepage.
   Left: a live street map of Sydney with the 20 km service area drawn
   around the CBD (map tiles load only when the section is near the screen).
-  Right: the Google star score and real Google reviews (one block each).
+  Right: the Google star score and real Google reviews. The score, count,
+  Google links and the review list all come from
+  snippets/titan-google-reviews.liquid (change them there only); the old
+  rating settings and review blocks in this section are no longer read.
   No app, no outside script; the map is a few image tiles and an SVG ring.
 {%- enddoc -%}
 
@@ -11,8 +14,24 @@
   assign s = section.settings
   assign phone_digits = s.phone | remove: ' '
   assign phone_intl = phone_digits | remove_first: '0' | prepend: '+61'
-  assign reviews = section.blocks | where: 'type', 'review'
   assign areas = s.areas | split: ','
+  capture gr_rating
+    render 'titan-google-reviews', part: 'rating'
+  endcapture
+  assign gr_rating = gr_rating | strip
+  capture gr_count
+    render 'titan-google-reviews', part: 'count'
+  endcapture
+  assign gr_count = gr_count | strip
+  capture gr_url
+    render 'titan-google-reviews', part: 'url'
+  endcapture
+  assign gr_url = gr_url | strip
+  capture gr_rows
+    render 'titan-google-reviews', part: 'rows'
+  endcapture
+  assign gr_rows = gr_rows | strip
+  assign review_rows = gr_rows | strip | newline_to_br | strip_newlines | split: '<br />'
 -%}
 {%- capture star -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>{%- endcapture -%}
 {%- capture stars5 -%}<span class="tha-stars" aria-hidden="true">{{ star }}{{ star }}{{ star }}{{ star }}{{ star }}</span>{%- endcapture -%}
@@ -47,24 +66,36 @@
       </div>
 
       <div class="tha-rev">
-        <a class="tha-score" href="{{ s.reviews_url }}" target="_blank" rel="noopener">
+        <a class="tha-score" href="{{ gr_url }}" target="_blank" rel="noopener">
           {{ g_logo }}
-          <span class="tha-score__num">{{ s.rating }}</span>
-          <span class="tha-score__txt">{{ stars5 }}<span>{{ s.review_count }} Google reviews &middot; {{ s.score_line }}</span></span>
+          <span class="tha-score__num">{{ gr_rating }}</span>
+          <span class="tha-score__txt">{{ stars5 }}<span>{{ gr_count }} Google reviews &middot; {{ s.score_line }}</span></span>
         </a>
         <p class="tha-revh">What our customers say</p>
-        <div class="tha-cards" role="list">
-          {%- for b in reviews -%}
-            <figure class="tha-card" role="listitem" {{ b.shopify_attributes }}>
-              <div class="tha-card__top">{{ stars5 }}{%- if b.settings.tag != blank -%}<span class="tha-tag">{{ b.settings.tag }}</span>{%- endif -%}</div>
-              <blockquote class="tha-card__q">{{ i_quote }}<p>{{ b.settings.text }}</p></blockquote>
-              <figcaption class="tha-card__by"><span class="tha-av" aria-hidden="true">{{ b.settings.name | slice: 0 }}</span><span><strong>{{ b.settings.name }}</strong><small>{{ g_logo }}Google review</small></span></figcaption>
+        <div class="tha-cards" role="list" tabindex="0" aria-label="Customer reviews from Google">
+          {%- comment -%} One card per line of the review list in snippets/titan-google-reviews.liquid: Name|Job tag|Text {%- endcomment -%}
+          {%- for row in review_rows -%}
+            {%- liquid
+              assign row_clean = row | strip
+              assign f = row_clean | split: '|'
+              if f.size < 3
+                continue
+              endif
+              assign r_name = f[0] | strip
+              assign r_tag = f[1] | strip
+              # Everything after the second bar is the review, so a review is never cut short.
+              assign r_text = row_clean | remove_first: f[0] | remove_first: '|' | remove_first: f[1] | remove_first: '|' | strip
+            -%}
+            <figure class="tha-card" role="listitem">
+              <div class="tha-card__top">{{ stars5 }}{%- if r_tag != blank -%}<span class="tha-tag">{{ r_tag | escape }}</span>{%- endif -%}</div>
+              <blockquote class="tha-card__q">{{ i_quote }}<p>{{ r_text | escape }}</p></blockquote>
+              <figcaption class="tha-card__by"><span class="tha-av" aria-hidden="true">{{ r_name | slice: 0 }}</span><span><strong>{{ r_name | escape }}</strong><small>{{ g_logo }}Google review</small></span></figcaption>
             </figure>
           {%- endfor -%}
         </div>
         <div class="tha-ctas">
           <a class="tha-btn tha-btn--call" href="tel:{{ phone_intl }}">{{ i_phone }}<span>Call {{ s.phone }}</span></a>
-          <a class="tha-btn tha-btn--ghost" href="{{ s.reviews_url }}" target="_blank" rel="noopener">{{ g_logo }}<span>Read all reviews</span></a>
+          <a class="tha-btn tha-btn--ghost" href="{{ gr_url }}" target="_blank" rel="noopener">{{ g_logo }}<span>Read all reviews</span></a>
         </div>
       </div>
     </div>
@@ -104,28 +135,28 @@
   .tha-areas { list-style:none; margin:0 0 10px; padding:0; display:flex; flex-wrap:wrap; gap:7px; }
   .tha-areas li { padding:6px 11px; border-radius:999px; background:var(--b0); border:1px solid #dfe7f7; font-size:.82rem; font-weight:700; color:var(--b8); }
   .tha-note { margin:0 0 4px; font-size:.9rem; color:var(--mut); line-height:1.45; }
-  .tha-attr { margin:0; font-size:.68rem; color:#97a3ba; text-align:right; }
+  .tha-attr { margin:0; font-size:.75rem; color:#5a6782; text-align:right; }
 
   .tha-rev { min-width:0; }
   .tha-score { display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:20px; background:#fff; border:1px solid #dfe7f7; color:var(--b9); text-decoration:none; box-shadow:0 14px 30px -18px rgba(7,26,61,.25); }
   .tha-score .tha-g { width:34px; height:34px; flex:none; background:#fff; border-radius:50%; padding:6px; }
   .tha-score__num { font-size:2.6rem; font-weight:900; line-height:1; letter-spacing:-.03em; }
   .tha-score__txt { display:flex; flex-direction:column; gap:4px; font-size:.88rem; color:var(--mut); }
-  .tha-stars { display:inline-flex; gap:2px; }
+  .tha-stars { display:inline-flex; gap:2px; flex:none; }
   .tha-stars svg { width:18px; height:18px; fill:var(--gold); }
   .tha-revh { margin:20px 0 10px; font-size:1.05rem; font-weight:900; }
   .tha-cards { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(260px,84%); gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 2px 12px; margin:0 -2px; scrollbar-width:thin; }
   @media (min-width:640px){ .tha-cards { grid-auto-flow:row; grid-template-columns:1fr 1fr; grid-auto-columns:auto; overflow:visible; } }
   .tha-card { margin:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px; padding:16px; background:#fff; border:1px solid #dfe7f7; border-radius:18px; box-shadow:0 10px 26px -22px rgba(7,26,61,.5); }
-  .tha-card__top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tha-card__top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
   .tha-card .tha-stars svg { width:15px; height:15px; }
-  .tha-tag { font-size:.7rem; font-weight:800; color:var(--b6); background:var(--b1); padding:4px 9px; border-radius:999px; white-space:nowrap; }
+  .tha-tag { min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:.75rem; font-weight:800; color:var(--b6); background:var(--b1); padding:4px 9px; border-radius:999px; white-space:nowrap; }
   .tha-card__q { margin:0; position:relative; flex:1; }
   .tha-qm { position:absolute; right:0; top:-2px; width:28px; fill:var(--b1); }
   .tha-card__q p { margin:0; position:relative; font-size:.93rem; line-height:1.5; color:#24314d; }
   .tha-card__by { display:flex; align-items:center; gap:10px; font-size:.86rem; }
   .tha-card__by strong { display:block; color:var(--b9); }
-  .tha-card__by small { display:inline-flex; align-items:center; gap:4px; color:var(--mut); font-size:.74rem; }
+  .tha-card__by small { display:inline-flex; align-items:center; gap:4px; color:var(--mut); font-size:.8rem; }
   .tha-card__by small .tha-g { width:12px; height:12px; }
   .tha-av { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; flex:none; background:linear-gradient(135deg,var(--b5),var(--b6)); color:#fff; font-weight:900; text-transform:uppercase; }
   .tha-ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
@@ -207,17 +238,18 @@
     { "type": "textarea", "id": "pins", "label": "Map labels (Name|lat|lon; ...)", "default": "Punchbowl|-33.9269|151.0608;Chatswood|-33.7969|151.1803;Bondi|-33.8915|151.2767;Hurstville|-33.9670|151.1020;Ryde|-33.8150|151.1050;Strathfield|-33.8737|151.0939;Mascot|-33.9300|151.1870;Manly|-33.7969|151.2840" },
     { "type": "text", "id": "areas", "label": "Area list (comma separated)", "default": "City & Inner West, Eastern Suburbs, Lower North Shore, Ryde, Parramatta, Canterbury-Bankstown, St George, Botany Bay" },
     { "type": "text", "id": "note", "label": "Note under the map", "default": "Just outside the circle? Ask us, we often go further." },
-    { "type": "text", "id": "rating", "label": "Star rating", "default": "5.0" },
-    { "type": "number", "id": "review_count", "label": "Number of Google reviews", "default": 80 },
+    { "type": "text", "id": "rating", "label": "Star rating (unused: edit snippets/titan-google-reviews.liquid)" },
+    { "type": "number", "id": "review_count", "label": "Number of Google reviews (unused: edit snippets/titan-google-reviews.liquid)" },
     { "type": "text", "id": "score_line", "label": "Line after the count", "default": "every one 5 stars" },
-    { "type": "text", "id": "reviews_url", "label": "Google reviews link", "default": "https://maps.google.com/?cid=1568429248109187940" },
+    { "type": "text", "id": "reviews_url", "label": "Google reviews link (unused: edit snippets/titan-google-reviews.liquid)" },
     { "type": "text", "id": "phone", "label": "Phone", "default": "0469 717 535" }
   ],
   "blocks": [
     {
       "type": "review",
-      "name": "Google review",
+      "name": "Google review (unused)",
       "settings": [
+        { "type": "paragraph", "content": "Unused: the review cards come from snippets/titan-google-reviews.liquid." },
         { "type": "text", "id": "name", "label": "Name (first name and initial)" },
         { "type": "text", "id": "tag", "label": "Job (short)" },
         { "type": "textarea", "id": "text", "label": "Review text (copy exactly from Google)" }

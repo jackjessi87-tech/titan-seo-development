@@ -6,6 +6,15 @@
 {%- enddoc -%}
 {%- liquid
   assign rj_items = 'titan-fridge-trolley-ramp.webp|Fridges moved upright on the trolley;titan-dining-table-two-movers.webp|Tables carried by two;titan-mattress-delivery-truck.webp|Beds and mattresses;titan-sofa-truck-loading.webp|Sofas wrapped and loaded;titan-two-movers-truck-hero.webp|Two movers and the truck' | split: ';'
+  # Google rating and review count: change them in snippets/titan-google-reviews.liquid only.
+  capture gr_rating
+    render 'titan-google-reviews', part: 'rating'
+  endcapture
+  assign gr_rating = gr_rating | strip
+  capture gr_count
+    render 'titan-google-reviews', part: 'count'
+  endcapture
+  assign gr_count = gr_count | strip
 -%}
 <section class="rj" id="recent-jobs" aria-labelledby="rj-h-{{ uid }}">
   <div class="rj-wrap">
@@ -16,8 +25,8 @@
         <p class="rj-sub">Every item is wrapped in blankets, strapped in the truck and placed in the room you choose.</p>
       </div>
       <div class="rj-stats" role="list">
-        <div role="listitem"><strong>5.0</strong><span>Google rating</span></div>
-        <div role="listitem"><strong>74</strong><span>5-star reviews</span></div>
+        <div role="listitem"><strong>{{ gr_rating }}</strong><span>Google rating</span></div>
+        <div role="listitem"><strong>{{ gr_count }}</strong><span>Google reviews</span></div>
         <div role="listitem"><strong>7</strong><span>days a week</span></div>
       </div>
     </div>

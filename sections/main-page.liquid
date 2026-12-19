@@ -20,6 +20,28 @@
 </div>
 
 {%- if page.handle == 'contact' -%}
+  {%- comment -%} Contact page only: name, tap-to-call and the Google listing link. Numbers come from snippets/titan-google-reviews.liquid. {%- endcomment -%}
+  {%- liquid
+    capture tc_line
+      render 'titan-google-reviews', part: 'line'
+    endcapture
+    assign tc_line = tc_line | strip
+    capture tc_url
+      render 'titan-google-reviews', part: 'url'
+    endcapture
+    assign tc_url = tc_url | strip
+  -%}
+  <div class="titan-contact-info">
+    <p class="titan-contact-info__name">Titan Express Furniture Pickup and Delivery</p>
+    <p><a href="tel:+61469717535">Call 0469 717 535</a> &middot; Sydney, 7 days</p>
+    <p>&#9733; {{ tc_line }} &middot; <a href="{{ tc_url }}" target="_blank" rel="noopener">Find us on Google</a></p>
+  </div>
+  <style>
+    .titan-contact-info { max-width:640px; margin:8px auto 40px; padding:0 16px; text-align:center; line-height:1.6; }
+    .titan-contact-info p { margin:0 0 6px; }
+    .titan-contact-info__name { font-weight:800; }
+    .titan-contact-info a { display:inline-block; padding:8px 2px; color:#0b5cff; font-weight:700; }
+  </style>
   {% render 'titan-business-schema' %}
 {%- endif -%}
 

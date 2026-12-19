@@ -3,10 +3,11 @@
 
   Emits only page-specific JSON-LD: Service, WebPage and BreadcrumbList.
 
-  Deliberately does NOT add Organization or LocalBusiness schema, because
-  sections/footer-business.liquid (footer) already renders a sitewide
-  Organization JSON-LD block via sections/header.liquid on every page.
-  Adding another one here would duplicate that schema.
+  The business itself (MovingCompany) is NOT written here: the one business
+  node lives in snippets/titan-business-schema.liquid and is rendered below
+  only on areas-we-serve. The footer does not emit a sitewide business block.
+  The Service's provider points at that node by @id and repeats its type,
+  name and url, because not every page that uses this block carries the node.
   Deliberately does NOT add AggregateRating - only add it if the store has
   verified review metafield/app data to source it from.
 
@@ -51,8 +52,9 @@
     "areaServed": { "@type": "City", "name": {{ block_settings.areas_served | json }} },
     {%- endif -%}
     "provider": {
-      "@type": "Organization",
-      "name": {{ shop.name | json }},
+      "@type": "MovingCompany",
+      "@id": {{ shop.url | append: '/#business' | json }},
+      "name": "Titan Express Furniture Pickup and Delivery",
       "url": {{ shop.url | json }}
     },
     "url": {{ canonical_url | json }}

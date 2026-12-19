@@ -1,0 +1,71 @@
+{%- doc -%}
+  Titan Express Google reviews: THE ONE PLACE TO UPDATE.
+  Change the count, rating and review list HERE ONLY. Every page reads this file:
+  ad landing pages, both quote form trust rows, the homepage hero, the stat
+  tiles, the homepage review cards, the homepage "In short" facts, the contact
+  page and the footer.
+
+  How to update
+  - New review count or rating: change gr_count / gr_rating below.
+  - New review on the site: add one line to the list at the bottom, in the
+    form  Name|Job tag|Text  (one review per line, first name + last initial,
+    job tag about 23 characters or less, text copied word for word from
+    Google and shown whole). The order of the lines is the order of the cards.
+  - Real Google reviews only. Never write one, never cut one short.
+  - No Review or AggregateRating structured data for these: Google does not
+    allow a business to mark up its own reviews.
+
+  Places a snippet cannot reach (check them by hand if the rating ever drops
+  below 5.0; they mention the rating only, not the count):
+  - templates/index.json, hub section qa_text ("We are rated 5.0 on Google.")
+  - snippets/meta-tags.liquid line 30
+  - templates/page.areas-we-serve.json line 33
+  - templates/page.heavy-furniture-photos.liquid line 26
+  - sections/titan-home-area.liquid: the score line "every one 5 stars"
+    (schema default; must change the day a lower review lands)
+  - the two rotating review quotes inside the quote forms (the static quote
+    plus the SAYS list in snippets/titan-home-quote-card.liquid and in
+    sections/titan-local-landing.liquid; do not edit the forms without
+    Sam's word)
+  Older counts still stored in templates/page.*.json and templates/index.json
+  are never shown: the sections swap any "... on Google ... reviews" text
+  for the line built here.
+
+  How to read it: render prints one value per call. Capture it, then strip.
+  Parts: count, rating, url, write_url, line (rating + " on Google" + middle
+  dot + count + " reviews"), rows (the review list, one per line).
+  write_url (the write-a-review link) is kept here but shown nowhere on the
+  site: Sam picks who is asked for a review.
+
+  @param {string} part - count, rating, url, write_url, line or rows
+{%- enddoc -%}
+{%- liquid
+  assign gr_count = 81
+  assign gr_rating = '5.0'
+  assign gr_url = 'https://maps.google.com/?cid=1568429248109187940'
+  assign gr_write = 'https://search.google.com/local/writereview?placeid=ChIJTfrgSrGoFCoRZJPhXBcuxBU'
+  case part
+    when 'count'
+      echo gr_count
+    when 'rating'
+      echo gr_rating
+    when 'url'
+      echo gr_url
+    when 'write_url'
+      echo gr_write
+    when 'line'
+      echo gr_rating | append: ' on Google · ' | append: gr_count | append: ' reviews'
+  endcase
+-%}
+{%- if part == 'rows' -%}
+Emma K.|Fridge delivery, Sunday|We had an emergency where our fridge stopped working and we needed a new one delivered on a Sunday. Sam and the team had the new fridge delivered to us within 2 hours. Sensational service!
+Rob R.|Dining chairs, same day|Sam at Titan Express was fantastic. He arranged a same-day delivery for my dining chairs at a very reasonable price. Communication was clear from start to finish, and he handled everything with real care.
+Hayley A.|Sofa bed, same day|Titan express were easy to deal with and able to deliver my sofa bed on the same day. Bill did an excellent job and took lots of care.
+Daniel L.|Fridge move|Booked with Sam last minute (24 hours notice) and had a great experience. Communication was easy and clear over text and my fridge was moved without a hitch. Awesome service
+Melanie S.|Couch pickup & delivery|Excellent Communication, I had a couch picked up and dropped off with no stress or problems, I will definitely use Titan Express again.
+Sudha V.|Pickup & delivery|Bilal was fantastic! Great communication, prompt updates, and a smooth pickup and delivery. He was very careful with the item and highly professional throughout. Highly recommend!
+Murray G.|Fridge, short notice|Sam was brilliant - communication, punctuality, service all excellent. Seamless fridge move at short notice and a great price. Will use again.
+Ieden H.|7 large items, one trip|Bilal was very professional and flexible on booking date. Thankfully was able to sort out a fantastic job moving about 7 larger items that thankfully all fit in one trip! Highly recommended, will use again in future move
+Man B.|Marketplace bed frame|I needed urgent facebook marketplace delivery in Sydney and Titan Express was available the same day. He picked up my bed frame from Epping to Notth Strathfield . Very professional remover in Sydney.
+Peta C.|Large table|Great service and super easy to arrange. I had a large table that needed to be collected and transported across Sydney.  Prompt and reliable - Will be using them again soon.
+{%- endif -%}

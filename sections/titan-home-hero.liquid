@@ -20,6 +20,15 @@
     assign hero_alt = s.image_alt
   endif
   assign sms_base = 'sms:' | append: phone_intl | append: '?&body='
+  # Google rating and review count: change them in snippets/titan-google-reviews.liquid only.
+  capture gr_rating
+    render 'titan-google-reviews', part: 'rating'
+  endcapture
+  assign gr_rating = gr_rating | strip
+  capture gr_count
+    render 'titan-google-reviews', part: 'count'
+  endcapture
+  assign gr_count = gr_count | strip
 -%}
 {%- capture i_chat -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>{%- endcapture -%}
 {%- capture i_bolt -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>{%- endcapture -%}
@@ -66,8 +75,14 @@
     <div class="tho-wrap tho-bar__in">
       <a class="tho-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
         {%- if settings.logo -%}
-          {%- assign logo_w = settings.logo.aspect_ratio | times: 44 | round -%}
-          {{ settings.logo | image_url: width: 360 | image_tag: alt: 'Titan Express furniture pickup and delivery Sydney', height: 44, width: logo_w, loading: 'eager' }}
+          {%- liquid
+            assign logo_w = settings.logo.aspect_ratio | times: 44 | round
+            assign logo_w2 = logo_w | times: 2
+            assign logo_w3 = logo_w | times: 3
+            assign logo_widths = logo_w | append: ', ' | append: logo_w2 | append: ', ' | append: logo_w3
+            assign logo_sizes = logo_w | append: 'px'
+          -%}
+          {{ settings.logo | image_url: width: logo_w3 | image_tag: alt: 'Titan Express furniture pickup and delivery Sydney', height: 44, width: logo_w, loading: 'eager', widths: logo_widths, sizes: logo_sizes }}
         {%- else -%}<span>Titan Express</span>{%- endif -%}
       </a>
       <nav class="tho-nav" aria-label="Main">
@@ -118,7 +133,7 @@
         </div>
         <p class="tho-for">Couches &middot; beds &middot; fridges &middot; Marketplace &amp; IKEA pickups &middot; small moves</p>
         <ul class="tho-proof">
-          <li><span class="tho-stars">{{ i_star }}{{ i_star }}{{ i_star }}{{ i_star }}{{ i_star }}</span><strong>5.0</strong>&nbsp;&middot; 80 Google reviews</li>
+          <li><span class="tho-stars">{{ i_star }}{{ i_star }}{{ i_star }}{{ i_star }}{{ i_star }}</span><strong>{{ gr_rating }}</strong>&nbsp;&middot; {{ gr_count }} Google reviews</li>
           <li>{{ i_check }}Wrapped and strapped</li>
           <li>{{ i_check }}7 days</li>
         </ul>
@@ -140,7 +155,7 @@
       <h2 class="tho-h2">Removalists, trucks and crews sized to your job</h2>
       <p class="tho-crew__lead">Every job is a fixed price agreed before we start. No hourly meter, no surprises.</p>
       <p class="tho-crew__swipe" aria-hidden="true">Swipe to compare all three &rarr;</p>
-      <div class="tho-crew__grid">
+      <div class="tho-crew__grid" role="group" tabindex="0" aria-label="Crew options">
         <article class="tho-card tho-card--pro">
           <span class="tho-card__badge">Most popular</span>
           <svg class="tho-ill" viewBox="0 0 320 170" aria-hidden="true">
@@ -262,7 +277,7 @@
       <p class="tho-eyebrow">How it works</p>
       <h2 class="tho-h2">Booked in one call</h2>
       <ol class="tho-steps">
-        <li><span class="tho-n">1</span><div><strong>Call {{ s.phone }}</strong><p>Tell us what furniture needs moving and the two suburbs. About 2 minutes.</p></div></li>
+        <li><span class="tho-n">1</span><div><strong>Call <a href="tel:{{ phone_intl }}">{{ s.phone }}</a></strong><p>Tell us what furniture needs moving and the two suburbs. About 2 minutes.</p></div></li>
         <li><span class="tho-n">2</span><div><strong>Fixed price on the phone</strong><p>No hourly meter. The price we say is the price you pay.</p></div></li>
         <li><span class="tho-n">3</span><div><strong>We pick it up, often today</strong><p>Two movers wrap, strap and carry it into the room you choose.</p></div></li>
       </ol>
@@ -383,11 +398,14 @@
   .tho .tho-ti svg { width:26px; height:26px; }
   .tho-job__t { min-width:0; }
   .tho .tho-job .tho-thin { flex:0 0 16px; width:16px; height:10px; color:var(--b6); animation:none; }
+  .tho-job__t { overflow-wrap:anywhere; }
+  @media (max-width:480px) { .tho .tho-job .tho-thin { display:none; } }
   .tho .tho-job:hover .tho-thin { animation:tho-nudge 1.2s ease-in-out infinite; }
   .tho-steps { display:grid; gap:10px; list-style:none; padding:0; margin:0; }
   .tho-steps li { display:flex; gap:14px; align-items:flex-start; padding:16px; border-radius:14px; background:#fff; border:1px solid var(--line); }
   .tho-n { display:grid; place-items:center; flex:0 0 34px; height:34px; border-radius:50%; background:var(--b6); color:#fff; font-weight:900; }
   .tho-steps strong { display:block; margin-bottom:3px; color:var(--b9); }
+  .tho-steps strong a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
   .tho-steps p { margin:0; font-size:.9rem; line-height:1.45; color:var(--mut); }
   .tho-steps__cta { margin-top:18px; }
   .tho-steps__cta .tho-call { background:var(--b6); border-color:var(--b6); box-shadow:0 12px 28px rgba(11,92,255,.28); }
@@ -414,7 +432,7 @@
   .tho-card--pro::before { content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg, var(--b5), var(--b6)); }
   .tho-card--eco::before { content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg, #22c55e, #16a34a); }
   .tho-card__badge { position:absolute; top:16px; right:16px; padding:5px 12px; border-radius:999px; background:var(--b6); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
-  .tho-card__badge--eco { background:#16a34a; }
+  .tho-card__badge--eco { background:#15803d; }
   .tho .tho-ill { display:block; width:100%; height:auto; max-height:170px; margin:6px 0 10px; stroke:none; }
   .tho-ill__sofa { animation:tho-lift 3.2s ease-in-out infinite; }
   @keyframes tho-lift { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }

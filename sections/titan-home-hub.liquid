@@ -14,7 +14,13 @@
   assign faqs = section.blocks | where: 'type', 'faq'
   assign stores = s.stores | split: ','
   assign regions = s.regions | split: ','
+  # Google rating line: change the numbers in snippets/titan-google-reviews.liquid only.
+  capture thh_gr_line
+    render 'titan-google-reviews', part: 'line'
+  endcapture
+  assign thh_gr_line = thh_gr_line | strip
 -%}
+{%- capture thh_tel -%}<a href="tel:{{ phone_intl }}">{{ s.phone }}</a>{%- endcapture -%}
 
 <div class="thh" id="thh-{{ section.id }}">
 
@@ -27,7 +33,9 @@
       <ul class="thh-facts">
         {%- for i in (1..6) -%}
           {%- assign key = 'fact_' | append: i -%}
-          {%- if s[key] != blank -%}<li>{{ s[key] }}</li>{%- endif -%}
+          {%- assign fact = s[key] -%}
+          {%- if fact contains 'on Google' and fact contains 'reviews' -%}{%- assign fact = thh_gr_line -%}{%- endif -%}
+          {%- if fact != blank -%}<li>{{ fact }}</li>{%- endif -%}
         {%- endfor -%}
       </ul>
       <div class="thh-ctas">
@@ -94,7 +102,7 @@
   <section class="thh-band thh-band--soft" aria-labelledby="thh-cmp-{{ section.id }}">
     <div class="thh-wrap">
       <h2 id="thh-cmp-{{ section.id }}" class="thh-h2">Titan Express vs Hourly Removalists vs Doing It Yourself</h2>
-      <div class="thh-table-wrap">
+      <div class="thh-table-wrap" role="region" tabindex="0" aria-labelledby="thh-cmp-{{ section.id }}">
         <table class="thh-table">
           <thead><tr><th scope="col"></th><th scope="col">Titan Express</th><th scope="col">Hourly removalists</th><th scope="col">Doing it yourself</th></tr></thead>
           <tbody>
@@ -174,7 +182,7 @@
       {%- for b in faqs -%}
         <details class="thh-faq__item" {{ b.shopify_attributes }} {% if forloop.first %}open{% endif %}>
           <summary><h3 class="thh-faq__q">{{ b.settings.question }}</h3></summary>
-          <div class="thh-faq__a">{{ b.settings.answer }}</div>
+          <div class="thh-faq__a">{%- if s.phone != blank -%}{{ b.settings.answer | replace: s.phone, thh_tel }}{%- else -%}{{ b.settings.answer }}{%- endif -%}</div>
         </details>
       {%- endfor -%}
     </div>
@@ -198,28 +206,17 @@
     {"@type":"Question","name":{{ b.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ b.settings.answer | strip_html | strip | json }}}}{%- unless forloop.last -%},{%- endunless -%}
   {%- endfor -%}
 {%- endcapture -%}
+{%- comment -%} The business node lives in snippets/titan-business-schema.liquid (one copy for the whole site); only the service offers are added here. {%- endcomment -%}
+{%- capture thh_offers -%},
+      "makesOffer": [
+        {%- for b in services -%}{"@type": "Offer", "itemOffered": {"@type": "Service", "name": {{ b.settings.title | json }}, "url": {{ shop.url | append: b.settings.url | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+      ]
+{%- endcapture -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "MovingCompany",
-      "@id": {{ shop.url | append: '/#business' | json }},
-      "name": {{ s.business_name | json }},
-      "url": {{ shop.url | json }},
-      "telephone": {{ phone_intl | json }},
-      "description": {{ s.qa_text | strip_html | strip | json }},
-      {%- if settings.logo -%}"logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},{%- endif -%}
-      "address": {"@type": "PostalAddress", "streetAddress": {{ s.street | json }}, "addressLocality": {{ s.locality | json }}, "addressRegion": "NSW", "postalCode": {{ s.postcode | json }}, "addressCountry": "AU"},
-      "geo": {"@type": "GeoCoordinates", "latitude": -33.9269, "longitude": 151.0608},
-      "areaServed": [{"@type": "City", "name": "Sydney"}{%- for b in areas -%},{"@type": "Place", "name": {{ b.settings.title | append: ', NSW' | json }}}{%- endfor -%}],
-      "priceRange": "$$",
-      "hasMap": "https://maps.google.com/?cid=1568429248109187940",
-      "sameAs": ["https://maps.google.com/?cid=1568429248109187940"],
-      "makesOffer": [
-        {%- for b in services -%}{"@type": "Offer", "itemOffered": {"@type": "Service", "name": {{ b.settings.title | json }}, "url": {{ shop.url | append: b.settings.url | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
-      ]
-    },
+    {%- render 'titan-business-schema', bare: true, extra: thh_offers -%},
     {"@type": "WebSite", "@id": {{ shop.url | append: '/#website' | json }}, "url": {{ shop.url | json }}, "name": {{ s.business_name | json }}, "publisher": {"@id": {{ shop.url | append: '/#business' | json }}}}
     {%- if faqs.size > 0 -%},{"@type": "FAQPage", "mainEntity": [{{ faq_json }}]}{%- endif -%}
   ]
@@ -256,10 +253,12 @@
   .thh-btn--light { background: #fff; color: var(--thh-ink); border-color: #c9d4e6; }
   .thh-grid { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
   .thh-grid--svc { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-  .thh-card { background: #fff; border: 1px solid var(--thh-line); border-radius: var(--thh-radius); padding: 20px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  .thh-card { position: relative; background: #fff; border: 1px solid var(--thh-line); border-radius: var(--thh-radius); padding: 20px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
   .thh-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11,40,99,.08); }
   .thh-card__title { margin: 0 0 6px; font-size: 1.08rem; font-weight: 800; }
   .thh-card__title a { color: var(--thh-ink); text-decoration: none; }
+  /* The whole card is the tap area for its one link */
+  .thh-card__title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--thh-radius); }
   .thh-card p { margin: 0 0 12px; color: var(--thh-muted); font-size: .95rem; flex: 1; }
   .thh-card__more { color: var(--thh-red); font-weight: 700; text-decoration: none; font-size: .9rem; }
   .thh-split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
@@ -298,6 +297,7 @@
   .thh-faq__q { margin: 0; font-size: 1.02rem; font-weight: 700; color: var(--thh-ink); display: inline; }
   .thh-faq__a { padding: 0 18px 16px; color: var(--thh-muted); }
   .thh-faq__a p { margin: 0; }
+  .thh-faq__a a[href^="tel:"] { color: #0b5cff; font-weight: 700; white-space: nowrap; }
   .thh-final { text-align: center; }
   .thh-final p { max-width: 640px; margin: 0 auto 22px; }
   @media (max-width: 800px) {
@@ -310,8 +310,9 @@
   @media (min-width: 800px) { .thh-price--wide { padding: 36px; } .thh-price--wide ul { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
   /* 2026-12-17 SEO W2: popular pages row */
   .thh-pop .thh-h3 { margin: 18px 0 10px; font-size: 1rem; }
-  .thh-pop__list li { background: #eef4ff; border-color: #dbe6ff; padding: 8px 14px; }
+  .thh-pop__list li { position: relative; background: #eef4ff; border-color: #dbe6ff; padding: 8px 14px; }
   .thh-pop__list a { color: #0b5cff; text-decoration: none; }
+  .thh-pop__list a::after { content: ""; position: absolute; inset: 0; border-radius: 999px; }
   .thh-pop__list a:hover, .thh-pop__list a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 {% endstylesheet %}
 
@@ -324,9 +325,9 @@
     { "type": "header", "content": "Business" },
     { "type": "text", "id": "business_name", "label": "Business name", "default": "Titan Express" },
     { "type": "text", "id": "phone", "label": "Phone", "default": "0469 717 535" },
-    { "type": "text", "id": "street", "label": "Street address", "default": "48 Dudley St" },
-    { "type": "text", "id": "locality", "label": "Suburb", "default": "Punchbowl" },
-    { "type": "text", "id": "postcode", "label": "Postcode", "default": "2196" },
+    { "type": "text", "id": "street", "label": "Street address (unused: edit snippets/titan-business-schema.liquid)" },
+    { "type": "text", "id": "locality", "label": "Suburb (unused: edit snippets/titan-business-schema.liquid)" },
+    { "type": "text", "id": "postcode", "label": "Postcode (unused: edit snippets/titan-business-schema.liquid)" },
     { "type": "text", "id": "quote_url", "label": "Quote link", "default": "/pages/furniture-pickup-delivery-sydney#quote" },
     { "type": "header", "content": "Quick answer" },
     { "type": "text", "id": "qa_eyebrow", "label": "Eyebrow", "default": "In short" },

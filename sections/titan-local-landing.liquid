@@ -11,12 +11,16 @@
 
 {%- liquid
   assign s = section.settings
-  # Google review count: change it here only. Any rating text that reads
-  # ... on Google · NN reviews ... shows this number.
-  assign tll_reviews = '80'
-  assign tll_rating = s.rating_text | default: '5.0 on Google · 80 reviews'
+  # Google rating line: the numbers live in snippets/titan-google-reviews.liquid
+  # (change them there only). Any stored rating text that reads
+  # ... on Google ... reviews ... is swapped for that snippet's line.
+  capture tll_gr_line
+    render 'titan-google-reviews', part: 'line'
+  endcapture
+  assign tll_gr_line = tll_gr_line | strip
+  assign tll_rating = s.rating_text | default: tll_gr_line
   if tll_rating contains 'on Google' and tll_rating contains 'reviews'
-    assign tll_rating = tll_rating | split: '·' | first | strip | append: ' · ' | append: tll_reviews | append: ' reviews'
+    assign tll_rating = tll_gr_line
   endif
   assign uid = section.id
   assign phone_digits = s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
@@ -34,7 +38,6 @@
   assign area_q = area | append: ' NSW' | url_param_escape
   assign alt_tail = ' - ' | append: page.title | append: ', Titan Express'
   assign page_abs = shop.url | append: page.url
-  assign biz_maps = 'https://maps.google.com/?cid=1568429248109187940'
   assign pr1_l = s.price_1_label | default: 'Single item, local'
   assign pr1_v = s.price_1_from | default: '160'
   assign pr2_l = s.price_2_label | default: 'Marketplace pickup and delivery'
@@ -949,7 +952,7 @@
       <div class="tll-quote__intro">
         <p class="tll-eyebrow">Free quote · No obligation</p>
         <h2 id="tll-quote-h-{{ uid }}" class="tll-h2">{{ s.form_heading }}</h2>
-        <p>{{ s.form_text | replace: 'Three quick steps', 'Four quick steps' }}</p>
+        <p>{{ s.form_text | replace: 'Three quick steps', 'Two quick steps' | replace: 'Four quick steps', 'Two quick steps' }}</p>
       </div>
       <div class="tll-quote__actions">
         <a class="tlh-qbtn tlh-qbtn--lg" href="#tll-quote-{{ uid }}">{{ icon_bolt }}<span>Start my free quote</span></a>
@@ -1061,17 +1064,8 @@
         assign img_main = s.hero_image | image_url: width: 1200 | prepend: 'https:'
       endif
     -%}
-    {
-      "@type": "MovingCompany",
-      "@id": {{ shop.url | append: '/#business' | json }},
-      "name": {{ shop.name | json }},
-      "url": {{ shop.url | json }},
-      "telephone": {{ phone_intl | json }},
-      "priceRange": "$$",
-      "address": {"@type": "PostalAddress", "streetAddress": "48 Dudley St", "addressLocality": "Punchbowl", "addressRegion": "NSW", "postalCode": "2195", "addressCountry": "AU"},
-      "hasMap": {{ biz_maps | json }},
-      "sameAs": [{{ biz_maps | json }}]
-    },
+    {%- comment -%} The business node lives in snippets/titan-business-schema.liquid (one copy for the whole site). {%- endcomment -%}
+    {%- render 'titan-business-schema', bare: true -%},
     {
       "@type": "Place",
       "@id": {{ page_abs | append: '#area' | json }},
@@ -1864,12 +1858,14 @@
   .tll-links svg { grid-column: 2; grid-row: 1 / span 2; color: var(--tll-red); }
 
   /* Mobile dock */
-  .tll-dock { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(255, 255, 255, 0.92); border: 1px solid #dfe6f3; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(11, 40, 99, 0.18); }
+  .tll-dock { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(255, 255, 255, 0.92); border: 1px solid #dfe6f3; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(11, 40, 99, 0.18); }
   .tll-dock a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 18px; border-radius: 12px; font-weight: 800; text-decoration: none; }
   .tll-dock__call { background: var(--tll-grad); color: #fff; }
   .tll-dock__quote { background: #eef4ff; border: 1px solid #c9d4e6; color: var(--tll-ink); }
   @media (min-width: 900px) { .tll-dock { display: none; } }
   @media (max-width: 899px) { .tll { padding-bottom: 84px; } }
+  /* Keep the sticky bar off the footer's legal links and Back to top button */
+  @media (max-width: 899px) { body:has(.tll-dock) .titan-footer__legal { padding-bottom: calc(84px + env(safe-area-inset-bottom)); } }
 
   /* Motion, only when the visitor allows it */
   @media (prefers-reduced-motion: no-preference) {
@@ -1897,7 +1893,7 @@
   .tll-dial span { display: inline-block; }
   .tll .tll-thin { flex: 0 0 26px; width: 26px; height: 12px; margin-left: 6px; stroke-width: 1.4; }
   .tll-shine::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); pointer-events: none; }
-  .tll-dock__call { justify-content: flex-start !important; padding: 0 12px 0 6px !important; }
+  .tll-dock__call { justify-content: flex-start !important; padding: 0 12px 0 6px !important; min-width: 0; }
   .tll-ringer--sm { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; background: rgba(255, 255, 255, 0.2); }
   .tll-dock__txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
   .tll-dock__txt small { font-size: 0.7rem; font-weight: 700; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2488,7 +2484,7 @@
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "Castle Hill · Hills District" },
     { "type": "inline_richtext", "id": "heading", "label": "H1 (italic text shows in red)", "default": "Removalists <em>Castle Hill</em>" },
     { "type": "textarea", "id": "subheading", "label": "Subheading" },
-    { "type": "text", "id": "rating_text", "label": "Rating text (must be real)", "default": "5.0 on Google · 80 reviews" },
+    { "type": "text", "id": "rating_text", "label": "Rating line (clear to hide the hero line only, the line under the form stays; numbers come from snippets/titan-google-reviews.liquid)", "default": "Auto: rating on Google · number of reviews" },
     { "type": "text", "id": "trust_1", "label": "Trust point 1", "default": "Wrapped and strapped" },
     { "type": "text", "id": "trust_2", "label": "Trust point 2", "default": "Same-day available" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero photo" },

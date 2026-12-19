@@ -1,21 +1,58 @@
 {%- doc -%}
-  MovingCompany JSON-LD for pages that have no business block of their own
-  (contact, areas-we-serve). Same @id, name, phone and address as the block in
-  sections/titan-local-landing.liquid, so Google reads it as the same business.
-  No opening hours (not picked yet) and no Facebook link (Page not working).
+  The ONE MovingCompany JSON-LD node for Titan Express, matched to the Google
+  Business Profile (name, phone, address, map link). Used by the homepage
+  (sections/titan-home-hub.liquid), every ad landing page
+  (sections/titan-local-landing.liquid), the contact page
+  (sections/main-page.liquid) and areas-we-serve (blocks/service-schema.liquid).
+  Change business details HERE. Two other files repeat the name or phone as
+  plain text and need the same edit if either ever changes:
+  - blocks/service-schema.liquid (provider name)
+  - sections/main-page.liquid (contact page: name and phone number)
+
+  Postcode: 2195 matches the Google listing today. If Sam confirms 2196,
+  fix the listing first, then change the one value below.
+  The Google link comes from snippets/titan-google-reviews.liquid.
+  No opening hours (Google says 24 hours, the site says 7am to 7pm: not
+  picked yet), no Facebook link (Page not confirmed working), and no
+  rating or review markup (not allowed for a business's own reviews).
+
+  @param {boolean} [bare] - true prints only the JSON object, for use inside another @graph. Default prints a full script tag.
+  @param {string} [extra] - extra JSON members to add to the node, starting with a comma
 {%- enddoc -%}
+{%- liquid
+  capture tbs_gmap
+    render 'titan-google-reviews', part: 'url'
+  endcapture
+  assign tbs_gmap = tbs_gmap | strip
+-%}
+{%- capture tbs_node -%}
+{
+      "@type": "MovingCompany",
+      "@id": {{ shop.url | append: '/#business' | json }},
+      "name": "Titan Express Furniture Pickup and Delivery",
+      "alternateName": "Titan Express",
+      "url": {{ shop.url | json }},
+      "telephone": "+61469717535",
+      "description": "Titan Express is a Sydney furniture pickup and delivery service run by Sam and a small local team. We collect single items, Facebook Marketplace and Gumtree buys, IKEA and store orders, and deliver them the same day where we can. We also do small moves for studios and units, plus fridge, washing machine, bed and mattress delivery.",
+      {%- if settings.logo -%}"logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},{%- endif -%}
+      "priceRange": "$$",
+      "address": {"@type": "PostalAddress", "streetAddress": "48 Dudley St", "addressLocality": "Punchbowl", "addressRegion": "NSW", "postalCode": "2195", "addressCountry": "AU"},
+      "geo": {"@type": "GeoCoordinates", "latitude": -33.9269, "longitude": 151.0608},
+      "areaServed": [{"@type": "City", "name": "Sydney"}, {"@type": "Place", "name": "Parramatta, NSW"}, {"@type": "Place", "name": "The Hills District, NSW"}, {"@type": "Place", "name": "Inner West, Sydney NSW"}, {"@type": "Place", "name": "Eastern Suburbs, Sydney NSW"}, {"@type": "Place", "name": "North Shore, Sydney NSW"}, {"@type": "Place", "name": "Northern Beaches, NSW"}, {"@type": "Place", "name": "Sutherland Shire, NSW"}],
+      "hasMap": {{ tbs_gmap | json }},
+      "sameAs": [{{ tbs_gmap | json }}]
+      {{- extra -}}
+    }
+{%- endcapture -%}
+{%- if bare -%}
+  {{- tbs_node -}}
+{%- else -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MovingCompany",
-  "@id": {{ shop.url | append: '/#business' | json }},
-  "name": {{ shop.name | json }},
-  "url": {{ shop.url | json }},
-  "telephone": "+61469717535",
-  "priceRange": "$$",
-  "address": {"@type": "PostalAddress", "streetAddress": "48 Dudley St", "addressLocality": "Punchbowl", "addressRegion": "NSW", "postalCode": "2195", "addressCountry": "AU"},
-  "geo": {"@type": "GeoCoordinates", "latitude": -33.9269, "longitude": 151.0608},
-  "hasMap": "https://maps.google.com/?cid=1568429248109187940",
-  "sameAs": ["https://maps.google.com/?cid=1568429248109187940"]
+  "@graph": [
+    {{ tbs_node }}
+  ]
 }
 </script>
+{%- endif -%}

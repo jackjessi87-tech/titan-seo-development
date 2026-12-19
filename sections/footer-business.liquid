@@ -21,11 +21,6 @@
     assign phone_href = phone_digits | remove_first: '0' | prepend: '+61'
   endif
 
-  assign has_rating = false
-  if section.settings.rating_value != blank and section.settings.review_count != blank
-    assign has_rating = true
-  endif
-
   assign service_link_blocks = section.blocks | where: 'type', 'service_link'
   assign area_link_blocks = section.blocks | where: 'type', 'area_link'
   assign social_link_blocks = section.blocks | where: 'type', 'social_link'
@@ -163,31 +158,41 @@
       </ul>
     </nav>
 
-    {%- comment -%} 5. Trust and review area {%- endcomment -%}
-    {%- if has_rating -%}
-      <div class="titan-footer__trust-row">
-        <div class="titan-footer__rating">
-          <span class="titan-footer__icon titan-footer__icon--star" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </span>
-          <span class="titan-footer__rating-text">
-            {{ section.settings.rating_value | escape }} &middot; {{ section.settings.review_count | escape }} reviews
-          </span>
-        </div>
-        {%- if section.settings.review_url != blank -%}
-          <a class="titan-footer__review-link" href="{{ section.settings.review_url }}">
-            Read our reviews
-          </a>
-        {%- endif -%}
+    {%- comment -%}
+      5. Trust and review area. Always on and hard-coded: the old rating settings live in
+      sections/footer-group.json, which does not sync from GitHub. The rating, count and Google
+      link come from snippets/titan-google-reviews.liquid (change them there only).
+    {%- endcomment -%}
+    {%- liquid
+      capture tf_gr_rating
+        render 'titan-google-reviews', part: 'rating'
+      endcapture
+      assign tf_gr_rating = tf_gr_rating | strip
+      capture tf_gr_count
+        render 'titan-google-reviews', part: 'count'
+      endcapture
+      assign tf_gr_count = tf_gr_count | strip
+      capture tf_gr_url
+        render 'titan-google-reviews', part: 'url'
+      endcapture
+      assign tf_gr_url = tf_gr_url | strip
+    -%}
+    <div class="titan-footer__trust-row">
+      <div class="titan-footer__rating">
+        <span class="titan-footer__icon titan-footer__icon--star" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <span class="titan-footer__rating-text">{{ tf_gr_rating }} &middot; {{ tf_gr_count }} Google reviews</span>
       </div>
-    {%- endif -%}
+      <a class="titan-footer__review-link" href="{{ tf_gr_url }}" target="_blank" rel="noopener">Read our reviews on Google</a>
+    </div>
 
     {%- if social_link_blocks.size > 0 -%}
       <ul class="titan-footer__social" role="list">
         {%- for block in social_link_blocks -%}
           {%- if block.settings.url != blank -%}
             <li {{ block.shopify_attributes }}>
-              <a class="titan-footer__social-link" href="{{ block.settings.url }}" aria-label="{{ block.settings.platform | escape }}">
+              <a class="titan-footer__social-link" href="{{ block.settings.url }}" target="_blank" rel="noopener" aria-label="{{ block.settings.platform | escape }}">
                 <span class="titan-footer__icon" aria-hidden="true">
                   {%- case block.settings.platform -%}
                     {%- when 'facebook' -%}
@@ -385,7 +390,7 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0;
   }
 
   .titan-footer__link {
@@ -394,7 +399,7 @@
     color: var(--tf-muted);
     font-size: 0.9375rem;
     border-bottom: 1px solid transparent;
-    padding-block: 2px;
+    padding-block: 8px;
   }
 
   .titan-footer__link--static {
@@ -496,7 +501,7 @@
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 28px;
+    gap: 0 28px;
   }
 
   .titan-footer__trust-row {
@@ -504,8 +509,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-block: 24px;
+    gap: 0 12px;
+    padding-block: 16px;
     border-bottom: 1px solid var(--tf-border);
   }
 
@@ -525,6 +530,9 @@
   }
 
   .titan-footer__review-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 0.9375rem;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -579,7 +587,7 @@
   .titan-footer__legal-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 0 12px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -587,6 +595,10 @@
   }
 
   .titan-footer__legal-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px;
     text-decoration: none;
     color: var(--tf-muted);
   }
@@ -800,19 +812,19 @@
     {
       "type": "text",
       "id": "rating_value",
-      "label": "Rating (e.g. 4.9)",
-      "info": "Only enter a value your business can verify. Leave blank to hide."
+      "label": "Rating (unused)",
+      "info": "Unused: the footer review row reads snippets/titan-google-reviews.liquid."
     },
     {
       "type": "text",
       "id": "review_count",
-      "label": "Review count",
-      "info": "Rating and review count must both be set for this to display."
+      "label": "Review count (unused)",
+      "info": "Unused: the footer review row reads snippets/titan-google-reviews.liquid."
     },
     {
       "type": "url",
       "id": "review_url",
-      "label": "Google review / profile link"
+      "label": "Google review / profile link (unused)"
     },
     {
       "type": "header",

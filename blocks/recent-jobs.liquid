@@ -57,9 +57,6 @@
               {%- if job.item.value != blank -%}
                 <p class="recent-jobs__item">Item: {{ job.item.value }}</p>
               {%- endif -%}
-              {%- if job.rating.value != blank -%}
-                <p class="recent-jobs__rating">⭐ {{ job.rating.value }} / 5</p>
-              {%- endif -%}
             </div>
           {%- endif -%}
         {%- endfor -%}
