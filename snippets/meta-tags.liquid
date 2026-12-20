@@ -47,7 +47,7 @@
   endcomment
   if request.page_type == 'page'
     assign seo_h = request.path | remove_first: '/pages/'
-    assign seo_fd = 'bankstown,baulkham-hills,blacktown,bondi-junction,burwood,cabramatta,campbelltown,castle-hill,chatswood,darlinghurst,dee-why,doonside,fairfield,homebush,hornsby,hurstville,kellyville,liverpool,maroubra,marsden-park,merrylands,miranda,mount-druitt,parramatta,penrith,rhodes,richmond,rooty-hill,rouse-hill,ryde,seven-hills,st-marys,wetherill-park' | split: ','
+    assign seo_fd = 'bankstown,baulkham-hills,blacktown,bondi-junction,burwood,cabramatta,campbelltown,castle-hill,darlinghurst,dee-why,doonside,fairfield,homebush,hornsby,hurstville,kellyville,liverpool,maroubra,marsden-park,merrylands,miranda,mount-druitt,parramatta,penrith,rhodes,richmond,rooty-hill,rouse-hill,ryde,seven-hills,st-marys,wetherill-park' | split: ','
     if seo_h contains 'furniture-delivery-'
       assign seo_sub_h = seo_h | remove_first: 'furniture-delivery-'
       if seo_fd contains seo_sub_h
