@@ -1058,6 +1058,94 @@
                 "url": "/pages/furniture-delivery-dee-why",
                 "description": "Sofa, fridge and Marketplace pickup delivery in Dee Why and the Northern Beaches."
               }
+            },
+            "link-furniture-delivery-surry-hills": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Surry Hills",
+                "url": "/pages/furniture-delivery-surry-hills",
+                "description": "Sofas up terrace stairs and fridges into Surry Hills lift buildings."
+              }
+            },
+            "link-furniture-delivery-zetland": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Zetland",
+                "url": "/pages/furniture-delivery-zetland",
+                "description": "Furniture delivery into Zetland and Green Square apartments."
+              }
+            },
+            "link-furniture-delivery-croydon-park": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Croydon Park",
+                "url": "/pages/furniture-delivery-croydon-park",
+                "description": "Sofas, beds and outdoor settings delivered around Croydon Park."
+              }
+            },
+            "link-furniture-delivery-balmain": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Balmain",
+                "url": "/pages/furniture-delivery-balmain",
+                "description": "Terrace-stair deliveries and Marketplace pickups in Balmain."
+              }
+            },
+            "link-furniture-delivery-rose-bay": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Rose Bay",
+                "url": "/pages/furniture-delivery-rose-bay",
+                "description": "Walk-ups, lift buildings and Bunnings pickups in Rose Bay."
+              }
+            },
+            "link-furniture-delivery-lane-cove": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Lane Cove",
+                "url": "/pages/furniture-delivery-lane-cove",
+                "description": "Walk-up stairs, booked lifts and steep driveways in Lane Cove."
+              }
+            },
+            "link-furniture-delivery-macquarie-park": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Macquarie Park",
+                "url": "/pages/furniture-delivery-macquarie-park",
+                "description": "Apartment deliveries in Macquarie Park, planned around your lift."
+              }
+            },
+            "link-furniture-delivery-mosman": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Mosman",
+                "url": "/pages/furniture-delivery-mosman",
+                "description": "Military Road flats and harbourside homes in Mosman."
+              }
+            },
+            "link-furniture-delivery-double-bay": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Double Bay",
+                "url": "/pages/furniture-delivery-double-bay",
+                "description": "Apartment deliveries and village shop pickups in Double Bay."
+              }
+            },
+            "link-furniture-delivery-paddington": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Paddington",
+                "url": "/pages/furniture-delivery-paddington",
+                "description": "Terraces and apartments in Paddington, plus store pickups."
+              }
+            },
+            "link-furniture-delivery-neutral-bay": {
+              "type": "_related-link-item",
+              "settings": {
+                "label": "Furniture Delivery Neutral Bay",
+                "url": "/pages/furniture-delivery-neutral-bay",
+                "description": "Walk-up units and lift buildings in Neutral Bay."
+              }
             }
           },
           "block_order": [
@@ -1092,6 +1180,17 @@
             "link-furniture-delivery-miranda",
             "link-furniture-delivery-maroubra",
             "link-furniture-delivery-bondi-junction",
+            "link-furniture-delivery-surry-hills",
+            "link-furniture-delivery-zetland",
+            "link-furniture-delivery-croydon-park",
+            "link-furniture-delivery-balmain",
+            "link-furniture-delivery-rose-bay",
+            "link-furniture-delivery-lane-cove",
+            "link-furniture-delivery-macquarie-park",
+            "link-furniture-delivery-mosman",
+            "link-furniture-delivery-double-bay",
+            "link-furniture-delivery-paddington",
+            "link-furniture-delivery-neutral-bay",
             "link-man-and-van-mount-druitt",
             "link-man-and-van-penrith",
             "link-man-and-van-rooty-hill",
