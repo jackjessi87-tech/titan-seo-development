@@ -67,8 +67,8 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Continue shopping",
-            "link": "shopify://collections/all",
+            "label": "Back to home",
+            "link": "/",
             "open_in_new_tab": false,
             "style_class": "button",
             "width": "fit-content",
@@ -98,6 +98,7 @@
     },
     "product_list_iA96Tq": {
       "type": "product-list",
+      "disabled": true,
       "blocks": {
         "static-header": {
           "type": "_product-list-content",

@@ -61,6 +61,15 @@
               loading: 'lazy',
               class: 'titan-footer__logo'
           }}
+        {%- elsif settings.logo != blank -%}
+          {%- liquid
+            assign tf_logo_w = settings.logo.aspect_ratio | times: 44 | round
+            assign tf_logo_w2 = tf_logo_w | times: 2
+            assign tf_logo_w3 = tf_logo_w | times: 3
+            assign tf_logo_widths = tf_logo_w | append: ', ' | append: tf_logo_w2 | append: ', ' | append: tf_logo_w3
+            assign tf_logo_sizes = tf_logo_w | append: 'px'
+          -%}
+          {{ settings.logo | image_url: width: tf_logo_w3 | image_tag: alt: 'Titan Express Furniture Pickup and Delivery', height: 44, width: tf_logo_w, loading: 'lazy', widths: tf_logo_widths, sizes: tf_logo_sizes, class: 'titan-footer__logo' }}
         {%- else -%}
           <p class="titan-footer__brand-name">{{ section.settings.brand_name | escape }}</p>
         {%- endif -%}
@@ -215,7 +224,7 @@
     {%- comment -%} 6. Legal navigation {%- endcomment -%}
     <div class="titan-footer__legal">
       <p class="titan-footer__copyright">
-        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name | escape }}. All rights reserved.
+        &copy; {{ 'now' | date: '%Y' }} Titan Express Furniture Pickup and Delivery. All rights reserved.
       </p>
 
       {%- comment -%} Hard-coded: the Legal menu setting lives in footer-group.json, which does not sync from GitHub. {%- endcomment -%}
@@ -314,9 +323,10 @@
   }
 
   .titan-footer__inner {
-    max-width: 1280px;
+    max-width: none;
+    width: min(1180px, 100% - 32px);
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: 0;
   }
 
   .titan-footer__grid {
@@ -346,8 +356,12 @@
 
   .titan-footer__logo {
     display: block;
-    height: auto;
-    margin-bottom: 16px;
+    height: 44px;
+    width: auto;
+    margin-bottom: 14px;
+    padding: 4px;
+    background: #fff;
+    border-radius: 12px;
   }
 
   .titan-footer__brand-name {
@@ -370,10 +384,10 @@
 
   .titan-footer__trust-line {
     margin: 0;
-    font-size: 0.8125rem;
-    letter-spacing: 0.02em;
-    color: var(--tf-accent);
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    color: var(--tf-muted);
+    text-transform: none;
   }
 
   .titan-footer__heading {
@@ -457,15 +471,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    min-height: 52px;
     padding: 0 28px;
-    background: #15803d;
+    background: #0b5cff;
     color: #ffffff;
-    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3);
-    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(11, 92, 255, 0.22);
+    font-weight: 800;
     font-size: 0.9375rem;
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 14px;
     text-align: center;
   }
 
@@ -645,6 +659,19 @@
       transition: color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
     }
   }
+  /* 2026-12-20 polish (presentation only): two-column lists on phones, Call/Quote under the brand, legal links on the column edge */
+  @media (max-width: 699px) {
+    .titan-footer__grid { gap: 28px; padding-bottom: 28px; }
+    .titan-footer__list, .titan-footer__more-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .titan-footer__link { font-size: .875rem; line-height: 1.3; padding-block: 9px; }
+    .titan-footer__col--brand { order: -2; }
+    .titan-footer__col--contact { order: -1; }
+  }
+  .titan-footer__legal-list { gap: 0 20px; }
+  .titan-footer__legal-list a { padding-inline: 0; }
+  @media (max-width: 699px) { .titan-footer__legal-list { display: grid; grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .titan-footer__more-list { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 0 32px; } }
+  .titan-footer__rating-text { color: var(--tf-text); font-weight: 600; }
 {% endstylesheet %}
 
 {% javascript %}

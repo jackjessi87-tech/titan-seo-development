@@ -106,21 +106,21 @@
   #tha-{{ section.id }} { --b9:#071a3d; --b8:#0a2a63; --b6:#0b5cff; --b5:#2f7bff; --b1:#e8f0ff; --b0:#f5f8ff; --mut:#5a6782; --gold:#fbbc05;
     background:linear-gradient(180deg,#fff 0%,var(--b0) 100%); color:var(--b9); padding:clamp(40px,7vw,80px) 0; font-family:inherit; }
   #tha-{{ section.id }} * { box-sizing:border-box; }
-  .tha-wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  .tha-wrap { max-width:1212px; margin:0 auto; padding:0 16px; }
   .tha-head { text-align:center; max-width:760px; margin:0 auto clamp(22px,4vw,36px); }
-  .tha-eyebrow { display:inline-block; margin:0 0 10px; padding:6px 12px; border-radius:999px; background:var(--b1); color:var(--b6); font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-  .tha-h2 { margin:0 0 10px; font-size:clamp(1.6rem,4.6vw,2.5rem); line-height:1.1; font-weight:900; letter-spacing:-.02em; text-wrap:balance; }
+  .tha-eyebrow { display:block; margin:0 0 10px; padding:0; border-radius:0; background:none; color:var(--b6); font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+  .tha-h2 { margin:0 0 10px; font-size:clamp(1.6rem, 4.4vw, 2.4rem); line-height:1.12; font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
   .tha-h2 em { font-style:normal; color:var(--b6); }
-  .tha-lead { margin:0; color:var(--mut); font-size:1.02rem; line-height:1.55; }
+  .tha-lead { margin:0; color:var(--mut); font-size:1.02rem; line-height:1.55; text-wrap:pretty; }
   .tha-grid { display:grid; gap:20px; grid-template-columns:1fr; align-items:start; }
   @media (min-width:900px){ .tha-grid { grid-template-columns:1.05fr 1fr; gap:28px; } }
 
   .tha-mapcard { background:#fff; border:1px solid #dfe7f7; border-radius:22px; overflow:hidden; box-shadow:0 18px 40px -24px rgba(7,26,61,.35); }
   .tha-map { position:relative; height:clamp(300px,62vw,440px); background:#e9eef6; overflow:hidden; }
   .tha-tiles { position:absolute; left:0; top:0; transform-origin:0 0; }
-  .tha-tiles img { position:absolute; width:256px; height:256px; max-width:none; display:block; user-select:none; -webkit-user-drag:none; }
+  .tha-tiles img { position:absolute; width:257px; height:257px; max-width:none; display:block; user-select:none; -webkit-user-drag:none; }
   .tha-ring { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .tha-ring .glow { animation:tha-pulse 2.8s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+  .tha-ring .glow { animation:tha-pulse 2.8s ease-out 3 forwards; transform-box:fill-box; transform-origin:center; }
   @keyframes tha-pulse { 0%{ opacity:.55; transform:scale(.96);} 100%{ opacity:0; transform:scale(1.08);} }
   .tha-pins { position:absolute; inset:0; pointer-events:none; }
   .tha-pin { position:absolute; transform:translate(-5px,-50%); display:flex; align-items:center; gap:5px; white-space:nowrap; font-size:.72rem; font-weight:800; color:var(--b9); }
@@ -142,17 +142,18 @@
   .tha-score .tha-g { width:34px; height:34px; flex:none; background:#fff; border-radius:50%; padding:6px; }
   .tha-score__num { font-size:2.6rem; font-weight:900; line-height:1; letter-spacing:-.03em; }
   .tha-score__txt { display:flex; flex-direction:column; gap:4px; font-size:.88rem; color:var(--mut); }
+  .tha-score__txt > span:last-child { text-wrap:pretty; }
   .tha-stars { display:inline-flex; gap:2px; flex:none; }
   .tha-stars svg { width:18px; height:18px; fill:var(--gold); }
   .tha-revh { margin:20px 0 10px; font-size:1.05rem; font-weight:900; }
   .tha-cards { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(260px,84%); gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 2px 12px; margin:0 -2px; scrollbar-width:thin; }
   @media (min-width:640px){ .tha-cards { grid-auto-flow:row; grid-template-columns:1fr 1fr; grid-auto-columns:auto; overflow:visible; } }
-  .tha-card { margin:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px; padding:16px; background:#fff; border:1px solid #dfe7f7; border-radius:18px; box-shadow:0 10px 26px -22px rgba(7,26,61,.5); }
-  .tha-card__top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .tha-card { position:relative; margin:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px; padding:16px; background:#fff; border:1px solid #dfe7f7; border-radius:18px; box-shadow:0 10px 26px -22px rgba(7,26,61,.5); }
+  .tha-card__top { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
   .tha-card .tha-stars svg { width:15px; height:15px; }
   .tha-tag { min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:.75rem; font-weight:800; color:var(--b6); background:var(--b1); padding:4px 9px; border-radius:999px; white-space:nowrap; }
-  .tha-card__q { margin:0; position:relative; flex:1; }
-  .tha-qm { position:absolute; right:0; top:-2px; width:28px; fill:var(--b1); }
+  .tha-card__q { margin:0; position:static; flex:1; }
+  .tha-qm { position:absolute; right:16px; top:16px; width:28px; fill:var(--b1); }
   .tha-card__q p { margin:0; position:relative; font-size:.93rem; line-height:1.5; color:#24314d; }
   .tha-card__by { display:flex; align-items:center; gap:10px; font-size:.86rem; }
   .tha-card__by strong { display:block; color:var(--b9); }
@@ -162,10 +163,13 @@
   .tha-ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
   .tha-btn { flex:1 1 200px; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:12px 18px; border-radius:14px; font-weight:800; font-size:1rem; text-decoration:none; }
   .tha-btn svg { width:20px; height:20px; }
-  .tha-btn--call { background:var(--b6); color:#fff; box-shadow:0 14px 26px -14px rgba(11,92,255,.9); }
+  .tha-btn--call { background:#15803d; color:#fff; box-shadow:0 8px 20px rgba(21,128,61,.24); }
   .tha-btn--call svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .tha-btn--ghost { background:#fff; color:var(--b9); border:1.5px solid #cfdaf0; }
   @media (prefers-reduced-motion:reduce){ .tha-ring .glow { animation:none; opacity:0; } }
+  @media (min-width:900px){ .tha-mapcard { position:sticky; top:24px; } }
+  @media (min-width:640px){ .tha-card:last-child:nth-child(odd) { grid-column:1 / -1; } }
+  @media (max-width:639px){ .tha-cards { align-items:start; margin:0 -16px; padding:2px 16px 12px; scroll-padding-inline:16px; } }
 </style>
 
 <script>
@@ -196,7 +200,7 @@
     var r = r0 * sc, cx = w / 2, cy = h / 2, id = 'thm{{ section.id | handle }}';
     map.querySelector('[data-tha-ring]').innerHTML =
       '<defs><mask id="' + id + '"><rect width="100%" height="100%" fill="#fff"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#000"/></mask></defs>' +
-      '<rect width="100%" height="100%" fill="rgba(7,26,61,.38)" mask="url(#' + id + ')"/>' +
+      '<rect width="100%" height="100%" fill="rgba(245,248,255,.25)" mask="url(#' + id + ')"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="rgba(11,92,255,.07)" stroke="#0b5cff" stroke-width="3"/>' +
       '<circle class="glow" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#2f7bff" stroke-width="10"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/>';

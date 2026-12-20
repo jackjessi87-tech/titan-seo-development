@@ -251,7 +251,7 @@
   </ul>
   {%- if tnl_svc != '' -%}
     <p class="tnl-svc">Across Sydney:
-    {%- assign tnl_svc_items = tnl_svc | split: ',' -%}
+    {% assign tnl_svc_items = tnl_svc | split: ',' -%}
     {%- for it in tnl_svc_items -%}
       {%- assign p = it | split: '|' -%}{%- assign ph = p[0] | strip -%}
       {%- if pages[ph].title != blank and ph != page.handle -%}

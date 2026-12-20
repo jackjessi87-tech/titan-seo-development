@@ -525,6 +525,15 @@
       transform: translateY(0);
     }
   }
+  /* 2026-12-20: the Areas page joins the light blue look (scoped to that template; legacy templates unchanged) */
+  main[data-template='page.areas-we-serve'] .service-hero { --hero-bg-1: #ffffff; --hero-bg-2: #eef4ff; --hero-fg: #0b1630; --hero-fg-muted: #5a6782; --hero-accent: #0b5cff; --hero-accent-2: #2f7bff; min-height: auto; }
+  main[data-template='page.areas-we-serve'] .service-hero__canvas { background: linear-gradient(180deg, #fff 0%, #eef4ff 100%); }
+  main[data-template='page.areas-we-serve'] .service-hero__grain { display: none; }
+  main[data-template='page.areas-we-serve'] .service-hero__visual:has(.service-hero__visual-mesh) { display: none; }
+  main[data-template='page.areas-we-serve'] .service-hero__inner:has(.service-hero__visual-mesh) { grid-template-columns: 1fr; }
+  main[data-template='page.areas-we-serve'] .service-hero__cta--quote { box-shadow: 0 8px 20px rgba(11, 92, 255, 0.22); }
+  main[data-template='page.areas-we-serve'] .service-hero__cta--quote:hover,
+  main[data-template='page.areas-we-serve'] .service-hero__cta--quote:focus-visible { box-shadow: 0 12px 26px rgba(11, 92, 255, 0.3); }
 {% endstylesheet %}
 
 {% schema %}

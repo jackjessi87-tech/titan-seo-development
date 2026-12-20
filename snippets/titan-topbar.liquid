@@ -1,0 +1,55 @@
+{%- comment -%}
+  Titan top bar (2026-12-20): logo + call button on every page except the homepage,
+  which has its own hero bar. No nav links, no chat. Rendered from layout/theme.liquid.
+{%- endcomment -%}
+<div class="ttb">
+  <div class="ttb__in">
+    <a class="ttb__logo" href="{{ routes.root_url }}" aria-label="Titan Express home">
+      {%- if settings.logo -%}
+        {%- liquid
+          assign ttb_w = settings.logo.aspect_ratio | times: 40 | round
+          assign ttb_w2 = ttb_w | times: 2
+          assign ttb_w3 = ttb_w | times: 3
+          assign ttb_widths = ttb_w | append: ', ' | append: ttb_w2 | append: ', ' | append: ttb_w3
+          assign ttb_sizes = ttb_w | append: 'px'
+        -%}
+        {{ settings.logo | image_url: width: ttb_w3 | image_tag: alt: 'Titan Express furniture pickup and delivery Sydney', height: 40, width: ttb_w, loading: 'eager', widths: ttb_widths, sizes: ttb_sizes }}
+      {%- else -%}<span>Titan Express</span>{%- endif -%}
+    </a>
+    <a class="ttb__call" href="tel:+61469717535"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>0469 717 535</span></a>
+  </div>
+</div>
+
+{% stylesheet %}
+  .ttb { background: #fff; border-bottom: 1px solid #dfe6f3; }
+  .ttb__in { width: min(1180px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .ttb__logo { display: inline-flex; align-items: center; color: #0b1630; font-weight: 800; text-decoration: none; }
+  .ttb__logo img { display: block; height: 40px; width: auto; }
+  .ttb__call { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #15803d; color: #fff; font-weight: 800; font-size: .95rem; text-decoration: none; white-space: nowrap; }
+  .ttb__call:hover { background: #166534; }
+  .ttb__call svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Stock buttons (Contact, 404, Areas form) in the brand blue; no Titan section or quote form reads these variables */
+  :root, .color-scheme-1 {
+    --color-primary-button-background: rgb(11 92 255);
+    --color-primary-button-border: rgb(11 92 255);
+    --color-primary-button-text: rgb(255 255 255);
+    --color-primary-button-hover-background: rgb(8 71 194);
+    --color-primary-button-hover-border: rgb(8 71 194);
+    --color-primary-button-hover-text: rgb(255 255 255);
+  }
+
+  /* Stock pages (Contact, Terms, Privacy, 404, Areas body): calmer heading scale, 16px body text */
+  :is(main[data-template='page'], main[data-template='page.contact'], main[data-template='404'], main[data-template='page.areas-we-serve'], .shopify-policy__container) {
+    --font-h1--size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+    --font-h2--size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem);
+    --font-h3--size: 1.25rem;
+    --font-paragraph--size: 1rem;
+  }
+  :is(main[data-template='page'], main[data-template='page.contact'], main[data-template='404'], main[data-template='page.areas-we-serve'], .shopify-policy__container) :is(h1, h2, h3) { color: #0b1630; letter-spacing: -.015em; text-wrap: balance; }
+  .shopify-policy__container { padding-block: 40px 56px; }
+  /* Page titles sit in stock text blocks with an h2/h3 preset: keep them at the H1 size, in navy */
+  :is(main[data-template='page'], main[data-template='page.contact'], main[data-template='404']) .text-block h1 { font-size: var(--font-h1--size); }
+  :is(main[data-template='page'], main[data-template='page.contact'], main[data-template='404']) .text-block :is(h1, h2, h3) { color: #0b1630; letter-spacing: -.015em; }
+  main[data-template='404'] .shopify-section ~ .shopify-section { display: none; }
+{% endstylesheet %}

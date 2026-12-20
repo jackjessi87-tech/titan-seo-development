@@ -294,7 +294,7 @@
   .tho { --b9:#071a3d; --b8:#0a2a63; --b6:#0b5cff; --b5:#2f7bff; --b1:#e8f0ff; --b0:#f5f8ff; --ink:#0b1630; --mut:#5a6782; --line:#dfe6f3;
     font-family: Inter, var(--font-body--family, sans-serif); color:var(--ink); background:#fff; }
   .tho svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .tho-wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  .tho-wrap { max-width:1212px; margin:0 auto; padding:0 16px; }
 
   /* Top bar */
   .tho-bar { background:#fff; color:var(--ink); border-bottom:1px solid var(--line); box-shadow:0 1px 0 rgba(11,40,99,.03); }
@@ -305,8 +305,8 @@
   .tho-nav { display:none; gap:2px; margin-left:20px; }
   .tho-nav a { padding:8px 12px; border-radius:8px; color:#2a3650; text-decoration:none; font-weight:600; font-size:.92rem; }
   .tho-nav a:hover { background:var(--b1); color:var(--b6); }
-  .tho-hcall { margin-left:auto; display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:var(--b6); color:#fff; font-weight:800; font-size:.95rem; text-decoration:none; box-shadow:0 6px 16px rgba(11,92,255,.22); }
-  .tho-hcall svg { width:17px; height:17px; animation:tho-shake 2.4s infinite; }
+  .tho-hcall { margin-left:auto; display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:#15803d; color:#fff; font-weight:800; font-size:.95rem; text-decoration:none; box-shadow:0 6px 16px rgba(21,128,61,.24); }
+  .tho-hcall svg { width:17px; height:17px; animation:tho-shake 2.4s 3; }
 
   /* Hero */
   .tho-hero { color:var(--ink); padding:24px 0 34px; background:linear-gradient(180deg, #fff 0%, #eef4ff 100%); }
@@ -344,7 +344,7 @@
   @keyframes tho-pulse { 0% { box-shadow:0 0 0 0 rgba(34,197,94,.6); } 70% { box-shadow:0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow:0 0 0 0 rgba(34,197,94,0); } }
   .tho-h1 { margin:0 0 10px; font-size:clamp(1.9rem,7.4vw,3.4rem); line-height:1.06; font-weight:900; letter-spacing:-.02em; color:var(--ink); text-wrap:balance; }
   .tho-h1 em { font-style:normal; color:var(--b6); }
-  .tho-sub { margin:0 0 20px; font-size:1.02rem; line-height:1.5; color:var(--mut); max-width:560px; }
+  .tho-sub { margin:0 0 20px; font-size:1.02rem; line-height:1.5; color:var(--mut); max-width:560px; text-wrap:pretty; }
   .tho-proof { display:flex; flex-wrap:wrap; gap:8px 18px; list-style:none; padding:0; margin:16px 0 0; font-size:.87rem; font-weight:600; color:var(--ink); }
   .tho-proof li { display:flex; align-items:center; gap:6px; }
   .tho-proof > li > svg { width:16px; height:16px; stroke-width:3; color:var(--b6); }
@@ -352,23 +352,23 @@
   .tho-stars svg { width:14px; height:14px; fill:currentColor; stroke:none; }
 
   /* Animated call button */
-  .tho-call { position:relative; overflow:hidden; display:flex; align-items:center; gap:14px; max-width:440px; padding:12px 18px 12px 12px; border-radius:18px; background:#fff; color:var(--b6); text-decoration:none; border:1px solid var(--line); box-shadow:0 12px 30px rgba(11,40,99,.12); transition:transform .2s; }
+  .tho-call { position:relative; overflow:hidden; display:flex; align-items:center; gap:14px; max-width:440px; padding:12px 18px 12px 12px; border-radius:18px; background:#fff; color:#15803d; text-decoration:none; border:1px solid var(--line); box-shadow:0 12px 30px rgba(11,40,99,.12); transition:transform .2s; }
   .tho-call:hover { transform:translateY(-2px); }
-  .tho-ringer { position:relative; display:grid; place-items:center; flex:0 0 50px; height:50px; border-radius:50%; background:var(--b6); color:#fff; }
-  .tho-ringer svg { width:23px; height:23px; animation:tho-shake 2.4s infinite; }
-  .tho-ringer::before, .tho-ringer::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--b5); opacity:0; animation:tho-wave 2.4s infinite; }
+  .tho-ringer { position:relative; display:grid; place-items:center; flex:0 0 50px; height:50px; border-radius:50%; background:#15803d; color:#fff; }
+  .tho-ringer svg { width:23px; height:23px; animation:tho-shake 2.4s 3; }
+  .tho-ringer::before, .tho-ringer::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(34,197,94,.7); opacity:0; animation:tho-wave 2.4s 3; }
   .tho-ringer::after { animation-delay:.8s; }
   @keyframes tho-wave { 0% { transform:scale(1); opacity:.7; } 100% { transform:scale(1.9); opacity:0; } }
   @keyframes tho-shake { 0%,60%,100% { transform:rotate(0); } 64% { transform:rotate(-16deg); } 68% { transform:rotate(14deg); } 72% { transform:rotate(-10deg); } 76% { transform:rotate(8deg); } 80% { transform:rotate(0); } }
   .tho-call__txt { display:flex; flex-direction:column; min-width:0; }
-  .tho-call__lbl { font-size:.8rem; font-weight:800; color:var(--b6); line-height:1.25; }
-  .tho-for { margin:12px 0 0; font-size:.86rem; font-weight:600; color:var(--mut); }
+  .tho-call__lbl { font-size:.8rem; font-weight:800; color:#15803d; line-height:1.25; }
+  .tho-for { margin:12px 0 0; font-size:.86rem; font-weight:600; color:var(--mut); text-wrap:pretty; }
   .tho-call__num { font-size:1.45rem; font-weight:900; letter-spacing:.02em; line-height:1.15; color:var(--b9); white-space:nowrap; }
-  .tho-call__num span { display:inline-block; animation:tho-hop 2.4s ease-in-out infinite; }
+  .tho-call__num span { display:inline-block; }
   @keyframes tho-hop { 0%,30%,100% { transform:translateY(0); opacity:1; } 12% { transform:translateY(-4px); opacity:.55; } }
-  .tho .tho-thin { flex:0 0 30px; width:30px; height:14px; margin-left:auto; stroke-width:1.4; animation:tho-nudge 1.6s ease-in-out infinite; }
+  .tho .tho-thin { flex:0 0 30px; width:30px; height:14px; margin-left:auto; stroke-width:1.4; animation:tho-nudge 1.6s ease-in-out 3; }
   @keyframes tho-nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(6px); } }
-  .tho-shine::after { content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(100deg, transparent, rgba(11,92,255,.14), transparent); transform:skewX(-20deg); animation:tho-sweep 3s ease-in-out infinite; pointer-events:none; }
+  .tho-shine::after { content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(100deg, transparent, rgba(11,92,255,.14), transparent); transform:skewX(-20deg); animation:tho-sweep 3s ease-in-out 2; pointer-events:none; }
   @keyframes tho-sweep { 0%,50% { left:-60%; } 100% { left:130%; } }
 
   /* Ticker */
@@ -381,7 +381,7 @@
   /* Sections */
   .tho-sec { padding:40px 0; }
   .tho-eyebrow { margin:0 0 6px; font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--b6); }
-  .tho-h2 { margin:0 0 16px; font-size:clamp(1.45rem,5.6vw,2.2rem); line-height:1.12; font-weight:900; letter-spacing:-.015em; color:var(--b9); }
+  .tho-h2 { margin:0 0 16px; font-size:clamp(1.6rem, 4.4vw, 2.4rem); line-height:1.12; font-weight:800; letter-spacing:-.02em; color:var(--b9); text-wrap:balance; }
   .tho-jobs { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; list-style:none; padding:0; margin:0; }
   .tho-job { display:flex; align-items:center; gap:10px; min-height:64px; padding:12px; border-radius:14px; background:#fff; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:800; font-size:.9rem; line-height:1.2; transition:border-color .2s, transform .2s, box-shadow .2s; }
   .tho-job:hover { border-color:var(--b6); transform:translateY(-2px); box-shadow:0 10px 24px rgba(11,92,255,.12); }
@@ -408,16 +408,17 @@
   .tho-steps strong a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
   .tho-steps p { margin:0; font-size:.9rem; line-height:1.45; color:var(--mut); }
   .tho-steps__cta { margin-top:18px; }
-  .tho-steps__cta .tho-call { background:var(--b6); border-color:var(--b6); box-shadow:0 12px 28px rgba(11,92,255,.28); }
+  .tho-steps__cta .tho-call { background:#15803d; border-color:#15803d; box-shadow:0 10px 24px rgba(21,128,61,.26); }
   .tho-steps__cta .tho-call__num { color:#fff; }
   .tho-steps__cta .tho-call__lbl { color:#eef4ff; }
   .tho-steps__cta .tho-thin { color:#fff; }
+  .tho-steps__cta .tho-ringer { background:rgba(255,255,255,.18); }
 
   /* Hero quote buttons */
   .tho-sub strong { color:var(--ink); }
   .tho-ctas2 { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
-  .tho-qbtn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:14px; background:linear-gradient(135deg, #22c55e, #16a34a); color:#fff; font-weight:800; font-size:.95rem; text-decoration:none; box-shadow:0 10px 24px rgba(22,163,74,.35); transition:transform .2s, box-shadow .2s; }
-  .tho-qbtn:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(22,163,74,.45); }
+  .tho-qbtn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:14px; background:#0b5cff; color:#fff; font-weight:800; font-size:.95rem; text-decoration:none; box-shadow:0 8px 20px rgba(11,92,255,.22); transition:transform .2s, box-shadow .2s; }
+  .tho-qbtn:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(11,92,255,.3); }
   .tho-qbtn svg { width:18px; height:18px; fill:currentColor; stroke:none; }
   .tho-qbtn--ghost { background:#fff; border:1.5px solid #c9d4e6; color:var(--b6); box-shadow:none; }
   .tho-qbtn--ghost svg { fill:none; stroke:currentColor; }
@@ -434,9 +435,9 @@
   .tho-card__badge { position:absolute; top:16px; right:16px; padding:5px 12px; border-radius:999px; background:var(--b6); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
   .tho-card__badge--eco { background:#15803d; }
   .tho .tho-ill { display:block; width:100%; height:auto; max-height:170px; margin:6px 0 10px; stroke:none; }
-  .tho-ill__sofa { animation:tho-lift 3.2s ease-in-out infinite; }
+  .tho-ill__sofa { animation:tho-lift 3.2s ease-in-out 3; }
   @keyframes tho-lift { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
-  .tho-ill__spark circle { animation:tho-twinkle 2.2s ease-in-out infinite; } .tho-ill__spark circle:nth-child(2) { animation-delay:.6s; } .tho-ill__spark circle:nth-child(3) { animation-delay:1.2s; }
+  .tho-ill__spark circle { animation:tho-twinkle 2.2s ease-in-out 3; } .tho-ill__spark circle:nth-child(2) { animation-delay:.6s; } .tho-ill__spark circle:nth-child(3) { animation-delay:1.2s; }
   @keyframes tho-twinkle { 0%,100% { opacity:.2; } 50% { opacity:1; } }
   .tho-card__t { display:flex; align-items:center; gap:10px; margin:0 0 6px; font-size:1.3rem; font-weight:900; color:var(--b9); }
   .tho-card__t svg { width:26px; height:26px; padding:5px; box-sizing:content-box; border-radius:10px; background:var(--b1); color:var(--b6); }
@@ -449,7 +450,6 @@
   .tho-card__foot { margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; border-top:1px dashed var(--line); }
   .tho-card__price { display:flex; flex-direction:column; font-size:1.35rem; font-weight:900; color:var(--b9); line-height:1.1; }
   .tho-card__price small { font-size:.75rem; font-weight:600; color:var(--mut); }
-  .tho-card--pro .tho-qbtn { background:linear-gradient(135deg, var(--b5), var(--b6)); box-shadow:0 10px 24px rgba(11,92,255,.3); }
   .tho-crew__trust { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; list-style:none; padding:0; margin:20px 0 0; }
   .tho-crew__trust li { display:flex; align-items:center; gap:8px; padding:12px; border-radius:14px; background:#fff; border:1px solid var(--line); font-weight:700; font-size:.88rem; color:var(--b9); }
   .tho-crew__trust li { gap:10px; }
@@ -479,13 +479,13 @@
   /* Sticky phone call bar (phones only) */
   .tho-callbar { position:fixed; left:0; right:0; bottom:0; z-index:60; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); border-top:1px solid var(--line); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .tho-callbar .tho-call { max-width:none; gap:10px; padding:8px 8px 8px 8px; background:#fff; border:1.5px solid #cfe0ff; box-shadow:0 8px 22px rgba(11,40,99,.14); }
-  .tho-callbar .tho-ringer { flex-basis:46px; height:46px; background:var(--b6); color:#fff; }
+  .tho-callbar .tho-ringer { flex-basis:46px; height:46px; background:#e9f7ef; color:#15803d; }
   .tho-callbar .tho-ringer::before, .tho-callbar .tho-ringer::after { display:none; }
   .tho-talk__dot { position:absolute; right:-1px; bottom:-1px; width:14px; height:14px; border-radius:50%; background:#22c55e; border:2.5px solid #fff; }
   .tho-callbar .tho-call__lbl { color:var(--ink); font-size:.82rem; font-weight:800; }
   .tho-callbar .tho-call__num { color:var(--b9); font-size:1.2rem; }
   .tho-talk__pill { margin-left:auto; flex:0 0 auto; padding:11px 15px; border-radius:999px; background:#15803d; color:#fff; font-weight:800; font-size:.92rem; white-space:nowrap; box-shadow:0 6px 14px rgba(21,128,61,.3); }
-  body:has(.tho-callbar) { padding-bottom:76px; }
+  body:has(.tho-callbar) { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
   /* The new call bar replaces the floating lead card on phones; card turns blue on desktop */
   /* Floating "Need Furniture Moved Today?" lead card removed everywhere (18 Dec, Sam's word) */
   [class^="titan-facebook-card-"] { display:none !important; }
@@ -554,6 +554,18 @@
     .tho-crew__grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:86%; gap:12px; margin:0 -16px; padding:4px 16px 16px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
     .tho-crew__grid::-webkit-scrollbar { display:none; }
     .tho-card { scroll-snap-align:center; }
+  }
+  /* 2026-12-20 polish (presentation only): call column stays beside the form on desktop, no empty band on phones, quieter art */
+  @media (min-width: 900px) {
+    .tho-hero { overflow:hidden; overflow:clip; }
+    .tho-hero__grid--quote .tho-more { position:sticky; top:24px; }
+  }
+  @media (max-width: 899px) { .tho-hero .tho-quote > .tll { padding-bottom:0; } }
+  .tho-art__route, .tho-art__run, .tho-art__rings, .tho-art g[fill='#8fb4ff'], .tho-art g[stroke^='rgba(255'] { display:none; }
+  @media (min-width: 1040px) { .tho-card__t { font-size:1.15rem; } }
+  @media (max-width: 480px) {
+    .tho-crew__trust li { font-size:.84rem; line-height:1.3; padding:10px; }
+    .tho .tho-crew__trust .tho-ti { flex-basis:34px; height:34px; }
   }
 {% endstylesheet %}
 

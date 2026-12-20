@@ -44,6 +44,7 @@
     <div id="header-group">
       {% sections 'header-group' %}
     </div>
+    {%- unless template.name == 'index' -%}{% render 'titan-topbar' %}{%- endunless -%}
 
     <script>
       // Inline header height and menu style calculations to prevent layout shift
