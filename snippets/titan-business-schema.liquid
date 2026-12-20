@@ -13,8 +13,9 @@
   fix the listing first, then change the one value below.
   The Google link comes from snippets/titan-google-reviews.liquid.
   No opening hours (Google says 24 hours, the site says 7am to 7pm: not
-  picked yet), no Facebook link (Page not confirmed working), and no
-  rating or review markup (not allowed for a business's own reviews).
+  picked yet), and no rating or review markup (not allowed for a
+  business's own reviews). sameAs holds the Google link plus the Facebook
+  Page (username Removalist2, confirmed 20 Dec 2026).
 
   @param {boolean} [bare] - true prints only the JSON object, for use inside another @graph. Default prints a full script tag.
   @param {string} [extra] - extra JSON members to add to the node, starting with a comma
@@ -40,7 +41,7 @@
       "geo": {"@type": "GeoCoordinates", "latitude": -33.9269, "longitude": 151.0608},
       "areaServed": [{"@type": "City", "name": "Sydney"}, {"@type": "Place", "name": "Parramatta, NSW"}, {"@type": "Place", "name": "The Hills District, NSW"}, {"@type": "Place", "name": "Inner West, Sydney NSW"}, {"@type": "Place", "name": "Eastern Suburbs, Sydney NSW"}, {"@type": "Place", "name": "North Shore, Sydney NSW"}, {"@type": "Place", "name": "Northern Beaches, NSW"}, {"@type": "Place", "name": "Sutherland Shire, NSW"}],
       "hasMap": {{ tbs_gmap | json }},
-      "sameAs": [{{ tbs_gmap | json }}]
+      "sameAs": [{{ tbs_gmap | json }}, "https://www.facebook.com/Removalist2/"]
       {{- extra -}}
     }
 {%- endcapture -%}
