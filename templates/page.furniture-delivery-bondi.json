@@ -1,0 +1,322 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Couch delivery in Bondi",
+            "text": "Couches and sofas, new or second-hand, wrapped and carried up the stairs or into the lift.",
+            "url": "/pages/same-day-couch-delivery-sydney",
+            "link_label": "Same-day couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Kept upright on a trolley and carried into lift buildings or up a flight or two of stairs.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace & Gumtree buys",
+            "text": "Seller in North Bondi, buyer at Bondi Beach, or the other way round: we arrange it with the seller.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Shop & bed shop pickups",
+            "text": "Bought something at a Rose Bay bed shop, a homewares store on Gould or Curlewis Street, the Sunday Bondi Markets or Westfield Bondi Junction? We can collect it.",
+            "url": "/pages/furniture-store-delivery-sydney",
+            "link_label": "Store pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Armchairs, tables & TVs",
+            "text": "Single pieces such as an oversized armchair, a dining table, a buffet or a TV.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Mattress delivery in Bondi",
+            "text": "Mattresses, bed frames, wardrobes, tallboys and IKEA flat packs, collected and carried in.",
+            "url": "/pages/bed-mattress-delivery-sydney",
+            "link_label": "Bed & mattress delivery"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Loading zones and drop-in spots",
+            "text": "Waverley Council's 15-minute drop-in zones at Bondi Beach, Bondi Junction and Charing Cross suit a quick pickup. For bigger pieces we look for a signed loading zone or another legal spot close to your door. Parking near the beach is harder on busy summer days."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "pin",
+            "title": "Postcodes 2026, 2022 and 2024",
+            "text": "Bondi, Bondi Beach, North Bondi and Tamarama share postcode 2026. Bondi Junction is 2022; Bronte and Waverley, 2024."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Old South Head Road and Bondi Road",
+            "text": "Old South Head Road links Rose Bay, North Bondi and Bondi. Bondi Road runs about 2 km from Bondi Junction to Campbell Parade."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Stairs or a lift at your flat",
+            "text": "Many of our Bondi jobs are in flats with one or two flights of stairs, and some blocks have a lift. Tell us the floor at both ends."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do an urgent furniture pickup and delivery in Bondi today?",
+            "answer": "<p>Yes, if a crew is free today. It depends on what's already booked, so we check before giving you a time. Send a photo, both suburbs and the stairs for a price, or call 0469 717 535 if it has to be today.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does an urgent pickup and delivery in Bondi cost?",
+            "answer": "<p>It depends on the item, the stairs or lift at each end, the distance and how soon you need it. You get a price before booking, and it can change if the job is different on the day.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do a Facebook Marketplace pickup in Bondi at short notice?",
+            "answer": "<p>Yes, when a crew is free. Agree the sale, then send the listing photo and both suburbs. We arrange the time with the seller and text you on the way. Carport and doorstep pickups are fine.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do a fridge delivery in Bondi the same day?",
+            "answer": "<p>Yes, if the day's bookings allow. Fridges stay upright on a trolley, and lifts and tight spaces are what we plan around. On 18 December 2026, for example, we took a fridge about 180 cm tall from a Pyrmont apartment car park to a Paddington townhouse kitchen. We used the building's lift at the Pyrmont end. Access was tight and it arrived without damage.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect a mattress from a bed shop the same day?",
+            "answer": "<p>Yes, depending on the day's bookings. We did it on Saturday 19 December 2026, from a Rose Bay bed shop to a Bondi Beach apartment. Tell us the shop, when the mattress is ready and your floor. Each mattress is cling wrapped before it's carried in.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect an IKEA order and bring it to Bondi the same day?",
+            "answer": "<p>Yes, if we have a crew free that day. Send photos of the items, the IKEA store and when the order is ready to collect. The boxes are carried into the room you choose.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to book the lift for a same-day Bondi delivery?",
+            "answer": "<p>If your building takes lift bookings, yes. Book it as soon as we confirm a time, and check a long couch or tall fridge will fit.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What do you need from me to book an urgent pickup in Bondi?",
+            "answer": "<p>One message with a photo of the item, both suburbs, the floor and any stairs or lift at each end, and when it's ready to collect. For a Marketplace buy, add the seller's suburb and when they're home.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Removalists Bondi",
+            "url": "/pages/removalists-bondi",
+            "description": "Moving a room or a whole flat in Bondi."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Furniture Delivery Bondi Junction",
+            "url": "/pages/furniture-delivery-bondi-junction",
+            "description": "Deliveries and store pickups in Bondi Junction."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Same-Day Furniture Delivery Sydney",
+            "url": "/pages/same-day-furniture-delivery-sydney",
+            "description": "Short-notice pickups anywhere in Sydney."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "IKEA Pickup & Delivery",
+            "url": "/pages/ikea-pickup-delivery-sydney",
+            "description": "IKEA delivery to Bondi: flat packs collected and carried in."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Getting it home",
+            "ours": "We collect from the seller or shop",
+            "theirs": "Hire a vehicle, drive there and back"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Lifting and stairs",
+            "ours": "Trolleys and straps for stairs and lifts",
+            "theirs": "You and a helper carry it"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Wrapping",
+            "ours": "Blankets and cling wrap on every item",
+            "theirs": "Whatever you have at home"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Parking and loading",
+            "ours": "We plan a legal stop at both ends",
+            "theirs": "You find a spot near the door"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Timing",
+            "ours": "Same day when a crew is free",
+            "theirs": "When you, a vehicle and a helper are free"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Bondi",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Bondi now",
+        "live_closed": "Book now for tomorrow in Bondi",
+        "live_fallback": "Same-day pickups in Bondi when a crew is free",
+        "kicker": "Bondi · Eastern Suburbs",
+        "heading": "Urgent Furniture Pickup and Delivery <em>Bondi</em>",
+        "subheading": "Urgent furniture pickup and delivery in Bondi, Bondi Beach and North Bondi: Marketplace buys, shop pickups, fridges, couches and mattresses. Send a photo for a price and the earliest time we can come, same day when a crew is free.",
+        "rating_text": "5.0 on Google · 84 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same day when a crew is free",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Wrapped sofa loaded for an urgent pickup in Bondi",
+        "hero_badge_title": "Urgent pickups in Bondi",
+        "hero_badge_text": "Blankets · cling wrap · straps · trolleys",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "Urgent Jobs We Get Most Around Bondi",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Short-Notice Pickups in Bondi: Flats, Stairs and Parking",
+        "local_body": "<p>At the 2021 Census about eight in ten homes in Bondi were flats or apartments. About one in four homes in Bondi Beach had no car. So a new couch, fridge or mattress often needs a pickup, and many of our Bondi enquiries ask for today or tomorrow.</p><p>Urgent furniture delivery in Bondi and Bondi Beach usually ends at a flat. Waverley Council says Waverley has the second-highest density of inter-war buildings in Sydney. Many of those flats were built without parking, so we load from the street. North Bondi has more houses and terraces, so a pickup there is more likely to be from a carport or driveway.</p><p>Moving a whole flat? See <a href=\"/pages/removalists-bondi\">removalists Bondi</a>. Delivering into Bondi Junction? See <a href=\"/pages/furniture-delivery-bondi-junction\">furniture delivery Bondi Junction</a>.</p><p><strong>Recent jobs:</strong> On Saturday 19 December 2026 we took a mattress from a Rose Bay bed shop to a ground-floor apartment at Bondi Beach. It was booked and delivered the same day. The customer left a five-star Google review the next day.</p><p>We collected an oversized armchair from a seller's carport in North Bondi and delivered it to Darlinghurst the day after booking.</p><p>On Sunday 22 November 2026 we moved an outdoor three-seater sofa and an outdoor table and chairs from Caringbah to South Coogee. They were delivered about an hour after pickup.</p>",
+        "steps_heading": "How a Same-Day Pickup and Delivery in Bondi Works",
+        "step_1_title": "Send a photo and both suburbs",
+        "step_1_text": "Say what it is, where it's going and the stairs or lift at each end.",
+        "step_2_title": "Get a price and the earliest time",
+        "step_2_text": "We reply with a price and the earliest time a crew can come. Happy with it? We confirm the time with you, and with the seller if there is one.",
+        "step_3_title": "We text, then carry it in",
+        "step_3_text": "Your item is wrapped in blankets and cling wrap at pickup. We text you when we're on the way, then it's carried to the room you choose.",
+        "gallery_heading": "Titan Express at Work",
+        "gallery_alt": "Titan Express job serving Bondi",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Urgent Pickup and Delivery Near Bondi",
+        "nearby_intro": "We collect and deliver across Bondi and the suburbs around it, and right across Sydney.",
+        "nearby_suburbs": "Bondi Beach, North Bondi, Bondi Junction, Tamarama, Bronte, Waverley, Queens Park, Dover Heights, Rose Bay, Bellevue Hill, Clovelly",
+        "price_heading": "What Sets the Price of an Urgent Bondi Job?",
+        "price_text": "It comes down to four things. A photo and the floor at each end make the price more accurate.",
+        "form_heading": "Need a Furniture Pickup Today in Bondi?",
+        "form_text": "Send a photo of the item, both suburbs and the stairs at each end. We reply with a price and the first time we can come.",
+        "default_pickup": "Bondi",
+        "form_button": "Get my price",
+        "form_success": "Thanks. We'll text or email your price as soon as we can. Need it moved today? Call us now.",
+        "faq_heading": "Urgent Pickup and Delivery Bondi Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need same-day furniture delivery in Bondi?",
+        "quick_answer": "<p>Titan Express picks up and delivers furniture at short notice in Bondi, Bondi Beach and North Bondi, including Marketplace buys, bed shop pickups and store orders. Send a photo for a price and the earliest time a crew can come, the same day when one is free. Call 0469 717 535.</p>",
+        "compare_heading": "Urgent Pickup or Doing It Yourself?",
+        "compare_intro": "No car or no help for a last-minute furniture delivery in Bondi? Here's how we compare.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Doing it yourself",
+        "postcode": "2026",
+        "latitude": "-33.8920",
+        "longitude": "151.2610"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
