@@ -1,0 +1,330 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Neutral Bay",
+            "text": "New lounges, sofa beds and modulars carried up the stairwell or brought up in the lift, then placed wherever you want them.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Wheeled upright on a trolley into the kitchen, your laundry or the block's shared laundry.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Neutral Bay",
+            "text": "Found a pre-loved piece in Neutral Bay or across the harbour? We pick it up, stairs and all, and bring it to yours.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Neutral Bay & Cremorne showroom pickups",
+            "text": "Bought a piece at one of the furniture showrooms along Military Road? We collect it from the store and bring it home, up the stairs or in the lift.",
+            "url": "/pages/furniture-store-delivery-sydney",
+            "link_label": "Store pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Single furniture items",
+            "text": "Just one piece, such as a bed, bookcase, desk or dining table. There's no minimum size.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "A studio or one-bed flat, or a handful of pieces between units, moved together.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "IKEA Tempe and Rhodes runs",
+            "text": "Bought from IKEA Tempe or Rhodes? Tell us what's in the order and when it's ready, and we'll collect the boxes and carry them into your unit or house."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Busy kerbs near the Junction",
+            "text": "Kerb space around the Military Road shops is tight. If your building backs onto a lane such as Grosvenor Lane, or has a driveway, visitor bay or loading zone, tell us when you book."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Next to the Warringah Freeway",
+            "text": "The freeway on Neutral Bay's western edge puts the Harbour Bridge and the Harbour Tunnel close by, so pickups across the harbour are simple to plan."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Walk-ups and steps down",
+            "text": "Many older blocks have no lift, and some homes near the water sit below the street, so tell us the floor or the steps when you book."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver sofas to Neutral Bay walk-ups and apartments?",
+            "answer": "<p>Yes. In Neutral Bay a sofa usually goes up a stairwell or into a lift, so measure it, photograph the stairs or the lift door, and send both to us. We'll check the fit, including whether the legs should come off first, and it goes in wrapped in blankets and cling wrap, to whichever room you choose.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Neutral Bay?",
+            "answer": "<p>It depends on the pieces, the stairs or lift at both ends, how far they travel and when. Send a photo with the details and you'll have a price before anything is booked.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up from Marketplace or Gumtree in Neutral Bay?",
+            "answer": "<p>Yes. Send the seller's suburb, a picture of the piece and the pickup window. If the seller is in a walk-up or a building with a lift, let us know the floor and whether there's a lift to book.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule, so call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Every item goes into moving blankets and cling wrap, then gets strapped down for the drive. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you pull up for a Neutral Bay delivery?",
+            "answer": "<p>Off Military Road, wherever we can. Around the Junction we use the nearest side street, rear lane or loading zone, and in the residential streets we park legally as close to your door as we can. If your building has a driveway, visitor bay or rear-lane entry, mention it when you book.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to book the lift in my Neutral Bay building?",
+            "answer": "<p>If your building has a lift, usually yes. Most strata buildings want it booked through the building manager, often with protective padding, and some send deliveries through the basement or a loading area, so send us those instructions with your time. Neutral Bay's older brick walk-ups have no lift to book; just tell us the floor.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you deliver down near Kurraba Point and the Hayes Street wharf?",
+            "answer": "<p>Yes. Below Kurraba Road the streets drop towards the harbour: Hayes Street runs down to the ferry wharf, and Wallaringa Avenue winds into Kurraba Point, past May Gibbs' Nutcote. Some homes along here sit below the street with steps down to the front door, so snap a photo from the footpath, roughly count the steps, and we'll plan the carry.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "All the Sydney areas we work in."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas, lounges and modular couches."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Furniture Delivery Chatswood",
+            "url": "/pages/furniture-delivery-chatswood",
+            "description": "Our page for Chatswood, a short drive north."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item, a few pieces or a small move",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price agreed before we start",
+            "theirs": "Often by the hour, sometimes with call-out or travel fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Wrapping and gear",
+            "ours": "Blankets, cling wrap, trolleys and straps on hand",
+            "theirs": "Geared for emptying whole houses"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Neutral Bay",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking Neutral Bay bookings now, often same day",
+        "live_closed": "Book now for tomorrow in Neutral Bay",
+        "live_fallback": "Neutral Bay deliveries, often same day",
+        "kicker": "Neutral Bay · Lower North Shore",
+        "heading": "Furniture Delivery <em>Neutral Bay</em>",
+        "subheading": "Four in five Neutral Bay homes are units, so a delivery here usually means stairs or a lift. Sofas, beds and fridges go in wrapped in blankets and cling wrap, with IKEA, showroom and Marketplace pickups often done the same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Sofa in moving blankets for a Neutral Bay furniture delivery by Titan Express",
+        "hero_badge_title": "Neutral Bay furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · trolleys · straps",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "Sofas, Fridges and Pickups Around Neutral Bay",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Neutral Bay Deliveries, From the Junction to the Water",
+        "local_body": "<p>Neutral Bay runs from the Warringah Freeway on its western edge across to Cremorne, with the cafes and shops of Neutral Bay Junction lining Military Road. From the Junction, Ben Boyd Road heads south to Kurraba Road, and beyond it the streets fall towards the ferry wharf at the bottom of Hayes Street and out to Kurraba Point. Most people here live in units, from brick blocks with a shared stairwell to strata buildings with a lift and basement car park, and the quieter streets also have Federation houses and semis.</p><p>So the real work is usually getting in. For a block without a lift, tell us the floor and photograph the stair turns before we bring up a sofa or bed. For a lift building, book the lift with your building manager and forward us the loading instructions. Military Road carries peak-hour bus lanes and a tidal-flow lane, so near the Junction we load from a side street, rear lane or loading zone instead.</p><p>We also deliver further along Military Road in Cremorne and Mosman. For the rest of the Lower North Shore, see <a href=\"/pages/furniture-delivery-chatswood\">furniture delivery Chatswood</a>.</p>",
+        "steps_heading": "Three Steps to a Neutral Bay Delivery",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express furniture delivery job for Neutral Bay",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Delivery Near Neutral Bay",
+        "nearby_intro": "Kurraba Point shares Neutral Bay's 2089 postcode, and we deliver right around this side of the harbour, from Kirribilli and North Sydney to Cremorne Point and Mosman.",
+        "nearby_suburbs": "Kurraba Point, Cremorne, Cremorne Point, Cammeray, North Sydney, Kirribilli, Mosman, Crows Nest, Milsons Point, Lavender Bay",
+        "price_heading": "What Changes a Neutral Bay Delivery Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Request a Neutral Bay Delivery Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Neutral Bay",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Neutral Bay Furniture Delivery Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture delivered in Neutral Bay?",
+        "quick_answer": "<p>Titan Express handles furniture pickup and delivery around Neutral Bay from 7am to 7pm, seven days. Most homes here are units, so the stairs or the lift usually decide how a job runs, whether you're near Neutral Bay Junction on Military Road or down in the harbourside streets of Kurraba Point. We collect from IKEA, the furniture showrooms along Military Road, and Marketplace or Gumtree sellers, wrapping furniture in blankets and cling wrap. Ring 0469 717 535, or send your details and we'll come back with a price.</p>",
+        "compare_heading": "A Delivery Job or a Full Removal?",
+        "compare_intro": "Taking a sofa up to a Neutral Bay unit, or a few pieces between flats, isn't the same as clearing out a whole house. Here's how the two compare.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removalist",
+        "postcode": "2089",
+        "latitude": "-33.8344",
+        "longitude": "151.2183"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Paddington",
+            "text": "Checked against your front door and hallway first, then wrapped in blankets and cling wrap and carried to the room.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Moved upright on a trolley, through the hallway to a kitchen or laundry at the back of the house.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Paddington",
+            "text": "Picking up from a Paddington seller, or sending a sold piece across Sydney? We carry it out, wrap it and take it to the new home.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Oxford Street & Queen Street pickups",
+            "text": "Pieces from the homewares, design and antique shops on Oxford Street and Queen Street, Woollahra, collected and delivered.",
+            "url": "/pages/furniture-store-delivery-sydney",
+            "link_label": "Store pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Beds, wardrobes & single items",
+            "text": "One bed, wardrobe or dining table moved on its own, including up a narrow terrace staircase.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "A share-house room, a studio or a few pieces from a one-bedroom flat, moved within Paddington or across Sydney.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "Moore Park and Bondi Junction stores",
+            "text": "Supa Centa Moore Park and Westfield Bondi Junction are both close by. Pay in store or online, forward us the order, and we collect it and bring it home."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Permit zones and bus lanes",
+            "text": "Most streets are in resident permit zones and Oxford Street has bus lanes in the weekday peaks, so tell us the nearest place we can stop."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Ridge, harbour and motorway routes",
+            "text": "Oxford Street along the ridge, the Eastern Distributor via Moore Park Road, and New South Head Road through Edgecliff."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Terrace stairs and back gates",
+            "text": "Send a photo of the staircase and the item's size so we can plan the carry, front door or back gate."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Will a new sofa fit through the door of my Paddington terrace?",
+            "answer": "<p>It comes down to three tight spots: the front door, the hallway beside the stairs and the turn into the living room. Send us the sofa's width, depth and height with a photo of the hallway and we'll check it before the day. On the day we take off legs that unscrew, wrap it in blankets and cling wrap, and stand it on end if the turn needs it.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Paddington?",
+            "answer": "<p>Four things set it: the items, the stairs at both ends, the distance and how soon you need it. In Paddington a terrace staircase or a longer carry from the nearest legal stop adds time, so mention either up front and your price will be accurate. The price is agreed before any lifting starts, and there's no hourly meter running.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up a Marketplace find from a Paddington seller?",
+            "answer": "<p>Yes. Send a photo of the item, the seller's street and whether it's upstairs. Many Paddington terraces have no driveway, so we wrap it inside, carry it to the nearest spot we can legally stop and bring it to you, often the same day.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule, so call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Blankets and cling wrap go on each piece, and straps hold the load still on the drive. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop on Paddington's permit-parking streets?",
+            "answer": "<p>At the closest legal spot: a loading zone, an empty spot near your door, or the rear lane when your terrace backs onto one and there's room to pull in. We don't stop in the Oxford Street bus lanes during the weekday peaks. Tell us the address and whether to use the front door or the back gate.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Will a queen bed or wardrobe make it up a Paddington terrace staircase?",
+            "answer": "<p>It depends on the piece. Terrace stairs are steep and narrow, often with a low ceiling over the turn, so bed frames that come apart, split king bases and flat-pack wardrobes usually go up, while a one-piece queen base or a tall assembled wardrobe may not. A photo of the staircase and the item's measurements lets us check before the day.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What if my Paddington apartment has a lift, or no lift at all?",
+            "answer": "<p>Buildings with a lift usually want it booked and padded through strata or the building manager. Some newer complexes, such as Paddington Green on the old Royal Hospital for Women site, have underground garages, so ask which entry deliveries should use and pass the rules on to us. No lift? Tell us the floor and we'll allow time for the stairs.</p>"
+          }
+        },
+        "faq_seo1217_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do Saturdays or game days slow a Paddington delivery?",
+            "answer": "<p>They can. Paddington Markets run every Saturday from 10am to 4pm at the Uniting Church on Oxford Street, and when the SCG or Allianz Stadium hosts a major event, special event clearways apply on parts of Moore Park Road and nearby streets. If your day is flexible, say so when you book and we can plan around them.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we serve."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas, lounges and modular couches."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Removalists Eastern Suburbs",
+            "url": "/pages/removalists-eastern-suburbs",
+            "description": "Removals and small moves across the Eastern Suburbs, Paddington included."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "A sofa, a bed or one room of a terrace",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Priced from your photos, stairs and parking, agreed before we start",
+            "theirs": "Often an hourly rate"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Tight stairs and hallways",
+            "ours": "Stairs checked from your photo, then the piece wrapped, strapped and carried",
+            "theirs": "Geared to moving a whole house at once"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "faq_seo1217_4",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Paddington",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Paddington now",
+        "live_closed": "Book now for tomorrow in Paddington",
+        "live_fallback": "Same-day jobs available in Paddington",
+        "kicker": "Paddington · Eastern Suburbs",
+        "heading": "Furniture Delivery <em>Paddington</em>",
+        "subheading": "Furniture delivery for Paddington terraces and apartments: sofas, beds, fridges and washing machines carried up steep stairs or in through the back gate. Pickups from Oxford Street shops, Supa Centa Moore Park and Marketplace sellers, often the same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Sofa wrapped in moving blankets for a Titan Express delivery in Paddington",
+        "hero_badge_title": "Paddington furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · straps · trolleys",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "Sofas, Beds, Fridges and More Across Paddington",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "We Know Paddington's Terraces, Lanes and Hills",
+        "local_body": "<p>Paddington runs along the sandstone ridge of Oxford Street, from Victoria Barracks past the Town Hall clock tower to Centennial Park. North of the ridge, streets fall away past Five Ways towards Rushcutters Bay and Edgecliff. At the 2021 Census about six in ten homes were terraces, semis or townhouses and nearly a third were apartments, including the blocks on the old Royal Hospital for Women site.</p><p>We bring sofas, beds, fridges and washing machines here from <strong>Supa Centa Moore Park</strong>, Westfield Bondi Junction, IKEA Tempe, Oxford Street shops and Marketplace sellers.</p><p>Many terraces have a narrow hallway, a steep staircase with a tight turn at the top and a back gate onto a lane such as Windsor Lane or Hargrave Lane. A photo of the stairs and the piece's measurements lets us check before the day whether it will make the turn, or if the back gate is easier.</p><p>Most streets are in resident permit zones, and Underwood, Heeley and William Streets run one way, so tell us where we can stop. Nearby, see <a href=\"/pages/furniture-delivery-darlinghurst\">furniture delivery Darlinghurst</a> to the west or <a href=\"/pages/furniture-delivery-bondi-junction\">furniture delivery Bondi Junction</a> to the east.</p>",
+        "steps_heading": "Your Paddington Delivery, Start to Finish",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express furniture delivery job in Paddington",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Delivery Near Paddington",
+        "nearby_intro": "We deliver across Paddington, from Victoria Barracks to Jersey Road and down to Rushcutters Bay, and to the suburbs around it.",
+        "nearby_suburbs": "Darlinghurst, Woollahra, Edgecliff, Rushcutters Bay, Centennial Park, Moore Park, Surry Hills, Bondi Junction, Double Bay, Potts Point",
+        "price_heading": "How We Price a Paddington Job",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Ask for a Paddington Delivery Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Paddington",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Paddington Furniture Delivery FAQs",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture delivered in Paddington?",
+        "quick_answer": "<p>Titan Express handles furniture delivery in Paddington 7 days a week, 7am to 7pm, often on the same day you call. We carry sofas, beds, fridges and washing machines into terraces and apartments on both sides of Oxford Street, collect from Supa Centa Moore Park, Westfield Bondi Junction or a Marketplace seller, and give you a price before we start. Call 0469 717 535.</p>",
+        "compare_heading": "Which Service Suits a Paddington Job?",
+        "compare_intro": "Not every Paddington job is a whole house. For a sofa, a bed or a few pieces from a terrace, here's how a delivery service and a full-house removalist differ.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removalist",
+        "postcode": "2021",
+        "latitude": "-33.8842",
+        "longitude": "151.2273"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

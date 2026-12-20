@@ -1,0 +1,330 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Zetland",
+            "text": "Couches and modular lounges wrapped in blankets and cling wrap, then carried through the foyer and lift to the room you choose.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Moved upright on a trolley and placed where you need them.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Zetland",
+            "text": "Bought a couch, desk or bed frame on Marketplace or Gumtree? We collect it from the seller and bring it up to your apartment.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "IKEA Tempe & Moore Park pickups",
+            "text": "Click and collect orders from IKEA Tempe and furniture from Moore Park Supa Centa, brought to your door in Zetland.",
+            "url": "/pages/furniture-store-delivery-sydney",
+            "link_label": "Store pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Single furniture items",
+            "text": "A bed, wardrobe or dining table moved, with no minimum size.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small apartment moves",
+            "text": "A studio, a one-bedroom unit or a few pieces moved in one trip, next door or across Sydney.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "IKEA Tempe and Moore Park runs",
+            "text": "Send us the order, the collection time and your building's access details, and we bring it straight to your apartment."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "building",
+            "title": "Sort the lift booking",
+            "text": "Many Zetland buildings take lift bookings for moves and limit them to set hours. Book a slot and send us the time."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Close to the main roads",
+            "text": "South Dowling Street, Epsom Road and Botany Road run along Zetland's edges, so most addresses are a turn or two off a main road."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Stairs as well as lifts",
+            "text": "If your home is a terrace or townhouse with internal stairs, tell us how many flights so we bring straps and allow the time."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you do sofa and couch delivery in Zetland?",
+            "answer": "<p>Yes. We deliver sofas, couches and modular lounges to apartments and terraces across Zetland. Each piece is wrapped in blankets and cling wrap, and we check its size against the lift and doorways before carrying it to the room you choose.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Zetland?",
+            "answer": "<p>It depends on what you're moving, the access at each end (loading dock, lift or stairs), the distance and how soon you need it. Send us the details and a photo and we'll give you a price before we start, with no hourly meter.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up from Marketplace or Gumtree and deliver to Zetland?",
+            "answer": "<p>Yes. Send us the seller's suburb, a photo of the item and your building's access details. We collect it, wrap it and bring it into your home, lift or stairs included, often the same day.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule and on your building: if the lift has to be booked, the first slot you can get sets the time. Call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely, then placed in the kitchen or laundry spot you choose.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Every item is wrapped in moving blankets and cling wrap and strapped in for the trip. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a delivery to a Zetland apartment building?",
+            "answer": "<p>At your building's loading dock if it has one. Ask your building manager where the dock entry is and how much clearance it has, and send us both with your booking, because some basement entries are too low to drive into. With no dock, we stop in the nearest legal spot on a side street, not on Botany Road or South Dowling Street, and unload quickly.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Will a sofa or fridge fit in my Zetland building's lift?",
+            "answer": "<p>Measure the inside of the lift (height, depth and the door opening) and compare it with your item. A long sofa may need to stand on its end, modular sections can go up one at a time, and a fridge has to stay upright, so lift height matters most for tall fridges. Send us the numbers or a photo and we'll check it with you before the day.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver to Green Square as well as Zetland?",
+            "answer": "<p>Yes. Green Square is the locality around Green Square station and the town centre, and the City of Sydney's Green Square renewal area takes in Zetland and Beaconsfield and parts of Waterloo, Alexandria and Rosebery. We deliver across all of it, from the apartment blocks near the station and the library to the streets off Ebsworth Street.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we serve."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas, lounges and modular couches."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Removalists Randwick",
+            "url": "/pages/removalists-randwick",
+            "description": "Apartment and small moves in Randwick and Kensington."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item, a few pieces or a small move",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price agreed before we start",
+            "theirs": "Often by the hour, sometimes with call-out or travel fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Gear and planning",
+            "ours": "Blankets, cling wrap, straps and trolleys, with your lift and dock times planned in",
+            "theirs": "Set up for whole-house loads"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Zetland",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Zetland now",
+        "live_closed": "Book now for tomorrow in Zetland",
+        "live_fallback": "Same-day jobs available in Zetland",
+        "kicker": "Zetland · Inner City",
+        "heading": "Furniture Delivery <em>Zetland</em>",
+        "subheading": "Sofas, beds, fridges, IKEA orders and Marketplace buys delivered to Zetland and Green Square apartments, planned around your building's loading dock and lift booking. Wrapped in blankets and cling wrap, often same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Titan Express loading a blanket-wrapped sofa for furniture delivery in Zetland",
+        "hero_badge_title": "Zetland furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · trolleys · straps",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "What We Deliver Around Zetland and Green Square",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Zetland Deliveries: Loading Docks, Lifts and Building Rules",
+        "local_body": "<p>Much of Zetland sits on the old Victoria Park racecourse, the block bounded by O'Dea Avenue, South Dowling Street, Epsom Road and Joynton Avenue. Most homes are mid-rise and high-rise apartments, with a few terraces among them. The main landmarks are the Green Square Library and plaza on Botany Road, the shops along Ebsworth Street, the Gunyama Park aquatic centre on Zetland Avenue and East Village on Defries Avenue.</p><p>Those buildings shape how a delivery runs. Many have a loading dock or basement entry with a height limit, a lift that must be booked for moves, and set hours for carrying furniture through the foyer and corridors. We plan the job around the window your building gives you and wrap every piece in blankets and cling wrap to protect it and the common areas.</p><p>Moore Park Supa Centa and IKEA Tempe are both a short drive away, so a store pickup can often reach your door the same day. Our <a href=\"/pages/ikea-tempe-pickup-delivery\">IKEA Tempe pickup and delivery</a> page explains how a click and collect pickup works, and <a href=\"/pages/furniture-delivery-darlinghurst\">furniture delivery Darlinghurst</a> is our page for the terraces and apartment blocks to the north.</p>",
+        "steps_heading": "Book a Zetland Furniture Delivery in 3 Steps",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express furniture delivery job in Zetland",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Delivery Near Zetland",
+        "nearby_intro": "From Green Square to Moore Park, we deliver to Zetland and the suburbs around it.",
+        "nearby_suburbs": "Waterloo, Rosebery, Beaconsfield, Alexandria, Kensington, Moore Park, Redfern, Surry Hills, Eastlakes, Mascot",
+        "price_heading": "What Affects the Price of a Zetland Delivery?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Zetland Furniture Delivery Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Zetland",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Furniture Delivery Zetland Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture delivered in Zetland?",
+        "quick_answer": "<p>Titan Express picks up and delivers furniture in Zetland, Green Square and across Sydney, 7 days a week from 7am to 7pm. We carry sofas, beds, fridges and washing machines into Zetland apartments, collect IKEA Tempe and Moore Park Supa Centa orders and Marketplace or Gumtree buys, and plan around your building's loading dock and lift booking. Call 0469 717 535.</p>",
+        "compare_heading": "Apartment Delivery vs a Full-House Removal",
+        "compare_intro": "Getting a sofa, a fridge or a few pieces into a Zetland apartment is a smaller job than moving a whole home. Compare the two side by side.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removalist",
+        "postcode": "2017",
+        "latitude": "-33.9080",
+        "longitude": "151.2105"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

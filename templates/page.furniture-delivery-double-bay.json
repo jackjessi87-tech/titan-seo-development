@@ -1,0 +1,330 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Double Bay",
+            "text": "Sofas and modular lounges checked against your lift and doorways first, then wrapped and placed where you want them.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Moved upright on a trolley and placed where you need them.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Double Bay",
+            "text": "Found a piece on Marketplace or Gumtree? We collect it from the seller, wrap it and bring it up to your apartment or home.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Double Bay village shop pickups",
+            "text": "Furniture and homewares collected from the showrooms on Transvaal Avenue and other village shops, then delivered to your door.",
+            "url": "/pages/furniture-store-delivery-sydney",
+            "link_label": "Store pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Single furniture items",
+            "text": "A bed, wardrobe or dining table moved, with no minimum size.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "A few rooms or a handful of items moved in one trip.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "Shop and store runs",
+            "text": "From a village showroom to Westfield Bondi Junction or IKEA Tempe, send the store and pickup time and we bring it home."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Clearways on New South Head Road",
+            "text": "If your entrance is on the main road, tell us the nearest side street, loading zone or driveway, as we can't stop in a clearway or a bus zone."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Roads we use",
+            "text": "New South Head Road is the main way in from Edgecliff and Rose Bay, Ocean Avenue links Edgecliff with Cross Street and William Street, and Manning Road heads south to Woollahra."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Lifts, steps and walk-ups",
+            "text": "Tell us about the lift, the flights in an older walk-up or the public steps on the slopes, and we allow the time."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you get a sofa or couch into a Double Bay apartment?",
+            "answer": "<p>Usually, yes, and into houses too. Send a photo and the sofa's measurements and we check them against your lift, stairwell and doorways before the day. On the day it's wrapped in blankets and cling wrap and carried to the room you choose.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Double Bay?",
+            "answer": "<p>It depends on what you're moving, the lift or stairs at each end, where we can stop, the distance and the timing. Send us the details and a photo and we give you a fixed price before we start, with no hourly surprises.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up a Marketplace or Gumtree item and bring it to Double Bay?",
+            "answer": "<p>Yes. Send us the seller's suburb, a photo of the item and your building's access details, and we collect it, wrap it and carry it up to your apartment or into your house, often the same day. Selling something from your Double Bay place instead? We can take it to the buyer.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule, so call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Every piece is wrapped in moving blankets and cling wrap and strapped down for the drive. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can you park for a pickup or delivery in Double Bay?",
+            "answer": "<p>We never stop in the New South Head Road clearway or in a bus zone. In the village around Bay, Knox and Cross streets we look for a loading zone, and on streets like Ocean Avenue, Manning Road and William Street we stop as close to your entrance as the signs allow. If your building has a driveway or loading bay, tell us, and drop a map pin if the entrance is off a lane such as Kiaora Lane or Goldman Lane.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "My Double Bay building has a lift and a basement car park. What do I need to arrange?",
+            "answer": "<p>Three things help most. First, a lift booking with your building manager or strata for the delivery window, with the lift padding up. Second, your building's delivery rules, since some only allow moves at set times. Third, where we unload: many basement car parks have a low height limit, so unless the manager confirms there is room, we use the street entrance or loading bay. If a long sofa or tall fridge might be tight, measure the lift doors and the inside of the lift and send us the numbers.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect something I bought in Double Bay and deliver it across Sydney?",
+            "answer": "<p>Yes. A piece from the furniture and homewares shops on Transvaal Avenue or elsewhere in the village can be collected from the shop and delivered to you, whether you live around the corner or across Sydney. Send us the shop, a photo of the item and when it's ready, and we'll come back with a time.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "All the Sydney regions we work in."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas, lounges and modular couches."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Removalists Eastern Suburbs",
+            "url": "/pages/removalists-eastern-suburbs",
+            "description": "Moving a whole apartment in the East? Start here."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item, a few pieces or a small move",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price agreed before we start",
+            "theirs": "Often by the hour, sometimes with call-out or travel fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Apartment deliveries",
+            "ours": "Planned around your lift booking and building rules",
+            "theirs": "Built around loading a whole home"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Double Bay",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Double Bay now",
+        "live_closed": "Book now for tomorrow in Double Bay",
+        "live_fallback": "Same-day jobs available in Double Bay",
+        "kicker": "Double Bay · Eastern Suburbs",
+        "heading": "Furniture Delivery <em>Double Bay</em>",
+        "subheading": "Sofas, beds, tables and fridges delivered into Double Bay apartments and homes, planned around lift bookings, loading zones and building rules. We also collect from village shops and Marketplace sellers, with every piece wrapped in blankets and cling wrap, often the same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Titan Express loading a sofa wrapped in moving blankets, furniture delivery serving Double Bay",
+        "hero_badge_title": "Double Bay furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · straps · trolleys",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "What We Pick Up and Deliver in Double Bay",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Double Bay Apartments, Village Shops and Clearways",
+        "local_body": "<p>Double Bay sits low between Darling Point and Point Piper. Steyne Park and the ferry wharf are at the harbour end of Bay Street, and New South Head Road runs through the middle. The village spreads over Bay, Knox and Cross streets, Transvaal Avenue and Kiaora Lane, where boutiques and cafes sit alongside furniture and homewares shops. About three in four homes here are flats or apartments (2021 Census), from older blocks without a lift to newer buildings with a basement car park and a building manager.</p><p>So a Double Bay delivery is usually planned around the building more than the drive. New South Head Road has clearways, so we plan the stop first: a loading zone, a side street or your building's loading bay. Lift buildings usually want a booking and padding for the time we arrive. On the slopes either side of the valley a few streets turn into public steps, so a photo of the way in helps.</p><p>Shopping at Westfield Bondi Junction? See <a href=\"/pages/furniture-delivery-bondi-junction\">furniture delivery Bondi Junction</a> for pickups there.</p>",
+        "steps_heading": "Three Steps to Your Double Bay Delivery",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express furniture pickup and delivery, available in Double Bay",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Delivery Around Double Bay",
+        "nearby_intro": "Edgecliff, Darling Point, Point Piper and Bellevue Hill are next door, so a job between there and Double Bay is a short run. We work right across Sydney too.",
+        "nearby_suburbs": "Edgecliff, Darling Point, Point Piper, Bellevue Hill, Woollahra, Rose Bay, Paddington, Rushcutters Bay, Bondi Junction, Elizabeth Bay",
+        "price_heading": "How We Price a Double Bay Delivery",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Send Your Double Bay Job for a Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Double Bay",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Double Bay Delivery FAQs",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Do you deliver furniture in Double Bay?",
+        "quick_answer": "<p>Yes. Titan Express picks up and delivers furniture in Double Bay 7 days a week, 7am to 7pm, as part of our work across Sydney. Most homes here are apartments, so we plan each job around the lift booking, the building's rules and where we can legally stop. We collect from the village shops near Kiaora Place, from Westfield Bondi Junction and from Marketplace sellers, and every piece is wrapped in blankets and cling wrap. Call 0469 717 535.</p>",
+        "compare_heading": "Furniture Delivery or a Full Removal?",
+        "compare_intro": "Getting a few pieces into a Double Bay apartment rarely needs a whole-home removal booking. Here's how the two compare.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Whole-home removal",
+        "postcode": "2028",
+        "latitude": "-33.8778",
+        "longitude": "151.2438"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

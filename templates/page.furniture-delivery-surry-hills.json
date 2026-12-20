@@ -1,0 +1,330 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Surry Hills",
+            "text": "Up a terrace staircase or into the lift: sofas, modular lounges and sofa beds wrapped in blankets and cling wrap and placed in the room you choose.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Moved upright on a trolley and placed where you need them.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Surry Hills",
+            "text": "Buying or selling on Marketplace or Gumtree? We collect from the seller and deliver to the buyer, in Surry Hills or across Sydney.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Supa Centa Moore Park pickups",
+            "text": "Furniture and appliances collected from the centre on the corner of South Dowling Street and Todman Avenue, then brought to your door in Surry Hills.",
+            "url": "/pages/furniture-store-delivery-sydney",
+            "link_label": "Store pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Single furniture items",
+            "text": "A bed, wardrobe or dining table moved, with no minimum size.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "A few rooms or a handful of items moved in one trip.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "Store and IKEA runs",
+            "text": "Bought from Supa Centa Moore Park or IKEA Tempe? Send the order details and collection time and we pick it up for you."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Permit parking",
+            "text": "Many streets allow only one or two hours without a resident permit, so a driveway or loading zone near your door makes the stop easier."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Fast routes in",
+            "text": "Cleveland Street, South Dowling Street and the Eastern Distributor bring us into Surry Hills from across Sydney."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Terrace stairs",
+            "text": "In two-storey terraces the bedrooms are usually upstairs, so beds and wardrobes go up the stairs. Frames and bases that come apart are easier to carry up."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver sofas and couches in Surry Hills?",
+            "answer": "<p>Yes. Sofas, modular lounges and sofa beds go into terraces and apartments all over Surry Hills, wrapped in blankets and cling wrap. For a terrace, measure the front door and the turn at the top of the stairs; for an apartment, the lift door and the depth inside the lift. Send those with the sofa's size and we will tell you if it fits. Legs that unscrew come off for the carry.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Surry Hills?",
+            "answer": "<p>It depends on what you're moving, the stairs or lift at each end, the pickup and delivery suburbs, and whether you need it today or later in the week. Send a photo of the items and both addresses and we come back with a price before we start, not an hourly rate.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up a Marketplace or Gumtree buy and bring it to Surry Hills?",
+            "answer": "<p>Yes. Send us the seller's suburb, the listing or a photo, and whether there are stairs or a lift at either end. We collect it, wrap it and carry it in, often the same day. Selling from a terrace or apartment here? We can carry it out and take it to your buyer.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule, so call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Every item is wrapped in moving blankets and cling wrap and strapped in place for the trip. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you park for a delivery in Surry Hills?",
+            "answer": "<p>As close to your door as the street allows: a driveway, a loading zone or the nearest legal spot, with the stop kept short. On Devonshire Street, where the light rail runs, or on Bourke Street beside the two-way cycleway, tell us the nearest side street we can use. If your terrace has a back gate onto a lane, mention it, as that is often the easiest way in.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do Surry Hills apartment buildings need a lift booking?",
+            "answer": "<p>Most strata buildings do. Book the lift and lift padding with your building manager for the delivery time and send us any loading dock instructions. Basement car parks often have a low height limit, so tell us what the clearance sign says and we will use the dock or the kerb if needed. In converted warehouses, check whether there is a goods lift and how big it is.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you deliver in Surry Hills on an SCG or Allianz Stadium event day?",
+            "answer": "<p>Yes, with some planning. On major event days, special event clearways apply to sections of Foveaux, Albion, Fitzroy, Flinders and Chalmers Streets, even for residents, and the roads around Moore Park get busy. If your delivery falls on a game or concert day, tell us your street and we will plan the time and the stop around the clearways.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas, lounges and modular couches."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Furniture Delivery Darlinghurst",
+            "url": "/pages/furniture-delivery-darlinghurst",
+            "description": "Sofas, fridges and Marketplace pickups next door in Darlinghurst."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item, a few pieces or a small move",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price agreed before we start",
+            "theirs": "Often by the hour, sometimes with call-out or travel fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Gear and care",
+            "ours": "Blankets, cling wrap, straps and trolleys",
+            "theirs": "Geared for whole-house moves"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Surry Hills",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Surry Hills now",
+        "live_closed": "Book now for tomorrow in Surry Hills",
+        "live_fallback": "Same-day jobs available in Surry Hills",
+        "kicker": "Surry Hills · Inner City",
+        "heading": "Furniture Delivery <em>Surry Hills</em>",
+        "subheading": "Sofa, bed, fridge and washing machine delivery across Surry Hills, from Central to Moore Park, plus store and Marketplace pickups. Up terrace stairs or into lift buildings, wrapped in blankets and cling wrap, often same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Titan Express loading a blanket-wrapped sofa, furniture delivery for Surry Hills",
+        "hero_badge_title": "Surry Hills furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · trolleys · straps",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "What We Pick Up and Deliver in Surry Hills",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Terraces, Lift Buildings and Tight Streets in Surry Hills",
+        "local_body": "<p>Surry Hills runs from Oxford Street down to Cleveland Street, with Central Station and Prince Alfred Park on its western edge and South Dowling Street and Moore Park on the east. Crown Street's cafes and shops run through the middle, and Bourke and Albion Streets have rows of Victorian terraces. Even so, about two in three homes are apartments (2021 Census), from converted rag-trade warehouses near Central to newer strata blocks.</p><p>Many terraces and old workers' cottages open almost straight off the footpath into a narrow hall, with steep stairs and a tight turn at the top. Send the item's size and a photo of the stairs, and we will tell you before the day whether it fits. In lift buildings, book the lift and its padding with your building manager.</p><p>Kerbside parking is tight and many lanes are narrow or one way, so tell us where we can stop. For store runs, Supa Centa Moore Park is a short drive down South Dowling Street, and we also do <a href=\"/pages/ikea-tempe-pickup-delivery\">IKEA Tempe pickup and delivery</a>. North across Oxford Street, see <a href=\"/pages/furniture-delivery-darlinghurst\">furniture delivery Darlinghurst</a>.</p>",
+        "steps_heading": "Book Your Surry Hills Furniture Delivery in 3 Steps",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express furniture delivery, wrapped and strapped, serving Surry Hills",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Delivery Near Surry Hills",
+        "nearby_intro": "From Darlinghurst and Paddington to Redfern, Waterloo and Zetland, we pick up and deliver across Surry Hills and every suburb around it.",
+        "nearby_suburbs": "Darlinghurst, Paddington, Redfern, Moore Park, Chippendale, Waterloo, Zetland, Haymarket, Woolloomooloo, Sydney CBD",
+        "price_heading": "What Affects Your Surry Hills Delivery Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Surry Hills Furniture Delivery Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Surry Hills",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Furniture Delivery Surry Hills Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture delivered in Surry Hills?",
+        "quick_answer": "<p>Titan Express picks up and delivers furniture in Surry Hills and across Sydney, 7 days a week from 7am to 7pm. We carry sofas, beds, fridges and washing machines up terrace stairs and into lift buildings, collect from Supa Centa Moore Park, IKEA Tempe and Marketplace or Gumtree sellers, and give you a price before we start. Call 0469 717 535.</p>",
+        "compare_heading": "Small-Job Delivery vs a Full-House Removalist",
+        "compare_intro": "Moving one sofa up a terrace staircase, or a few pieces into a lift building? You may not need a full-house removal company. Here's how the two compare.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removalist",
+        "postcode": "2010",
+        "latitude": "-33.8861",
+        "longitude": "151.2111"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

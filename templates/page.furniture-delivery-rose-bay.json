@@ -1,0 +1,338 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Rose Bay",
+            "text": "Sofas, modular lounges and sofa beds wrapped in blankets and cling wrap, then carried up the stairs or into the lift to the room you choose.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Moved upright on a trolley and placed where you need them.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Rose Bay",
+            "text": "Buying from a seller in Rose Bay or selling to someone across Sydney? We collect it, wrap it and deliver it.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Bunnings Rose Bay pickups",
+            "text": "Bought something at Bunnings on Old South Head Road? We collect it from the store and bring it to your door.",
+            "url": "/pages/bunnings-store-collection-sydney",
+            "link_label": "Bunnings collection"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Single furniture items",
+            "text": "A bed, wardrobe or dining table moved, with no minimum size.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "A few rooms or a handful of items moved in one trip.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "Big-store runs",
+            "text": "Bought from Westfield Bondi Junction, Supa Centa Moore Park or IKEA Tempe? Tell us what you bought and when it's ready, and we bring it back to Rose Bay."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "building",
+            "title": "Lift bookings",
+            "text": "Newer blocks usually need a lift booking through building management. Book a slot first, then send us the time."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Main roads in",
+            "text": "New South Head Road brings us in from Edgecliff and Double Bay, and Old South Head Road from Bondi Junction."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Steps and stairwells",
+            "text": "Top-floor walk-up or a home below the street? Tell us how many steps and send a photo of the way in."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver sofas and couches in Rose Bay?",
+            "answer": "<p>Yes. We deliver sofas, modular lounges, sofa beds and recliners all over Rose Bay, from top-floor walk-ups near the water to homes up the hill towards Dover Heights. Each piece is wrapped in blankets and cling wrap, and a photo of your stairs or lift helps us check it will fit before the day.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Rose Bay?",
+            "answer": "<p>It depends on what you're moving, the stairs or lift at each end, the distance and the timing. Send us the details and a photo and we'll give you a price before the job, with no hourly surprises.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up a Marketplace or Gumtree item for me in Rose Bay?",
+            "answer": "<p>Yes, both ways. If you've bought something from a seller in another suburb, we collect it and bring it to your Rose Bay home. If you've sold a piece from your place, we can collect it and take it to the buyer. Send both suburbs, a photo, and any stairs or lift at either end.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule, so call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Every piece is wrapped in moving blankets and cling wrap, then strapped in place for the trip. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a delivery in Rose Bay?",
+            "answer": "<p>Off the main roads wherever we can. New South Head Road and Old South Head Road are both busy through Rose Bay, so where possible we use your driveway, a visitor bay or a side street instead. Near the shops around Dover Road and Newcastle Street, spots are hard to find during the day, so tell us your nearest cross street and where we can pull in.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to book the lift for a delivery to my Rose Bay apartment?",
+            "answer": "<p>Usually, yes. Book it with your building manager or strata for the delivery time, ask for the lift pads to go up, and send us the lift's door width and inside depth. A lift in an older block can be too small for a three-seater or a tall fridge that has to stay upright, so if yours is tight we'll talk through the stairs with you before the day. In the two- and three-storey walk-ups in the valley it's the stairwell we plan around instead, so a photo of the stairs and landings helps.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you deliver to a Rose Bay home that sits below the street?",
+            "answer": "<p>Yes. On the hillside streets above the valley, some homes sit below the road, reached by a long run of outdoor steps or a steep driveway. Tell us roughly how many steps there are and send a photo of the path. We allow the extra time, carry each piece down wrapped and keep it clear of the sandstone walls.</p>"
+          }
+        },
+        "faq_seo1217_4": {
+          "type": "faq",
+          "settings": {
+            "question": "When is the easiest time for a delivery in Rose Bay?",
+            "answer": "<p>A weekday between the school runs is usually smoothest. Kambala and Kincoppal-Rose Bay both sit on New South Head Road, so traffic builds there at drop-off and pick-up during term. Sunny weekends bring extra traffic heading for Lyne Park and Watsons Bay. If you need a weekend, an earlier start helps, and we'll confirm a time with you.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we cover."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas, lounges and modular couches."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Removalists Bondi",
+            "url": "/pages/removalists-bondi",
+            "description": "Small moves and walk-up flats in nearby Bondi."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item, a few pieces or a small move",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price agreed before we start",
+            "theirs": "Often by the hour, sometimes with call-out or travel fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Wrapping and gear",
+            "ours": "Blankets, cling wrap, straps and trolleys on every job",
+            "theirs": "Built around whole-house moves"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "faq_seo1217_4",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Rose Bay",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Rose Bay now",
+        "live_closed": "Book now for tomorrow in Rose Bay",
+        "live_fallback": "Same-day jobs available in Rose Bay",
+        "kicker": "Rose Bay · Eastern Suburbs",
+        "heading": "Furniture Delivery <em>Rose Bay</em>",
+        "subheading": "Sofa, bed, fridge and washing machine delivery in Rose Bay, from walk-up flats near the water to lift buildings and hillside homes. We also collect from Bunnings, stores and Marketplace sellers. Every piece wrapped in blankets and cling wrap, often same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Titan Express loading a blanket-wrapped sofa, Rose Bay furniture delivery",
+        "hero_badge_title": "Rose Bay furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · trolleys · straps",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "Rose Bay Pickups and Deliveries We Handle",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Walk-Ups, Lift Buildings and Hillside Steps in Rose Bay",
+        "local_body": "<p>Rose Bay runs from New South Head Road on the harbour up to Old South Head Road, with Dover Road and Newcastle Street linking the two through the village shops. In the flat valley behind Lyne Park, streets such as Manion Avenue are lined with two- and three-storey face-brick flats from the 1930s, while the streets climbing towards Bellevue Hill, Vaucluse and Dover Heights curve with the slope past sandstone garden walls. At the 2021 Census, more than two in three homes here were flats or apartments.</p><p>So a Rose Bay delivery usually means stairs, a lift or both. In the older walk-ups it's stairs all the way, so we check the stairwell against the size of the piece before the day. In lift buildings it comes down to the booking and the size of the lift. On the hillside it can be a long run of outdoor steps down to the front door, so a photo of the path helps us allow the right time.</p><p>Close by, see <a href=\"/pages/furniture-delivery-bondi-junction\">furniture delivery Bondi Junction</a> for pickups around Westfield, or <a href=\"/pages/removalists-eastern-suburbs\">removalists Eastern Suburbs</a> if you're moving a whole flat.</p>",
+        "steps_heading": "Book Your Rose Bay Delivery in 3 Steps",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express furniture delivery job serving Rose Bay",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Delivery Near Rose Bay",
+        "nearby_intro": "We also pick up and deliver in the harbourside and hilltop suburbs around Rose Bay, from Point Piper to Dover Heights.",
+        "nearby_suburbs": "Bellevue Hill, Point Piper, Vaucluse, Dover Heights, North Bondi, Double Bay, Bondi, Bondi Junction, Woollahra, Edgecliff, Watsons Bay",
+        "price_heading": "What Goes Into a Rose Bay Delivery Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get a Price for Your Rose Bay Delivery",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Rose Bay",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Rose Bay Furniture Delivery Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture delivered in Rose Bay?",
+        "quick_answer": "<p>Titan Express collects and delivers furniture in Rose Bay 7 days a week, 7am to 7pm, as part of our work right across Sydney. We carry sofas, beds, fridges and washing machines up walk-up stairs, into lifts and down hillside steps, collect from Bunnings Rose Bay on Old South Head Road, Westfield Bondi Junction and Marketplace sellers, and wrap every piece in blankets and cling wrap. Call 0469 717 535.</p>",
+        "compare_heading": "A Few Pieces or a Whole Home: How We Compare",
+        "compare_intro": "Moving one sofa or a few pieces in Rose Bay doesn't call for a full-house removal booking. Here's the difference.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removal",
+        "postcode": "2029",
+        "latitude": "-33.8742",
+        "longitude": "151.2655"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

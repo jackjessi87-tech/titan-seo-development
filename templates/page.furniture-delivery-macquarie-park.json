@@ -1,0 +1,330 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Macquarie Park",
+            "text": "Lounges and sofa beds brought through the lobby, up in the lift and set down in your living room, wrapped the whole way.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Moved upright on a trolley and placed where you need them.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Macquarie Park",
+            "text": "Bought a second-hand desk or bed frame for a new apartment? We pick it up from the seller anywhere in Sydney and bring it up to your floor.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Macquarie Centre pickups",
+            "text": "Flat-pack bed frames, TV units or bookcases from the stores at Macquarie Centre, collected and brought to your door so you are not carrying boxes to the car park.",
+            "url": "/pages/furniture-store-delivery-sydney",
+            "link_label": "Store pickup"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Single furniture items",
+            "text": "A bed, wardrobe or dining table moved, with no minimum size.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "A few rooms or a handful of items moved in one trip.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "Macquarie Centre and IKEA Rhodes runs",
+            "text": "Macquarie Centre is right beside Macquarie University station and IKEA Rhodes is a short drive away. Tell us when your order is ready and we collect it."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "parking",
+            "title": "Where we pull up",
+            "text": "We never stop in the Epping Road or Lane Cove Road clearways, so tell us the street your dock, visitor bay or townhouse driveway is on."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Roads in from every side",
+            "text": "Epping Road, Lane Cove Road and the M2 bring us in, and Delhi Road leads over Fullers Bridge towards Chatswood."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Townhouse stairs",
+            "text": "Townhouses usually have internal stairs, so tell us which floor each item goes to and send a photo of the staircase."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you deliver a sofa to my Macquarie Park apartment?",
+            "answer": "<p>Yes. Sofas, modular lounges and sofa beds are wrapped, brought up in the lift and placed in the room you choose. Measure the lift door and the depth inside the lift against your sofa first; modular pieces can go up separately if one long piece will not fit.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Macquarie Park?",
+            "answer": "<p>It depends on what you are moving, the lift or stairs at each end, how far it is going and when. Send the details and a photo and we come back with a price before anything is booked.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you pick up Marketplace and Gumtree buys for Macquarie Park?",
+            "answer": "<p>Yes. Send the seller's suburb, a photo of the item and your building's dock or lift details. We collect it, wrap it and bring it up to your apartment or into your townhouse, often the same day.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule, so call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Every item is wrapped in moving blankets and cling wrap and strapped in place for the trip. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you stop on Epping Road or Lane Cove Road to unload?",
+            "answer": "<p>No. Epping Road is a clearway from 6am to 7pm on weekdays, with weekend clearways as well, and Lane Cove Road has clearways too. So we unload at your building's loading dock, in a visitor bay your building manager allows, or in the shared driveway of a townhouse complex. Tell us which street your entry is on before the day.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "My building's basement has a low height limit. Can you still deliver?",
+            "answer": "<p>Yes. Ask your building manager for the clearance height and send it to us. If it is too low for our vehicle, we unload at a ground-level bay or another spot the building approves and bring everything in on a trolley. In the towers around Herring Road, Midtown and Lachlan's Line, book the lift for your time slot as well and check whether your building only allows moves at set hours.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you move student rooms near Macquarie University?",
+            "answer": "<p>Yes. A bed, desk, bookcase and a few boxes from a room near Macquarie University to a share house or apartment elsewhere in Sydney is the kind of small job we do. Send the list and both addresses and we come back with a price. See <a href=\"/pages/student-removals-sydney\">student removals Sydney</a> for how room moves work.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Suburbs and regions we deliver to across Sydney."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Couch Delivery Sydney",
+            "url": "/pages/couch-delivery-sydney",
+            "description": "Sofas, lounges and modular couches."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Removalists Ryde",
+            "url": "/pages/removalists-ryde",
+            "description": "Small moves and apartments around Ryde, a short drive south."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item, a few pieces or a small move",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price agreed before we start",
+            "theirs": "Often by the hour, sometimes with call-out or travel fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Apartment gear",
+            "ours": "Blankets, cling wrap, straps and a trolley for lifts and docks",
+            "theirs": "Planned around whole-house moves"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Macquarie Park",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Macquarie Park now",
+        "live_closed": "Book now for tomorrow in Macquarie Park",
+        "live_fallback": "Same-day jobs available in Macquarie Park",
+        "kicker": "Macquarie Park · Northern Suburbs",
+        "heading": "Furniture Delivery <em>Macquarie Park</em>",
+        "subheading": "Sofa, bed, desk and fridge delivery to Macquarie Park apartments and townhouses, plus Macquarie Centre and Marketplace pickups. Wrapped in blankets and cling wrap, carried in with care, often same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Titan Express loading a blanket-wrapped sofa for furniture delivery in Macquarie Park",
+        "hero_badge_title": "Macquarie Park furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · trolleys · straps",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "What We Move In and Around Macquarie Park",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Apartments, Townhouses and Clearways in Macquarie Park",
+        "local_body": "<p>At the 2021 Census nearly nine in ten Macquarie Park homes were apartments, most of the rest were townhouses, and about two in three were rented, so people move in and out all year. Most of the towers sit near the metro: along Herring Road by Macquarie University station and Macquarie Centre, in the Midtown precinct on the old Ivanhoe Estate where Herring Road meets Epping Road, and at Lachlan's Line beside North Ryde station. There are townhouse complexes along Fontenoy Road and apartment blocks on Cottonwood Crescent too.</p><p>With so many apartments, most deliveries here start with the building manager. Book the lift and the loading dock, ask about any height limit in the basement, and tell us which street the entry is on. Epping Road and Lane Cove Road have clearways, so we unload at the building rather than on the main road.</p><p>Moving between Macquarie Park and a house in Ryde or West Ryde? See <a href=\"/pages/furniture-delivery-ryde\">furniture delivery Ryde</a>. Taking something over Fullers Bridge to the Lower North Shore? See <a href=\"/pages/furniture-delivery-chatswood\">furniture delivery Chatswood</a>.</p>",
+        "steps_heading": "Your Macquarie Park Delivery in Three Steps",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Titan Express furniture delivery job in Macquarie Park",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Suburbs Around Macquarie Park",
+        "nearby_intro": "We also deliver to North Ryde, Marsfield and Epping, and across the Lane Cove River to Chatswood West and West Pymble via Fullers Bridge and De Burghs Bridge.",
+        "nearby_suburbs": "North Ryde, Marsfield, East Ryde, Ryde, Eastwood, Epping, Chatswood West, West Pymble, Chatswood, Lane Cove",
+        "price_heading": "What Goes Into a Macquarie Park Delivery Price",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get a Quote for Your Macquarie Park Delivery",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Macquarie Park",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Questions About Deliveries in Macquarie Park",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need a sofa, bed or fridge delivered in Macquarie Park?",
+        "quick_answer": "<p>For furniture delivery in Macquarie Park, Titan Express works 7 days a week from 7am to 7pm. We take sofas, beds, desks, fridges and washing machines into the apartments around Macquarie University station, Midtown and Lachlan's Line, collect from Macquarie Centre and from Marketplace or Gumtree sellers, and plan each job around your lift and loading dock booking. Call 0469 717 535.</p>",
+        "compare_heading": "Which Suits Your Move: Delivery or a Full Removal?",
+        "compare_intro": "A new sofa for a Macquarie Park apartment or a student room's worth of furniture rarely needs a whole-home removal booking. Here's what changes between the two.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removalist",
+        "postcode": "2113",
+        "latitude": "-33.7772",
+        "longitude": "151.1241"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

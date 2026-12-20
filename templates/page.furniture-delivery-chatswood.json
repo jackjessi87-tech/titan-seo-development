@@ -8,7 +8,7 @@
           "settings": {
             "icon": "sofa",
             "title": "Sofa & couch delivery in Chatswood",
-            "text": "Lounges, modular couches and recliners wrapped in blankets and delivered to the room you choose.",
+            "text": "Sofas, modulars and sofa beds wrapped in blankets and cling wrap, then carried up in the lift or through the front door to the room you choose.",
             "url": "/pages/couch-delivery-sydney",
             "link_label": "Couch delivery"
           }
@@ -19,7 +19,7 @@
             "icon": "fridge",
             "title": "Fridges & washing machines",
             "text": "Moved upright on a trolley and placed where you need them.",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "link_label": "Appliance delivery"
           }
         },
@@ -28,7 +28,7 @@
           "settings": {
             "icon": "tag",
             "title": "Marketplace pickups in Chatswood",
-            "text": "Bought something on Marketplace or Gumtree? We collect from the seller and bring it home.",
+            "text": "Found a sofa or desk on Marketplace or Gumtree? We collect it from the seller's house or unit and bring it to yours, wrapped and strapped.",
             "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
             "link_label": "Marketplace pickup"
           }
@@ -37,8 +37,8 @@
           "type": "intent",
           "settings": {
             "icon": "store",
-            "title": "Westfield Chatswood pickups",
-            "text": "Furniture collected from Westfield Chatswood and Chatswood Chase and delivered to your door.",
+            "title": "HomeHQ Artarmon pickups",
+            "text": "Furniture, mattresses and appliances collected from HomeHQ Artarmon or the Bunnings next door and delivered to your Chatswood home.",
             "url": "/pages/furniture-store-delivery-sydney",
             "link_label": "Store pickup"
           }
@@ -67,53 +67,53 @@
           "type": "local_point",
           "settings": {
             "icon": "store",
-            "title": "Westfield Chatswood runs",
-            "text": "Buy in store or online, send us the pickup details, and we collect and deliver it."
+            "title": "Artarmon and Westfield runs",
+            "text": "Bought from HomeHQ Artarmon, Bunnings or Westfield Chatswood? Send the collection point and your pickup window and we collect it for you."
           }
         },
         "point_2": {
           "type": "local_point",
           "settings": {
-            "icon": "pin",
-            "title": "Tell us about access",
-            "text": "Apartment towers near the station usually need a loading dock and lift booking, so check with building management first."
+            "icon": "parking",
+            "title": "Parking near the Interchange",
+            "text": "Around the station, your building's loading dock or visitor bay is easier than the street. Tell us if it has one and which entry to use."
           }
         },
         "point_3": {
           "type": "local_point",
           "settings": {
             "icon": "route",
-            "title": "Fast routes in and out",
-            "text": "The Pacific Highway, the Gore Hill Freeway and the Warringah Freeway get us to Chatswood quickly."
+            "title": "Main roads in",
+            "text": "The Pacific Highway, the Gore Hill Freeway and Fullers Road bring us into Chatswood from across Sydney."
           }
         },
         "point_4": {
           "type": "local_point",
           "settings": {
             "icon": "stairs",
-            "title": "Stairs and lifts",
-            "text": "Tell us about stairs or a lift and we bring straps, blankets and a trolley."
+            "title": "Walk-ups and verandah steps",
+            "text": "Some of Chatswood's older unit blocks have no lift, and many of its Federation houses have steps up to the verandah. Tell us the floor and the number of steps and we bring trolleys, straps and blankets."
           }
         },
         "faq_1": {
           "type": "faq",
           "settings": {
-            "question": "Do you do sofa and couch delivery in Chatswood?",
-            "answer": "<p>Yes. We deliver sofas, couches, modular lounges and recliners in Chatswood every week. Each piece is wrapped in blankets and carried to the room you choose.</p>"
+            "question": "Do you deliver sofas and couches in Chatswood?",
+            "answer": "<p>Yes. We deliver sofas, modular lounges, sofa beds and recliners all over Chatswood, from new store purchases to second-hand buys. Each one is wrapped in blankets and cling wrap and carried to the room you choose, whether that is up in the lift or through the front door.</p>"
           }
         },
         "faq_2": {
           "type": "faq",
           "settings": {
             "question": "How much does furniture delivery cost in Chatswood?",
-            "answer": "<p>It depends on the items, stairs or lift, the distance and timing. We give you a fixed price before we start, with no hourly surprises.</p>"
+            "answer": "<p>It depends on what you're moving, the lift or stairs at each end, the pickup and delivery suburbs, and how soon you need it. Send us a photo of the items and both suburbs and we will reply with a price before anything is booked.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Can you pick up from Marketplace or Gumtree in Chatswood?",
-            "answer": "<p>Yes. Send us the seller's suburb and a photo of the item. We collect it and deliver it to your door, often the same day.</p>"
+            "question": "Can you pick up a Marketplace or Gumtree item for me in Chatswood?",
+            "answer": "<p>Yes. Send us the listing or a photo, the seller's suburb, and the stairs or lift at both ends. If the seller lives in one of the towers near the station, ask them which entry or dock to use. We collect it, wrap it and deliver it, often the same day.</p>"
           }
         },
         "faq_4": {
@@ -134,7 +134,35 @@
           "type": "faq",
           "settings": {
             "question": "How do you protect my furniture?",
-            "answer": "<p>Every item is wrapped in moving blankets and strapped in the truck. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+            "answer": "<p>Every item is wrapped in moving blankets and cling wrap and strapped in place for the trip. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop to load in central Chatswood?",
+            "answer": "<p>Around the station we head for your building's loading dock or the nearest loading zone, because street parking there is limited, there are bus zones around the Interchange, and we never stop in the Pacific Highway clearway. Part of Victoria Avenue is a pedestrian mall, so if your building faces it, send us the side-street or dock entry before the day. At a house, we use the driveway if there is one.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do the towers near Chatswood station need a lift booking?",
+            "answer": "<p>Usually, yes. Buildings around the station and the Interchange generally want the loading dock and a lift booked through the building manager or concierge, often with padding on the lift walls and a set time window. Book it for your delivery and send us the time, the dock entry and the height limit shown at the dock or car park entrance.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect from HomeHQ Artarmon or Bunnings and deliver to Chatswood?",
+            "answer": "<p>Yes. HomeHQ Artarmon on Frederick Street and the Bunnings next door on Reserve Road are just south of Chatswood, so collecting there and delivering to your place on the same day is often possible. Send us a photo or the product name and the time the store says your order is ready. For flat packs and outdoor settings, see <a href=\"/pages/bunnings-store-collection-sydney\">Bunnings store collection</a>.</p>"
+          }
+        },
+        "faq_seo1217_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Will a new sofa fit into an older Chatswood house?",
+            "answer": "<p>It depends on the entry, so measure first. Many of the Federation and inter-war houses in Chatswood's heritage streets have steps up to a front verandah, and older doorways and hallways can make tight turns for a large modern sofa. Send us the sofa's depth and height, the width of the narrowest doorway and a photo of the entry. If the legs come off, we take them off for the carry and refit them in the room.</p>"
           }
         },
         "link_1": {
@@ -157,7 +185,7 @@
           "type": "link",
           "settings": {
             "label": "Fridge & Washer Delivery",
-            "url": "/pages/fridge-washing-machine-delivery-sydney",
+            "url": "/pages/appliance-delivery-sydney",
             "description": "Appliances moved upright and safely."
           }
         },
@@ -166,7 +194,7 @@
           "settings": {
             "label": "Man and Van Chatswood",
             "url": "/pages/man-and-van-chatswood",
-            "description": "Another local page for this area."
+            "description": "Small moves and apartment moves around Chatswood."
           }
         },
         "compare_1": {
@@ -204,9 +232,9 @@
         "compare_5": {
           "type": "compare_row",
           "settings": {
-            "feature": "Crew and gear",
-            "ours": "Two movers, blankets, straps and trolleys",
-            "theirs": "Bigger crew and truck than small jobs need"
+            "feature": "Gear and care",
+            "ours": "Blankets, cling wrap, straps and trolleys",
+            "theirs": "Equipped for whole-house moves"
           }
         }
       },
@@ -227,6 +255,10 @@
         "faq_4",
         "faq_5",
         "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "faq_seo1217_4",
         "link_1",
         "link_2",
         "link_3",
@@ -250,20 +282,20 @@
         "live_fallback": "Same-day jobs available in Chatswood",
         "kicker": "Chatswood · Lower North Shore",
         "heading": "Furniture Delivery <em>Chatswood</em>",
-        "subheading": "Sofa, couch, bed and fridge delivery in Chatswood. Store, Marketplace and Gumtree pickups across Willoughby, Artarmon and nearby. Fixed prices, careful handling, often same day.",
+        "subheading": "Sofa, bed, fridge and washing machine delivery in Chatswood, from the station towers to the Federation-era houses on quieter streets. Local store, IKEA and Marketplace pickups as well, often same day, with blankets and cling wrap on every item.",
         "rating_text": "5.0 on Google · 74 reviews",
         "trust_1": "Wrapped and strapped",
         "trust_2": "Same-day available",
         "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
-        "hero_alt": "Titan Express movers loading a blanket-wrapped sofa for furniture delivery in Chatswood",
+        "hero_alt": "Titan Express loading a blanket-wrapped sofa for furniture delivery in Chatswood",
         "hero_badge_title": "Chatswood furniture delivery",
-        "hero_badge_text": "Two movers · blankets · trolleys · straps",
+        "hero_badge_text": "Blankets · cling wrap · trolleys · straps",
         "intents_eyebrow": "What do you need moved?",
-        "intents_heading": "Furniture Delivery Jobs Around Chatswood",
+        "intents_heading": "Furniture Pickups and Deliveries Around Chatswood",
         "local_eyebrow": "Local know-how",
-        "local_heading": "We Know Chatswood and the Lower North Shore",
-        "local_body": "<p>Chatswood has high-rise apartments around the station and family homes in the leafy streets nearby. We deliver sofas, couches, beds, fridges and washing machines here every week, from <strong>Westfield Chatswood</strong>, Chatswood Chase, Marketplace sellers and private homes.</p><p>With the Pacific Highway, the Gore Hill Freeway and the Warringah Freeway close by, we can reach Chatswood quickly from anywhere in Sydney and often fit your job in the same day.</p>",
-        "steps_heading": "Book Furniture Delivery in Chatswood in 3 Steps",
+        "local_heading": "Station Towers and Federation Streets in Chatswood",
+        "local_body": "<p>Chatswood's centre is a cluster of office and apartment towers around the station and the Interchange, with Westfield Chatswood, Chatswood Chase and The Concourse on or just off Victoria Avenue. A few streets away are heritage conservation areas of mostly single-storey Federation and inter-war homes, and Chatswood West's detached houses run down to the bushland along the Lane Cove River.</p><p>That mix changes how we plan a delivery. In the towers, the building usually sets the time through its loading dock and lift booking, so we work to that window. In the older houses, verandah steps, hallways and doorways decide how a sofa or wardrobe goes in, so a photo of the entry helps us plan the carry.</p><p>Further east, the streets of Castle Cove and Castlecrag follow the slopes down to Middle Harbour, and some homes sit well above or below the road, so tell us about steps or a steep driveway. Heading west over Fullers Bridge? See <a href=\"/pages/furniture-delivery-ryde\">furniture delivery Ryde</a> for North Ryde and Macquarie Park. Further up the Pacific Highway, see <a href=\"/pages/furniture-delivery-hornsby\">furniture delivery Hornsby</a>.</p>",
+        "steps_heading": "Booking a Chatswood Delivery Takes 3 Steps",
         "step_1_title": "Send your details",
         "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
         "step_2_title": "Get a fixed price",
@@ -271,15 +303,15 @@
         "step_3_title": "We move it carefully",
         "step_3_text": "Wrapped, strapped and placed in the room you choose.",
         "gallery_heading": "Our Vans at Work",
-        "gallery_alt": "Titan Express furniture delivery job in Chatswood",
+        "gallery_alt": "Titan Express furniture delivery, blanket-wrapped and strapped, serving Chatswood",
         "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
         "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
         "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
         "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
         "nearby_heading": "Furniture Delivery Near Chatswood",
-        "nearby_intro": "We cover Chatswood and every suburb around it.",
-        "nearby_suburbs": "Willoughby, Artarmon, Roseville, Lane Cove, Naremburn, Castle Cove, Crows Nest, St Leonards, North Sydney, Neutral Bay",
-        "price_heading": "What Affects Your Chatswood Delivery Price?",
+        "nearby_intro": "We pick up and deliver right around Chatswood, from Willoughby and Artarmon to Roseville, Lane Cove and Castlecrag.",
+        "nearby_suburbs": "Chatswood West, Willoughby, North Willoughby, Artarmon, Roseville, Lindfield, Lane Cove, Naremburn, Castle Cove, Middle Cove, Castlecrag, St Leonards, Crows Nest",
+        "price_heading": "What Shapes Your Chatswood Delivery Price?",
         "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
         "form_heading": "Get Your Chatswood Furniture Delivery Price",
         "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
@@ -289,11 +321,11 @@
         "faq_heading": "Furniture Delivery Chatswood Questions",
         "links_heading": "More Ways We Can Help",
         "quick_answer_heading": "Need furniture delivered in Chatswood?",
-        "quick_answer": "<p>Titan Express provides furniture pickup and delivery in Chatswood and across Sydney, 7 days a week from 7am to 7pm. We deliver sofas, couches, beds, fridges and washing machines, collect from stores like Westfield Chatswood and from Marketplace or Gumtree sellers, and give you a fixed price before we start. Call 0469 717 535.</p>",
-        "compare_heading": "Man and Van vs a Big Removal Truck",
-        "compare_intro": "Not every job needs a full removal truck. Here's how a man and van compares for smaller jobs.",
-        "compare_us_label": "Titan man and van",
-        "compare_them_label": "Big removal truck",
+        "quick_answer": "<p>Titan Express picks up and delivers furniture in Chatswood, around the Lower North Shore and across Sydney, 7 days a week from 7am to 7pm. We take sofas, beds, fridges and washing machines into the towers near the station and the older houses nearby, collect from HomeHQ Artarmon, Westfield Chatswood, IKEA and Marketplace or Gumtree sellers, and give you a price before we start. Call 0469 717 535.</p>",
+        "compare_heading": "Small Jobs vs a Full-House Removalist",
+        "compare_intro": "Moving one sofa into a Chatswood unit is a different job from moving a whole house. Here's how we compare with a full-house removalist.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removalist",
         "postcode": "2067",
         "latitude": "-33.7969",
         "longitude": "151.1803"

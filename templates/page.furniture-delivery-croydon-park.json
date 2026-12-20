@@ -1,0 +1,338 @@
+{
+  "sections": {
+    "main": {
+      "type": "titan-local-landing",
+      "blocks": {
+        "intent_1": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Sofa & couch delivery in Croydon Park",
+            "text": "Sofas, modular lounges and recliners wrapped in blankets and cling wrap, then carried into your bungalow, townhouse or unit.",
+            "url": "/pages/couch-delivery-sydney",
+            "link_label": "Couch delivery"
+          }
+        },
+        "intent_2": {
+          "type": "intent",
+          "settings": {
+            "icon": "fridge",
+            "title": "Fridges & washing machines",
+            "text": "Moved upright on a trolley and placed where you need them.",
+            "url": "/pages/appliance-delivery-sydney",
+            "link_label": "Appliance delivery"
+          }
+        },
+        "intent_3": {
+          "type": "intent",
+          "settings": {
+            "icon": "tag",
+            "title": "Marketplace pickups in Croydon Park",
+            "text": "Found a couch or a fridge on Marketplace or Gumtree? We collect it from the seller and bring it home to Croydon Park.",
+            "url": "/pages/facebook-marketplace-pickup-delivery-sydney",
+            "link_label": "Marketplace pickup"
+          }
+        },
+        "intent_4": {
+          "type": "intent",
+          "settings": {
+            "icon": "store",
+            "title": "Flower Power Enfield pickups",
+            "text": "Outdoor settings and garden furniture collected from Flower Power on Mitchell Street and carried through to your backyard.",
+            "url": "/pages/outdoor-furniture-delivery-sydney",
+            "link_label": "Outdoor furniture"
+          }
+        },
+        "intent_5": {
+          "type": "intent",
+          "settings": {
+            "icon": "sofa",
+            "title": "Single furniture items",
+            "text": "A bed, wardrobe or dining table moved, with no minimum size.",
+            "url": "/pages/single-item-delivery-sydney",
+            "link_label": "Single item delivery"
+          }
+        },
+        "intent_6": {
+          "type": "intent",
+          "settings": {
+            "icon": "box",
+            "title": "Small moves",
+            "text": "A few rooms or a handful of items moved in one trip.",
+            "url": "/pages/small-removals-sydney",
+            "link_label": "Small moves"
+          }
+        },
+        "point_1": {
+          "type": "local_point",
+          "settings": {
+            "icon": "store",
+            "title": "Westfield Burwood runs",
+            "text": "Bought something at Westfield Burwood? Send the order details and pickup time and we bring it to your door."
+          }
+        },
+        "point_2": {
+          "type": "local_point",
+          "settings": {
+            "icon": "building",
+            "title": "Villas and townhouses",
+            "text": "In a villa or townhouse complex, tell us if visitors can drive in and how far your door is from the street."
+          }
+        },
+        "point_3": {
+          "type": "local_point",
+          "settings": {
+            "icon": "route",
+            "title": "Main roads in",
+            "text": "Georges River Road, Burwood Road and Brighton Avenue are the main roads in, so we reach most streets here quickly."
+          }
+        },
+        "point_4": {
+          "type": "local_point",
+          "settings": {
+            "icon": "stairs",
+            "title": "Steps and stairs",
+            "text": "From bungalow front steps to unit stairwells, tell us how many steps there are and we bring straps, blankets and a trolley."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver sofas and couches in Croydon Park?",
+            "answer": "<p>Yes. We deliver sofas, modular lounges and recliners all over Croydon Park, wrapped in blankets and cling wrap. In the older bungalows on Hay Street and Forbes Street, the front door and hallway are usually the tight spots, so send the sofa's length and depth and a photo of the doorway. If the legs unscrew, we take them off for the turn and refit them.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does furniture delivery cost in Croydon Park?",
+            "answer": "<p>It depends on what you're moving, any steps, stairs or lift at each end, how far it's going and when you need it. Send a photo of the item and both suburbs and we reply with a price before we start, so there's no hourly meter running.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you pick up a Marketplace or Gumtree buy and bring it to Croydon Park?",
+            "answer": "<p>Yes. Send the seller's suburb and a photo of the item, and tell us about any steps or stairs at either end. We collect it, wrap it and carry it in at your place, often the same day. Selling something from Croydon Park instead? We can deliver it to your buyer.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you do same-day delivery?",
+            "answer": "<p>Often, yes. It depends on that day's schedule, so call or send your request early.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver fridges and washing machines?",
+            "answer": "<p>Yes. Fridges are moved upright on a trolley and washing machines are strapped in so they arrive safely.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you protect my furniture?",
+            "answer": "<p>Every item is wrapped in moving blankets and cling wrap and strapped in place for the trip. Insurance for your items is not included in our prices. If you would like it, please request it before your job using our <a href=\"/pages/insurance-request\">insurance request form</a>.</p>"
+          }
+        },
+        "faq_seo1217_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you stop for a pickup or delivery in Croydon Park?",
+            "answer": "<p>Usually in your driveway, with your OK, so the carry is short and the footpath stays clear. Georges River Road and Brighton Avenue have bus stops along the kerb, so if you live on either, tell us the nearest side street. Near Croydon Park Public School, a time outside school drop-off and pick-up is easier.</p>"
+          }
+        },
+        "faq_seo1217_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you carry furniture up to a unit on Croydon Avenue?",
+            "answer": "<p>Yes. The unit blocks along Croydon Avenue range from small blocks of five or six to larger complexes, so tell us the floor and whether there's a lift. If there is, book it and the lift padding with your strata manager for the delivery time. If not, send a photo of the stairwell so we can plan the carry up.</p>"
+          }
+        },
+        "faq_seo1217_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you collect outdoor furniture from Flower Power in Enfield?",
+            "answer": "<p>Yes. Flower Power's Enfield store on Mitchell Street, opposite Henley Park, sells outdoor furniture and is only a few minutes from most Croydon Park streets. Send us your order details and when it's ready to collect, and we bring the setting home and carry it down the side or through the house to the backyard, whichever you prefer.</p>"
+          }
+        },
+        "faq_seo1217_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you move furniture between Croydon Park and Burwood or Campsie?",
+            "answer": "<p>Yes, both are short trips. Burwood is straight up Burwood Road and Campsie is just over the Cooks River on Brighton Avenue, so a sofa, a bed or a few pieces moved between them is a quick job, priced before we start. For a bigger move on the Campsie side, see <a href=\"/pages/removalists-campsie\">removalists Campsie</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Areas We Serve",
+            "url": "/pages/areas-we-serve",
+            "description": "Every Sydney region we deliver to."
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Outdoor Furniture Delivery",
+            "url": "/pages/outdoor-furniture-delivery-sydney",
+            "description": "Settings and loungers carried to the backyard."
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fridge & Washer Delivery",
+            "url": "/pages/appliance-delivery-sydney",
+            "description": "Appliances moved upright and safely."
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Furniture Delivery Burwood",
+            "url": "/pages/furniture-delivery-burwood",
+            "description": "Deliveries around the Burwood town centre."
+          }
+        },
+        "compare_1": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Best for",
+            "ours": "One item, a few pieces or a small move",
+            "theirs": "Full house moves"
+          }
+        },
+        "compare_2": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "How you're charged",
+            "ours": "Fixed price agreed before we start",
+            "theirs": "Often by the hour, sometimes with call-out or travel fees"
+          }
+        },
+        "compare_3": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Same-day jobs",
+            "ours": "Often available, 7 days, 7am to 7pm",
+            "theirs": "Usually booked days or weeks ahead"
+          }
+        },
+        "compare_4": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Marketplace and store pickups",
+            "ours": "We collect from the seller or store for you",
+            "theirs": "Not always offered"
+          }
+        },
+        "compare_5": {
+          "type": "compare_row",
+          "settings": {
+            "feature": "Gear and care",
+            "ours": "Blankets, cling wrap, straps and trolleys",
+            "theirs": "Geared for whole-house moves"
+          }
+        }
+      },
+      "block_order": [
+        "intent_1",
+        "intent_2",
+        "intent_3",
+        "intent_4",
+        "intent_5",
+        "intent_6",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_seo1217_1",
+        "faq_seo1217_2",
+        "faq_seo1217_3",
+        "faq_seo1217_4",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "compare_1",
+        "compare_2",
+        "compare_3",
+        "compare_4",
+        "compare_5"
+      ],
+      "settings": {
+        "suburb_name": "Croydon Park",
+        "phone": "0469 717 535",
+        "service_type": "Furniture pickup and delivery, sofa and couch delivery, fridge and washing machine delivery",
+        "parent_label": "Areas We Serve",
+        "parent_url": "/pages/areas-we-serve",
+        "open_hour": 7,
+        "close_hour": 19,
+        "live_open": "Taking same-day bookings in Croydon Park now",
+        "live_closed": "Book now for tomorrow in Croydon Park",
+        "live_fallback": "Same-day jobs available in Croydon Park",
+        "kicker": "Croydon Park · Inner West",
+        "heading": "Furniture Delivery <em>Croydon Park</em>",
+        "subheading": "Sofa, bed, fridge and outdoor furniture delivery in Croydon Park, from the bungalows off Georges River Road to the units on Croydon Avenue, plus store and Marketplace pickups. Cling wrapped, often same day.",
+        "rating_text": "5.0 on Google · 74 reviews",
+        "trust_1": "Wrapped and strapped",
+        "trust_2": "Same-day available",
+        "hero_image": "shopify://shop_images/titan-sofa-truck-loading.webp",
+        "hero_alt": "Blanket-wrapped sofa being loaded for furniture delivery in Croydon Park",
+        "hero_badge_title": "Croydon Park furniture delivery",
+        "hero_badge_text": "Blankets · cling wrap · trolleys · straps",
+        "intents_eyebrow": "What do you need moved?",
+        "intents_heading": "Furniture Jobs We Do in Croydon Park",
+        "local_eyebrow": "Local know-how",
+        "local_heading": "Bungalows, Townhouses and Units in Croydon Park",
+        "local_body": "<p>Croydon Park runs from Croydon down to the Cooks River, and Georges River Road is its main street, with the shops, Croydon Park Public School and bus stops along it. Hay Street, with its palms, and Forbes Street have rows of single-storey brick bungalows from the 1920s and 30s, while Croydon Avenue, south of Georges River Road, has a string of unit blocks. At the 2021 Census just under half the homes here were free-standing houses; the rest were semi-detached homes, villas, townhouses and units.</p><p>The bungalows have front verandahs and side driveways, so tell us if we can use the driveway and whether the back door is an easier way in than the front steps. Townhouse stairs often turn at a landing, so measure the bed base or wardrobe before the day.</p><p>For store pickups, Westfield Burwood is a short run north and Flower Power's Enfield store is just off Burwood Road. For the suburbs around you, see <a href=\"/pages/furniture-delivery-burwood\">furniture delivery Burwood</a> and <a href=\"/pages/removalists-ashfield\">removalists Ashfield</a>.</p>",
+        "steps_heading": "Book Furniture Delivery in Croydon Park in 3 Steps",
+        "step_1_title": "Send your details",
+        "step_1_text": "Pickup and delivery suburbs, what you're moving, and any stairs or lift. About a minute.",
+        "step_2_title": "Get a fixed price",
+        "step_2_text": "We reply fast with a fixed price and the earliest time we can be there.",
+        "step_3_title": "We move it carefully",
+        "step_3_text": "Wrapped, strapped and placed in the room you choose.",
+        "gallery_heading": "Our Vans at Work",
+        "gallery_alt": "Wrapped and strapped furniture on a Titan Express delivery, serving Croydon Park",
+        "gallery_1": "shopify://shop_images/mAN_LOADING_THE_aPPLIANCES.png",
+        "gallery_2": "shopify://shop_images/Moving_Service_Sydney.png",
+        "gallery_3": "shopify://shop_images/single-item-delivery-sydney_jpg.jpg",
+        "gallery_4": "shopify://shop_images/Sofa_Removalist.png",
+        "nearby_heading": "Furniture Delivery Near Croydon Park",
+        "nearby_intro": "From Croydon and Burwood to Campsie across the river, we pick up and deliver all around Croydon Park.",
+        "nearby_suburbs": "Croydon, Ashfield, Ashbury, Campsie, Belfield, Strathfield South, Enfield, Burwood Heights, Burwood",
+        "price_heading": "What Affects Your Croydon Park Delivery Price?",
+        "price_text": "No hourly guesswork. We quote a fixed price based on four things. The more you tell us, the more accurate your price.",
+        "form_heading": "Get Your Croydon Park Furniture Delivery Price",
+        "form_text": "Three quick steps. We reply with a fixed price, usually fast during business hours.",
+        "default_pickup": "Croydon Park",
+        "form_button": "Get my fixed price",
+        "form_success": "Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.",
+        "faq_heading": "Furniture Delivery Croydon Park Questions",
+        "links_heading": "More Ways We Can Help",
+        "quick_answer_heading": "Need furniture delivered in Croydon Park?",
+        "quick_answer": "<p>Titan Express picks up and delivers furniture in Croydon Park 7 days a week, from 7am to 7pm. We bring sofas, beds, fridges and washing machines into the bungalows, townhouses and units here, collect outdoor settings from Flower Power in Enfield and orders from Westfield Burwood, pick up Marketplace and Gumtree buys, and give you a price before we start. Call 0469 717 535.</p>",
+        "compare_heading": "One Sofa or a Full Move? How We Compare",
+        "compare_intro": "A new sofa or an outdoor setting for the backyard rarely needs a full removal company. Here's how we compare for one item, a few pieces or a small move.",
+        "compare_us_label": "Titan Express",
+        "compare_them_label": "Full-house removalist",
+        "postcode": "2133",
+        "latitude": "-33.8983",
+        "longitude": "151.1094"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
