@@ -1,0 +1,207 @@
+{%- doc -%}
+  Passive helper for the Titan quote forms (2026-12 quote forms upgrade): landing card, homepage card, Areas form.
+  Render it once AFTER each form's own script. It only reads fields and sets classes/attributes on the card, the form
+  and <html>: it never calls preventDefault or stopPropagation, never submits, never edits a field, a name, a required
+  flag or a hidden input, and every listener is wrapped in try/catch. The form scripts, guard() and check() are untouched.
+  1. .tq-engaged on the card once the first tap inside the form has fully landed (its click), or at once on keyboard
+     focus (CSS then lets the Next / Send bar pin on phones). Never at pointerdown: the bar would move under the finger
+     before the browser decides what the tap hit, and the tap would land on Next / Get my price (review S1, 21 Dec).
+  2. html.tq-pin while an engaged card crosses the bottom 8% of the screen (CSS hides the landing dock / home call bar).
+  3. data-tq-step and data-tq-dir on the form when the visible step changes (CSS slides forward or back), and .tq-hold on
+     the form for 0.45s after each change: CSS lets a tap through the send button that now sits where Next was, so the
+     second tap of a quick double tap on Next never sends (review A1, 21 Dec). Enter and keyboard sends are unaffected.
+  4. Snapshot for the thank-you summary: sessionStorage 'titan-quote-summary' = { v, p (path), f (form id), t, s (sent),
+     n (first name), a / b (suburbs), i (short items phrase), w (When), d (picked day) }. Never the phone, email,
+     access note, access code or a street address. Read once and deleted by snippets/titan-quote-summary; stale copies
+     are dropped. Typing on the form never replaces a copy stamped as sent (s) for this page and form: the thank-you
+     repeats only what was really sent (review A2/A3, 21 Dec).
+  5. data-tq-open="1|0" on every call card ([data-tq-call]) from Sydney time, now, at DOMContentLoaded and every minute.
+{%- enddoc -%}
+<script>
+(function () {
+  if (window.__tqLive) return;
+  window.__tqLive = 1;
+  try {
+    var D = document, root = D.documentElement, KEY = 'titan-quote-summary';
+    /* tq-text:start */
+    function tidy(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+    /* first name only, letters only: "priya sharma" -> "Priya", "mary-jane" -> "Mary-Jane", "o’brien" -> "O'Brien";
+       titles, greetings and stand-ins ("Mrs Jones", "Dr. Jane", "Hi", "Test", "N/A"), emails, numbers, one letter -> '' */
+    var TITLE = /^(mr|mrs|ms|miss|mx|dr|prof|sir|madam|mister)\.?$/i,
+        NOTNAME = /^(hi|hello|hey|gday|g'day|test|testing|tester|n\/a|na|none|nil|null|unknown|anon|anonymous|customer|client|user|name|me|the|asdf|qwerty|abc|mate)$/i;
+    function first(raw) {
+      var t = (tidy(raw).split(' ')[0] || '').replace(/[\u2018\u2019\u02BC`]/g, "'"), re;
+      if (TITLE.test(t) || NOTNAME.test(t) || /[@\d]/.test(t)) return '';
+      try { re = new RegExp("[^\\p{L}'\\-]", 'gu'); } catch (e) { re = /[^A-Za-z\u00C0-\u024F'\-]/g; }
+      t = t.replace(re, '').replace(/^['\-]+|['\-]+$/g, '');
+      if (t.length < 2 || t.length > 20 || TITLE.test(t) || NOTNAME.test(t)) return '';
+      if (t === t.toLowerCase() || t === t.toUpperCase()) t = t.toLowerCase().replace(/(^|[\-'])([^\-'])/g, function (m, a, b) { return a + b.toUpperCase(); });
+      return t;
+    }
+    /* access details and codes ("gate code 1234", "key under the mat", "apartment 1203", "wifi password ...") never reach the
+       snapshot: a line is cut at , ; / " - " ". " brackets and "and gate|door|code|key|alarm|pin", any such part is dropped and
+       the rest joined with commas. A line with no such part is left exactly as it was ("couch - 3 seater" stays). */
+    var ACCESS = /\b(no lift|has lift|with lift|lift access|stairs?|steps|flights?|walk[\s\-]?up|level\s*\d+|lvl\s*\d+|(\d+\s?(st|nd|rd|th)|ground|first|second|third|fourth|top)\s+floor)\b/i;
+    var SECRET = /\b(?:codes?|pin|passwords?|passcodes?|lock ?box|key ?safe|intercom|buzz(?:er)?|wi-?fi|unlocked)\b|\b(?:alarm|apartment|apt|flat|room|gate|door|garage)s?\s*#?\d+\b|\b(?:gate|door|garage)s?\s+(?:is |are |will be |left )?open\b|\bkeys?\s+(?:is |are |will be )?(?:under|in|behind|with|at|on)\b/i,
+        CUT = /\s*[,;()\[\]]\s*|\s\/\s|\s[\-\u2013\u2014]\s|\.\s+|\s+and\s+(?=(?:gate|door|code|key|alarm|pin)\b)/i;
+    function hush(l) {
+      var s = l.split(CUT), keep = [], hit = false, i;
+      for (i = 0; i < s.length; i++) { if (SECRET.test(s[i])) hit = true; else if (/\S/.test(s[i])) keep.push(s[i]); }
+      return hit ? keep.join(', ') : l;
+    }
+    /* suburb only: "neutral bay" -> "Neutral Bay"; "12 Smith St, Bondi NSW 2026, Australia" -> "Bondi"; "Bondi, Sydney" -> "Bondi";
+       "BONDI" -> "Bondi"; anything still holding a number -> '' */
+    var GEN = /^(australia|aus|au|nsw|new south wales|sydney)$/i;
+    function place(raw) {
+      var s = tidy(raw), parts = s.split(','), t = '', i, c;
+      if (/@|https?:|www\.|\be-?mail\b|\bphone\b|\bmobile\b/i.test(s)) return '';   /* an email, a link or a contact note is never a suburb */
+      for (i = parts.length - 1; i >= 0 && !t; i--) {
+        c = parts[i].replace(/\b(NSW|N\.S\.W\.?|New South Wales|Australia)(?=\s|$)/gi, '').replace(/\b2\d{3}\b/g, '').replace(/\s+/g, ' ').trim()
+          .replace(/\s+(AU|AUS)$/i, '').replace(/[.,;:]+$/, '');
+        if (c && i > 0 && GEN.test(c)) continue;
+        if (c) t = c;
+      }
+      if (!t || /\d/.test(t) || SECRET.test(t) || ACCESS.test(t)) return '';   /* nor an access note ("no lift", "key under the mat") */
+      if (t === t.toLowerCase() || (t === t.toUpperCase() && t.length > 3)) t = t.toLowerCase().replace(/(^|[\s\-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); })
+        .replace(/\b(Unsw|Usyd|Uts|Cbd|Tafe|Ikea)\b/g, function (m) { return m.toUpperCase(); });
+      if (t.length > 30) t = t.slice(0, 28).replace(/\s+\S*$/, '') + '\u2026';
+      return t;
+    }
+    /* items only when they read as a short noun phrase ("3-seater sofa, queen bed"); otherwise '' and the summary says "your job".
+       A part that holds a phone or street/unit number, an email or link, or an access note ("2nd floor no lift") is dropped, and
+       the whole phrase becomes '' if any number run is still left: the snapshot never keeps a phone, an address or an access note. */
+    var LEAD = /^(i|i'm|im|i've|we|we're|we've|hi|hello|hey|need|needs|please|pls|can|could|would|looking|want|wanting|this|that|there|it|is|are|have|has|got|moving|move|pick|pickup|picking|deliver|delivery|quote|price|how|what|when|where|from|to|see|same|as|not|will|maybe|various|everything|all|none|nothing|nil|n\/?a|tbc|tba|tbd|test|misc|other|others|etc|idk|unsure|dunno|photos?|pics?|attached)\b/i;
+    var BRAND = /^(IKEA|Ikea|LG|Samsung|Fisher|Paykel|Westinghouse|Bosch|Miele|Electrolux|Haier|Hisense|Koala|Freedom|Harvey|Norman|Fantastic|Nick|Scali|Domayne|Amart|Kmart|Temple|Costco|Peloton|Simmons|Sealy|Emma|Ecosa|Smeg|Panasonic|Sony|Apple|Dyson|Weber|Bunnings|Officeworks|Brosa|Adairs|Snooze|Forty|Tontine|Sleepmaker|Beko|Whirlpool|Kelvinator|Mitsubishi|Toshiba)\b/;
+    var REMARK = /^(it|it's|its|they|they're|theyre|has|have|is|are|was|were|will|no|not|maybe|very|quite|really|see|same|call|ring|text|txt|phone|mobile|email|contact|thanks|thank|cheers|asap|urgent)\b/i;
+    var ADDR = /\b(unit|apt|flat|level|lvl|shop|suite|lot)\s*\d|\b\d+[a-z]?(\/\d+[a-z]?)?\s+([a-z'\-]+\s+){1,3}(st|street|rd|road|ave|avenue|av|pde|parade|cres|crescent|cr|dr|drive|pl|place|ln|lane|hwy|highway|blvd|boulevard|ct|court|cl|close|tce|terrace|way|cct|circuit|gr|grove|sq|square|esp|esplanade)\b|\b(street|st|road|rd|avenue|ave|parade|pde|drive|dr|place|pl|lane|ln|highway|hwy|crescent|cres|close|cl|court|ct|terrace|tce|way|circuit|cct|grove|gr|esplanade|esp|boulevard|blvd)\.?\s+\d/i;
+    function digits(s) { return (s.match(/\d/g) || []).length; }
+    function low(w) {   /* Title-case word -> lower case ("Queen" -> "queen", "3-Seater" -> "3-seater"); brands, "L", TV / PAX and McX kept */
+      var c = w.replace(/^[\d\-]+/, '');
+      if (!c || BRAND.test(c)) return w;
+      return /^[A-Z][a-z']+(?:-[A-Z]?[a-z']+)*$/.test(c) || /^[A-Z]{4,}$/.test(c) ? w.toLowerCase() : w;
+    }
+    function items(raw) {
+      var parts = [], t, list, out, i, nx, k, pic, letter;
+      try { pic = new RegExp('[\\p{Extended_Pictographic}\\uFE0F\\u200D]', 'gu'); } catch (e) { pic = /[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\u200D]/g; }
+      try { letter = new RegExp('\\p{L}', 'u'); } catch (e) { letter = /[A-Za-z\u00C0-\u024F]/; }
+      String(raw == null ? '' : raw).slice(0, 500).replace(pic, ' ').split(/[\r\n]+/).forEach(function (l) {
+        l = hush(tidy(l).replace(/^(?:[\-\u2022*]|\d+[.)])\s+/, '')).replace(/\s*[(\[][^)\]]*[)\]]?/g, ' ').replace(/\s(?:from|to be|needs?|going|at|in|on)\s.*$/i, '');
+        l.split(/\s*(?:,|;|\s\/\s)\s*/).forEach(function (p) {
+          p = tidy(p);
+          for (k = 0; k < 3; k++) p = p.replace(/^(?:a|an|the|my|our|his|her|their|just|one|1\s?x|also|plus|and|some|few|several|couple of|lots? of|bunch of)\s+/i, '');
+          p = p.replace(/(^|\s)(?:no lift|has lift|with lift|lift access|stairs?|steps|flights?|walk[\s\-]?up|level\s*\d+|lvl\s*\d+|(?:\d+\s?(?:st|nd|rd|th)|ground|first|second|third|fourth|top)\s+floor)\b.*$/i, '')
+            .replace(/\s*[:;]-?[)(DPp]$/, '').replace(/[\s.,;:!\-\u2013\u2014(\[\/&+*~]+$/, '');
+          if (!p || !letter.test(p) || ACCESS.test(p) || ADDR.test(p) || digits(p) > 6 || /@|https?:|www\./i.test(p) || (parts.length && REMARK.test(p))) return;
+          parts.push(p);
+        });
+      });
+      t = parts.join(', ');
+      if (t.length < 2 || !letter.test(t) || digits(t) > 6 || /\d{6,}|\d{3,4}[\s\-]\d{3}[\s\-]?\d{3}/.test(t) || ADDR.test(t)) return '';
+      if (/\?/.test(t) || /[.!;]\s/.test(t) || /[<>]/.test(t) || LEAD.test(t) || /https?:|www\.|@/.test(t)) return '';
+      if (/\b(from|to|my|our|your|me|us|i|we|please|pls|thanks|thank|asap|urgent|quote|price|cost|much)\b/i.test(t)) return '';
+      if (t.split(' ').length > 12) return '';
+      if (t === t.toUpperCase() && /[A-Z]{3}/.test(t)) t = t.toLowerCase().replace(/\b(ikea|lg|bbq|pc)\b/g, function (m) { return m.toUpperCase(); });
+      else t = t.split(/,\s*/).map(function (seg) { return BRAND.test(seg) ? seg : seg.replace(/[^\s,]+/g, low); }).join(', ');
+      t = t.replace(/\btv\b/gi, 'TV');
+      if (t.length > 44) {
+        list = t.split(/,\s*/); out = '';
+        for (i = 0; i < list.length; i++) { nx = out ? out + ', ' + list[i] : list[i]; if (nx.length > 40) break; out = nx; }
+        t = out && list.length > 1 ? out + ' and more' : t.slice(0, 40).replace(/\s+\S*$/, '') + '\u2026';
+      }
+      return t.replace(/(\w)-(?=\w)/g, '$1\u2011');
+    }
+    /* tq-text:end */
+    function sydHour() {
+      var n = new Date();
+      try { return parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'Australia/Sydney', hour: 'numeric', hour12: false }).format(n), 10) % 24; } catch (e) { return n.getHours(); }
+    }
+    function cards() {
+      try {
+        var h = sydHour();
+        [].forEach.call(D.querySelectorAll('[data-tq-call]'), function (c) {
+          var o = parseInt(c.getAttribute('data-open-hour'), 10) || 7, cl = parseInt(c.getAttribute('data-close-hour'), 10) || 19;
+          c.setAttribute('data-tq-open', h >= o && h < cl ? '1' : '0');
+        });
+      } catch (e) {}
+    }
+    function bindSnap(f) {
+      var tm = 0;
+      function v(n) { var e = f.querySelector('[name="contact[' + n + ']"]'); return e && e.value ? String(e.value) : ''; }
+      function snap(sent) {
+        try {
+          /* after a send, typing on the form (a slow send, or Back then a new job) must not replace the copy that was sent */
+          if (!sent) { var o = null; try { o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (x) {} if (o && o.s && o.p === location.pathname && o.f === f.id && Date.now() - o.s < 18e5) return; }
+          var tx = f.querySelector('textarea[data-details], textarea[name="contact[body]"]'),
+              r = f.querySelector('input[name="contact[when]"]:checked'), w = r ? r.value : '', day = v('preferred_date'),
+              d = { v: 1, p: location.pathname, f: f.id, t: Date.now(), n: first(v('name')),
+                    a: place(v('pickup_suburb') || v('pickup_address')), b: place(v('delivery_suburb') || v('delivery_address')),
+                    i: items(tx ? tx.value : ''), w: /^(Today|Tomorrow|This week|Flexible)$/.test(w) ? w : '', d: '' };
+          if (d.w === 'This week' && /^[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}\b/.test(day)) d.d = day.replace(/\s+\d{4}$/, '').slice(0, 12);
+          if (sent) d.s = d.t;
+          sessionStorage.setItem(KEY, JSON.stringify(d));
+        } catch (e) {}
+      }
+      function soon() { clearTimeout(tm); tm = setTimeout(function () { snap(0); }, 250); }
+      f.addEventListener('input', soon);
+      f.addEventListener('change', soon);
+      /* a click on the send button only bubbles up to the form when the form's own guard() let it through */
+      f.addEventListener('click', function (e) {
+        try { if (e.target && e.target.closest && e.target.closest('[type="submit"]')) { clearTimeout(tm); snap(1); return; } } catch (x) {}
+        soon();
+      });
+      f.addEventListener('submit', function () { clearTimeout(tm); snap(1); });
+    }
+    function bindUi(f) {
+      var card = f.closest ? f.closest('.tll-hq') : null, list = [].slice.call(f.querySelectorAll('[data-step]')), cur = -1, engaged = false, spans = false, hold = 0;
+      function shown() { var n = -1, c = 0, i; for (i = 0; i < list.length; i++) if (!list[i].hidden) { n = i; c++; } return c === 1 ? n : -1; }
+      function pin() { try { root.classList.toggle('tq-pin', engaged && spans); } catch (e) {} }
+      if (window.MutationObserver && list.length > 1) {
+        cur = shown();
+        if (cur > -1) f.setAttribute('data-tq-step', String(cur));
+        new MutationObserver(function () {
+          try {
+            var n = shown();
+            if (n < 0 || n === cur) return;
+            if (cur > -1) f.setAttribute('data-tq-dir', n > cur ? 'fwd' : 'back');
+            f.setAttribute('data-tq-step', String(n));
+            cur = n;
+            /* a quick second tap on Next would land on the send button that now sits in the same place: hold it for a moment */
+            f.classList.add('tq-hold'); clearTimeout(hold); hold = setTimeout(function () { try { f.classList.remove('tq-hold'); } catch (x) {} }, 450);
+          } catch (e) {}
+        }).observe(f, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      }
+      if (!card) return;
+      function on() { if (engaged) return; engaged = true; try { card.classList.add('tq-engaged'); } catch (e) {} pin(); }
+      /* tap = a pointer is down in the form: wait for its click, then engage on the next tick (layout changes only after
+         the tap has landed). Scroll gestures end in pointercancel and do not engage. Keyboard focus engages at once.
+         low = that tap was in the strip where the pinned bar would appear: engage only at the next scroll or the next
+         tap higher up, so a quick second tap (double tap) still lands on what the customer touched, never on the bar. */
+      var tap = false, low = false, wait = false;
+      function zone(e) { try { var n = f.querySelector('.tll-form__nav'); return e.clientY > (window.innerHeight || root.clientHeight) - ((n && n.offsetHeight) || 80) - 24; } catch (x) { return false; } }
+      f.addEventListener('pointerdown', function (e) { tap = true; low = zone(e); }, true);
+      f.addEventListener('pointercancel', function () { tap = false; }, true);
+      f.addEventListener('click', function () { tap = false; if (low) { wait = true; return; } setTimeout(on, 0); }, true);
+      f.addEventListener('focusin', function () { if (!tap) on(); });
+      window.addEventListener('scroll', function () { if (wait) { wait = false; on(); } }, { passive: true });
+      if (window.IntersectionObserver) new IntersectionObserver(function (en) {
+        try { spans = en[en.length - 1].isIntersecting; pin(); } catch (e) {}
+      }, { rootMargin: '-92% 0px 0px 0px' }).observe(f);
+    }
+    try {   /* drop a stale (over 30 minutes) or unreadable copy */
+      var raw = sessionStorage.getItem(KEY), old = null;
+      try { old = JSON.parse(raw || 'null'); } catch (e) {}
+      if (raw && !(old && Date.now() - Number(old.s || old.t) < 18e5)) sessionStorage.removeItem(KEY);
+    } catch (e) {}
+    [].forEach.call(D.querySelectorAll('form.tll-form, form.quote-form__form'), function (f) {
+      try {
+        if (f.querySelector('.tll-form__success, .quote-form__success')) return;
+        bindSnap(f);
+        if (f.querySelector('[data-step]')) bindUi(f);
+      } catch (e) {}
+    });
+    cards();
+    D.addEventListener('DOMContentLoaded', cards);
+    setInterval(cards, 6e4);
+  } catch (e) {}
+})();
+</script>

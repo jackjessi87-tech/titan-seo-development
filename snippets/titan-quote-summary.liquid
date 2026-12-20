@@ -1,0 +1,104 @@
+{%- doc -%}
+  Thank-you summary after a quote form is sent (2026-12 quote forms upgrade). Render it INSIDE the form's existing
+  success div (keep that div, its class, tabindex and autofocus), in place of the div's old contents.
+  Liquid prints a neutral version that is true at any hour. The inline script right after it (runs before first paint)
+  reads sessionStorage 'titan-quote-summary' ONCE, deletes it, and only if it belongs to this page and this form, was
+  stamped as sent and is under 30 minutes old fills in the visitor's own words with textContent (never innerHTML, never the URL).
+  The snapshot is written by snippets/titan-quote-live and holds no phone, email, access note or street address.
+
+  @param {string} form_id - the id the form had when it was sent (LocalQuote-<section id>, home-quote, QuoteForm-<block id>)
+  @param {string} phone - display number
+  @param {string} phone_intl - +61 form for the tel: and sms: links
+  @param {number} [open_hour] - default 7
+  @param {number} [close_hour] - default 19
+{%- enddoc -%}
+{%- liquid
+  assign tqs_open = open_hour | default: 7
+  assign tqs_close = close_hour | default: 19
+  assign tqs_close12 = tqs_close | minus: 12
+  assign tqs_hours = tqs_open | append: 'am to ' | append: tqs_close12 | append: 'pm'
+  assign tqs_sms = 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20'
+-%}
+<div class="tqs" data-form="{{ form_id | escape }}" data-open-hour="{{ tqs_open }}" data-close-hour="{{ tqs_close }}">
+  <span class="tqs__seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+  <h3 class="tqs__h" data-tqs-h>Thanks for your request!</h3>
+  <p class="tqs__lead" data-tqs-lead>Your request is in. Sam texts your price to your mobile and emails a written copy.</p>
+  <ol class="tqs__track" aria-label="What happens next">
+    <li class="is-done"><b><span class="tq-vh">Done: </span>Request received</b><small data-tqs-at hidden></small></li>
+    <li class="is-now"><span class="tqs__pulse" aria-hidden="true"></span><b><span class="tq-vh">Now: </span>Pricing your job</b><small data-tqs-eta>Usually within minutes ({{ tqs_hours }})</small></li>
+    <li><b><span class="tq-vh">Next: </span>Your price by text</b><small>Plus a written copy by email</small></li>
+  </ol>
+  <a class="tqs__photo" href="sms:{{ phone_intl }}?&body={{ tqs_sms }}">
+    <span class="tqs__photo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span>
+    <span><b>Text Sam a photo of your items</b><small>A photo helps Sam price it faster</small></span>
+  </a>
+  {%- render 'titan-call-card', phone: phone, phone_intl: phone_intl, done: true, open_hour: tqs_open, close_hour: tqs_close -%}
+</div>
+<script>
+(function () {
+  try {
+    var me = document.currentScript, box = me && me.previousElementSibling;
+    if (!box || !box.classList || !box.classList.contains('tqs')) return;
+    /* tqs-core:start */
+    var TQS = (function () {
+      var MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), DOW = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+      /* Sydney wall clock: h, m and that Sydney date at UTC midnight (same method as titan-cal-pop) */
+      function syd(ms) {
+        var n = new Date(ms), k = {};
+        try {
+          new Intl.DateTimeFormat('en-US', { timeZone: 'Australia/Sydney', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false })
+            .formatToParts(n).forEach(function (p) { if (p.type !== 'literal') k[p.type] = parseInt(p.value, 10); });
+        } catch (e) {}
+        if (!(k.year && k.month && k.day)) k = { year: n.getFullYear(), month: n.getMonth() + 1, day: n.getDate(), hour: n.getHours(), minute: n.getMinutes() };
+        return { h: (k.hour || 0) % 24, m: k.minute || 0, utc: Date.UTC(k.year, k.month - 1, k.day) };
+      }
+      function day(utc) { var t = new Date(utc); return DOW[t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + MON[t.getUTCMonth()]; }
+      function hr(h) { return h === 0 ? '12am' : h < 12 ? h + 'am' : h === 12 ? '12pm' : (h - 12) + 'pm'; }
+      function clock(s) { return ((s.h % 12) || 12) + ':' + (s.m < 10 ? '0' : '') + s.m + (s.h < 12 ? 'am' : 'pm'); }
+      /* d = checked snapshot or null. Returns strings for the slots; lead = [text, bold] parts. */
+      function build(d, now, O, C) {
+        var s = syd(now), open = s.h >= O && s.h < C, o = { open: open, eta: open ? '' : 'First thing from ' + hr(O) }, L = [], wp = [], w, at, same, dt;
+        if (!d) {
+          o.lead = [[open ? 'Our team is working on a price for your job.' : 'We\u2019ve got your job details. Sam will start on your price first thing from ' + hr(O) + '.']];
+          return o;
+        }
+        at = syd(d.s || d.t); same = at.utc === s.utc; w = d.w;
+        o.h = d.n ? 'Thanks for your request, ' + d.n + '!' : '';
+        o.at = (same ? 'Today' : day(at.utc)) + ', ' + clock(at);
+        if (w === 'Today' || w === 'Tomorrow') { dt = day(at.utc + (w === 'Tomorrow' ? 864e5 : 0)); wp = same ? ['for ' + w.toLowerCase() + ' (', dt, ')'] : ['for ', dt]; }
+        else if (w === 'This week') wp = d.d ? ['for ', d.d] : ['for this week'];
+        else if (w === 'Flexible') wp = ['on a day that suits you'];
+        L.push([open ? 'Our team is working on a price for ' : 'We\u2019ve got the details for ']);
+        L.push(d.i ? ['your ' + d.i, 1] : ['your job']);
+        if (d.a && d.b && d.a.toLowerCase() === d.b.toLowerCase()) L.push([' within '], [d.a, 1]);
+        else { if (d.a) L.push([' from '], [d.a, 1]); if (d.b) L.push([' to '], [d.b, 1]); }
+        if (wp.length) { L.push([', ' + wp[0]]); if (wp[1]) L.push([wp[1], 1]); if (wp[2]) L.push([wp[2]]); }
+        L.push(['.']);
+        if (!open) L.push([' Sam will start on your price first thing from ' + hr(O) + '.']);
+        o.lead = L;
+        if (!open && (w === 'Today' || w === 'Tomorrow')) o.eta = 'Sam will call you first thing from ' + hr(O);
+        if (open && (w === 'Today' || w === 'Tomorrow')) o.eyebrow = 'Want it ' + w.toLowerCase() + '? Calling is quickest';
+        return o;
+      }
+      return { syd: syd, day: day, hr: hr, clock: clock, build: build };
+    })();
+    /* tqs-core:end */
+    var KEY = 'titan-quote-summary', now = Date.now(), d = null, t, o, p, i, n, e,
+        O = parseInt(box.getAttribute('data-open-hour'), 10) || 7, C = parseInt(box.getAttribute('data-close-hour'), 10) || 19;
+    var raw = null;
+    try { raw = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (x) {}
+    try { d = JSON.parse(raw || 'null'); } catch (x) { d = null; }
+    t = d ? Number(d.s) : 0;   /* only a copy stamped when it was sent (review A2/A3) */
+    if (!d || d.v !== 1 || d.p !== location.pathname || d.f !== box.getAttribute('data-form') || !(t > now - 18e5 && t < now + 6e4)) d = null;
+    o = TQS.build(d, now, O, C);
+    box.setAttribute('data-tqs-open', o.open ? '1' : '0');
+    e = box.querySelector('[data-tq-call]'); if (e) e.setAttribute('data-tq-open', o.open ? '1' : '0');
+    if (!o.open) { e = box.querySelector('.is-now .tq-vh'); if (e) e.textContent = 'Up next: '; }
+    function put(a, txt) { var el = box.querySelector('[data-tqs-' + a + ']'); if (el && txt) { el.textContent = txt; el.hidden = false; } }
+    put('h', o.h); put('at', o.at); put('eta', o.eta);
+    p = box.querySelector('[data-tqs-lead]');
+    if (p) { p.textContent = ''; for (i = 0; i < o.lead.length; i++) { n = document.createElement(o.lead[i][1] ? 'b' : 'span'); n.textContent = o.lead[i][0]; p.appendChild(n); } }
+    if (o.eyebrow) { e = box.querySelector('[data-tq-eyebrow]'); if (e) e.textContent = o.eyebrow; }
+  } catch (err) {}
+})();
+</script>

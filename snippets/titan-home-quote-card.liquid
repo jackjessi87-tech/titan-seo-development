@@ -32,11 +32,7 @@
       <input type="hidden" name="contact[source]" value="Homepage all-in-one quote">
       {%- if form.posted_successfully? -%}
         <div class="tll-form__success" tabindex="-1" autofocus>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3>Your fixed price is on its way!</h3>
-          <p>Thanks! We'll text or email your fixed price shortly. Need it moved today? Call us now.</p>
-          <a class="tll-photo-cta" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
-          <a class="tll-btn tll-btn--call tll-shine" href="tel:{{ phone_intl }}"><span class="tll-btn__icon tll-ringer">{{ i_phone }}</span><span class="tll-btn__label"><small>Need it moved today?</small><span class="tll-dial" aria-label="{{ phone }}">{{ dial }}</span></span><svg class="tll-thin" viewBox="0 0 30 14" aria-hidden="true"><path d="M1 7h27M22 1l6 6-6 6"/></svg></a>
+          {%- render 'titan-quote-summary', form_id: 'home-quote', phone: phone, phone_intl: phone_intl, open_hour: 7, close_hour: 19 -%}
         </div>
       {%- else -%}
         <p class="tll-hq__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Get your free quote</span></p>
@@ -72,9 +68,9 @@
         </fieldset>
 
         <fieldset class="tll-step" data-step="contact">
-          <legend>Where should we send your fixed price?</legend>
+          <legend>Where should Sam send your price?</legend>
           <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
-          <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
+          <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; Sam texts and emails your price</b><small>Usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
           <div class="tll-fast" data-fast hidden>
             <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ i_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
             <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from 7am.</p>
@@ -107,22 +103,15 @@
         <div class="tll-form__nav thq-nav">
           <button type="button" class="tll-btn tll-btn--ghost" data-back hidden>Back</button>
           <button type="button" class="tll-btn tll-btn--primary thq-btn--primary" data-next hidden><span data-next-label>Next</span> {{ i_arrow }}</button>
-          <button type="submit" class="tll-btn tll-btn--primary" data-submit>Get my fixed price {{ i_arrow }}</button>
+          <button type="submit" class="tll-btn tll-btn--primary" data-submit>Get my price {{ i_arrow }}</button>
         </div>
-        <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of what I need moved.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Prefer to text? <b>Send a photo to {{ phone }}</b></span></a>
+        <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of what I need moved.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Prefer to text? <b>Send a photo to <span class="tq-nw">{{ phone }}</span></b></span></a>
         <ul class="tll-trustrow" role="list">
           <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{%- render 'titan-google-reviews', part: 'line' -%}</li>
-          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Wrapped in blankets &amp; strapped</li>
-          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>On time</li>
-          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5 1.6 0 3 .5 4.1 1.4"/><path d="m15 18 2.2 2.2 4.3-4.7"/></svg>Same-day &amp; next-day slots</li>
-          <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Fixed price, no surprises</li>
+          <li class="tll-hl">Wrapped in blankets &amp; strapped</li>
+          <li class="tll-hl">Free quote, no obligation</li>
         </ul>
-        <figure class="tll-says" data-says>
-          <blockquote data-says-text>&ldquo;Sam was brilliant - communication, punctuality, service all excellent.&rdquo;</blockquote>
-          <figcaption><b data-says-name>Murray G.</b> &middot; Google review</figcaption>
-        </figure>
         <p class="tll-form__fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Your details are only used for your quote. No spam.</p>
-        <p class="tll-form__id">Titan Express &middot; Sydney, 7 days &middot; <a href="tel:{{ phone_intl }}">{{ phone }}</a></p>
       {%- endif -%}
     {%- endform -%}
   </div>
@@ -480,3 +469,4 @@ inView();
 })();
 </script>
 {%- render 'titan-cal-pop' -%}
+{%- render 'titan-quote-live' -%}

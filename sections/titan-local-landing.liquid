@@ -355,11 +355,7 @@
           <input type="hidden" name="contact[source]" value="{{ page.title }} – local page quote">
           {%- if form.posted_successfully? -%}
             <div class="tll-form__success" tabindex="-1" autofocus>
-              {{ icon_shield }}
-              <h3>Your fixed price is on its way!</h3>
-              <p>{{ s.form_success }}</p>
-              <a class="tll-photo-cta" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of the items for my quote.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span><b>Text us a photo of your items</b><small>A photo helps us confirm your price faster</small></span></a>
-              <a class="tll-btn tll-btn--call tll-shine" href="tel:{{ phone_intl }}"><span class="tll-btn__icon tll-ringer">{{ icon_phone }}</span><span class="tll-btn__label"><small>Need {{ svc_esc }} today?</small><span class="tll-dial" aria-label="{{ s.phone }}">{{ dial }}</span></span>{{ icon_thin }}</a>
+              {%- render 'titan-quote-summary', form_id: form_id, phone: s.phone, phone_intl: phone_intl, open_hour: s.open_hour, close_hour: s.close_hour -%}
             </div>
           {%- else -%}
             <p class="tll-hq__title">{{ icon_bolt }}<span>Get your free quote</span></p>
@@ -398,9 +394,9 @@
             
 
             <fieldset class="tll-step" data-step="contact">
-              <legend>Where should we send your fixed price?</legend>
+              <legend>Where should Sam send your price?</legend>
               <div class="tll-recap" data-recap hidden><span data-recap-text></span><button type="button" data-edit>Edit</button></div>
-              <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
+              <div class="tll-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; Sam texts and emails your price</b><small>Usually within minutes (7am to 7pm).</small></span><i class="tll-onway__dots" aria-hidden="true"><i></i><i></i><i></i></i></div>
               <div class="tll-fast" data-fast hidden>
                 <a class="tll-fast__call" data-fast-open href="tel:{{ phone_intl }}">{{ icon_phone }}<span><b>Need it fast? Call Sam now</b><small>{{ s.phone }} &middot; the quickest way to lock in a time <span data-fast-day>today</span></small></span></a>
                 <p class="tll-fast__later" data-fast-closed hidden><b>Need it fast?</b> Send this now and Sam will call you first thing from {{ s.open_hour }}am.</p>
@@ -433,29 +429,22 @@
             <div class="tll-form__nav">
               <button type="button" class="tll-btn tll-btn--ghost" data-back hidden>Back</button>
               <button type="button" class="tll-btn tll-btn--primary" data-next hidden><span data-next-label>Next</span> {{ icon_arrow }}</button>
-              <button type="submit" class="tll-btn tll-btn--primary" data-submit>{{ s.form_button }} {{ icon_arrow }}</button>
+              <button type="submit" class="tll-btn tll-btn--primary" data-submit>{{ s.form_button | replace: 'fixed price', 'price' | replace: 'Fixed price', 'Price' }} {{ icon_arrow }}</button>
             </div>
-            <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of what I need moved.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Prefer to text? <b>Send a photo to {{ s.phone }}</b></span></a>
+            <a class="tll-textus" href="sms:{{ phone_intl }}?&body={{ 'Hi Sam, here is a photo of what I need moved.' | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Prefer to text? <b>Send a photo to <span class="tq-nw">{{ s.phone }}</span></b></span></a>
             <ul class="tll-trustrow" role="list">
               <li class="tll-trustrow__g"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{{ tll_rating }}</li>
-              <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Wrapped in blankets &amp; strapped</li>
-              <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>On time</li>
-              <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5 1.6 0 3 .5 4.1 1.4"/><path d="m15 18 2.2 2.2 4.3-4.7"/></svg>Same-day &amp; next-day slots</li>
-              <li class="tll-hl"><svg class="tll-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Fixed price, no surprises</li>
+              <li class="tll-hl">Wrapped in blankets &amp; strapped</li>
+              <li class="tll-hl">Free quote, no obligation</li>
             </ul>
-            <figure class="tll-says" data-says>
-              <blockquote data-says-text>&ldquo;Sam was brilliant - communication, punctuality, service all excellent.&rdquo;</blockquote>
-              <figcaption><b data-says-name>Murray G.</b> &middot; Google review</figcaption>
-            </figure>
             <p class="tll-form__fine">{{ icon_shield }}Your details are only used for your quote. No spam.</p>
-            <p class="tll-form__id">Titan Express &middot; Sydney, 7 days &middot; <a href="tel:{{ phone_intl }}">{{ s.phone }}</a></p>
           {%- endif -%}
         {%- endform -%}
       </div>
 
       <div class="tll-hero__more">
         <div class="tll-hero__ctas">
-          <a class="tll-btn tll-btn--call tll-shine" href="tel:{{ phone_intl }}"><span class="tll-btn__icon tll-ringer">{{ icon_phone }}</span><span class="tll-btn__label"><small>Call for {{ svc_esc }}</small><span class="tll-dial" aria-label="{{ s.phone }}">{{ dial }}</span></span>{{ icon_thin }}</a>
+          {%- render 'titan-call-card', phone: s.phone, phone_intl: phone_intl, open_hour: s.open_hour, close_hour: s.close_hour -%}
         </div>
 
         <ul class="tll-trust" role="list">
@@ -960,7 +949,7 @@
       <div class="tll-quote__intro">
         <p class="tll-eyebrow">Free quote · No obligation</p>
         <h2 id="tll-quote-h-{{ uid }}" class="tll-h2">{{ s.form_heading }}</h2>
-        <p>{{ s.form_text | replace: 'Three quick steps', 'Two quick steps' | replace: 'Four quick steps', 'Two quick steps' }}</p>
+        <p>{{ s.form_text | replace: 'Three quick steps', 'Two quick steps' | replace: 'Four quick steps', 'Two quick steps' | replace: 'a fixed price', 'your price' }}</p>
       </div>
       <div class="tll-quote__actions">
         <a class="tlh-qbtn tlh-qbtn--lg" href="#tll-quote-{{ uid }}">{{ icon_bolt }}<span>Start my free quote</span></a>
@@ -1647,6 +1636,7 @@
     assemble();
   })();
 </script>
+{%- render 'titan-quote-live' -%}
 
 {% stylesheet %}
   .tll {
@@ -1688,7 +1678,7 @@
   .tll-crumbs a { color: inherit; }
 
   /* Hero */
-  .tll-hero { position: relative; margin-top: 14px; background: linear-gradient(180deg, #fff 0%, #eef4ff 100%); color: var(--tll-ink); overflow: hidden; }
+  .tll-hero { position: relative; margin-top: 14px; background: linear-gradient(180deg, #fff 0%, #eef4ff 100%); color: var(--tll-ink); overflow: hidden; overflow: clip; }
   .tll-hero__grid-bg { position: absolute; inset: 0; pointer-events: none; }
   .tll-hero__inner { position: relative; display: grid; gap: 36px; padding-block: clamp(40px, 7vw, 96px); }
   @media (min-width: 900px) { .tll-hero__inner { grid-template-columns: 1.15fr 0.85fr; align-items: center; } }
@@ -2232,7 +2222,7 @@
     .tll-chip span { min-height:78px; font-size:.85rem; }
   }
   /* Photo merged into the top of the quote card, three crews (2026-11-20) */
-  .tll-hq { position:relative; overflow:hidden; --hq-photo:128px; }
+  .tll-hq { position:relative; display:flow-root; overflow:hidden; overflow:clip; --hq-photo:128px; }
   .tll-hq .tll-hero__media { grid-area:auto; order:0; height:var(--hq-photo); aspect-ratio:auto; border:0; border-radius:0; box-shadow:none; }
   .tll-hq .tll-hero__media::before { display:none; }
   .tll-hq .tll-hero__media::after { top:auto; right:0; bottom:0; left:0; width:auto; height:60%; border:0; border-radius:0; opacity:1; background:linear-gradient(180deg, transparent, rgba(7,26,61,.72)); z-index:2; }
@@ -2508,6 +2498,159 @@
   .tlh-card__foot { flex-direction: column; align-items: stretch; gap: 10px; }
   .tlh-card__foot .tlh-qbtn { justify-content: center; }
   .tll-links { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  /* ===== 2026-12 quote forms upgrade (presentation only). Paste at the very END of the stylesheet block in
+     sections/titan-local-landing.liquid: one global file that styles all landing cards, the homepage card, the call
+     cards and the thank-you summary (Areas form too). No Liquid in here. Motion is transform/opacity only and only
+     under prefers-reduced-motion: no-preference; the existing .tll / .tho reduced-motion kill switches still apply. ===== */
+
+  /* 1. Floating card on phones (was edge to edge: radius 0, no shadow). Desktop card unchanged. */
+  @media (max-width: 899px) {
+    .tll .tll-hq { margin-inline:16px; border-radius:20px; box-shadow:0 0 0 1px #dfe6f3, 0 1px 2px rgba(7,26,61,.06), 0 10px 24px -8px rgba(11,40,99,.18), 0 28px 56px -24px rgba(11,40,99,.26); }
+  }
+  @media (max-width: 359px) {
+    .tll .tll-hq { margin-inline:10px; border-radius:18px; }
+    .tll .tll-hq .tll-form { padding-inline:14px; }
+    .tll .tll-hq .tll-form__nav { margin-inline:-14px; padding-inline:14px; }
+    .tll .tll-hq .tll-stairs2__row { grid-template-columns:1fr 132px; }
+  }
+
+  /* 2. Next / Send bar pinned to the bottom of the phone screen. The nav already says position:sticky; it only
+     works now because .tll-hero, .tll-hq and .tho-hero say overflow:clip (edited in place). It pins after the first
+     tap or focus in the form (.tq-engaged, from snippets/titan-quote-live) and lets go while the keyboard is up
+     (.is-typing, from the existing scripts). No JS or no clip support = exactly today's behaviour. */
+  @media (max-width: 899px) {
+    .tll-hq:not(.tq-engaged) .tll-form__nav, .tll.is-typing .tll-hq .tll-form__nav { position:relative; }
+    .tll-hq.tq-engaged .tll-form__nav { background:#fff; box-shadow:0 -10px 18px -14px rgba(11,40,99,.35); }
+    .tll.is-typing .tll-hq .tll-form__nav { box-shadow:none; }
+    .tll-hq .tll-form input, .tll-hq .tll-form textarea, .tll-hq .tll-form a { scroll-margin-bottom:96px; }
+    html.tq-pin .tll-dock { display:none; }
+    html.tq-pin .tho-callbar, html.tq-pin .tho-msg { opacity:0; visibility:hidden; transform:translateY(16px); pointer-events:none; }
+  }
+
+  /* 3. Quicker step change: forward slides in from the right, Back / Edit from the left, 0.22s ease-out.
+     data-tq-dir and data-tq-step are set by snippets/titan-quote-live only after a real step change. */
+  @media (prefers-reduced-motion: no-preference) {
+    .tll-hq .tll-form.is-stepped[data-tq-dir="fwd"] .tll-step:not([hidden]) { animation:tqStepFwd .22s cubic-bezier(.2,.8,.2,1) both; }
+    .tll-hq .tll-form.is-stepped[data-tq-dir="back"] .tll-step:not([hidden]) { animation:tqStepBack .22s cubic-bezier(.2,.8,.2,1) both; }
+    .tll-hq .tll-form[data-tq-dir] .tll-stepper li.is-done i { animation:tqPop .26s cubic-bezier(.2,.8,.2,1) both; }
+    .tll-hq .tll-form[data-tq-dir] .tll-progress span { transition:transform .32s cubic-bezier(.2,.8,.2,1); }
+  }
+  @keyframes tqStepFwd { from { opacity:0; transform:translate3d(20px,0,0); } to { opacity:1; transform:none; } }
+  @keyframes tqStepBack { from { opacity:0; transform:translate3d(-20px,0,0); } to { opacity:1; transform:none; } }
+  @keyframes tqPop { 0% { transform:scale(.6); } 60% { transform:scale(1.12); } 100% { transform:none; } }
+  /* progress bar fills with transform instead of width (show() still writes a width; it is pinned here) */
+  .tll-hq .tll-form[data-tq-step] .tll-progress span { width:100% !important; transform-origin:0 50%; transform:scaleX(.5); }
+  .tll-hq .tll-form[data-tq-step="1"] .tll-progress span { transform:none; }
+
+  /* 4. Calmer: the empty items box glows twice instead of forever; no bouncing dots in the last-step note */
+  .tll-hq .tll-form.is-stepped .tll-tell textarea:placeholder-shown:not(:focus) { animation-iteration-count:2; }
+  .tll-hq .tll-onway__dots { display:none; }
+  .tq-nw { white-space:nowrap; }
+  .tll-hq .tll-step legend { text-wrap:balance; }
+  .tll-hq .tll-recap [data-edit] { min-width:44px; padding-inline:8px; }
+
+  /* 5. Sending state at once (the scripts add .is-sending only after their own checks pass) */
+  .tll-hq .tll-form__nav [data-submit].is-sending { position:relative; opacity:1; color:transparent; background:#166534; }
+  .tll-hq .tll-form__nav [data-submit].is-sending > * { visibility:hidden; }
+  .tll-hq .tll-form__nav [data-submit].is-sending::after { content:"Sending your request\2026"; position:absolute; inset:0; display:grid; place-items:center; padding-inline:10px; text-align:center; line-height:1.15; color:#fff; font-weight:800; }
+  /* a quick second tap on Next must not land on the send button that takes its place: for 0.45s after each step change
+     (.tq-hold, from snippets/titan-quote-live) a tap goes through it to the bar. Enter and keyboard sends still work. */
+  .tll-form.tq-hold .tll-form__nav [data-submit] { pointer-events:none; }
+
+  /* 6. Thank-you summary (snippets/titan-quote-summary), inside the existing success div of all three forms */
+  .tq-vh { position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .tqs { display:grid; gap:14px; justify-self:stretch; width:100%; box-sizing:border-box; text-align:left; color:#071a3d; }
+  .tqs [hidden] { display:none !important; }
+  .tqs .tqs__seal { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#16a34a; color:#fff; box-shadow:0 0 0 6px #dcfce7; }
+  .tqs .tqs__seal svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .tqs h3.tqs__h { margin:0; font-size:1.32rem; line-height:1.2; font-weight:900; letter-spacing:-.012em; color:#071a3d; text-wrap:balance; }
+  .tqs p.tqs__lead { margin:0; font-size:1rem; line-height:1.5; font-weight:500; color:#334155; text-wrap:pretty; }
+  .tqs p.tqs__lead b { font-weight:800; color:#071a3d; }
+  .tqs ol.tqs__track { list-style:none; margin:0; padding:6px 14px; border-radius:16px; background:#f5f8ff; border:1px solid #dfe6f3; }
+  .tqs .tqs__track li { position:relative; display:grid; gap:1px; min-height:52px; margin:0; padding:9px 0 9px 34px; }
+  .tqs .tqs__track li::before { content:""; position:absolute; left:2px; top:11px; width:20px; height:20px; box-sizing:border-box; border-radius:50%; border:2px solid #c9d4e6; background:#fff; }
+  .tqs .tqs__track li:not(:last-child)::after { content:""; position:absolute; left:11px; top:33px; bottom:-9px; border-left:2px solid #dfe6f3; }
+  .tqs .tqs__track li.is-done::before { border-color:#16a34a; background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat; }
+  .tqs .tqs__track li.is-done::after { border-left-color:#86d9a5; }
+  .tqs .tqs__track li.is-now::before { border-color:#0b5cff; box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 10px #0b5cff; }
+  .tqs[data-tqs-open="0"] .tqs__track li.is-now::before { border-color:#f59e0b; box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 10px #f59e0b; }
+  .tqs .tqs__pulse { position:absolute; left:2px; top:11px; width:20px; height:20px; box-sizing:border-box; border-radius:50%; border:2px solid #0b5cff; opacity:0; pointer-events:none; }
+  .tqs[data-tqs-open="0"] .tqs__pulse { display:none; }
+  .tqs .tqs__track b { font-size:.95rem; line-height:1.3; font-weight:800; color:#071a3d; }
+  .tqs .tqs__track small { font-size:.84rem; line-height:1.35; font-weight:600; color:#475569; }
+  .tqs a.tqs__photo { display:flex; align-items:center; gap:12px; min-height:64px; padding:12px 14px; border-radius:16px; background:#fff; border:1.5px dashed #9db8f5; color:#071a3d; text-decoration:none; }
+  .tqs .tqs__photo-ic { display:grid; place-items:center; flex:0 0 44px; height:44px; border-radius:12px; background:#e8f0ff; color:#0b5cff; }
+  .tqs .tqs__photo-ic svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .tqs .tqs__photo b { display:block; font-size:.98rem; line-height:1.25; font-weight:800; }
+  .tqs .tqs__photo small { display:block; margin-top:2px; font-size:.82rem; line-height:1.35; font-weight:600; color:#475569; }
+  .tqs a:focus-visible { outline:3px solid #0b5cff; outline-offset:2px; }
+  /* thank-you view: the summary's own call card is the only one shown (no repeat of the hero card below it), no blank
+     screen-height space under the summary, and no "Same-day pickups today" photo tag after hours. Needs :has(); older
+     browsers keep the plain layout. */
+  .tll-hero:has(.tll-form__success) .tll-hero__ctas > .tq-call, .tho-hero:has(.tll-form__success) .tho-more > .tq-call { display:none; }
+  .tll-hq .tll-form:has(> .tll-form__success) { min-height:0; }
+  .tll-hq:has(.tqs[data-tqs-open="0"]) .tlh-tag { display:none; }
+  .quote-form__success .tqs { padding:18px 16px; border-radius:18px; background:#fff; box-shadow:0 0 0 1px #dfe6f3, 0 10px 24px -12px rgba(11,40,99,.2); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tqs .tqs__seal { animation:tqPop .4s cubic-bezier(.2,.8,.2,1) .05s both; }
+    .tqs .tqs__pulse { animation:tqPulse 1.8s cubic-bezier(.2,.8,.2,1) .4s 3 both; }
+  }
+  @keyframes tqPulse { 0% { opacity:.55; transform:scale(1); } 100% { opacity:0; transform:scale(2); } }
+
+  /* 7. Call card "Sam and his man with the mini truck, on the move" (snippets/titan-call-card) */
+  .tq-call { display:grid; grid-template-columns:minmax(0, 1fr); gap:12px; box-sizing:border-box; width:100%; padding:16px; border-radius:20px; background:#fff; color:#071a3d; text-align:left; box-shadow:0 0 0 1px #dfe6f3, 0 1px 2px rgba(7,26,61,.05), 0 12px 28px -14px rgba(11,40,99,.24); }
+  .tll-hero__ctas > .tq-call { flex:1 1 100%; }
+  .tq-call .tq-call__top { display:flex; align-items:center; gap:12px; min-width:0; }
+  .tq-call img.tq-call__face { flex:0 0 56px; width:56px; height:56px; border-radius:50%; object-fit:cover; background:#e8f0ff; box-shadow:0 0 0 3px #fff, 0 0 0 5px #bbf7d0; }
+  .tq-call .tq-call__txt { display:grid; gap:2px; min-width:0; }
+  .tq-call .tq-call__txt p { margin:0; }
+  .tq-call p.tq-call__eyebrow { font-size:.78rem; line-height:1.3; font-weight:800; letter-spacing:.02em; color:#15803d; }
+  .tq-call p.tq-call__h { font-size:1.12rem; line-height:1.22; font-weight:900; letter-spacing:-.01em; color:#071a3d; text-wrap:balance; }
+  .tq-call p.tq-call__h span { color:#15803d; }
+  .tq-call p.tq-call__st { display:flex; align-items:flex-start; gap:7px; margin-top:4px; font-size:.82rem; line-height:1.3; font-weight:700; color:#166534; }
+  .tq-call .tq-call__st i { position:relative; flex:none; width:8px; height:8px; margin-top:5px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,.2); }
+  .tq-call .tq-call__sw { display:grid; min-width:0; }
+  .tq-call .tq-call__sw > span { grid-area:1 / 1; visibility:hidden; }
+  .tq-call:not([data-tq-open]) .tq-call__sw > [data-st="none"], .tq-call[data-tq-open="1"] .tq-call__sw > [data-st="open"], .tq-call[data-tq-open="0"] .tq-call__sw > [data-st="later"] { visibility:visible; }
+  /* neutral line (no JavaScript yet): grey dot and text, never the green "open" look */
+  .tq-call:not([data-tq-open]) p.tq-call__st { color:#475569; }
+  .tq-call:not([data-tq-open]) .tq-call__st i { background:#94a3b8; box-shadow:0 0 0 3px rgba(148,163,184,.25); }
+  .tq-call .tq-call__sw > span { text-wrap:pretty; }
+  .tq-call[data-tq-open="0"] p.tq-call__st { color:#92400e; }
+  .tq-call[data-tq-open="0"] .tq-call__st i { background:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.22); }
+  .tq-call .tq-call__btns { display:grid; grid-template-columns:minmax(0, 1fr); gap:8px; }
+  .tq-call .tq-call__btns a { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 12px; border-radius:14px; font-size:1rem; font-weight:800; line-height:1.1; text-decoration:none; white-space:normal; text-align:center; }
+  .tq-call .tq-call__btns a b { white-space:nowrap; }
+  .tq-call .tq-call__btns a.tq-call__call { min-height:56px; background:#15803d; color:#fff; box-shadow:0 1px 0 #166534, 0 6px 14px rgba(22,163,74,.2); }
+  .tq-call .tq-call__btns a.tq-call__call b { font-weight:900; }
+  .tq-call .tq-call__btns a.tq-call__sms { background:#fff; color:#071a3d; border:1.5px solid #7c8ca6; font-size:.95rem; }
+  .tq-call .tq-call__btns svg { flex:none; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .tq-call .tq-call__btns a:focus-visible { outline:3px solid #0b5cff; outline-offset:2px; }
+  .tq-call.tq-call--done { padding:14px; background:#f5f8ff; box-shadow:none; border:1px solid #dbe6ff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tq-call .tq-call__btns a { transition:transform .12s ease; }
+    .tq-call .tq-call__btns a:active { transform:scale(.98); }
+    .tq-call[data-tq-open="1"] .tq-call__st i::after { content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid #22c55e; opacity:0; animation:tqPulse 1.8s ease-out .6s 3 both; }
+  }
+  @media (max-width: 359px) { .tq-call { padding:14px; } .tq-call .tq-call__btns a { font-size:.95rem; } }
+  @media (min-width: 900px) { .tq-call { max-width:480px; padding:20px; } .tq-call .tq-call__btns a.tq-call__sms { display:none; } }
+
+  /* 8. Calmer area under the main button (Sam, 21 Dec 8:04am), both forms: the text-a-photo box as it was, the Google
+     rating as one light line (no box), the two trust ticks "Wrapped in blankets & strapped" and "Free quote, no obligation"
+     and the privacy note as one small muted line. The other two ticks, the review quote and the footer line are out of
+     the markup. The ticks share one line, with a dot between them, only when the list is at least 28.6em wide (the
+     line's width in Inter, so from about 390px on a phone); narrower, or with large text, they sit as two short centred
+     lines and no dot is left hanging. Browsers without container queries keep the two lines. */
+  .tll-hq .tll-trustrow { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:5px 0; margin:0; padding:0; font-size:.7rem; color:#475569; container-type:inline-size; }
+  .tll-hq .tll-trustrow .tll-trustrow__g { flex:0 0 100%; display:flex; justify-content:center; align-items:center; gap:6px; margin:0; padding:0; border:0; border-radius:0; background:none; font-size:.8rem; font-weight:700; line-height:1.3; color:#071a3d; }
+  .tll-hq .tll-trustrow .tll-trustrow__g span { font-size:.86rem; letter-spacing:1px; line-height:1; color:#f59e0b; }
+  .tll-hq .tll-trustrow .tll-hl { flex:0 0 100%; display:flex; gap:0; justify-content:center; align-items:center; margin:0; padding:0; border:0; border-radius:0; background:none; white-space:nowrap; font-weight:500; line-height:1.35; color:#475569; }
+  @container (min-width: 28.6em) {
+    .tll-hq .tll-trustrow .tll-hl { flex:0 0 auto; }
+    .tll-hq .tll-trustrow .tll-hl + .tll-hl::before { content:""; flex:none; width:3px; height:3px; margin:0 .45em; border-radius:50%; background:#94a3b8; }
+  }
+  .tll-hq .tll-form__fine { margin:0; font-size:.7rem; font-weight:500; line-height:1.4; color:#64748b; text-wrap:balance; }
+  .tll-hq .tll-form__fine svg { width:1.1em; height:1.1em; margin-right:4px; vertical-align:-2px; color:#16a34a; }
 {% endstylesheet %}
 
 {% schema %}

@@ -42,8 +42,7 @@
 
       {%- if form.posted_successfully? -%}
         <div class="quote-form__success" tabindex="-1" autofocus>
-          <p style="margin:0 0 6px;font-weight:800;font-size:1.05rem;color:#14532d">Your fixed price is on its way!</p>
-          {{- block_settings.success_text -}}
+          {%- render 'titan-quote-summary', form_id: form_id, phone: '0469 717 535', phone_intl: '+61469717535', open_hour: 7, close_hour: 19 -%}
         </div>
       {%- else -%}
         <div class="quote-form__row">
@@ -64,6 +63,7 @@
             id="{{ form_id }}-phone"
             class="quote-form__input"
             autocomplete="tel"
+            inputmode="tel"
             name="contact[phone]"
             placeholder="04"
             required
@@ -112,7 +112,7 @@
           placeholder="Tell us what needs moving and your preferred date"
         >{{- form.body -}}</textarea>
 
-        <div class="titan-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Last step &middot; your fixed price is on its way</b><small>Sam texts and emails it to you, usually within minutes (7am to 7pm).</small></span></div>
+        <div class="titan-onway" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg><span><b>Sam texts and emails your price</b><small>Usually within minutes (7am to 7pm).</small></span></div>
         <button type="submit" class="button quote-form__submit">
           {{- block_settings.submit_text -}}
         </button>
@@ -130,6 +130,7 @@
     TitanFormHelp.email(el('email'));
   })();
 </script>
+{%- render 'titan-quote-live' -%}
 
 {% stylesheet %}
   .quote-form__inner {

@@ -122,12 +122,12 @@
         <h1 class="tho-h1">Two Men &amp; a Mini Truck for <em>Small Moves</em>, Furniture Pickup &amp; Delivery in Sydney</h1>
         <p class="tho-sub">Sydney&rsquo;s small-move removalists. <strong>Two careful movers and a mini truck</strong> for couches, fridges, beds, Marketplace and store pickups, and studio or 1-bedroom moves. Wrapped in blankets, fixed price before we start, often today.</p>
       </div>
-      <div class="tho-topcall">{{ callbtn | replace: '%%LBL%%', 'Call now &middot; fixed price on the phone' }}</div>
+      <div class="tho-topcall">{{ callbtn | replace: '%%LBL%%', 'Call now &middot; get your price on the phone' }}</div>
       <div class="tho-quote" id="instant-quote">
         {%- render 'titan-home-quote-card', phone: s.phone, phone_intl: phone_intl, uid: section.id -%}
       </div>
       <div class="tho-more">
-        {{ callbtn | replace: '%%LBL%%', 'Call your Sydney removalist team' }}
+        {%- render 'titan-call-card', phone: s.phone, phone_intl: phone_intl, open_hour: 7, close_hour: 19 -%}
         <div class="tho-ctas2">
           <a class="tho-qbtn tho-qbtn--ghost" href="#tho-crew">{{ i_team }}<span>Compare crews and trucks</span></a>
         </div>
@@ -310,7 +310,7 @@
 
   /* Hero */
   .tho-hero { color:var(--ink); padding:24px 0 34px; background:linear-gradient(180deg, #fff 0%, #eef4ff 100%); }
-  .tho-hero { position:relative; overflow:hidden; isolation:isolate; }
+  .tho-hero { position:relative; overflow:hidden; overflow:clip; isolation:isolate; }
   .tho .tho-art, .tho .tho-wave { stroke:none; }
   .tho-art { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
   /* 17 Dec light hero: the inline art was drawn for navy, so its white strokes are re-tinted blue here */
