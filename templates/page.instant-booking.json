@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "booking": {
+      "type": "titan-instant-booking",
+      "settings": {
+        "demo": true
+      }
+    }
+  },
+  "order": ["booking"]
+}
