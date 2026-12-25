@@ -2654,13 +2654,13 @@ function pay(){
 var NEXT='titan-av-next',SENT='titan-av-sent';
 function sig(){return JSON.stringify([S.a,S.b,S.fa,S.fb,S.items,S.crew,S.date,S.time,S.tier,S.name,S.phone,S.email,S.aa,S.ab,S.notes])}
 function send(next){
-  var f=$('tib-form'),e=now(),o={source:'Instant booking page',pickup_suburb:S.a.s,delivery_suburb:S.b.s,body:S.items.map(function(i){return i.qty+' x '+itemName(i)}).join(', '),preferred_date:P.fmtDate(S.date)+', around '+P.clockWord(S.time),pickup_access:floorName(S.fa),delivery_access:floorName(S.fb),access_note:S.notes.trim(),help_lifting:S.crew===1?HELP:'',terms:'Accepted '+stamp(),service:{standard:'Standard',vip:'VIP',express:'Express'}[S.tier]+', '+(S.crew===2?'2 people':'1 person'),estimated_price:e?range(e):'Sam to price',booking_fee:e?P.money(FEE.amount)+', sent to the checkout to pay':'None, request only',pickup_address:S.aa.trim(),delivery_address:S.ab.trim(),name:S.name.trim(),phone:S.phone.trim(),email:S.email.trim()};
+  var f=$('tib-form'),e=now(),o={source:'Instant booking page',pickup_suburb:S.a.s,delivery_suburb:S.b.s,body:S.items.map(function(i){return i.qty+' x '+itemName(i)}).join(', '),preferred_date:P.fmtDate(S.date)+', around '+P.clockWord(S.time),pickup_access:floorName(S.fa),delivery_access:floorName(S.fb),access_note:S.notes.trim(),help_lifting:S.crew===1?HELP:'',terms:'Accepted '+stamp(),service:{standard:'Standard',vip:'VIP',express:'Express'}[S.tier]+', '+(S.crew===2?'2 people':'1 person'),estimated_price:e?range(e):'Not priced online',booking_fee:e?P.money(FEE.amount)+', sent to the checkout to pay':'None, request only',pickup_address:S.aa.trim(),delivery_address:S.ab.trim(),name:S.name.trim(),phone:S.phone.trim(),email:S.email.trim()};
   Object.keys(o).forEach(function(k){if(!o[k])return;var n='contact['+k+']',i=f.querySelector('[name="'+n+'"]');if(!i){i=document.createElement('input');i.type='hidden';i.name=n;f.appendChild(i)}i.value=o[k]});
   sessionStorage.setItem(NEXT,next);sessionStorage.setItem(SENT,sig());
   f.requestSubmit?f.requestSubmit():f.submit();
 }
 function shopFinish(){
-  var e=now(),g=$('go'),back=function(){g.disabled=false;change();err('That didn\u2019t go through. Try again, or call Sam on 0469 717 535.')};
+  var e=now(),g=$('go'),back=function(){g.disabled=false;change();err('That didn\u2019t go through. Try again, or call us on 0469 717 535.')};
   g.disabled=true;g.textContent=e?'Opening checkout':'Sending';
   if(!e){try{send('sent')}catch(x){back()}return}
   pay().then(function(){if(sessionStorage.getItem(SENT)===sig())location.href='/checkout';else send('pay')}).catch(back);
@@ -2673,7 +2673,7 @@ function returned(){
   try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])contact_posted=true&?/,'$1').replace(/[?&]$/,''))}catch(x){}
   $('nav').hidden=true;$('steps').hidden=true;side.hidden=true;main.className='fin';
   if(n==='pay'){main.innerHTML='<h1 tabindex="-1">Opening the checkout</h1><p class="sub">Pay the '+P.money(FEE.amount)+' booking fee to book. It comes off your price.</p><a class="paybtn" href="/checkout">Go to checkout</a>';setTimeout(function(){location.href='/checkout'},700);return true}
-  main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+', Sam has your request</h1><p class="sub">He\u2019ll text '+esc(S.phone)+' with a price. Nothing is booked until you both agree.</p><div class="card"><h2>'+esc(S.a.s)+' to '+esc(S.b.s)+'</h2><ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join(', ')+'</li></ul></div>';
+  main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+', we have your request</h1><p class="sub">We\u2019ll text '+esc(S.phone)+' with a price. Nothing is booked until you both agree.</p><div class="card"><h2>'+esc(S.a.s)+' to '+esc(S.b.s)+'</h2><ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join(', ')+'</li></ul></div>';
   try{sessionStorage.removeItem(KEY)}catch(x){}return true;
 }
 function onShop(){return !!window.Shopify&&/(^|\.)titanexpress\.com\.au$/.test(location.hostname)}
@@ -2705,13 +2705,33 @@ function where(){
   });
   $('swap').onclick=function(){var t=S.a;S.a=S.b;S.b=t;t=S.fa;S.fa=S.fb;S.fb=t;where();change()};
 }
-function add(key,name){
+/* Each item added floats up as its name, then sits in a floating strip above the buttons (Sam, 25 Dec 2026). */
+var lastAdd='';
+function iid(i){return i.key+(i.key==='other'?':'+i.name:'')}
+function calm(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+function fly(text,from){
+  if(!from||calm())return;var r=from.getBoundingClientRect(),s=document.createElement('span');
+  s.className='fly';s.textContent='+ '+text;s.style.left=Math.min(Math.max(r.left+r.width/2,90),innerWidth-90)+'px';s.style.top=Math.max(r.top,70)+'px';
+  s.addEventListener('animationend',function(){s.remove()});setTimeout(function(){s.remove()},1400);document.body.appendChild(s);
+}
+function add(key,name,from){
   var i=S.items.filter(function(x){return x.key===key&&(key!=='other'||x.name===name)})[0];
-  if(i)i.qty++;else S.items.push(key==='other'?{key:key,name:name,qty:1}:{key:key,qty:1});
+  if(i)i.qty++;else S.items.push(i=key==='other'?{key:key,name:name,qty:1}:{key:key,qty:1});
+  bumped(i,from);
+}
+function bumped(i,from){
+  var n=S.items.reduce(function(a,x){return a+x.qty},0);
+  lastAdd=iid(i);fly(itemName(i),from);$('say').textContent=itemName(i)+' added. '+n+(n===1?' item':' items')+' so far.';
+}
+function tray(){
+  var t=$('tray'),hit=lastAdd;lastAdd='';
+  t.hidden=S.step!==2||!S.items.length;
+  t.innerHTML=S.items.map(function(i){var n=esc(itemName(i));return'<button type="button" class="chip'+(hit===iid(i)?(i.qty>1?' bump':' new'):'')+'" aria-label="'+n+', '+i.qty+'. Show your items">'+n+(i.qty>1?'<b>'+i.qty+'</b>':'')+'</button>'}).join('');
+  var c=t.querySelector('.new,.bump');if(c)t.scrollLeft=c.offsetLeft-16;
 }
 function what(){
   main.innerHTML='<h1 tabindex="-1">What are you moving?</h1><p class="sub">Search, or tap a group. If it is not listed, type its name and add it.</p><div class="card"><div class="ac"><label class="f" for="find">Find an item</label><input class="in" id="find" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="findl" placeholder="For example, fridge"><ul class="list" id="findl" role="listbox" hidden></ul></div><div class="cats" id="cats"></div></div><div class="card" id="mine"></div>';
-  ac($('find'),$('findl'),function(t){var r=P.suggestItems(t),h=(Array.isArray(r)?r:r.hits||r.keys||[]).map(function(x){return typeof x==='string'?x:x.key}).filter(function(k){return IT[k]&&k!=='other'}).slice(0,6);var own=[{own:t.trim().slice(0,60)}];return Array.isArray(r)&&r[0]&&r[0].auto&&!r[0].custom?h.concat(own):own.concat(h)},function(x){return x.own?'Add "'+esc(x.own)+'"':esc(IT[x].label)},function(x){if(x.own)add('other',x.own);else add(x);$('find').value='';err('');change();mine()});
+  ac($('find'),$('findl'),function(t){var r=P.suggestItems(t),h=(Array.isArray(r)?r:r.hits||r.keys||[]).map(function(x){return typeof x==='string'?x:x.key}).filter(function(k){return IT[k]&&k!=='other'}).slice(0,6);var own=[{own:t.trim().slice(0,60)}];return Array.isArray(r)&&r[0]&&r[0].auto&&!r[0].custom?h.concat(own):own.concat(h)},function(x){return x.own?'Add "'+esc(x.own)+'"':esc(IT[x].label)},function(x){if(x.own)add('other',x.own,$('find'));else add(x,'',$('find'));$('find').value='';err('');change();mine()});
   cats();mine();
 }
 function cats(){
@@ -2719,7 +2739,7 @@ function cats(){
 }
 function mine(){
   var h=heavy();
-  $('mine').innerHTML='<h2>Your items</h2>'+(S.items.length?'<ul class="items">'+S.items.map(function(i,n){var t=esc(itemName(i));return'<li><span>'+t+(i.key==='other'?' <small>(Sam will check this one)</small>':'')+'</span><div class="qty"><button type="button" data-n="'+n+'" data-d="-1" aria-label="Remove one '+t+'">&minus;</button><b>'+i.qty+'</b><button type="button" data-n="'+n+'" data-d="1" aria-label="Add one '+t+'">+</button></div></li>'}).join('')+'</ul>':'<p class="sub" style="margin:0">Nothing added yet.</p>')+(h.length?'<div class="note"><b>This may need two people.</b> '+esc(h.map(itemName).join(', ').replace(/, ([^,]*)$/,' and $1'))+(h.length>1?' are':' is')+' heavy or awkward. On the next step, choose 1 person if someone can help at both ends, or 2 people.</div>':'');
+  $('mine').innerHTML='<h2>Your items</h2>'+(S.items.length?'<ul class="items">'+S.items.map(function(i,n){var t=esc(itemName(i));return'<li><span>'+t+(i.key==='other'?' <small>(we\u2019ll check this one)</small>':'')+'</span><div class="qty"><button type="button" data-n="'+n+'" data-d="-1" aria-label="Remove one '+t+'">&minus;</button><b>'+i.qty+'</b><button type="button" data-n="'+n+'" data-d="1" aria-label="Add one '+t+'">+</button></div></li>'}).join('')+'</ul>':'<p class="sub" style="margin:0">Nothing added yet.</p>')+(h.length?'<div class="note"><b>This may need two people.</b> '+esc(h.map(itemName).join(', ').replace(/, ([^,]*)$/,' and $1'))+(h.length>1?' are':' is')+' heavy or awkward. On the next step, choose 1 person if someone can help at both ends, or 2 people.</div>':'');
 }
 function cal(){
   var y=+S.month.slice(0,4),m=+S.month.slice(5,7)-1,f=new Date(y,m,1),lead=(f.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=P.todayIso(),out='';
@@ -2734,11 +2754,11 @@ function cal(){
 function when(){
   if(!S.date||closed(S.date)){S.date=P.defaultDate();while(P.isHoliday(S.date)||tierFor(S.date,'09:00')==='express')S.date=P.addDays(S.date,1);S.tier='standard';S.month=''}if(!S.month)S.month=S.date.slice(0,7);
   var one=P.estimate({items:S.items,flights:fl(S.fa)+fl(S.fb),km:km()},'standard');
-  main.innerHTML='<h1 tabindex="-1">Pick a day and see the price</h1><p class="sub">Charged by time. These prices are worked out from your items, floors and drive.</p><div class="crew"><button type="button" data-crew="1" aria-pressed="'+(S.crew===1)+'"><b>1 person</b><span>From '+P.money(one.lo)+' on weekdays</span></button><button type="button" data-crew="2" aria-pressed="'+(S.crew===2)+'"><b>2 people</b><span>'+(TWO_PEOPLE?'For heavy items or stairs':'Sam texts you the price')+'</span></button></div>'+included()+'<div class="card" id="cal"></div><div class="card" id="pick"></div>';
+  main.innerHTML='<h1 tabindex="-1">Pick a day and see the price</h1><p class="sub">Charged by time. These prices are worked out from your items, floors and drive.</p><div class="crew"><button type="button" data-crew="1" aria-pressed="'+(S.crew===1)+'"><b>1 person</b><span>From '+P.money(one.lo)+' on weekdays</span></button><button type="button" data-crew="2" aria-pressed="'+(S.crew===2)+'"><b>2 people</b><span>'+(TWO_PEOPLE?'For heavy items or stairs':'We\u2019ll text you the price')+'</span></button></div>'+included()+'<div class="card" id="cal"></div><div class="card" id="pick"></div>';
   days();
 }
 function days(){
-  $('cal').innerHTML=cal()+'<p class="key">'+(priced()?'Each day shows the lowest estimate for your job. Weekends use the Express rate.':'Pick a day and Sam will text you a two person price.')+' On public holidays, call Sam on <a href="tel:+61469717535">0469 717 535</a>.</p>';
+  $('cal').innerHTML=cal()+'<p class="key">'+(priced()?'Each day shows the lowest estimate for your job. Weekends use the Express rate.':'Pick a day and we\u2019ll text you a two person price.')+' On public holidays, call us on <a href="tel:+61469717535">0469 717 535</a>.</p>';
   pick();
 }
 function pick(){
@@ -2746,29 +2766,29 @@ function pick(){
   if(A.expressOnly)S.tier='express';
   for(var x=7*60;x<=18*60;x+=30){var t=('0'+Math.floor(x/60)).slice(-2)+':'+('0'+x%60).slice(-2);if(S.date===P.todayIso()&&t<P.defaultTime())continue;times+='<option value="'+t+'"'+(t===S.time?' selected':'')+'>'+P.clockWord(t)+(P.inStandardHours(t)?'':' (Express rate)')+'</option>'}
   var out='<h2>'+esc(P.fmtDate(S.date))+'</h2><label class="f" for="time">Preferred start time</label><select class="in" id="time">'+times+'</select>';
-  if(h)out+='<div class="note">This is a public holiday, so there is no online price. Send your request and Sam will text you, or call 0469 717 535.</div>';
-  else if(!priced())out+='<div class="note">Two people carry everything for you. Send your request and Sam will text you the price.</div>';
+  if(h)out+='<div class="note">This is a public holiday, so there is no online price. Send your request and we\u2019ll text you, or call 0469 717 535.</div>';
+  else if(!priced())out+='<div class="note">Two people carry everything for you. Send your request and we\u2019ll text you the price.</div>';
   else{
     var T=[['standard','Standard','Weekdays, '+P.hoursWords()],['vip','VIP','Within '+R.vipWindowHours+' hours of your start time'],['express','Express','As soon as possible, weekends and after hours']].filter(function(q){return A[q[0]]});
     out+='<div class="speed" role="radiogroup" aria-label="Speed">'+T.map(function(q){return'<label><input type="radio" name="tier" value="'+q[0]+'"'+(S.tier===q[0]?' checked':'')+'><span><b>'+q[1]+'</b><small>'+q[2]+'</small></span><strong>'+range(est(S.date,S.time,q[0]))+'</strong></label>'}).join('')+'</div>';
     var e=now();
-    out+='<ul class="lines"><li><b>'+P.money(e.first)+'</b> for the first '+R.includedMinutes+' minutes, then <b>'+P.money(e.per30)+'</b> for each extra '+R.blockMinutes+' minutes or part of it</li><li>About '+dur(e.loMin)+' to '+dur(e.hiMin)+' for your job</li><li>Tolls are included</li><li>The final price depends on the time it takes. Sam confirms by text.</li></ul>';
+    out+='<ul class="lines"><li><b>'+P.money(e.first)+'</b> for the first '+R.includedMinutes+' minutes, then <b>'+P.money(e.per30)+'</b> for each extra '+R.blockMinutes+' minutes or part of it</li><li>About '+dur(e.loMin)+' to '+dur(e.hiMin)+' for your job</li><li>Tolls are included</li><li>The final price depends on the time it takes. We confirm by text.</li></ul>';
   }
   $('pick').innerHTML=out;change();
 }
-/* Sam, 25 Dec 2026: say what they are booking, and a notice to tick before paying. Matches the live Terms and Conditions. */
+/* Sam, 25 Dec 2026: say what they are booking, and ONE notice with one tick before paying (help to lift, we may call, terms). His word: no damage wording, and never his name on the form. */
 var TERMS='https://www.titanexpress.com.au/pages/terms-and-conditions',HELP='Customer will have someone to help at pickup and delivery';
 var LIFT='<svg viewBox="0 0 200 84" width="200" height="84" aria-hidden="true"><g fill="var(--navy)"><circle cx="38" cy="13" r="10"/><circle cx="162" cy="13" r="10"/></g><g fill="none" stroke="var(--navy)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M36 32v24M36 34l24 12M36 56l-9 22M36 56l11 22M164 32v24M164 34l-24 12M164 56l9 22M164 56l-11 22"/></g><rect x="62" y="24" width="76" height="34" rx="5" fill="var(--gold)"/><path d="M62 40h76" stroke="var(--navy)" stroke-width="2.5"/></svg>';
 function included(){var two=S.crew===2;return'<div class="card svc"><p class="eye">What you\u2019re booking</p><h2>'+(two?'Two professional removalists':'One professional, trained removalist')+'</h2><ul class="ticks">'+(two?'':'<li>5 years of moving experience</li>')+'<li>All the gear, including trolleys</li><li>Protective blankets and cling wrap</li><li>Oversize van</li></ul></div>'}
 function notice(){
-  var one=S.crew===1,h=heavy(),n=h.map(function(i){return esc(itemName(i)).toLowerCase()});
-  return'<div class="card stop" id="stop">'+(one?LIFT+'<h2>One removalist can\u2019t lift heavy or awkward items alone</h2><p>'+(n.length?'<b>Your '+n.join(' and ')+' need'+(n.length>1||h[0].qty>1?'':'s')+' two people.</b> ':'')+'Please have someone able to lift at pickup and at delivery. If there\u2019s no one and it isn\u2019t safe to move, the job may not go ahead and a cancellation fee may apply.</p><button type="button" class="swap" data-two="1">No one to help? Choose 2 people</button>':'<h2>Before you send</h2>')
-    +'<p>We wrap and handle everything with care, but minor marks can happen when furniture is moved. Tell us about any damage within 24 hours of delivery.</p><p>If we need more details to get your price right, Sam will call or text you from 0469\u00a0717\u00a0535.</p><label class="agree"><input type="checkbox" id="ok"'+(S.ok?' checked':'')+'><span>I understand'+(one?', I\u2019ll have someone to help,':'')+' and I accept the <a href="'+TERMS+'" target="_blank" rel="noopener">Terms and Conditions</a>, including section 8, Insurance.</span></label></div>';
+  var one=S.crew===1,h=heavy(),n=h.map(function(i){return esc(itemName(i)).toLowerCase()}).join(', ').replace(/, ([^,]*)$/,' and $1');
+  return'<div class="card stop" id="stop">'+(one?LIFT+'<h2>Heavy and awkward jobs may need help</h2><p>One removalist can\u2019t lift heavy or awkward items alone. '+(h.length?'<b>Your '+n+' need'+(h.length>1||h[0].qty>1?'':'s')+' two people.</b> ':'')+'Please have someone able to help at pickup and at delivery. If there\u2019s no one and it isn\u2019t safe to move, the job may not go ahead and a cancellation fee may apply.</p><button type="button" class="swap" data-two="1">No one to help? Choose 2 people</button>':'<h2>Before you send</h2>')
+    +'<p>If we need more details to give you an accurate price, we\u2019ll call you from 0469\u00a0717\u00a0535.</p><p>See our <a href="'+TERMS+'" target="_blank" rel="noopener">Terms and Conditions</a>.</p><label class="agree"><input type="checkbox" id="ok"'+(S.ok?' checked':'')+'><span>I understand and accept these terms.</span></label></div>';
 }
-function feeCard(){var e=now();return'<div class="card fee"><h2>What you pay</h2><dl><dt>Booking fee now</dt><dd>'+P.money(FEE.amount)+'</dd><dt>On the day, about</dt><dd>'+left(e)+'</dd><dt>Estimated total</dt><dd>'+range(e)+'</dd></dl><p class="key">Sam texts you to confirm the time. If we can\u2019t do it, you get the '+P.money(FEE.amount)+' back in full.</p></div>'}
+function feeCard(){var e=now();return'<div class="card fee"><h2>What you pay</h2><dl><dt>Booking fee now</dt><dd>'+P.money(FEE.amount)+'</dd><dt>On the day, about</dt><dd>'+left(e)+'</dd><dt>Estimated total</dt><dd>'+range(e)+'</dd></dl><p class="key">We\u2019ll text you to confirm the time. If we can\u2019t do it, you get the '+P.money(FEE.amount)+' back in full.</p></div>'}
 function details(){
   function f(id,l,type,extra){return'<div style="margin-bottom:14px"><label class="f" for="'+id+'">'+l+'</label><input class="in" id="'+id+'" type="'+type+'" value="'+esc(S[id])+'" '+(extra||'')+'></div>'}
-  main.innerHTML='<h1 tabindex="-1">Your details</h1><p class="sub">'+(now()?'Pay the '+P.money(FEE.amount)+' booking fee at checkout to book. It comes off your price.':'Nothing to pay now. Sam checks the job and texts you a price.')+'</p>'+(now()?feeCard():'')+'<div class="card">'+f('name','Name','text','autocomplete="name"')+f('phone','Mobile','tel','autocomplete="tel" inputmode="tel"')+f('email','Email','email','autocomplete="email" inputmode="email"')+'</div><div class="card">'+f('aa','Pickup street address (optional)','text','autocomplete="off"')+f('ab','Delivery street address (optional)','text','autocomplete="off"')+'<label class="f" for="notes">Anything we should know? (optional)</label><textarea class="in" id="notes" rows="3" placeholder="Tight hallway, parking, extra stop">'+esc(S.notes)+'</textarea></div>'+notice();
+  main.innerHTML='<h1 tabindex="-1">Your details</h1><p class="sub">'+(now()?'Pay the '+P.money(FEE.amount)+' booking fee at checkout to book. It comes off your price.':'Nothing to pay now. We check the job and text you a price.')+'</p>'+(now()?feeCard():'')+'<div class="card">'+f('name','Name','text','autocomplete="name"')+f('phone','Mobile','tel','autocomplete="tel" inputmode="tel"')+f('email','Email','email','autocomplete="email" inputmode="email"')+'</div><div class="card">'+f('aa','Pickup street address (optional)','text','autocomplete="off"')+f('ab','Delivery street address (optional)','text','autocomplete="off"')+'<label class="f" for="notes">Anything we should know? (optional)</label><textarea class="in" id="notes" rows="3" placeholder="Tight hallway, parking, extra stop">'+esc(S.notes)+'</textarea></div>'+notice();
   ['name','phone','email','aa','ab','notes'].forEach(function(i){$(i).addEventListener('input',function(){S[i]=this.value;this.classList.remove('bad');save()})});
   $('ok').addEventListener('change',function(){S.ok=this.checked;$('stop').classList.remove('bad');if(S.ok)err('');save()});
 }
@@ -2782,8 +2802,8 @@ function sideDraw(){
   if(k!=null&&window.TitanMap)try{TitanMap.render($('map'),{from:{lat:S.a.la,lon:S.a.lo,label:S.a.s},to:{lat:S.b.la,lon:S.b.lo,label:S.b.s},km:k,minutes:P.driveMinutes(k),mode:'auto'})}catch(x){}
 }
 function change(){
-  save();sideDraw();var e=now();
-  $('price').innerHTML=S.step>2?(e?'<b>'+range(e)+'</b>estimate':'<b>Sam will text</b>your price'):'';
+  save();sideDraw();tray();var e=now();
+  $('price').innerHTML=S.step>2?(e?'<b>'+range(e)+'</b>estimate':'<b>We\u2019ll text</b>your price'):'';
   $('back').hidden=S.step===1;$('go').textContent=['Next','Get my price','Continue',e?'Pay '+P.money(FEE.amount):'Request booking'][S.step-1];
 }
 function err(t){$('err').textContent=t;$('err').hidden=!t}
@@ -2803,14 +2823,14 @@ function finish(){
   var e=now();
   if(onShop()&&$('tib-form'))return shopFinish();
   sent=true;$('nav').hidden=true;$('steps').hidden=true;side.hidden=true;
-  main.className='fin';main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+''+(e?', one last step':', this is what the customer will see')+'</h1><div class="note" style="margin:0 0 14px"><b>This is a draft.</b> Nothing was sent and nothing is booked.'+(e?' The button below opens your real checkout, so a card entered there is really charged.':'')+'</div><div class="card"><h2>'+esc(S.a.s)+' to '+esc(S.b.s)+'</h2>'+(e?'<p class="big">'+range(e)+'</p>':'<p class="big">Sam will text your price</p>')+'<ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join(', ')+'</li><li>'+(S.crew===2?'2 people':'1 person')+' and oversize van</li><li>Sam will text '+esc(S.phone)+' to confirm</li></ul></div>'+(e?feeCard()+'<a class="paybtn" target="_blank" rel="noopener" href="'+esc(payLink())+'">Pay '+P.money(FEE.amount)+' booking fee</a>':'')+'<button class="swap" type="button" id="again">Start again</button>';
+  main.className='fin';main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+''+(e?', one last step':', this is what the customer will see')+'</h1><div class="note" style="margin:0 0 14px"><b>This is a draft.</b> Nothing was sent and nothing is booked.'+(e?' The button below opens your real checkout, so a card entered there is really charged.':'')+'</div><div class="card"><h2>'+esc(S.a.s)+' to '+esc(S.b.s)+'</h2>'+(e?'<p class="big">'+range(e)+'</p>':'<p class="big">We\u2019ll text your price</p>')+'<ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join(', ')+'</li><li>'+(S.crew===2?'2 people':'1 person')+' and oversize van</li><li>We\u2019ll text '+esc(S.phone)+' to confirm</li></ul></div>'+(e?feeCard()+'<a class="paybtn" target="_blank" rel="noopener" href="'+esc(payLink())+'">Pay '+P.money(FEE.amount)+' booking fee</a>':'')+'<button class="swap" type="button" id="again">Start again</button>';
   try{sessionStorage.removeItem(KEY)}catch(x){}$('again').onclick=function(){location.reload()};scrollTo(0,0);main.querySelector('h1').focus({preventScroll:true});
 }
 main.addEventListener('click',function(ev){
   var b=ev.target.closest('button');if(!b)return;var d=b.dataset;
   if(d.c){open=open===+d.c?-1:+d.c;cats();var c=$('cats').querySelector('[data-c="'+d.c+'"]');c&&c.focus()}
-  else if(d.k){add(d.k);err('');mine();change()}
-  else if(d.n){var i=S.items[+d.n];i.qty+=+d.d;if(i.qty<1)S.items.splice(+d.n,1);mine();change()}
+  else if(d.k){add(d.k,'',b);err('');mine();change()}
+  else if(d.n){var i=S.items[+d.n];i.qty+=+d.d;if(i.qty<1)S.items.splice(+d.n,1);else if(+d.d>0)bumped(i,b);mine();change()}
   else if(d.crew){S.crew=+d.crew;when()}
   else if(d.two){S.crew=2;S.step=3;show(1)}
   else if(d.m){var x=new Date(+S.month.slice(0,4),+S.month.slice(5,7)-1+ +d.m,1);S.month=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2);days()}
@@ -2820,6 +2840,7 @@ main.addEventListener('change',function(ev){
   if(ev.target.id==='time'){S.time=ev.target.value;S.tier=tierFor(S.date,S.time);pick();$('time').focus()}
   if(ev.target.name==='tier'){S.tier=ev.target.value;pick();var r=main.querySelector('[name=tier]:checked');r&&r.focus()}
 });
+$('tray').addEventListener('click',function(e){if(e.target.closest('.chip')&&$('mine'))$('mine').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'})});
 $('steps').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled){S.step=+b.dataset.s;show(1)}});
 $('back').onclick=function(){S.step--;show(1)};
 $('go').onclick=function(){if(!valid())return;if(S.step===4)return finish();S.step++;show(1)};
