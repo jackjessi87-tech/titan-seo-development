@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8">
+{%- render 'titan-google-ads' -%}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a pickup and delivery | Titan Express</title>
+{%- comment -%} Remove the next line when Sam puts this page live. {%- endcomment -%}
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="48x48" href="{{ 'titan-favicon-48.png' | asset_url }}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+{{ 'titan-ib.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}</head>
+<body>{{ content_for_layout }}{% render 'titan-gclid' %}</body></html>

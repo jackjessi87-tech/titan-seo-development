@@ -1,0 +1,10 @@
+{%- comment -%} Titan instant booking page. Built by website/anyvan-style-booking/build.py: edit src/, not this file. {%- endcomment -%}
+<header class="hd"><div><img alt="" src="{{ 'titan-ib-logo.png' | asset_url }}" width="44" height="44"><b>Titan Express<small>One man and oversize van, Sydney</small></b><a href="tel:+61469717535">0469 717 535</a></div></header>
+<div class="wrap"><ol class="steps" id="steps"></ol><div><main id="main"></main><p class="err" id="err" role="alert" hidden></p></div><aside class="side" id="side" aria-label="Your job"></aside></div>
+<div class="nav" id="nav"><div><div class="p" id="price" aria-live="polite"></div><button class="back" id="back" type="button">Back</button><button class="go" id="go" type="button">Next</button></div></div>
+{%- form 'contact', id: 'tib-form', hidden: 'hidden' -%}{%- unless theme.role == 'main' -%}<input type="hidden" name="return_to" value="{{ page.url }}?view=item-booking&contact_posted=true">{%- endunless -%}{%- endform -%}
+<script src="{{ 'titan-ib.js' | asset_url }}" defer></script>
+<script src="{{ 'titan-ib-map.js' | asset_url }}" defer></script>
+{% schema %}
+{"name":"Titan item booking","settings":[]}
+{% endschema %}
