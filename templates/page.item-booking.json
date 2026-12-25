@@ -1,0 +1,12 @@
+{
+  "layout": "titan-item-booking",
+  "sections": {
+    "main": {
+      "type": "titan-item-booking",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
