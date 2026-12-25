@@ -1,0 +1,15 @@
+{% layout 'titan-booking' %}
+<main id="MainContent">
+  <section class="tib" data-tib>
+    <script type="application/json" data-tib-config>{"demo":true,"shopifyCheckout":true,"phone":"0469 717 535","vanImage":{{ 'titan-booking-van.webp' | asset_url | json }}}</script>
+    <form class="tib-form" method="post">
+      <div data-tib-app hidden></div>
+      <noscript>Enable JavaScript to use the booking form, or call Titan Express on 0469 717 535.</noscript>
+    </form>
+  </section>
+</main>
+<script defer src="{{ 'titan-booking-icons.js' | asset_url }}"></script>
+<script defer src="{{ 'titan-booking-suburbs.js' | asset_url }}"></script>
+<script defer src="{{ 'titan-booking-pricing.js' | asset_url }}"></script>
+<script defer src="{{ 'titan-shopify-checkout.js' | asset_url }}"></script>
+<script defer src="{{ 'titan-instant-booking.js' | asset_url }}"></script>
