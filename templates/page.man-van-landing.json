@@ -1,0 +1,10 @@
+{
+  "layout": "titan-photo-landing",
+  "sections": {
+    "main": {
+      "type": "titan-photo-landing",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
