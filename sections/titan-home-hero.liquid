@@ -124,7 +124,7 @@
       </div>
       <div class="tho-topcall">{{ callbtn | replace: '%%LBL%%', 'Call now &middot; get your price on the phone' }}</div>
       <div class="tho-quote" id="instant-quote">
-        <a class="tho-online-booking" href="/pages/book-online">Instant Quote and Booking <span aria-hidden="true">→</span></a>
+        <a class="tho-online-booking" href="/pages/book-online"><svg viewBox="0 0 30 24" width="27" height="22" aria-hidden="true" focusable="false"><path class="s" d="M3.5 7.5h8M1.5 12h7.5M7 16.5h6.5"/><path class="b" d="M20 2 11 14h7l-1 8 9-12h-7z"/></svg>Instant Quote and Booking <span aria-hidden="true">→</span></a>
         {%- render 'titan-home-quote-card', phone: s.phone, phone_intl: phone_intl, uid: section.id -%}
       </div>
       <div class="tho-more">
@@ -531,6 +531,10 @@
   .tho-hero .tho-online-booking:hover { background:var(--b8, #0a2a63); color:#fff; }
   .tho-hero .tho-online-booking:focus-visible { outline:3px solid var(--b6, #0b5cff); outline-offset:3px; }
   @media(max-width:899px) { .tho-hero .tho-online-booking { margin-inline:16px; } }
+  /* speed mark on the instant quote button: a white bolt with three red speed lines (owner, 26 Dec 2026) */
+  .tho-hero .tho-online-booking svg { flex:0 0 27px; width:27px; height:22px; }
+  .tho-hero .tho-online-booking svg .b { fill:#fff; stroke:#fff; stroke-width:1; }
+  .tho-hero .tho-online-booking svg .s { stroke:#e60000; stroke-width:2.2; }
   /* 2026-12-17: the card inside is the landing page quote card (.tll-hq, styled in sections/titan-local-landing.liquid) */
   .tho-hero .tho-quote > .tll { background:none; overflow:visible; }
   .tho-kicker { display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:6px 13px; border-radius:999px; border:1px solid #c9d8ff; background:#fff; color:var(--b6); font-size:.76rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
