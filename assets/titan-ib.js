@@ -3806,6 +3806,15 @@ var FLOORS=[['0','Ground floor','Ground floor \u00b7 No stairs'],['lift','Lift']
 var MAXPH=6,CDN=/^https:\/\/cdn\.shopify\.com\//,PHONE='0469 717 535';
 /* The most each typed box of step 4 holds. The same numbers are on the boxes (maxlength) and are applied to a saved draft. */
 var MAXLEN={name:120,phone:30,email:254,aa:120,ab:120,notes:500};
+/* THE OPEN HOLIDAYS (owner, 26 Dec 2026, 8:10am: "these two holidays for today and Monday, keep the price and availability
+   online as I am available, happy to take jobs"). The price engine (tb.js, frozen) lists every public holiday as a day with no
+   online price. The days in this list are open all the same: each is offered and priced exactly like an ordinary Monday to
+   Friday at the same start time, and when one of them is today the same-day rules apply as on any other day.
+   This is the ONE place. To open another public holiday add its date (year-month-day, in quotes); to close one again take its
+   date out. Only speeds() below reads the list, and everything else on the form asks speeds(). Every public holiday that is
+   not in the list keeps "Call" and has no online price. (The list sits up here because the check of a saved draft, a few
+   lines down, already asks speeds().) */
+var OPEN_HOLIDAYS=['2026-12-26','2026-12-28'];
 /* v is the version of the saved draft: 2 = saved since the weekend change of 26 Dec 2026 (see speeds() below). */
 var S={v:2,step:1,a:null,b:null,fa:'0',fb:'0',items:[],photos:[],crew:1,date:'',time:'09:00',tier:'standard',month:'',name:'',phone:'',email:'',aa:'',ab:'',notes:'',ok:false},open='',query='',sent=false,dead=false,oldDraft=false;
 try{var o=JSON.parse(sessionStorage.getItem(KEY));if(o&&o.step){oldDraft=o.v!==2;for(var k in S)if(k in o)S[k]=o[k]}}catch(e){}
@@ -3831,6 +3840,11 @@ S.v=2;
      customer had no other choice then). That one case is picked again by today's rule. A draft saved since (v 2) is left alone:
      there, Express on a weekend is the customer's own choice. */
   if(oldDraft&&S.tier==='express'&&S.date&&P.availability({date:S.date,time:S.time}).expressOnly&&!speeds(S.date,S.time).expressOnly)S.tier='standard';
+  /* A draft can hold a speed that its day and start time do not allow: it was saved while its day was a public holiday with no
+     online price (no speed was offered then, so none was put right) and the day has been opened since (OPEN_HOLIDAYS). On a
+     day with an online price the speed is then picked again by today's rule, so a start outside Standard hours is never
+     priced below Express. A draft whose speed is allowed is left alone. */
+  if(S.date&&!holiday(S.date)&&!speeds(S.date,S.time)[S.tier])S.tier=tierFor(S.date,S.time);
 })();
 var $=function(i){return document.getElementById(i)},main=$('main'),side=$('side');
 /* Drawn marks for the look only (no pictures, no words). */
@@ -3855,18 +3869,30 @@ function priced(){return S.crew===1||!!TWO_PEOPLE}
    mathLines, speedSummary, howLines, reason) or reads the expressOnly flag of an estimate.
    The engine (tb.js, frozen) rules Standard and VIP out for two reasons: the day is a Saturday or Sunday, or the start time is
    outside Standard hours. Only the first reason is dropped:
-     - a public holiday: the engine's answer, passed through (no online price);
-     - a start outside Standard hours: the engine's answer, Express only, on every day of the week;
+     - a public holiday that is not in OPEN_HOLIDAYS: the engine's answer, passed through (no online price);
+     - a public holiday that IS in OPEN_HOLIDAYS (owner, 26 Dec 2026, 8:10am, see the list at the top): the engine's "no
+       online price" is set aside. The day itself rules nothing out, so from there on it is answered exactly as a Saturday
+       or Sunday is, by the two lines that follow: only the hour counts;
+     - a start outside Standard hours: Express only, on every day of the week (the engine's own answer);
      - a Saturday or Sunday start inside Standard hours: the answer the engine gives when no day rules anything out, which is
        its weekday answer for that start time (all three speeds).
    The engine's availability() reads only the day and the start time, never the clock, so nothing about "today" is lost here:
-   the same-day rules (closed(), dayTime() and the list of start times) are the form's own and treat every day alike. */
+   the same-day rules (closed(), dayTime(), late() and the list of start times) are the form's own. They never look at the day
+   of the week or at a holiday, so an opened holiday that is today is treated exactly like any other day that is today. The
+   engine is never asked about another date in place of the day itself. */
 function speeds(date,time){
   var A=P.availability({date:date,time:time});
+  if(A.holiday&&OPEN_HOLIDAYS.indexOf(date)>-1)A=onlyExpress();
   if(A.holiday||!A.expressOnly)return A;
   if(time&&!P.inStandardHours(time))return A;
   return P.availability({time:time});
 }
+/* "Express only" in the shape of the engine's answer and without its sentence: what the engine says of a Saturday or Sunday.
+   speeds() starts an opened holiday from it, so that a start outside Standard hours is Express only there as on every day. */
+function onlyExpress(){return{standard:false,vip:false,express:true,holiday:false,expressOnly:true,reason:''}}
+/* A public holiday with no online price ("Call"): every public holiday of the engine's list except the opened ones. Wherever
+   the form leaves a public holiday without a price it asks this, never the engine's own isHoliday(). */
+function holiday(iso){return !!speeds(iso).holiday}
 /* The speed the form picks by itself for a day and start time. */
 function tierFor(date,time){return speeds(date,time).expressOnly?'express':'standard'}
 function dayTime(iso){return iso===P.todayIso()?P.defaultTime():'09:00'}
@@ -3879,9 +3905,10 @@ function closed(iso){var t=P.todayIso();return iso<t||(iso===t&&(P.todayClosed()
 var PASSED='That start time is no longer available. Please pick a time again.';
 function late(){return !!S.date&&S.date===P.todayIso()&&!closed(S.date)&&S.time<P.defaultTime()}
 /* What a day's button shows, on the six quick days and in the calendar alike: the lowest estimate at the speed the form picks
-   for that day (today: the earliest start still on offer; any other day: 9am). A public holiday has no online price. */
+   for that day (today: the earliest start still on offer; any other day: 9am). A public holiday that we have not opened has no
+   online price. */
 function dayQuote(iso){
-  var hol=P.isHoliday(iso),tr=tierFor(iso,dayTime(iso)),e=hol||!priced()?null:est(iso,dayTime(iso),tr);
+  var hol=holiday(iso),tr=tierFor(iso,dayTime(iso)),e=hol||!priced()?null:est(iso,dayTime(iso),tr);
   return{hol:hol,tier:tr,e:e,label:hol?'Call':e?P.money(e.lo):'Ask'};
 }
 function cat(i){return i&&i.key!=='other'?C.get(i.key):null}
@@ -3896,7 +3923,7 @@ function lower(s){return String(s).replace(/\b[A-Z](?=[a-z])/g,function(c){retur
 function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
 function range(e){return P.rangeWords(e).replace('-',' to ')}
-function now(){return S.date&&priced()&&!P.isHoliday(S.date)?est(S.date,S.time,S.tier):null}
+function now(){return S.date&&priced()&&!holiday(S.date)?est(S.date,S.time,S.tier):null}
 function left(e){var lo=Math.max(0,e.lo-FEE.amount),hi=Math.max(0,e.hi-FEE.amount);return lo===hi?P.money(lo):P.money(lo)+' to '+P.money(hi)}
 
 /* ---- load volume and van use: for show and for the "we check this first" path. Never part of a price. ---- */
@@ -3924,10 +3951,13 @@ function typedWhy(h){
   return h.why==='item'?'looks like '+h.item.label:h.why==='size'?'looks like '+h.item.label+(s?' - '+s.label:''):h.why==='unsure'?'may be "'+h.item.label+'" in a size we check (word: "'+h.words+'")':h.why==='weight'?'is over 80 kg ("'+h.words+'")':h.why==='length'?'is '+(C.LIMITS.OVERSIZE_CM/100)+' m or longer ("'+h.words+'")':'has a word we always check ("'+h.words+'")';
 }
 var WHY={weight:'very heavy',size:'oversize',special:'special handling'};
-/* We work within Sydney. A run that starts or ends on the Central Coast or in the Wollongong area is looked at by us before any
-   payment: it becomes a request with nothing to pay online, like an item we check first. Postcode ranges, both ends included.
+/* We work within Sydney. A run that starts or ends on the Central Coast, in the Wollongong area or in the Blue Mountains is
+   looked at by us before any payment: it becomes a request with nothing to pay online, like an item we check first. Postcode
+   ranges, both ends included. The Blue Mountains were added on 26 Dec 2026 at the owner's word (2773 Glenbrook and Lapstone
+   up to 2786 Mount Victoria; the range also holds 2775, the Hawkesbury River suburbs around Wisemans Ferry). Everything below
+   2773 stays as it was: Penrith and Emu Plains 2750, Richmond 2753, Windsor 2756.
    No estimate is changed by this (now() and est() are not touched); an empty list switches the check off. */
-var FAR=[[2250,2263,'Central Coast'],[2500,2530,'Wollongong area']];
+var FAR=[[2250,2263,'Central Coast'],[2500,2530,'Wollongong area'],[2773,2786,'Blue Mountains']];
 function far(x){var n=x?+x.p:0,r=FAR.filter(function(f){return n>=f[0]&&n<=f[1]})[0];return r?x.s+' '+x.p+' ('+r[2]+')':''}
 /* The reasons this job is checked by us before any payment: [{say, note}]. say = words for the customer, note = words for the order. */
 function assess(){
@@ -4533,21 +4563,22 @@ function when(){
   /* A day that has passed (a page left open overnight, an old draft) is never swapped for another one: no day is pressed until
      the customer taps one, and Continue waits for that. S.month stays set, which is how this differs from a first visit. */
   if(lost){S.date='';S.month=t.slice(0,7);S.tier='standard'}
-  /* the day the form opens on: tomorrow, or the first day after it that is not a public holiday. A Saturday or Sunday is a day
-     like any other (owner, 26 Dec 2026), so it is no longer stepped over. */
-  if(!S.date&&!S.month){S.date=P.defaultDate();while(P.isHoliday(S.date))S.date=P.addDays(S.date,1);S.tier='standard'}
+  /* the day the form opens on: tomorrow, or the first day after it that is not a public holiday without an online price. A
+     Saturday or Sunday is a day like any other (owner, 26 Dec 2026), so it is no longer stepped over, and neither is a public
+     holiday that we have opened (the engine's own defaultDate() would step over those, so the days are counted here). */
+  if(!S.date&&!S.month){S.date=P.addDays(t,1);while(holiday(S.date))S.date=P.addDays(S.date,1);S.tier='standard'}
   if(!S.month||S.month<t.slice(0,7))S.month=(S.date||t).slice(0,7);
   /* a day picked outside the six quick ones (or lost) shows in the full calendar, so that opens by itself */
   var wide=lost||(!!S.date&&!inQuick(S.date));
   main.innerHTML='<h1 tabindex="-1">Choose your date and price</h1><p class="sub">Pick a day and a service. All prices are estimates.</p>'+serviceMini()
-    +'<div class="card date-card" id="dates"><h2>Preferred date</h2><div class="quick-days" id="quick"></div><details class="all-dates" id="all-dates"'+(wide?' open':'')+'><summary><i aria-hidden="true">'+(ICON.calendar||'')+'</i><span>Choose another date</span></summary><div id="cal"></div></details><p class="key">'+(priced()?'Each day shows the lowest estimate.<span id="lgx"></span>':'Pick a day and we\u2019ll text you the price.')+' Public holidays: call us on <a href="tel:+61469717535">0469 717 535</a>.</p></div><div class="card" id="pick"></div>'+(priced()?included():'');
+    +'<div class="card date-card" id="dates"><h2>Preferred date</h2><div class="quick-days" id="quick"></div><details class="all-dates" id="all-dates"'+(wide?' open':'')+'><summary><i aria-hidden="true">'+(ICON.calendar||'')+'</i><span>Choose another date</span></summary><div id="cal"></div></details><p class="key">'+(priced()?'Each day shows the lowest estimate.<span id="lgx"></span>':'Pick a day and we\u2019ll text you the price.')+' If a day says Call, call us on <a href="tel:+61469717535">0469 717 535</a>.</p></div><div class="card" id="pick"></div>'+(priced()?included():'');
   $('all-dates').addEventListener('toggle',renderCalendar);
   days();
   if(lost)err('That day is no longer available. Please pick a day again.');
 }
 /* The bolt marks a day whose lowest estimate is at the Express rate. That can only be today, once the start times left are
    outside Standard hours (true on any day of the week). The line that explains it is shown only while a button carries it. */
-function boltNote(){var t=P.todayIso();return priced()&&!closed(t)&&!P.isHoliday(t)&&tierFor(t,dayTime(t))==='express'?' <span class="lg">'+BOLT+'</span>Today\u2019s start times are after '+P.clockWord(R.standardEnd)+', so today is on the Express rate.':''}
+function boltNote(){var t=P.todayIso();return priced()&&!closed(t)&&!holiday(t)&&tierFor(t,dayTime(t))==='express'?' <span class="lg">'+BOLT+'</span>Today\u2019s start times are after '+P.clockWord(R.standardEnd)+', so today is on the Express rate.':''}
 function days(){
   var lg=$('lgx');if(lg)lg.innerHTML=boltNote();
   $('quick').innerHTML=quickDates();
@@ -4558,7 +4589,7 @@ function pick(){
   if(!S.date){$('pick').innerHTML='<h2>Pick a day</h2><p class="empty">Tap a day above to see your price.</p>';change();return}
   var moved=late();
   if(moved){S.time=P.defaultTime();if(!speeds(S.date,S.time)[S.tier])S.tier=tierFor(S.date,S.time)}
-  var A=speeds(S.date,S.time),h=P.isHoliday(S.date),times='';
+  var A=speeds(S.date,S.time),h=holiday(S.date),times='';
   if(A.expressOnly)S.tier='express';
   for(var x=7*60;x<=18*60;x+=30){var t=('0'+Math.floor(x/60)).slice(-2)+':'+('0'+x%60).slice(-2);if(S.date===P.todayIso()&&t<P.defaultTime())continue;times+='<option value="'+t+'"'+(t===S.time?' selected':'')+'>'+P.clockWord(t)+(P.inStandardHours(t)?'':' (Express rate)')+'</option>'}
   var out='<h2 class="dayh"><i aria-hidden="true">'+(ICON.calendar||'')+'</i>'+esc(P.fmtDate(S.date))+'</h2><label class="f" for="time">Preferred start time</label><select class="in" id="time">'+times+'</select>',e=now(),W=assess();
@@ -4575,14 +4606,17 @@ function pick(){
   $('pick').innerHTML=out;change();
   if(moved)err(PASSED);
 }
-/* Owner, 25 Dec 2026: say what they are booking, and ONE notice with one tick before paying (help to lift, we may call, terms). No damage wording, and never a person's name on the form. */
+/* Owner, 25 Dec 2026: say what they are booking, and ONE notice with one tick before paying (help to lift, we may call, terms). No damage wording, and never a person's name on the form.
+   Three lines here are the owner's own words of that day and stay exactly as he gave them (put back on 26 Dec 2026 after a
+   review had taken them out): the heading and the first line of the card in included(), and the last sentence of the help
+   notice in notice(). */
 var TERMS='https://www.titanexpress.com.au/pages/terms-and-conditions',HELP='Customer will have someone to help at pickup and delivery';
 var LIFT='<svg class="lift" viewBox="0 0 220 92" width="220" height="92" aria-hidden="true" focusable="false"><path d="M8 86h204" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/><g fill="var(--navy)"><circle cx="36" cy="15" r="10"/><circle cx="184" cy="15" r="10"/></g><g fill="none" stroke="var(--navy)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M36 34v25M36 37l26 14M36 59l-9 24M36 59l11 24M184 34v25M184 37l-26 14M184 59l9 24M184 59l-11 24"/></g><rect x="62" y="24" width="96" height="38" rx="6" fill="var(--blue)"/><path d="M62 24l19 19-19 19M158 24l-19 19 19 19M81 43l19-19 19 19-19 19zM119 43l10-10M119 43l10 10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="104" y="24" width="12" height="38" fill="var(--red)"/><rect x="101" y="37" width="18" height="12" rx="2" fill="#fff" stroke="var(--navy)" stroke-width="2"/></svg>';
-function included(){return'<div class="card svc"><div class="quilt" aria-hidden="true"><span class="strap"></span></div><p class="eye">What you\u2019re booking</p><h2>One man &amp; oversize van</h2><ul class="ticks"><li><i aria-hidden="true">'+GEAR[1]+'</i>All the gear, including trolleys</li><li><i aria-hidden="true">'+GEAR[2]+'</i>Protective blankets and cling wrap</li><li><i aria-hidden="true">'+(ICON.van||'')+'</i>Oversize van</li></ul></div>'}
+function included(){return'<div class="card svc"><div class="quilt" aria-hidden="true"><span class="strap"></span></div><p class="eye">What you\u2019re booking</p><h2>One professional, trained removalist</h2><ul class="ticks"><li><i aria-hidden="true">'+GEAR[0]+'</i>5 years of moving experience</li><li><i aria-hidden="true">'+GEAR[1]+'</i>All the gear, including trolleys</li><li><i aria-hidden="true">'+GEAR[2]+'</i>Protective blankets and cling wrap</li><li><i aria-hidden="true">'+(ICON.van||'')+'</i>Oversize van</li></ul></div>'}
 function notice(){
   var one=S.crew===1,H=heavy(),h=uniq(H.map(function(i){return lower(baseName(i))})),A=assess();
   return'<div class="card stop" id="stop">'+(A.length?'<p class="chk"><b>We\u2019ll check '+esc(assessSay(A))+' before we give you a price.</b> There\u2019s nothing to pay now. Send your request and we\u2019ll text you a price.</p>':'')
-    +(one?LIFT+'<h2>Heavy and awkward jobs may need help</h2><p>One removalist can\u2019t lift heavy or awkward items alone. '+(h.length?'<b>Your '+esc(andList(h))+' may need help to lift.</b> ':'')+'Please have someone able to help at pickup and at delivery. If there\u2019s no one and it isn\u2019t safe to move, the job may not go ahead.</p><button type="button" class="swap" data-two="1">No one to help? Ask for an individual quote</button>':'<h2>Before you send</h2><p>You asked for an individual quote. There\u2019s nothing to pay now.</p>')
+    +(one?LIFT+'<h2>Heavy and awkward jobs may need help</h2><p>One removalist can\u2019t lift heavy or awkward items alone. '+(h.length?'<b>Your '+esc(andList(h))+' may need help to lift.</b> ':'')+'Please have someone able to help at pickup and at delivery. If there\u2019s no one and it isn\u2019t safe to move, the job may not go ahead and a cancellation fee may apply.</p><button type="button" class="swap" data-two="1">No one to help? Ask for an individual quote</button>':'<h2>Before you send</h2><p>You asked for an individual quote. There\u2019s nothing to pay now.</p>')
     +'<p>If we need more details to give you an accurate price, we\u2019ll call you from 0469\u00a0717\u00a0535.</p><p>See our <a href="'+TERMS+'" target="_blank" rel="noopener">Terms and Conditions</a>.</p><label class="agree"><input type="checkbox" id="ok"'+(S.ok?' checked':'')+'><span>I understand and accept these terms.</span></label></div>';
 }
 function feeCard(){var e=now();if(!e)return'';return'<div class="card fee"><span class="stamp" aria-hidden="true"><i>Booking fee</i><b>'+P.money(FEE.amount)+'</b></span><h2>What you pay</h2><dl><dt>Booking fee now</dt><dd>'+P.money(FEE.amount)+'</dd><dt>Rest on the day, about</dt><dd>'+left(e)+'</dd><dt>Estimated total</dt><dd>'+range(e)+'</dd></dl><p class="key">We\u2019ll text you to confirm the time. If we can\u2019t do it, you get the '+P.money(FEE.amount)+' back in full.</p></div>'}
