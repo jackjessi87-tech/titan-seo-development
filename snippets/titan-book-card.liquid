@@ -1,0 +1,119 @@
+<!-- "Book online" card. Its tbc- names keep clear of the booking confirmation page's. -->
+<aside class="tbc-root" id="tbc-root" aria-label="Book online and live support" hidden>
+<div class="tbc-win">
+<div class="tbc-slip" id="tbc-slip">
+<a class="tbc-link" href="/pages/book-online">
+<span class="tbc-rail"><img class="tbc-badge" src="{{ 'titan-ib-logo.png' | asset_url }}" width="40" height="40" alt="" decoding="async" fetchpriority="low"></span>
+<span class="tbc-txt"><b class="tbc-t">Book your pickup online</b><span class="tbc-d">See your price, then book. <b>$50 booking fee</b>, the rest on the day.</span><span class="tbc-f"><span class="tbc-f1">Titan Express &middot; </span>One man &amp; oversize van</span></span>
+</a>
+<button class="tbc-x" id="tbc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<button class="tbc-sup" id="tbc-sup" type="button" aria-expanded="false" aria-controls="tbc-menu"><span>Live support</span></button>
+</div>
+</div>
+<button class="tbc-pill" id="tbc-pill" type="button" aria-expanded="false" aria-controls="tbc-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Live support</button>
+<div class="tbc-menu" id="tbc-menu" role="group" aria-label="Live support" hidden>
+<a class="tbc-opt" href="tel:+61469717535"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Call 0469 717 535</a>
+<a class="tbc-opt" href="sms:+61469717535"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Text 0469 717 535</a>
+<a class="tbc-opt tbc-book" href="/pages/book-online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Book online</a>
+</div>
+</aside>
+<style>
+/* --tbc-b: top of the site's bottom bar, set by the script (the :has() lines hold the same figures) */
+.tbc-root{--tbc-q:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M0 15 15 0l15 15-15 15z' fill='none' stroke='%23fff' stroke-opacity='.2' stroke-dasharray='3 3'/%3E%3C/svg%3E");--tbc-y:var(--tbc-b,calc(4px + env(safe-area-inset-bottom,0px)));position:fixed;z-index:9;left:0;right:0;bottom:0;height:0;font:400 13px/1.3 Inter,system-ui,-apple-system,Arial,sans-serif;letter-spacing:0;text-align:left;color:#071a3d;-webkit-text-size-adjust:100%;pointer-events:none}
+.tbc-root,.tbc-root *{box-sizing:border-box}
+.tbc-root[hidden],.tbc-root [hidden]{display:none!important}
+.tbc-root a,.tbc-root button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:none;cursor:pointer;transition:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tbc-root svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tbc-root :focus-visible{outline:3px solid #0b5cff;outline-offset:2px}
+.tbc-win{position:absolute;left:0;right:0;bottom:var(--tbc-y);height:240px;overflow:hidden}
+.tbc-slip,.tbc-menu{border-radius:14px;background:#fff;box-shadow:0 0 0 1px #cfdcf5,0 1px 3px #071a3d1f,0 4px 12px -5px #071a3d3d}
+.tbc-slip{position:absolute;left:12px;right:12px;bottom:8px;max-width:460px;transform:translateY(calc(100% + 30px));visibility:hidden}
+.tbc-on .tbc-slip{transform:none;visibility:visible}
+.tbc-link{display:flex;min-height:92px;border-radius:14px}
+.tbc-rail{flex:none;width:72px;padding-top:7px;border-radius:14px 0 0 14px;border-right:4px solid #e60000;background:#063687 var(--tbc-q) 50% 0/30px 30px}
+.tbc-root .tbc-badge{display:block;width:40px;height:40px;margin:0 auto;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff,0 2px 6px #0006}
+.tbc-txt{flex:1;min-width:0;padding:8px 10px}
+.tbc-txt::before{content:"";float:right;width:22px;height:20px}
+.tbc-t,.tbc-d,.tbc-f{display:block}
+.tbc-t{font-size:15.5px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.tbc-d{margin-top:2px;font-size:13px;line-height:1.32}
+.tbc-d b{font-weight:700;color:#c20d0d;white-space:nowrap}
+.tbc-f{margin-top:4px;padding-top:3px;border-top:1px dashed #a9b9d8;font-size:11.5px;font-weight:700;color:#063687}
+.tbc-root .tbc-x{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#4a5878}
+.tbc-x svg{width:28px;height:28px;padding:7px;border-radius:50%;background:#eef4ff}
+.tbc-sup{position:absolute;left:0;bottom:0;display:grid;place-items:center;width:68px;height:44px}
+.tbc-sup span{width:min-content;padding:3px 5px;border-radius:7px;background:#fff;color:#063687;font-size:12px;line-height:1.15;font-weight:700;text-align:center}
+.tbc-sup:focus-visible{outline-color:#fff;outline-offset:-4px}
+.tbc-root .tbc-pill{position:absolute;right:12px;bottom:calc(var(--tbc-y) + 8px);display:none;align-items:center;gap:7px;height:44px;padding:0 16px 0 13px;border-radius:99px;background:#063687 var(--tbc-q) 50%/30px 30px;color:#fff;font-size:14px;font-weight:700;box-shadow:0 0 0 2px #fff,0 4px 14px #071a3d3d;opacity:0;visibility:hidden}
+.tbc-closed .tbc-win{display:none}
+.tbc-root.tbc-closed .tbc-pill{display:inline-flex}
+.tbc-root.tbc-closed.tbc-on .tbc-pill{opacity:1;visibility:visible}
+.tbc-menu{position:absolute;left:12px;width:256px;overflow:hidden}
+.tbc-menu::before{content:"Live support";display:block;padding:7px 14px 6px;border-bottom:4px solid #e60000;background:#063687 var(--tbc-q) 50% 0/30px 30px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tbc-closed .tbc-menu{left:auto;right:12px}
+.tbc-root .tbc-opt{display:flex;align-items:center;gap:10px;min-height:50px;padding:7px 14px 7px 10px;font-size:15px;font-weight:700}
+.tbc-opt+.tbc-opt{border-top:1px dashed #a9b9d8}
+.tbc-opt svg{box-sizing:content-box;padding:8px;border-radius:10px;background:#dbe8ff;color:#0847c7}
+.tbc-x:focus-visible,.tbc-opt:focus-visible{outline-offset:-4px}
+.tbc-root .tbc-book{display:none}
+.tbc-closed .tbc-book{display:flex}
+/* taps count once the card has settled (0.45s) */
+.tbc-live .tbc-slip,.tbc-live .tbc-pill,.tbc-live .tbc-menu{pointer-events:auto}
+@media(hover:hover){.tbc-link:hover .tbc-t{text-decoration:underline}.tbc-opt:hover{background:#eef4ff}}
+@media(min-width:900px){.tbc-root{--tbc-y:var(--tbc-b,calc(8px + env(safe-area-inset-bottom,0px)))}.tbc-slip{left:16px;right:auto;width:380px}.tbc-root .tbc-pill{left:16px;right:auto}.tbc-menu,.tbc-closed .tbc-menu{left:16px;right:auto}.tbc-t{font-size:16px}}
+@media(max-width:359px){.tbc-rail{width:62px}.tbc-sup{width:58px}.tbc-txt{padding:8px}.tbc-t{font-size:14px}.tbc-d{font-size:12px}.tbc-f1{display:none}}
+@media(max-width:899px){body:has(.tho-callbar) .tbc-root{--tbc-b:calc(81px + env(safe-area-inset-bottom,0px))}body:has(.tll-dock) .tbc-root{--tbc-b:calc(80px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:no-preference){.tbc-slip{transition:transform .36s cubic-bezier(.2,.8,.2,1),visibility 0s .36s}.tbc-on .tbc-slip{transition-delay:0s}.tbc-root .tbc-pill{transition:opacity .2s}.tbc-menu{animation:tbc-in .16s ease-out}}
+@keyframes tbc-in{from{opacity:0;transform:translateY(6px)}}
+@media print{.tbc-root{display:none!important}}
+</style>
+<script>
+(function(){
+var D=document,W=window,E=D.documentElement,root=D.getElementById('tbc-root');
+if(!root||/\/pages\/book-online\/?$/.test(location.pathname))return;
+function $(i){return D.getElementById('tbc-'+i)}
+var slip=$('slip'),pill=$('pill'),menu=$('menu'),sup=$('sup'),K='tbc-closed',closed=stored(),armed=false,shown=false,open=false,raf=0,hold=0,last='',
+/* the site's bottom bars; its marks while a quote form is on screen or in use */
+BARS='.tho-callbar,.tll-dock,.floating-quote-bar,.sticky-add-to-cart__bar[data-stuck="true"],[class^="ai-quote-float-"]',
+BUSY='.tll.is-typing,.tll.is-quoting,.floating-quote-bar--hidden';
+function stored(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}}
+/* how far el's top is above the screen bottom at rest */
+function up(el){var t=0;while(el&&el!==root){t-=el.offsetTop;el=el.offsetParent}return t}
+function setMenu(on){open=on;menu.hidden=!on;sup.setAttribute('aria-expanded',on);pill.setAttribute('aria-expanded',on);if(on)menu.style.bottom=up(closed?pill:slip)+8+'px'}
+function show(on){if(on===shown)return;shown=on;root.classList.toggle('tbc-on',on);clearTimeout(hold);
+if(on)hold=setTimeout(function(){root.classList.add('tbc-live')},450);else{root.classList.remove('tbc-live');if(open)setMenu(false)}}
+function place(){raf=0;if(!armed)return;
+var el=closed?pill:slip,a=D.activeElement,n,i,r,cs,lift=0,L,R,T,B,hit;
+root.classList.toggle('tbc-closed',closed);
+r=el.getBoundingClientRect();L=r.left;R=r.right;
+/* 1. sit just above the site's own bar */
+n=D.querySelectorAll(BARS);
+for(i=0;i<n.length;i++){cs=getComputedStyle(n[i]);r=n[i].getBoundingClientRect();if(cs.position==='fixed'&&cs.display!=='none'&&r.left<R&&r.right>L)lift=Math.max(lift,(parseFloat(cs.bottom)||0)+n[i].offsetHeight)}
+cs=lift?lift+'px':'';if(cs!==last){last=cs;if(cs)root.style.setProperty('--tbc-b',cs);else root.style.removeProperty('--tbc-b')}
+/* 2. step aside: a field has focus, a quote layer is open, the site hid its bar, or a form or field is underneath (at the page end a link or button too) */
+hit=(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||/(^| )t(xq|qf|xc)-open( |$)/.test(E.className)||(W.innerWidth<900&&(/(^| )(thq-in-view|tq-pin|tqb-in-view)( |$)/.test(E.className)||D.querySelector(BUSY)));
+if(!hit){T=root.getBoundingClientRect().bottom-up(el)-12;B=T+el.offsetHeight+24;
+n=D.querySelectorAll('form,input,select,textarea'+(E.scrollHeight-W.innerHeight-W.pageYOffset<120?',a,button':''));
+for(i=0;i<n.length&&!hit;i++){r=n[i].getBoundingClientRect();hit=r.height>0&&r.top<B&&r.bottom>T&&r.left<R&&r.right>L&&!root.contains(n[i])}}
+show(!hit)}
+function soon(){if(!raf)raf=requestAnimationFrame(place)}
+function arm(){armed=true;root.hidden=false;place()}
+function toggle(){setMenu(!open)}function all(s,f){[].forEach.call(D.querySelectorAll(s),f)}
+function wait(){if(closed)arm();else setTimeout(arm,3000)}
+sup.addEventListener('click',toggle);pill.addEventListener('click',toggle);
+menu.addEventListener('click',function(){setMenu(false)});
+$('x').addEventListener('click',function(){closed=true;try{sessionStorage.setItem(K,'1')}catch(e){}setMenu(false);place();pill.focus({preventScroll:true})});
+D.addEventListener('click',function(e){if(open&&!root.contains(e.target))setMenu(false)});
+/* the choices close when focus leaves the card */
+root.addEventListener('focusout',function(){setTimeout(function(){if(open&&!root.contains(D.activeElement))setMenu(false)})});
+D.addEventListener('keydown',function(e){if(open&&e.key==='Escape'){var f=root.contains(D.activeElement);setMenu(false);if(f)(closed?pill:sup).focus({preventScroll:true})}});
+W.addEventListener('scroll',function(){if(!armed&&W.pageYOffset>W.innerHeight/3)arm();soon()},{passive:true});
+W.addEventListener('resize',soon);D.addEventListener('focusin',soon);D.addEventListener('focusout',soon);
+/* back to a page kept in memory: stay closed */
+W.addEventListener('pageshow',function(e){if(e.persisted&&stored()){closed=true;setMenu(false);arm();soon()}});
+/* place it again when a mark of the site or its bar's height changes */
+if(W.MutationObserver){var mo=new MutationObserver(soon),o={attributes:true,attributeFilter:['class','data-stuck']};mo.observe(E,o);all('.tll,.floating-quote-bar,.sticky-add-to-cart__bar',function(n){mo.observe(n,o)})}
+if(W.ResizeObserver){var ro=new ResizeObserver(soon);all(BARS,function(n){ro.observe(n,{box:'border-box'})})}
+if(closed)arm();if(D.readyState==='complete')wait();else W.addEventListener('load',wait);
+})();
+</script>

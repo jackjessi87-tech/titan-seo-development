@@ -142,5 +142,6 @@
 
     {%- comment -%}Live chat OFF 17 Dec at Sam's word (setup kept: snippets/titan-chat.liquid + back end). To switch on again: render 'titan-chat' here instead.{%- endcomment -%}
     {%- comment -%}WhatsApp floating button removed 17 Dec at Sam's word (snippet titan-whatsapp-button kept). Forms only.{%- endcomment -%}
+    {%- unless template.suffix == 'booking-confirmation' or template.name == 'cart' -%}{% render 'titan-book-card' %}{%- endunless -%}
   </body>
 </html>

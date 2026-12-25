@@ -88,6 +88,100 @@ window.TB_ICONS = {
   included: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.75 2.75L16.5 9.5"/></svg>'
 };
 
+/* ---- catalogue icons (part 1 of the booking upgrade) ----
+ * Same style as above. Stored as the drawing only and wrapped once, so 60 more icons cost little.
+ * TB_ITEM_ICON maps a catalogue item key to the closest drawing; an item not listed uses the icon named in the catalogue.
+ * No image files, no outside requests.
+ */
+(function (I) {
+  var OPEN = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+  var MORE = {
+    /* bedroom and nursery */
+    cot: '<path d="M4 4.5V20M20 4.5V20"/><path d="M4 8h16M4 16h16"/><path d="M8 8v8M12 8v8M16 8v8"/>',
+    bunk: '<path d="M4 3v18M20 3v18"/><path d="M4 7h16M4 10h16M4 15.5h16M4 18.5h16"/>',
+    headboard: '<path d="M3 20V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v11"/><path d="M3 14.5h18"/>',
+    mirror: '<ellipse cx="12" cy="10" rx="5.5" ry="7.5"/><path d="M12 17.5V21M8.5 21h7"/><path d="m10 9.5 2.5-2.5"/>',
+    clothesRack: '<path d="M5 21V4.5h14V21"/><path d="M3 21h4M17 21h4"/><path d="M9.5 4.5V8M14.5 4.5V8"/><path d="m7.5 11 2-3 2 3zM12.5 11l2-3 2 3z"/>',
+    pram: '<path d="M12 11V4a7 7 0 0 1 7 7z"/><path d="M5 11h14a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/><path d="M5 11 3.5 6H2"/><circle cx="8.5" cy="19" r="1.75"/><circle cx="15.5" cy="19" r="1.75"/>',
+    /* living */
+    ottoman: '<rect x="4" y="9" width="16" height="8.5" rx="2.5"/><path d="M4 12.5h16"/><path d="M7 17.5V20M17 17.5V20"/>',
+    beanbag: '<path d="M12 4c2 0 2.5 2 4.5 5s4 5.5 4 8-3.5 3.5-8.5 3.5S3.5 19.5 3.5 17s2-5 4-8S10 4 12 4z"/><path d="M10.5 7.5c1 .700 2 .700 3 0"/>',
+    cabinet: '<rect x="3" y="5" width="18" height="13" rx="1.5"/><path d="M12 5v13"/><path d="M10 11v2M14 11v2"/><path d="M5.5 18v2.5M18.5 18v2.5"/>',
+    lamp: '<path d="M8.5 3h7L18 9H6z"/><path d="M12 9v12M8.5 21h7"/>',
+    rug: '<circle cx="6" cy="15" r="3.5"/><path d="M6 11.5h13a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6"/><path d="M6 15h.01"/>',
+    artwork: '<rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="m6 16 4-4.5 3 3 2-2 3 3.5"/><circle cx="15.5" cy="9" r="1.25"/>',
+    speaker: '<rect x="6" y="2.5" width="12" height="19" rx="2"/><circle cx="12" cy="14.5" r="3.25"/><circle cx="12" cy="7" r="1.25"/>',
+    clock: '<rect x="7.5" y="2.5" width="9" height="19" rx="1.5"/><circle cx="12" cy="7.5" r="2.75"/><path d="M12 6.25v1.25l.9.6"/><path d="M12 12.5v3.5"/><circle cx="12" cy="17.25" r="1.25"/>',
+    aquarium: '<rect x="3" y="5.5" width="18" height="12.5" rx="1.5"/><path d="M3 9h18"/><path d="M8.5 13.5c1.5-1.6 4-1.6 5.5 0-1.5 1.6-4 1.6-5.5 0z"/><path d="m14 13.5 2-1.5v3z"/><path d="M6 18v2.5M18 18v2.5"/>',
+    statue: '<circle cx="12" cy="5.5" r="2.5"/><path d="M8 13.5c0-3 1.5-4.5 4-4.5s4 1.5 4 4.5"/><rect x="7" y="13.5" width="10" height="3"/><path d="M8.5 16.5v4M15.5 16.5v4M5.5 20.5h13"/>',
+    arcade: '<path d="M7 21V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V21z"/><rect x="9.25" y="5.5" width="5.5" height="4.5" rx=".5"/><path d="M7 13h10"/><path d="M10.5 15.5v2.25M14 16.5h.01"/>',
+    /* seating */
+    stool: '<rect x="6" y="5" width="12" height="3" rx="1.5"/><path d="M8 8 6.5 21M16 8l1.5 13"/><path d="M7.25 15h9.5"/>',
+    bench: '<path d="M4 5.5V20M20 5.5V20"/><path d="M4 8h16M4 11h16"/><path d="M2.5 15h19"/>',
+    /* kitchen and laundry */
+    oven: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M4 8h16"/><path d="M7.5 5.25h.01M10.5 5.25h.01M13.5 5.25h.01M16.5 5.25h.01"/><rect x="7.5" y="11" width="9" height="7" rx="1"/>',
+    microwave: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><rect x="5.5" y="9" width="9" height="6" rx="1"/><path d="M18 9.5h.01M18 12h.01M18 14.5h.01"/>',
+    freezer: '<rect x="3" y="7.5" width="18" height="12" rx="1.5"/><path d="M3 11h18"/><path d="M10 9.25h4"/><path d="M12 13v4.5M10 14.1l4 2.3M14 14.1l-4 2.3"/><path d="M6 19.5V21M18 19.5V21"/>',
+    airCon: '<rect x="6.5" y="3" width="11" height="16" rx="2"/><path d="M9.5 6.5h5M9.5 9.25h5"/><path d="M12 14h.01"/><path d="M8.5 19v2M15.5 19v2"/>',
+    fan: '<circle cx="12" cy="9.5" r="6.5"/><circle cx="12" cy="9.5" r="1.25"/><path d="M12 8.25V5.25M13.1 10.1l2.6 1.5M10.9 10.1l-2.6 1.5"/><path d="M12 16v4.5M8.5 20.5h7"/>',
+    vacuum: '<rect x="3" y="13" width="11" height="6" rx="3"/><circle cx="6.5" cy="20" r="1.25"/><path d="M14 15.5c2.5 0 3.5-1.5 3.5-4V4.5"/><path d="M15.5 4.5h4"/>',
+    ironing: '<path d="M2.5 6h19v.500a4 4 0 0 1-4 2H2.5z"/><path d="m7 8.5 9 12M16 8.5l-9 12"/>',
+    sewing: '<rect x="3.5" y="18" width="17" height="2.5" rx="1"/><path d="M6 18V8a2 2 0 0 1 2-2h10a1.5 1.5 0 0 1 1.5 1.5V10H11v8"/><path d="M16.5 10v3.5"/>',
+    /* outdoor and garden */
+    plant: '<path d="M7 14h10l-1.2 6.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"/><path d="M12 14V8.5"/><path d="M12 9c0-3-2-5-5-5 0 3 2 5 5 5zM12 11.5c0-2.5 2-4.5 5-4.5 0 2.5-2 4.5-5 4.5z"/>',
+    mower: '<path d="M4 17v-3a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3"/><path d="M8 12V9.5h3.5V12"/><path d="M14.5 12.5 20 4h1.5"/><circle cx="6" cy="18.5" r="2"/><circle cx="13.5" cy="18.5" r="2"/>',
+    wheelbarrow: '<path d="M2.5 6.5H5L7.5 14H16l4-7H7"/><path d="M7.5 14 5 20"/><circle cx="15" cy="18" r="2.5"/>',
+    ladder: '<path d="M8 2.5v19M16 2.5v19"/><path d="M8 6.5h8M8 10.5h8M8 14.5h8M8 18.5h8"/>',
+    trampoline: '<ellipse cx="12" cy="10" rx="9.5" ry="3.5"/><path d="M4 12.5V20M20 12.5V20M12 13.5V20"/>',
+    swing: '<path d="M3 20.5 7 4h10l4 16.5"/><path d="M10 4v9.5M14 4v9.5"/><path d="M9 13.5h6"/>',
+    kennel: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5a2.5 2.5 0 0 1 5 0v5"/>',
+    spa: '<path d="M3 11h18v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M8 7.5c-1-1 1-2 0-3M12 7.5c-1-1 1-2 0-3M16 7.5c-1-1 1-2 0-3"/>',
+    /* office */
+    computer: '<rect x="4" y="3.5" width="16" height="10.5" rx="1.5"/><path d="M12 14v2.5M9 16.5h6"/><rect x="5" y="18.5" width="14" height="2.5" rx="1"/>',
+    printer: '<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="1.5"/><rect x="7" y="13.5" width="10" height="7"/><path d="M17.5 11h.01"/>',
+    whiteboard: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="m7 16-2 5M17 16l2 5"/><path d="M7 8.5h6M7 11.5h4"/>',
+    safe: '<rect x="4" y="3.5" width="16" height="16" rx="2"/><circle cx="12" cy="11.5" r="3.25"/><path d="M12 8.25V7M12 16v-1.25M15.25 11.5h1.25M7.5 11.5h1.25"/><path d="M7 19.5V21M17 19.5V21"/>',
+    /* boxes and small things */
+    suitcase: '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9.5 7V4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7"/><path d="M9 10.5v6M15 10.5v6"/><path d="M8 20v1.5M16 20v1.5"/>',
+    bin: '<path d="M6.5 7h11l-1 13a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z"/><path d="M5 7h14M9 4.5h6"/><path d="M10 11v6M14 11v6"/>',
+    basket: '<path d="M4 9h16l-1.5 10.6a1 1 0 0 1-1 .9h-11a1 1 0 0 1-1-.9z"/><path d="m9 9 3-5 3 5"/><path d="M9 13v4M12 13v4M15 13v4"/>',
+    cooler: '<rect x="3.5" y="9" width="17" height="10.5" rx="1.5"/><path d="M3.5 12.5h17"/><path d="M7.5 9V6.5h9V9"/>',
+    toolBox: '<rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M3 13.5h18"/><path d="M9 9V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V9"/><path d="M12 12v3"/>',
+    /* sports, gym and music */
+    bike: '<circle cx="6" cy="15.5" r="3.5"/><circle cx="18" cy="15.5" r="3.5"/><path d="M6 15.5 9 8h6l3 7.5"/><path d="m9 8 3 7.5L15 8"/><path d="M7.5 6h3M9 6v2M15 8V5.5h2"/>',
+    weights: '<path d="M7 8.5v7M4 10.5v3M17 8.5v7M20 10.5v3"/><path d="M7 12h10"/>',
+    board: '<path d="M12 2.5c3 3 4 7 4 10.5 0 4-1.8 7-4 8.5-2.2-1.5-4-4.5-4-8.5 0-3.5 1-7.5 4-10.5z"/><path d="M12 6.5v11"/>',
+    kayak: '<path d="M2.5 13.5c3-1.6 6-2.4 9.5-2.4s6.5.8 9.5 2.4c-3 1.6-6 2.4-9.5 2.4s-6.5-.8-9.5-2.4z"/><path d="m8.5 6 7 15"/><path d="M7.2 3.6 9.6 8.2M14.4 18.8l1.6 2.4"/>',
+    paddle: '<circle cx="9.5" cy="9.5" r="6"/><path d="m13 15 3.5 3.5 2-2L15 13"/><circle cx="19" cy="5.5" r="1.25"/>',
+    poolTable: '<rect x="2.5" y="6" width="19" height="9" rx="1.5"/><path d="M5 15v5M19 15v5"/><circle cx="8.5" cy="10.5" r="1.25"/><path d="M12 10.5h6"/>',
+    piano: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 12h18"/><path d="M7 12v3.5M10.5 12v3.5M14 12v3.5M17.5 12v3.5"/><path d="M5 19v2M19 19v2"/>',
+    keyboard: '<rect x="2.5" y="7.5" width="19" height="6" rx="1"/><path d="M6 7.5V11M9 7.5V11M12 7.5V11M15 7.5V11M18 7.5V11"/><path d="m6 13.5-2 7M18 13.5l2 7M5 17.5h14"/>',
+    guitar: '<circle cx="8.5" cy="15.5" r="5"/><circle cx="8.5" cy="15.5" r="1.25"/><path d="m12 12 7.5-7.5M18 3l3 3"/>',
+    drum: '<ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V10"/><path d="m7 3.5 4 5M17 3.5l-4 5"/>',
+    scooter: '<circle cx="6" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M8.5 17.5h7L13 6.5h-2.5"/><path d="M6 15v-3h5.5"/>'
+  };
+  for (var k in MORE) if (!I[k]) I[k] = OPEN + MORE[k] + '</svg>';
+})(window.TB_ICONS);
+
+window.TB_ITEM_ICON = {
+  ottoman: 'ottoman', bean_bag: 'beanbag',
+  bunk_bed: 'bunk', bed_head: 'headboard', bed_base: 'mattress',
+  mirror: 'mirror', clothes_rack: 'clothesRack', dressing_table: 'mirror',
+  bar_stool: 'stool', bench_seat: 'bench',
+  tv_unit: 'cabinet', display_cabinet: 'cabinet', buffet: 'cabinet', home_bar: 'cabinet', floor_lamp: 'lamp', rug: 'rug', artwork: 'artwork',
+  speakers: 'speaker', grandfather_clock: 'clock',
+  chest_freezer: 'freezer', oven: 'oven', microwave: 'microwave', air_conditioner: 'airCon',
+  garden_bench: 'bench', lawn_mower: 'mower', ride_on_mower: 'mower', wheelbarrow: 'wheelbarrow', pot_plant: 'plant', ladder: 'ladder',
+  trampoline: 'trampoline', swing_set: 'swing', cubby_house: 'kennel', dog_kennel: 'kennel',
+  printer: 'printer', copier: 'printer', computer: 'computer', whiteboard: 'whiteboard',
+  cot: 'cot', bassinet: 'cot', playpen: 'cot', pram: 'pram',
+  suitcase: 'suitcase', vacuum: 'vacuum', ironing_board: 'ironing', bin: 'bin', esky: 'cooler', sewing_machine: 'sewing', fan_heater: 'fan',
+  tool_box: 'toolBox', laundry_basket: 'basket',
+  exercise_bike: 'bike', weight_bench: 'weights', weights: 'weights', multi_gym: 'weights', bike: 'bike', surfboard: 'board', kayak: 'kayak',
+  table_tennis: 'paddle', pool_table: 'poolTable', piano_upright: 'piano', piano_grand: 'piano', digital_piano: 'keyboard', guitar: 'guitar', drum_kit: 'drum',
+  safe: 'safe', spa: 'spa', aquarium: 'aquarium', antique: 'cabinet', tool_chest: 'toolBox', arcade_machine: 'arcade', mobility_scooter: 'scooter', statue: 'statue'
+};
+
 ;
 /* Titan Express instant-price booking: route map module.
    window.TitanMap = { version, render(el, opts), destroy(el), refresh(el), _pure }
@@ -268,12 +362,22 @@ window.TB_ICONS = {
   function labelPos(pt, text, W, H, side, other) {
     var px = 12, w = textWidth(text, px), gapR = side === 'flag' ? 24 : 15, gapL = side === 'flag' ? 7 : 15;
     var right = pt.x + gapR + w <= W - 6, pos;
-    if (!right && pt.x - gapL - w < 6) right = (W - pt.x) >= pt.x;   // no room either side: take the wider one
-    pos = right ? { x: pt.x + gapR, y: pt.y - 13, anchor: 'start', w: w } : { x: pt.x - gapL, y: pt.y - 13, anchor: 'end', w: w };
-    if (other) {
-      var x0 = pos.anchor === 'start' ? pos.x : pos.x - pos.w, x1 = x0 + pos.w, ox0 = other.anchor === 'start' ? other.x : other.x - other.w, ox1 = ox0 + other.w;
-      if (Math.abs(pos.y - other.y) < 16 && x0 < ox1 && x1 > ox0) pos.y = pt.y + 18;
+    function hits(p) {
+      if (!other) return false;
+      var x0 = p.anchor === 'start' ? p.x : p.x - p.w, x1 = x0 + p.w, ox0 = other.anchor === 'start' ? other.x : other.x - other.w, ox1 = ox0 + other.w;
+      return Math.abs(p.y - other.y) < 16 && x0 < ox1 && x1 > ox0;
     }
+    if (!right && pt.x - gapL - w < 6) {
+      /* no room on either side (a long name): the label goes under its marker, or above it if the other label is there, and is
+         held inside the picture so that the name is never cut off by the edge */
+      pos = { x: clamp(pt.x - w / 2, 6, Math.max(6, W - 6 - w)), y: pt.y + 18, anchor: 'start', w: w };
+      pos.y = clamp(pos.y, 14, H - 6);
+      if (hits(pos)) pos.y = clamp(pt.y - 44, 14, H - 6);
+      if (hits(pos)) pos.y = clamp(other.y + (other.y + 18 <= H - 6 ? 18 : -18), 14, H - 6);
+      return pos;
+    }
+    pos = right ? { x: pt.x + gapR, y: pt.y - 13, anchor: 'start', w: w } : { x: pt.x - gapL, y: pt.y - 13, anchor: 'end', w: w };
+    if (hits(pos)) pos.y = pt.y + 18;
     pos.y = clamp(pos.y, 14, H - 6);
     return pos;
   }
@@ -331,7 +435,7 @@ window.TB_ICONS = {
     '@keyframes tm-dash{to{stroke-dashoffset:-38}}',
     '.tm__label{font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:' + INK + ';stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke}',
     '.tm__north text{font:700 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:' + MUTED + '}',
-    '.tm__chip{position:absolute;left:10px;bottom:24px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid ' + LINE + ';box-shadow:0 1px 2px rgba(15,23,42,.08);font-size:12.5px;line-height:1.3;font-weight:700;color:' + INK + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}',
+    '.tm__chip{position:absolute;left:10px;bottom:24px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid ' + LINE + ';box-shadow:0 1px 2px rgba(15,23,42,.08);font-size:12.5px;line-height:1.3;font-weight:700;color:' + INK + ';white-space:normal;z-index:2}',
     '.tm__chip--right{left:auto;right:10px}',
     '.tm--panel .tm__chip,.tm--google .tm__chip{bottom:10px}',
     '.tm .tm__chip--top{bottom:auto;top:10px}',
@@ -2604,105 +2708,1466 @@ window.TB_ICONS = {
 })(typeof window !== 'undefined' ? window : this);
 
 ;
+/* TitanCatalogue: the item catalogue for the Titan Express instant booking form.
+
+   What it is: the list of things customers move (name, group, search words, icon, size options with
+   width x depth x height in cm, loading volume in m3 and a weight class), plus the helpers that add up
+   load volume, van use and the "we check this one before any payment" flags.
+
+   THE PRICE RULE. This file holds NO prices and NO minutes. Every item names, in priceAs, the key of the
+   price engine (src/tb.js, which is frozen) that it is priced as:
+     - the 25 items the form already had keep their own key, so they price exactly as before;
+     - a new item is priced as an existing key only where the engine's own search already sent that word
+       there (todayWord is the word), otherwise as 'other', the engine's 15 minute "something else";
+     - a size NEVER changes the price. Sizes only feed dimensions, volume, weight class and flags;
+     - volume, van use and distance never feed the price.
+   engineItems(entries) is the one doorway from a customer's list to the engine: [{ key: priceAs, qty }].
+   The owner's sign-off table of every new item is test/PRICED-AS.md (made by test/make-priced-as.js).
+   Checked by test/catalogue.test.js and test/prices.test.js.
+
+   An entry on a customer's list is { key, size, qty }. No size means the default size. A typed item is
+   { key: 'other', name, qty }: it has no size, no shown volume and no flags here; typedCheck() reads its words to say
+   whether we check it first, and vanCheck() counts a guess for it towards "more than the van takes".
+
+   Figures are typical examples from removalist volume guides and estimates (see the audit report
+   catalogue-data.md). Volumes are loading volumes, good to about 30 per cent. Weight classes are guides
+   for a "we check this one" notice, never a payload sum. Plain browser script, no modules. */
+(function (root) {
+'use strict';
+
+/* ---------- limits: owner to confirm ---------- */
+/* owner to confirm: sizes in these weight classes are checked by us before any payment, whatever the item.
+   Empty on purpose: the check-first list follows the researched list size by size (the needs_assessment marks of the
+   audit data, hand-set below as 'assess', plus the length line). An everyday item over 80 kg, such as a large fridge,
+   a 3 door wardrobe or a chaise sofa, shows the Heavy tag and stays payable online. To check every size over 80 kg
+   again, put 'very_heavy' back in this list. */
+var ASSESS_WEIGHT_CLASSES = [];
+/* owner to confirm: sizes in these weight classes carry the "heavy" flag. */
+var HEAVY_WEIGHT_CLASSES = ['very_heavy'];
+/* owner to confirm: anything with a side longer than this many cm (about 2.4 m) is "oversize" and is checked
+   before any payment, unless it travels in sections. */
+var OVERSIZE_CM = 240;
+/* owner to confirm: the van. Placeholder figures for a mid-size long-wheelbase high-roof panel van: 14.8 m3 of load
+   space to the roof and a 3.85 m floor (the "LWB high roof" row of the van table in the audit report, the one size
+   that takes the engine's own "what fits in one run" example at 80 per cent fill). Measure the real van and set
+   confirmed to true. usableShare is how much of the load space a furniture load can really use. */
+var VAN = { label: 'Oversize van', loadM3: 14.8, usableShare: 0.8, maxLengthCm: 385, confirmed: false };
+/* owner to confirm: van use bands, as a share of the USABLE space (loadM3 x usableShare). First match wins. */
+var VAN_BANDS = [['small', 0.125], ['quarter', 0.375], ['half', 0.625], ['most', 0.875], ['full', 1], ['over', Infinity]];
+/* A search hit at or above this score is a real match (the same line the engine draws today). Below it is a suggestion only. */
+var AUTO_SCORE = 60;
+
+/* ---------- weight classes, in plain words (the audit report's classes) ---------- */
+var WEIGHT = {
+  light:      { id: 'light',      label: 'Light',      words: 'under 15 kg' },
+  medium:     { id: 'medium',     label: 'Medium',     words: '15 to 40 kg' },
+  heavy:      { id: 'heavy',      label: 'Heavy',      words: '40 to 80 kg' },
+  very_heavy: { id: 'very_heavy', label: 'Very heavy', words: 'over 80 kg' }
+};
+var WEIGHT_ORDER = ['light', 'medium', 'heavy', 'very_heavy'];
+
+/* ---------- groups (icon = an id in src/icons.js) ---------- */
+var GROUPS = [
+  { id: 'sofas',      label: 'Sofas and armchairs',            icon: 'armchair' },
+  { id: 'beds',       label: 'Beds and mattresses',            icon: 'bedFrame' },
+  { id: 'bedroom',    label: 'Bedroom storage',                icon: 'wardrobe' },
+  { id: 'tables',     label: 'Tables and desks',               icon: 'diningTable' },
+  { id: 'chairs',     label: 'Chairs',                         icon: 'chair' },
+  { id: 'living',     label: 'Living room and TV',             icon: 'tv' },
+  { id: 'appliances', label: 'Kitchen and laundry appliances', icon: 'fridge' },
+  { id: 'outdoor',    label: 'Outdoor and garden',             icon: 'outdoor' },
+  { id: 'office',     label: 'Office',                         icon: 'officeChair' },
+  { id: 'kids',       label: 'Kids and nursery',               icon: 'star' },
+  { id: 'boxes',      label: 'Boxes, bags and small items',    icon: 'box' },
+  { id: 'sports',     label: 'Sports, gym and music',          icon: 'treadmill' },
+  { id: 'bulky',      label: 'Other bulky items',              icon: 'other' }
+];
+
+/* The 25 items the form had before the catalogue, in the engine's own order. Their keys, labels and prices never change. */
+var CURRENT = ['sofa2', 'sofa3', 'armchair', 'coffee', 'dining', 'chairs', 'mattress', 'bed', 'wardrobe', 'drawers', 'tv', 'fridge', 'washer',
+  'dryer', 'dishwasher', 'desk', 'bookcase', 'outdoor', 'officechair', 'boxes', 'bags', 'filing', 'treadmill', 'bbq', 'flatpack'];
+/* Every key the frozen engine can price. 'other' is its 15 minute "something else". */
+var ENGINE_KEYS = CURRENT.concat(['other']);
+
+/* ---------- the items ----------
+   One block per item. words: other names people type (not shown to customers), separated by commas.
+   A size is [id, label, width cm, depth cm, height cm, loading volume m3, weight class, marks]. Marks, separated by spaces:
+     default     the size used when the customer picks none (exactly one per item)
+     irregular   the m3 is a removalist guide figure or a shape that is not a box, so it is not width x depth x height
+     fragile     needs careful handling
+     assess      we check this one before any payment (hand-set: specialist, fragile or awkward pieces)
+     oversize    oversize by bulk even though no side is over OVERSIZE_CM
+     sections    travels in sections, so its overall length does not make it oversize
+     specialist  the audit report marks it as a specialist move
+     dismantle   normally comes apart to travel
+   Anything longer than OVERSIZE_CM is flagged by the limit above, not by hand. Weight alone flags nothing while
+   ASSESS_WEIGHT_CLASSES is empty: 'assess' is set by hand on exactly the sizes the audit data marks needs_assessment
+   (test/catalogue.test.js pins that list).
+   todayWord (new items priced as an existing key): the word the form's search already sent to that key before the catalogue. */
+var RAW = [
+  /* ---- Sofas and armchairs ---- */
+  { key: 'sofa2', label: 'Sofa (2 seat)', group: 'sofas', icon: 'sofa2', priceAs: 'sofa2', twoPerson: false,
+    words: 'couch, lounge, 2 seater, two seater, loveseat, love seat, settee, 2-seat sofa, 2-seat sofas, two seat lounge, small couch, sofer, 2 seat couch',
+    sizes: [
+      ['compact', 'Compact', 150, 85, 80, 1, 'medium'],
+      ['standard', 'Standard', 175, 95, 85, 1.25, 'heavy', 'default'],
+      ['large-or-deep', 'Large or deep', 190, 105, 90, 1.7, 'heavy'] ] },
+  { key: 'sofa3', label: 'Sofa (3 seat)', group: 'sofas', icon: 'sofa3', priceAs: 'sofa3', twoPerson: true,
+    words: 'couch, lounge, 3 seater, three seater, lounge suite, modular, chaise, 3-seat sofa, 3-seat sofas, three seat lounge, big couch, sofer, 3 seat couch, settee',
+    sizes: [
+      ['compact', 'Compact', 190, 90, 80, 1.5, 'heavy'],
+      ['standard', 'Standard', 210, 95, 85, 1.85, 'heavy', 'default'],
+      ['large-or-deep', 'Large or deep', 235, 105, 90, 2.2, 'very_heavy'] ] },
+  { key: 'sofa4', label: '4-seat sofa', group: 'sofas', icon: 'sofa3', priceAs: 'other', twoPerson: true,
+    words: '4 seater sofa, 4 seater couch, 4 seater, four seater, large sofa, long couch, extra long lounge, xl sofa',
+    sizes: [
+      ['up-to-2-4-m-long', 'Up to 2.4 m long', 240, 100, 88, 2.1, 'very_heavy', 'default'],
+      ['over-2-4-m-long', 'Over 2.4 m long', 270, 100, 90, 2.45, 'very_heavy'] ] },
+  { key: 'sofa_chaise', label: 'L-shaped, chaise or modular sofa', group: 'sofas', icon: 'sofa3', priceAs: 'sofa3', todayWord: 'chaise', twoPerson: true,
+    words: 'chaise, l shaped sofa, l shape sofa, l shaped lounge, chaise sofa, modular sofa, corner couch, l shape lounge, l shaped couch, chaise lounge, corner sofa, corner lounge, modular, modular lounge, sectional, u shape lounge, corner suite',
+    sizes: [
+      ['chaise-sofa', 'Chaise sofa (2 pieces)', 240, 165, 85, 2.5, 'very_heavy', 'default irregular dismantle'],
+      ['corner-sofa', 'Corner sofa (5 seat)', 290, 220, 85, 3, 'very_heavy', 'irregular sections dismantle'],
+      ['large-modular', 'Large modular (6+ seats)', 340, 250, 90, 4.25, 'very_heavy', 'irregular dismantle'] ] },
+  { key: 'sofa_bed', label: 'Sofa bed', group: 'sofas', icon: 'sofa3', priceAs: 'other', twoPerson: true,
+    words: 'sofabed, pull out couch, fold out couch, futon, click clack, sleeper sofa, bed settee',
+    sizes: [
+      ['single-chair-bed', 'Single chair bed', 100, 95, 85, 0.75, 'heavy'],
+      ['double', 'Double (2 to 3 seat)', 190, 95, 90, 1.5, 'very_heavy', 'default'] ] },
+  { key: 'armchair', label: 'Armchair', group: 'sofas', icon: 'armchair', priceAs: 'armchair', twoPerson: false,
+    words: 'arm chair, recliner, lounge chair, rocking chair, armchairs, single seater, 1 seater, tub chair, accent chair, occasional chair, wingback, club chair, single lounge',
+    sizes: [
+      ['small-or-tub', 'Small or tub', 70, 75, 80, 0.3, 'medium', 'irregular'],
+      ['standard', 'Standard', 85, 85, 90, 0.5, 'medium', 'default'],
+      ['large-or-wingback', 'Large or wingback', 100, 95, 105, 1, 'heavy'] ] },
+  { key: 'recliner', label: 'Recliner chair', group: 'sofas', icon: 'armchair', priceAs: 'armchair', todayWord: 'recliner', twoPerson: true,
+    words: 'recliner, reclining chair, lazy boy, la-z-boy, lift chair, electric recliner, rocker recliner',
+    sizes: [
+      ['manual-recliner', 'Manual recliner', 90, 95, 100, 0.65, 'heavy', 'default'],
+      ['electric-or-lift-chair', 'Electric or lift chair', 95, 100, 108, 0.8, 'heavy'] ] },
+  { key: 'recliner_sofa', label: 'Recliner lounge (2 or 3 seat)', group: 'sofas', icon: 'sofa2', priceAs: 'other', twoPerson: true,
+    words: 'recliner couch, reclining sofa, theatre lounge, electric lounge, home theatre seats',
+    sizes: [
+      ['2-seat', '2 seat', 160, 100, 100, 1.6, 'very_heavy', 'default dismantle'],
+      ['3-seat', '3 seat', 210, 100, 100, 2.1, 'very_heavy', 'assess dismantle'] ] },
+  { key: 'ottoman', label: 'Ottoman or footstool', group: 'sofas', icon: 'armchair', priceAs: 'other', twoPerson: false,
+    words: 'ottoman, foot stool, footstool, pouffe, pouf, storage ottoman, foot rest',
+    sizes: [
+      ['small-footstool', 'Small footstool', 45, 45, 40, 0.11, 'light', 'irregular'],
+      ['standard', 'Standard', 80, 60, 45, 0.3, 'light', 'default irregular'],
+      ['large-storage-ottoman', 'Large storage ottoman', 120, 60, 50, 0.5, 'medium', 'irregular'] ] },
+  { key: 'bean_bag', label: 'Bean bag', group: 'sofas', icon: 'armchair', priceAs: 'other', twoPerson: false,
+    words: 'beanbag, bean bag chair',
+    sizes: [
+      ['standard', 'Standard', 90, 90, 70, 0.2, 'light', 'default irregular'] ] },
+  { key: 'daybed', label: 'Daybed or chaise lounge', group: 'sofas', icon: 'sofa2', priceAs: 'other', twoPerson: true,
+    words: 'chaise lounge, day bed, divan, chaise longue, fainting couch',
+    sizes: [
+      ['standard', 'Standard', 195, 90, 80, 1.2, 'heavy', 'default'] ] },
+  /* ---- Beds and mattresses ---- */
+  { key: 'mattress', label: 'Mattress', group: 'beds', icon: 'mattress', priceAs: 'mattress', twoPerson: false,
+    words: 'queen mattress, king mattress, double mattress, single mattress, mattresses, matress, mattres, mattrass, king single mattress, bed mattress, foam mattress, mattress in a box',
+    sizes: [
+      ['single-or-king-single', 'Single or king single', 107, 203, 25, 0.4, 'medium', 'irregular'],
+      ['double', 'Double', 138, 188, 28, 0.55, 'medium'],
+      ['queen', 'Queen', 153, 203, 30, 0.7, 'heavy', 'default'],
+      ['king-or-super-king', 'King or super king', 203, 203, 30, 0.95, 'heavy'] ] },
+  { key: 'bed', label: 'Bed frame', group: 'beds', icon: 'bedFrame', priceAs: 'bed', twoPerson: false,
+    words: 'bed, bedframe, bed base, queen bed, king bed, double bed, single bed, bunk bed, ensemble, bed frames, timber bed, metal bed, slat bed, four poster',
+    sizes: [
+      ['single-or-king-single', 'Single or king single', 110, 205, 90, 0.6, 'medium', 'irregular dismantle'],
+      ['double', 'Double', 145, 200, 100, 1, 'medium', 'irregular dismantle'],
+      ['queen', 'Queen', 165, 215, 110, 1.2, 'heavy', 'default irregular dismantle'],
+      ['king', 'King', 195, 215, 110, 1.5, 'heavy', 'irregular dismantle'] ] },
+  { key: 'bed_base', label: 'Ensemble bed base', group: 'beds', icon: 'bedFrame', priceAs: 'bed', todayWord: 'ensemble', twoPerson: true,
+    words: 'ensemble, bed base, base, divan base, box spring, ensemble base',
+    sizes: [
+      ['single-or-king-single', 'Single or king single', 107, 203, 35, 0.75, 'medium'],
+      ['double', 'Double', 138, 188, 35, 0.9, 'medium'],
+      ['queen', 'Queen', 153, 203, 35, 1.1, 'heavy', 'default'],
+      ['king', 'King (two halves)', 183, 203, 35, 1.3, 'heavy'] ] },
+  { key: 'bed_storage', label: 'Storage bed (gas lift)', group: 'beds', icon: 'bedFrame', priceAs: 'other', twoPerson: true,
+    words: 'gas lift bed, lift up bed, ottoman bed, bed with drawers',
+    sizes: [
+      ['queen', 'Queen', 165, 215, 110, 1.8, 'very_heavy', 'default irregular dismantle'],
+      ['king', 'King', 195, 215, 110, 2.1, 'very_heavy', 'irregular dismantle'] ] },
+  { key: 'bunk_bed', label: 'Bunk bed', group: 'beds', icon: 'bedFrame', priceAs: 'bed', todayWord: 'bunk bed', twoPerson: true,
+    words: 'bunk, bunks, bunk beds, loft bed, cabin bed, triple bunk',
+    sizes: [
+      ['single-over-single', 'Single over single', 100, 200, 165, 1.8, 'heavy', 'default irregular dismantle'],
+      ['single-over-double-or-with-trundle', 'Single over double or with trundle', 145, 200, 165, 2.3, 'heavy', 'irregular dismantle'] ] },
+  { key: 'bed_head', label: 'Bed head', group: 'beds', icon: 'bedFrame', priceAs: 'other', twoPerson: false,
+    words: 'bed head board, bedhead, headboard, head board, bed end',
+    sizes: [
+      ['single-or-double', 'Single or double', 140, 8, 120, 0.2, 'light', 'irregular'],
+      ['queen-or-king', 'Queen or king', 185, 10, 130, 0.3, 'medium', 'default'] ] },
+  { key: 'bed_adjustable', label: 'Adjustable electric bed base', group: 'beds', icon: 'bedFrame', priceAs: 'other', twoPerson: true,
+    words: 'adjustable bed, electric bed, hospital bed, lift bed',
+    sizes: [
+      ['long-single', 'Long single', 92, 203, 40, 0.75, 'heavy', 'default'],
+      ['queen', 'Queen', 153, 203, 40, 1.25, 'very_heavy'] ] },
+  { key: 'folding_bed', label: 'Folding or trundle bed', group: 'beds', icon: 'bedFrame', priceAs: 'other', twoPerson: false,
+    words: 'folding bed, trundle bed, fold up bed, rollaway, roll away bed, trundle, camp bed, guest bed, zed bed',
+    sizes: [
+      ['folded', 'Folded', 90, 35, 110, 0.3, 'medium', 'default'] ] },
+  /* ---- Bedroom storage ---- */
+  { key: 'wardrobe', label: 'Wardrobe', group: 'bedroom', icon: 'wardrobe', priceAs: 'wardrobe', twoPerson: true,
+    words: 'robe, cupboard, armoire, closet, linen press, wardrobes, wardrob, war drobe, built out robe, pax, 2 door robe, 3 door robe, mirror robe',
+    sizes: [
+      ['1-door', '1 door', 60, 55, 190, 0.95, 'medium', 'irregular'],
+      ['2-door', '2 door', 100, 58, 190, 1.1, 'heavy', 'default'],
+      ['3-door', '3 door', 150, 60, 200, 1.8, 'very_heavy'],
+      ['4-door-or-larger', '4 door or larger', 200, 60, 210, 2, 'very_heavy', 'assess dismantle'] ] },
+  { key: 'drawers', label: 'Chest of drawers', group: 'bedroom', icon: 'drawers', priceAs: 'drawers', twoPerson: false,
+    words: 'dresser, tallboy, chest, drawer, bedside table, bedside, sideboard, buffet, chests of drawers, drawers, draws, chest of draws, chester draws, lowboy, low boy, drawer unit, duchess',
+    sizes: [
+      ['small', 'Small (3 drawer)', 80, 45, 80, 0.3, 'medium'],
+      ['standard', 'Standard (4 to 6 drawer)', 110, 50, 90, 0.55, 'medium', 'default'],
+      ['large-dresser', 'Large dresser', 150, 50, 90, 0.75, 'heavy'] ] },
+  { key: 'tallboy', label: 'Tallboy', group: 'bedroom', icon: 'drawers', priceAs: 'drawers', todayWord: 'tallboy', twoPerson: false,
+    words: 'tall boy, tallboy drawers, highboy, tall chest',
+    sizes: [
+      ['5-to-6-drawer', '5 to 6 drawer', 85, 48, 125, 0.75, 'heavy', 'default irregular'] ] },
+  { key: 'bedside', label: 'Bedside table', group: 'bedroom', icon: 'drawers', priceAs: 'drawers', todayWord: 'bedside table', twoPerson: false,
+    words: 'bedside, bed side table, night stand, nightstand, bedside drawers, side drawers',
+    sizes: [
+      ['standard', 'Standard', 50, 40, 55, 0.17, 'light', 'default irregular'] ] },
+  { key: 'dressing_table', label: 'Dressing table', group: 'bedroom', icon: 'drawers', priceAs: 'other', twoPerson: false,
+    words: 'dresser with mirror, vanity, makeup table, duchess, dressing table with mirror',
+    sizes: [
+      ['with-mirror', 'With mirror', 120, 45, 140, 0.9, 'medium', 'default fragile'] ] },
+  { key: 'blanket_box', label: 'Blanket box or trunk', group: 'bedroom', icon: 'box', priceAs: 'other', twoPerson: false,
+    words: 'blanket box, glory box, camphor chest, trunk, storage chest, hope chest, toy chest',
+    sizes: [
+      ['standard', 'Standard', 100, 45, 50, 0.35, 'medium', 'default irregular'] ] },
+  { key: 'shoe_rack', label: 'Shoe rack or shoe cabinet', group: 'bedroom', icon: 'bookcase', priceAs: 'other', twoPerson: false,
+    words: 'shoe cabinet, shoe shelf, shoe storage',
+    sizes: [
+      ['standard', 'Standard', 80, 30, 90, 0.16, 'light', 'default irregular'] ] },
+  { key: 'mirror', label: 'Mirror', group: 'bedroom', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'wall mirror, cheval mirror, standing mirror, leaner mirror, full length mirror, large mirror',
+    sizes: [
+      ['wall-mirror', 'Wall mirror', 80, 5, 120, 0.07, 'light', 'default irregular fragile'],
+      ['large-leaner-or-cheval', 'Large leaner or cheval', 100, 10, 200, 0.3, 'medium', 'irregular fragile'] ] },
+  { key: 'clothes_rack', label: 'Clothes rack', group: 'bedroom', icon: 'wardrobe', priceAs: 'other', twoPerson: false,
+    words: 'garment rack, hanging rail, clothes rail, coat rack, hat stand',
+    sizes: [
+      ['dismantled', 'Dismantled', 150, 45, 15, 0.15, 'light', 'default irregular'] ] },
+  { key: 'cupboard', label: 'Cupboard or linen press', group: 'bedroom', icon: 'wardrobe', priceAs: 'wardrobe', todayWord: 'cupboard', twoPerson: true,
+    words: 'cupboard, linen press, linen cupboard, storage cupboard, pantry cupboard, laundry cupboard, broom cupboard, cabinet',
+    sizes: [
+      ['single', 'Single', 60, 45, 180, 0.7, 'heavy', 'default irregular'],
+      ['double', 'Double', 100, 50, 190, 1.1, 'heavy'] ] },
+  /* ---- Tables and desks ---- */
+  { key: 'dining', label: 'Dining table', group: 'tables', icon: 'diningTable', priceAs: 'dining', twoPerson: false,
+    words: 'table, kitchen table, dining set, dining tables, dinning table, dinner table, extension table, timber table',
+    sizes: [
+      ['4-seat', '4 seat', 120, 80, 76, 0.8, 'medium'],
+      ['6-seat', '6 seat', 180, 90, 76, 1.5, 'heavy', 'default'],
+      ['8-seat', '8 seat', 220, 100, 76, 2.05, 'heavy'],
+      ['10-seat-or-over-2-4-m', '10+ seat or over 2.4 m', 260, 110, 76, 2.65, 'very_heavy'] ] },
+  { key: 'coffee', label: 'Coffee table', group: 'tables', icon: 'coffeeTable', priceAs: 'coffee', twoPerson: false,
+    words: 'side table, hall table, console table, coffee tables, coffe table, coffee tabel, lounge table, centre table, nest of tables',
+    sizes: [
+      ['small', 'Small', 90, 50, 42, 0.23, 'light'],
+      ['standard', 'Standard', 120, 60, 45, 0.4, 'medium', 'default'],
+      ['large', 'Large', 140, 80, 45, 0.6, 'medium'] ] },
+  { key: 'side_table', label: 'Side or lamp table', group: 'tables', icon: 'coffeeTable', priceAs: 'coffee', todayWord: 'side table', twoPerson: false,
+    words: 'side table, lamp table, end table, occasional table, phone table, small table, plant stand',
+    sizes: [
+      ['standard', 'Standard', 50, 50, 55, 0.15, 'light', 'default'] ] },
+  { key: 'console_table', label: 'Hall or console table', group: 'tables', icon: 'coffeeTable', priceAs: 'coffee', todayWord: 'console table', twoPerson: false,
+    words: 'console table, hall table, hallway table, console, entry table, sofa table',
+    sizes: [
+      ['standard', 'Standard', 120, 35, 80, 0.35, 'medium', 'default'] ] },
+  { key: 'desk', label: 'Desk', group: 'tables', icon: 'desk', priceAs: 'desk', twoPerson: false,
+    words: 'office desk, study desk, computer desk, standing desk, workbench, desks, student desk, writing desk, corner desk, l shaped desk, bureau',
+    sizes: [
+      ['small-student-desk', 'Small student desk', 100, 50, 75, 0.5, 'medium', 'irregular'],
+      ['standard', 'Standard', 140, 70, 75, 0.7, 'medium', 'default'],
+      ['large-corner-or-l-shaped', 'Large, corner or L-shaped', 180, 160, 75, 1.3, 'heavy', 'irregular dismantle'] ] },
+  { key: 'marble_table', label: 'Marble, stone or concrete table', group: 'tables', icon: 'diningTable', priceAs: 'other', twoPerson: true,
+    words: 'marble table, stone table, granite table, concrete table, terrazzo table, travertine table, marble coffee table, marble dining table',
+    sizes: [
+      ['coffee-or-side-table', 'Coffee or side table', 120, 70, 45, 0.4, 'very_heavy', 'default fragile assess'],
+      ['dining-table', 'Dining table', 200, 100, 76, 1.5, 'very_heavy', 'fragile assess'] ] },
+  { key: 'glass_table', label: 'Glass top table', group: 'tables', icon: 'diningTable', priceAs: 'other', twoPerson: true,
+    words: 'glass table, glass dining table, glass coffee table, tempered glass table',
+    sizes: [
+      ['coffee-table', 'Coffee table', 110, 60, 45, 0.3, 'medium', 'default fragile'],
+      ['dining-table', 'Dining table (6 seat)', 180, 90, 76, 1.25, 'heavy', 'fragile'] ] },
+  { key: 'bar_table', label: 'Bar or high table', group: 'tables', icon: 'diningTable', priceAs: 'other', twoPerson: false,
+    words: 'bar table, high table, pub table, kitchen island, island bench, butchers block, kitchen trolley',
+    sizes: [
+      ['standard', 'Standard', 120, 60, 105, 0.75, 'medium', 'default'] ] },
+  { key: 'folding_table', label: 'Folding or trestle table', group: 'tables', icon: 'diningTable', priceAs: 'other', twoPerson: false,
+    words: 'folding table, trestle, trestle table, card table, camping table, fold up table',
+    sizes: [
+      ['folded', 'Folded', 180, 75, 8, 0.11, 'medium', 'default'] ] },
+  /* ---- Chairs ---- */
+  { key: 'chairs', label: 'Dining chairs', group: 'chairs', icon: 'chair', priceAs: 'chairs', twoPerson: false,
+    words: 'chair, chairs, dining chair, stool, stools, bar stool, dinning chairs, kitchen chair, wooden chair',
+    sizes: [
+      ['standard', 'Standard', 45, 50, 95, 0.16, 'light', 'default irregular'],
+      ['upholstered-or-carver', 'Upholstered or carver', 55, 60, 100, 0.25, 'light'] ] },
+  { key: 'bar_stool', label: 'Bar stool or stool', group: 'chairs', icon: 'chair', priceAs: 'chairs', todayWord: 'bar stool', twoPerson: false,
+    words: 'bar stool, stool, stools, bar stools, kitchen stool, counter stool, breakfast stool',
+    sizes: [
+      ['standard', 'Standard', 45, 45, 100, 0.15, 'light', 'default irregular'] ] },
+  { key: 'bench_seat', label: 'Bench seat', group: 'chairs', icon: 'chair', priceAs: 'other', twoPerson: false,
+    words: 'dining bench, bench, hall bench, piano stool, storage bench',
+    sizes: [
+      ['standard', 'Standard', 160, 40, 45, 0.29, 'medium', 'default'] ] },
+  { key: 'rocking_chair', label: 'Rocking chair', group: 'chairs', icon: 'armchair', priceAs: 'armchair', todayWord: 'rocking chair', twoPerson: false,
+    words: 'rocker, glider, nursing chair, feeding chair',
+    sizes: [
+      ['standard', 'Standard', 70, 90, 105, 0.65, 'medium', 'default'] ] },
+  { key: 'folding_chair', label: 'Folding or stacking chair', group: 'chairs', icon: 'chair', priceAs: 'other', twoPerson: false,
+    words: 'folding chair, stacking chair, fold up chair, camp chair, plastic chair, stackable chair, deck chair',
+    sizes: [
+      ['folded', 'Folded', 50, 10, 90, 0.07, 'light', 'default irregular'] ] },
+  { key: 'massage_chair', label: 'Massage chair', group: 'chairs', icon: 'armchair', priceAs: 'other', twoPerson: true,
+    words: 'massage recliner, zero gravity chair, electric massage chair',
+    sizes: [
+      ['full-size', 'Full size', 80, 150, 120, 1.45, 'very_heavy', 'default assess'] ] },
+  /* ---- Living room and TV ---- */
+  { key: 'tv', label: 'TV', group: 'living', icon: 'tv', priceAs: 'tv', twoPerson: false,
+    words: 'television, tv unit, tv stand, tv cabinet, entertainment unit, tvs, telly, flat screen, smart tv, plasma, led tv, oled, 65 inch tv, 75 inch tv, tele',
+    sizes: [
+      ['up-to-43-inch', 'Up to 43 inch', 100, 15, 62, 0.14, 'light', 'irregular fragile'],
+      ['50-to-65-inch', '50 to 65 inch', 150, 18, 92, 0.3, 'medium', 'default fragile'],
+      ['70-to-85-inch', '70 to 85 inch', 195, 20, 118, 0.5, 'heavy', 'fragile'],
+      ['over-85-inch', 'Over 85 inch', 230, 22, 135, 0.8, 'heavy', 'fragile assess'] ] },
+  { key: 'tv_unit', label: 'TV unit or entertainment unit', group: 'living', icon: 'tv', priceAs: 'tv', todayWord: 'tv unit', twoPerson: false,
+    words: 'tv unit, tv stand, tv cabinet, tv table, entertainment unit, lowline, media unit, tv bench',
+    sizes: [
+      ['small-stand', 'Small stand', 100, 40, 50, 0.3, 'medium', 'irregular'],
+      ['standard-lowline', 'Standard lowline', 180, 45, 50, 0.6, 'medium', 'default irregular'],
+      ['large-entertainment-unit', 'Large entertainment unit', 220, 50, 60, 1, 'heavy', 'irregular'] ] },
+  { key: 'bookcase', label: 'Bookcase', group: 'living', icon: 'bookcase', priceAs: 'bookcase', twoPerson: false,
+    words: 'bookshelf, book shelf, shelves, shelf, shelving, display cabinet, bookcases, book case, shelving unit, cube shelf, kallax, billy, display shelf',
+    sizes: [
+      ['small-or-low', 'Small or low', 80, 30, 100, 0.35, 'medium', 'irregular'],
+      ['standard-tall', 'Standard tall', 80, 30, 180, 0.65, 'medium', 'default irregular'],
+      ['wide-or-wall-of-shelves', 'Wide or wall of shelves', 160, 35, 200, 1.7, 'heavy', 'irregular'] ] },
+  { key: 'display_cabinet', label: 'Display or china cabinet', group: 'living', icon: 'bookcase', priceAs: 'bookcase', todayWord: 'display cabinet', twoPerson: true,
+    words: 'display cabinet, china cabinet, crystal cabinet, glass cabinet, curio cabinet, display unit, hutch, vitrine',
+    sizes: [
+      ['standard', 'Standard', 100, 40, 190, 0.75, 'heavy', 'default fragile'] ] },
+  { key: 'buffet', label: 'Buffet or sideboard', group: 'living', icon: 'drawers', priceAs: 'drawers', todayWord: 'buffet', twoPerson: true,
+    words: 'buffet, sideboard, side board, buffet and hutch, credenza, buffet unit, server',
+    sizes: [
+      ['buffet', 'Buffet', 160, 45, 85, 0.9, 'heavy', 'default irregular'],
+      ['buffet-and-hutch', 'Buffet and hutch', 160, 45, 200, 2, 'very_heavy', 'irregular fragile dismantle'] ] },
+  { key: 'wall_unit', label: 'Wall unit', group: 'living', icon: 'bookcase', priceAs: 'other', twoPerson: true,
+    words: 'entertainment wall, tv wall unit, storage wall, room divider',
+    sizes: [
+      ['up-to-2-4-m-wide', 'Up to 2.4 m wide', 180, 45, 180, 1.35, 'very_heavy', 'default dismantle'],
+      ['over-2-4-m-wide', 'Over 2.4 m wide', 300, 45, 200, 2.5, 'very_heavy', 'assess sections dismantle'] ] },
+  { key: 'floor_lamp', label: 'Floor lamp', group: 'living', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'standing lamp, lamp, standard lamp, stand lamp, arc lamp, table lamp',
+    sizes: [
+      ['standard', 'Standard', 40, 40, 160, 0.15, 'light', 'default irregular fragile'] ] },
+  { key: 'rug', label: 'Rug or carpet roll', group: 'living', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'rug, carpet, floor rug, mat, runner, lino roll',
+    sizes: [
+      ['up-to-2-x-3-m-rolled', 'Up to 2 x 3 m, rolled', 200, 25, 25, 0.19, 'light', 'default irregular'],
+      ['larger-rolled-over-2-4-m-long', 'Larger, rolled over 2.4 m long', 300, 30, 30, 0.4, 'medium', 'irregular'] ] },
+  { key: 'artwork', label: 'Painting, picture or framed print', group: 'living', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'painting, picture, picture frame, canvas, art, artwork, framed photo, wall art',
+    sizes: [
+      ['small-to-medium', 'Small to medium', 80, 8, 100, 0.1, 'light', 'default irregular fragile'],
+      ['large', 'Large (over 1.2 m)', 180, 10, 130, 0.35, 'medium', 'irregular fragile assess'] ] },
+  { key: 'speakers', label: 'Speakers or sound system', group: 'living', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'speakers, sound system, stereo, hi fi, hifi, sound bar, soundbar, subwoofer, home theatre, record player, amplifier',
+    sizes: [
+      ['pair-of-floor-speakers-or-stereo', 'Pair of floor speakers or stereo', 70, 35, 100, 0.35, 'medium', 'default irregular fragile'] ] },
+  { key: 'grandfather_clock', label: 'Grandfather clock', group: 'living', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'grand father clock, longcase clock, pendulum clock, floor clock',
+    sizes: [
+      ['standard', 'Standard', 50, 30, 200, 0.45, 'heavy', 'default irregular fragile assess specialist'] ] },
+  { key: 'home_bar', label: 'Home bar', group: 'living', icon: 'drawers', priceAs: 'other', twoPerson: true,
+    words: 'bar, bar unit, drinks cabinet, bar cabinet, cocktail cabinet, wine rack',
+    sizes: [
+      ['standard', 'Standard', 150, 60, 110, 1.5, 'heavy', 'default irregular'] ] },
+  /* ---- Kitchen and laundry appliances ---- */
+  { key: 'fridge', label: 'Fridge', group: 'appliances', icon: 'fridge', priceAs: 'fridge', twoPerson: true,
+    words: 'refrigerator, freezer, bar fridge, small refrigerator, fridges, fridge freezer, frig, refridgerator, fridg, top mount fridge, bottom mount fridge, upside down fridge, single door fridge',
+    sizes: [
+      ['small', 'Small (under 300 L)', 55, 60, 145, 0.7, 'heavy', 'irregular'],
+      ['medium', 'Medium (300 to 450 L)', 65, 68, 170, 1, 'heavy', 'default irregular'],
+      ['large', 'Large (450 L and over)', 80, 75, 180, 1.2, 'very_heavy'] ] },
+  { key: 'fridge_french', label: 'French door or side by side fridge', group: 'appliances', icon: 'fridge', priceAs: 'other', twoPerson: true,
+    words: 'french door, side by side fridge, french door fridge, side by side, double door fridge, american fridge, american style fridge, 4 door fridge, two door fridge, ice maker fridge, plumbed fridge',
+    sizes: [
+      ['side-by-side-or-french-door', 'Side by side or French door', 92, 90, 178, 1.7, 'very_heavy', 'default assess'],
+      ['pigeon-pair-or-extra-wide', 'Pigeon pair or extra wide (over 1 m)', 120, 80, 178, 1.95, 'very_heavy', 'assess'] ] },
+  { key: 'bar_fridge', label: 'Bar fridge', group: 'appliances', icon: 'fridge', priceAs: 'fridge', todayWord: 'bar fridge', twoPerson: false,
+    words: 'mini fridge, small fridge, beer fridge, drinks fridge, bar frig',
+    sizes: [
+      ['standard', 'Standard', 50, 50, 85, 0.3, 'medium', 'default irregular'] ] },
+  { key: 'chest_freezer', label: 'Chest freezer', group: 'appliances', icon: 'fridge', priceAs: 'fridge', todayWord: 'freezer', twoPerson: true,
+    words: 'freezer, deep freezer, deep freeze, chest freeze',
+    sizes: [
+      ['small', 'Small (up to 200 L)', 75, 55, 85, 0.5, 'medium', 'default irregular'],
+      ['large', 'Large', 130, 70, 90, 1, 'heavy'] ] },
+  { key: 'upright_freezer', label: 'Upright freezer', group: 'appliances', icon: 'fridge', priceAs: 'fridge', todayWord: 'freezer', twoPerson: true,
+    words: 'freezer, standing freezer, vertical freezer, upright freeze',
+    sizes: [
+      ['standard', 'Standard', 60, 65, 170, 1, 'heavy', 'default irregular'] ] },
+  { key: 'washer', label: 'Washing machine', group: 'appliances', icon: 'washer', priceAs: 'washer', twoPerson: true,
+    words: 'washer, front loader, top loader, laundry, washing machines, washing mashine, laundry machine, washer dryer combo',
+    sizes: [
+      ['front-loader', 'Front loader', 60, 60, 85, 0.45, 'heavy', 'default irregular'],
+      ['top-loader', 'Top loader', 60, 62, 100, 0.55, 'heavy', 'irregular'],
+      ['large', 'Large (10 kg load or more)', 70, 70, 90, 0.65, 'very_heavy', 'irregular'] ] },
+  { key: 'dryer', label: 'Dryer', group: 'appliances', icon: 'dryer', priceAs: 'dryer', twoPerson: false,
+    words: 'tumble dryer, clothes dryer, dryers, drier, heat pump dryer, condenser dryer',
+    sizes: [
+      ['vented', 'Vented', 60, 55, 82, 0.4, 'medium', 'default irregular'],
+      ['heat-pump-or-condenser', 'Heat pump or condenser', 60, 65, 85, 0.5, 'heavy', 'irregular'] ] },
+  { key: 'dishwasher', label: 'Dishwasher', group: 'appliances', icon: 'dishwasher', priceAs: 'dishwasher', twoPerson: true,
+    words: 'dish washer, dishwashers, dishwasher machine, dish drawer',
+    sizes: [
+      ['standard-60-cm', 'Standard 60 cm', 60, 60, 85, 0.45, 'heavy', 'default irregular'] ] },
+  { key: 'oven', label: 'Freestanding oven or stove', group: 'appliances', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'oven, stove, cooker, upright stove, freestanding cooker, gas stove, range',
+    sizes: [
+      ['60-cm', '60 cm', 60, 60, 90, 0.5, 'heavy', 'default irregular'],
+      ['90-cm', '90 cm', 90, 60, 90, 0.75, 'very_heavy', 'irregular'] ] },
+  { key: 'microwave', label: 'Microwave', group: 'appliances', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'micro wave, microwave oven, air fryer, benchtop oven',
+    sizes: [
+      ['standard', 'Standard', 50, 40, 30, 0.09, 'light', 'default irregular'] ] },
+  { key: 'wine_fridge', label: 'Wine fridge', group: 'appliances', icon: 'fridge', priceAs: 'other', twoPerson: true,
+    words: 'wine cooler, wine cabinet, wine cellar fridge',
+    sizes: [
+      ['under-bench', 'Under bench', 60, 57, 82, 0.28, 'heavy', 'default fragile'],
+      ['tall', 'Tall', 60, 68, 180, 0.75, 'very_heavy', 'fragile'] ] },
+  { key: 'air_conditioner', label: 'Portable air conditioner', group: 'appliances', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'air conditioner, aircon, portable aircon, air con, evaporative cooler, dehumidifier, air cooler',
+    sizes: [
+      ['standard', 'Standard', 45, 40, 80, 0.22, 'medium', 'default irregular'] ] },
+  { key: 'commercial_fridge', label: 'Commercial or display fridge', group: 'appliances', icon: 'fridge', priceAs: 'other', twoPerson: true,
+    words: 'commercial fridge, drinks fridge commercial, shop fridge, display fridge, glass door fridge, cool room, ice cream freezer',
+    sizes: [
+      ['single-door', 'Single door', 60, 70, 200, 0.85, 'very_heavy', 'default fragile assess'],
+      ['double-door', 'Double door', 120, 75, 200, 1.8, 'very_heavy', 'fragile assess'] ] },
+  /* ---- Outdoor and garden ---- */
+  { key: 'bbq', label: 'BBQ', group: 'outdoor', icon: 'bbq', priceAs: 'bbq', twoPerson: true,
+    words: 'barbecue, barbeque, weber, grill, bbq grill, bbqs, barbie, smoker, 4 burner, 6 burner',
+    sizes: [
+      ['portable-or-kettle', 'Portable or kettle', 60, 60, 100, 0.27, 'medium'],
+      ['4-burner', '4 burner', 140, 60, 115, 0.7, 'heavy', 'default irregular'],
+      ['6-burner-or-outdoor-kitchen', '6 burner or outdoor kitchen', 170, 65, 120, 1, 'very_heavy'] ] },
+  { key: 'outdoor', label: 'Outdoor setting', group: 'outdoor', icon: 'outdoor', priceAs: 'outdoor', twoPerson: false,
+    words: 'patio set, outdoor table, outdoor chairs, garden furniture, outdoor lounge, sun lounge, outdoor settings, patio furniture, outdoor dining, alfresco setting, balcony set',
+    sizes: [
+      ['small', 'Small (table and up to 4 chairs)', 120, 80, 75, 1.2, 'medium', 'irregular'],
+      ['medium', 'Medium (table and 6 chairs)', 180, 100, 75, 2, 'heavy', 'default irregular'],
+      ['large', 'Large (table and 8+ chairs)', 240, 110, 75, 2.9, 'heavy', 'irregular'] ] },
+  { key: 'outdoor_lounge', label: 'Outdoor lounge', group: 'outdoor', icon: 'outdoor', priceAs: 'outdoor', todayWord: 'outdoor lounge', twoPerson: true,
+    words: 'outdoor sofa, outdoor couch, wicker lounge, rattan lounge, patio lounge, outdoor modular',
+    sizes: [
+      ['2-to-3-seat-sofa', '2 to 3 seat sofa', 180, 85, 75, 1.15, 'medium', 'default'],
+      ['corner-or-modular-set', 'Corner or modular set', 280, 220, 75, 3, 'heavy', 'irregular sections'] ] },
+  { key: 'sun_lounger', label: 'Sun lounger', group: 'outdoor', icon: 'outdoor', priceAs: 'outdoor', todayWord: 'sun lounge', twoPerson: false,
+    words: 'sun lounge, sunbed, pool lounge, banana lounge, deck chair',
+    sizes: [
+      ['standard', 'Standard', 190, 65, 35, 0.3, 'medium', 'default irregular'] ] },
+  { key: 'garden_bench', label: 'Garden bench', group: 'outdoor', icon: 'outdoor', priceAs: 'other', twoPerson: false,
+    words: 'garden seat, park bench, outdoor bench, bench seat outdoor',
+    sizes: [
+      ['standard', 'Standard', 150, 60, 90, 0.75, 'medium', 'default'] ] },
+  { key: 'umbrella', label: 'Outdoor umbrella', group: 'outdoor', icon: 'outdoor', priceAs: 'other', twoPerson: false,
+    words: 'umbrella, market umbrella, cantilever umbrella, patio umbrella, shade umbrella, parasol',
+    sizes: [
+      ['market-umbrella-closed', 'Market umbrella, closed', 25, 25, 260, 0.16, 'medium', 'default'],
+      ['cantilever-with-base', 'Cantilever with base', 35, 35, 280, 0.35, 'heavy'] ] },
+  { key: 'lawn_mower', label: 'Lawn mower', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'mower, lawnmower, push mower, whipper snipper, line trimmer',
+    sizes: [
+      ['push-mower-handle-folded', 'Push mower, handle folded', 60, 90, 50, 0.4, 'medium', 'default irregular'] ] },
+  { key: 'ride_on_mower', label: 'Ride-on mower', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'ride on, rideon mower, tractor mower, zero turn',
+    sizes: [
+      ['standard', 'Standard', 180, 100, 110, 2, 'very_heavy', 'default assess specialist'] ] },
+  { key: 'wheelbarrow', label: 'Wheelbarrow', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'wheel barrow, barrow, garden cart',
+    sizes: [
+      ['standard', 'Standard', 140, 65, 65, 0.45, 'medium', 'default'] ] },
+  { key: 'pot_plant', label: 'Pot plant', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'plant, plants, potted plant, indoor plant, planter, pots, garden pot, tree in pot',
+    sizes: [
+      ['small-pot', 'Small pot', 30, 30, 50, 0.07, 'light', 'irregular fragile'],
+      ['medium-pot', 'Medium pot', 45, 45, 100, 0.3, 'medium', 'default irregular fragile'],
+      ['large-pot-or-tree', 'Large pot or tree', 60, 60, 180, 0.95, 'heavy', 'irregular fragile assess'] ] },
+  { key: 'ladder', label: 'Ladder', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'step ladder, stepladder, extension ladder, a frame ladder',
+    sizes: [
+      ['step-ladder', 'Step ladder', 50, 15, 180, 0.2, 'light', 'default irregular'],
+      ['extension-ladder', 'Extension ladder', 45, 15, 360, 0.35, 'medium', 'irregular'] ] },
+  { key: 'trampoline', label: 'Trampoline (dismantled)', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'tramp, springfree, kids trampoline',
+    sizes: [
+      ['dismantled-any-size', 'Dismantled, any size', 200, 50, 50, 1, 'heavy', 'default irregular dismantle'] ] },
+  { key: 'swing_set', label: 'Swing set (dismantled)', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'swing, swings, play set, monkey bars, slide',
+    sizes: [
+      ['dismantled', 'Dismantled', 240, 40, 40, 0.8, 'heavy', 'default irregular dismantle'] ] },
+  { key: 'cubby_house', label: 'Cubby house', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'cubby, play house, playhouse, wendy house, kids cubby',
+    sizes: [
+      ['standard', 'Standard', 180, 150, 180, 4.85, 'very_heavy', 'default assess oversize dismantle'] ] },
+  { key: 'dog_kennel', label: 'Dog kennel', group: 'outdoor', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'kennel, dog house, pet crate, dog crate, chicken coop, rabbit hutch',
+    sizes: [
+      ['standard', 'Standard', 100, 80, 90, 0.9, 'medium', 'default'] ] },
+  /* ---- Office ---- */
+  { key: 'officechair', label: 'Office chair', group: 'office', icon: 'officeChair', priceAs: 'officechair', twoPerson: false,
+    words: 'gaming chair, desk chair, computer chair, office chairs, swivel chair, ergonomic chair, study chair, task chair',
+    sizes: [
+      ['standard', 'Standard', 65, 65, 110, 0.35, 'medium', 'default'],
+      ['executive-or-gaming', 'Executive or gaming', 70, 70, 130, 0.5, 'medium'] ] },
+  { key: 'filing', label: 'Filing cabinet', group: 'office', icon: 'filingCabinet', priceAs: 'filing', twoPerson: false,
+    words: 'cabinet, file cabinet, filing cabinets, filing draws, filing drawers, lateral file, fireproof cabinet',
+    sizes: [
+      ['2-drawer', '2 drawer', 47, 62, 72, 0.3, 'medium', 'default irregular'],
+      ['3-drawer', '3 drawer', 47, 62, 102, 0.45, 'heavy', 'irregular'],
+      ['4-drawer', '4 drawer', 47, 62, 132, 0.6, 'heavy', 'irregular'],
+      ['lateral-or-fireproof', 'Lateral or fireproof', 90, 50, 130, 0.85, 'very_heavy', 'irregular assess'] ] },
+  { key: 'office_cupboard', label: 'Office storage cabinet (metal)', group: 'office', icon: 'filingCabinet', priceAs: 'other', twoPerson: true,
+    words: 'office cabinet, storage cabinet, metal cabinet, stationery cabinet, stationary cupboard, metal cupboard, tambour, locker, lockers, steel cabinet',
+    sizes: [
+      ['full-height', 'Full height', 92, 46, 183, 0.75, 'heavy', 'default'] ] },
+  { key: 'printer', label: 'Printer', group: 'office', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'desktop printer, scanner, laser printer, inkjet, fax',
+    sizes: [
+      ['desktop', 'Desktop', 50, 45, 35, 0.12, 'medium', 'default irregular fragile'] ] },
+  { key: 'copier', label: 'Office copier (floor standing)', group: 'office', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'copier, photocopier, copy machine, multifunction printer, mfp, large printer',
+    sizes: [
+      ['standard', 'Standard', 65, 70, 115, 0.5, 'very_heavy', 'default fragile assess'] ] },
+  { key: 'computer', label: 'Computer and monitor', group: 'office', icon: 'tv', priceAs: 'other', twoPerson: false,
+    words: 'computer, pc, desktop computer, monitor, imac, screen, tower, gaming pc',
+    sizes: [
+      ['boxed-set', 'Boxed set', 55, 50, 50, 0.1, 'light', 'default irregular fragile'] ] },
+  { key: 'whiteboard', label: 'Whiteboard or pinboard', group: 'office', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'pinboard, white board, notice board, pin board, glass board',
+    sizes: [
+      ['standard', 'Standard', 180, 5, 120, 0.1, 'medium', 'default fragile'] ] },
+  { key: 'boardroom_table', label: 'Boardroom or meeting table', group: 'office', icon: 'diningTable', priceAs: 'other', twoPerson: true,
+    words: 'boardroom table, meeting table, conference table, board table, large office table',
+    sizes: [
+      ['over-2-4-m', 'Over 2.4 m', 300, 120, 75, 2.7, 'very_heavy', 'default dismantle'] ] },
+  { key: 'workstation', label: 'Office workstation or partition desk', group: 'office', icon: 'desk', priceAs: 'other', twoPerson: true,
+    words: 'workstation, office workstation, work station, partition, cubicle, office pod, corner workstation, reception desk',
+    sizes: [
+      ['one-workstation-dismantled', 'One workstation, dismantled', 160, 160, 120, 1.2, 'heavy', 'default irregular assess dismantle'] ] },
+  { key: 'standing_desk', label: 'Electric standing desk', group: 'office', icon: 'desk', priceAs: 'desk', todayWord: 'standing desk', twoPerson: true,
+    words: 'standing desk, sit stand desk, height adjustable desk, electric desk, motorised desk',
+    sizes: [
+      ['standard', 'Standard', 150, 75, 75, 0.85, 'heavy', 'default'] ] },
+  /* ---- Kids and nursery ---- */
+  { key: 'cot', label: 'Cot', group: 'kids', icon: 'bedFrame', priceAs: 'other', twoPerson: false,
+    words: 'baby cot, crib, baby bed, cott, portacot, port a cot',
+    sizes: [
+      ['dismantled', 'Dismantled', 132, 25, 100, 0.5, 'medium', 'irregular'],
+      ['assembled', 'Assembled', 132, 70, 100, 0.9, 'medium', 'default'] ] },
+  { key: 'change_table', label: 'Change table', group: 'kids', icon: 'drawers', priceAs: 'other', twoPerson: false,
+    words: 'changing table, baby change table, nappy table',
+    sizes: [
+      ['standard', 'Standard', 90, 50, 100, 0.55, 'medium', 'default'] ] },
+  { key: 'pram', label: 'Pram or stroller', group: 'kids', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'pram, stroller, pusher, buggy, push chair, baby capsule, car seat',
+    sizes: [
+      ['folded', 'Folded', 60, 35, 100, 0.3, 'light', 'default irregular'] ] },
+  { key: 'high_chair', label: 'High chair', group: 'kids', icon: 'chair', priceAs: 'other', twoPerson: false,
+    words: 'highchair, baby chair, feeding chair',
+    sizes: [
+      ['standard', 'Standard', 55, 65, 105, 0.28, 'light', 'default irregular'] ] },
+  { key: 'kids_bed', label: 'Toddler or kids bed', group: 'kids', icon: 'bedFrame', priceAs: 'other', twoPerson: false,
+    words: 'kids bed, toddler bed, childs bed, junior bed, car bed',
+    sizes: [
+      ['standard', 'Standard', 75, 145, 60, 0.65, 'medium', 'default'] ] },
+  { key: 'toy_box', label: 'Toy box', group: 'kids', icon: 'box', priceAs: 'other', twoPerson: false,
+    words: 'toybox, toy chest, toy storage, toys',
+    sizes: [
+      ['standard', 'Standard', 80, 45, 50, 0.27, 'light', 'default irregular'] ] },
+  { key: 'kids_table', label: 'Kids table and chairs', group: 'kids', icon: 'diningTable', priceAs: 'other', twoPerson: false,
+    words: 'kids table, childs table, play table, toddler table, kids desk',
+    sizes: [
+      ['table-and-2-chairs', 'Table and 2 chairs', 60, 60, 50, 0.35, 'light', 'default irregular'] ] },
+  { key: 'bassinet', label: 'Bassinet', group: 'kids', icon: 'bedFrame', priceAs: 'other', twoPerson: false,
+    words: 'bassinette, moses basket, baby basket, bedside sleeper',
+    sizes: [
+      ['standard', 'Standard', 85, 50, 80, 0.4, 'light', 'default'] ] },
+  { key: 'playpen', label: 'Playpen', group: 'kids', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'play pen, baby gate, play yard',
+    sizes: [
+      ['folded', 'Folded', 100, 25, 80, 0.3, 'light', 'default irregular'] ] },
+  /* ---- Boxes, bags and small items ---- */
+  { key: 'boxes', label: 'Boxes', group: 'boxes', icon: 'box', priceAs: 'boxes', twoPerson: false,
+    words: 'box, carton, cartons, moving boxes, tubs, crates, crate, packing boxes, tea chest, book box, archive box, port a robe, wardrobe box',
+    sizes: [
+      ['small', 'Small (book or wine box)', 41, 30, 43, 0.08, 'light', 'irregular'],
+      ['medium', 'Medium (standard moving box)', 43, 41, 60, 0.15, 'medium', 'default irregular'],
+      ['large-or-wardrobe-box', 'Large or wardrobe box', 60, 50, 110, 0.4, 'medium'] ] },
+  { key: 'bags', label: 'Bags', group: 'boxes', icon: 'bag', priceAs: 'bags', twoPerson: false,
+    words: 'bag, suitcase, suitcases, luggage, garbage bags, bin bags, striped bag, duffel, sports bag, shopping bags, vacuum bags',
+    sizes: [
+      ['shopping-or-garbage-bag', 'Shopping or garbage bag', 50, 40, 40, 0.08, 'light', 'default'],
+      ['large-duffel-or-striped-bag', 'Large duffel or striped bag', 80, 45, 45, 0.16, 'light'] ] },
+  { key: 'flatpack', label: 'IKEA flat packs', group: 'boxes', icon: 'flatpack', priceAs: 'flatpack', twoPerson: false,
+    words: 'ikea, flat pack, flatpack, flat packs, ikea order, ikea pickup, kmart, bunnings, fantastic furniture, ikea boxes, kmart furniture, boxed furniture, click and collect',
+    sizes: [
+      ['small-carton', 'Small carton', 120, 40, 15, 0.07, 'medium'],
+      ['medium-carton', 'Medium carton', 200, 60, 15, 0.18, 'heavy', 'default'],
+      ['large-or-long-carton', 'Large or long carton', 236, 60, 20, 0.28, 'heavy'] ] },
+  { key: 'suitcase', label: 'Suitcase', group: 'boxes', icon: 'bag', priceAs: 'bags', todayWord: 'suitcase', twoPerson: false,
+    words: 'luggage, suit case, travel bag, cabin bag, trunk case',
+    sizes: [
+      ['cabin', 'Cabin', 55, 40, 23, 0.08, 'light', 'irregular'],
+      ['large', 'Large', 78, 52, 32, 0.19, 'medium', 'default irregular'] ] },
+  { key: 'plastic_tub', label: 'Plastic tub or crate', group: 'boxes', icon: 'box', priceAs: 'boxes', todayWord: 'crate', twoPerson: false,
+    words: 'crate, plastic tub, plastic crate, tub, tubs, crates, storage tub, storage container, plastic box, under bed tub',
+    sizes: [
+      ['standard-50-to-60-l', 'Standard 50 to 60 L', 60, 40, 35, 0.13, 'medium', 'default irregular'] ] },
+  { key: 'vacuum', label: 'Vacuum cleaner', group: 'boxes', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'vacuum, hoover, vaccum, stick vacuum, steam mop',
+    sizes: [
+      ['standard', 'Standard', 35, 35, 110, 0.2, 'light', 'default irregular'] ] },
+  { key: 'ironing_board', label: 'Ironing board or clothes airer', group: 'boxes', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'ironing board, iron board, clothes horse, clothes airer, drying rack',
+    sizes: [
+      ['folded', 'Folded', 140, 40, 10, 0.08, 'light', 'default irregular'] ] },
+  { key: 'bin', label: 'Bin', group: 'boxes', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'rubbish bin, kitchen bin, wheelie bin, garbage bin, compost bin',
+    sizes: [
+      ['kitchen-bin', 'Kitchen bin', 40, 35, 65, 0.1, 'light', 'default'],
+      ['wheelie-bin', 'Wheelie bin (240 L)', 58, 73, 106, 0.45, 'medium'] ] },
+  { key: 'esky', label: 'Esky or cooler box', group: 'boxes', icon: 'box', priceAs: 'other', twoPerson: false,
+    words: 'esky, cooler, chilly bin, ice box, camping fridge',
+    sizes: [
+      ['standard', 'Standard', 70, 40, 42, 0.18, 'light', 'default irregular'] ] },
+  { key: 'sewing_machine', label: 'Sewing machine', group: 'boxes', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'sewing table, overlocker, sewing cabinet, knitting machine',
+    sizes: [
+      ['portable-in-case', 'Portable, in case', 45, 25, 35, 0.06, 'light', 'default irregular fragile'],
+      ['in-cabinet-or-table', 'In cabinet or table', 100, 50, 80, 0.5, 'medium', 'fragile'] ] },
+  { key: 'fan_heater', label: 'Fan or heater', group: 'boxes', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'fan, heater, pedestal fan, tower fan, oil heater, column heater, electric heater, gas heater',
+    sizes: [
+      ['standard', 'Standard', 45, 35, 110, 0.13, 'light', 'default'] ] },
+  { key: 'tool_box', label: 'Tool box (portable)', group: 'boxes', icon: 'box', priceAs: 'other', twoPerson: false,
+    words: 'toolbox, tools, tool bag, power tools',
+    sizes: [
+      ['portable', 'Portable', 60, 30, 30, 0.08, 'medium', 'default irregular'] ] },
+  { key: 'laundry_basket', label: 'Laundry basket or hamper', group: 'boxes', icon: 'box', priceAs: 'other', twoPerson: false,
+    words: 'laundry basket, washing basket, linen basket, clothes basket, hamper',
+    sizes: [
+      ['standard', 'Standard', 60, 40, 35, 0.1, 'light', 'default'] ] },
+  /* ---- Sports, gym and music ---- */
+  { key: 'treadmill', label: 'Treadmill', group: 'sports', icon: 'treadmill', priceAs: 'treadmill', twoPerson: true,
+    words: 'exercise bike, rower, rowing machine, gym equipment, home gym, weights, elliptical, cross trainer, treadmills, tread mill, running machine, walking pad, jogger',
+    sizes: [
+      ['folding-home-treadmill', 'Folding home treadmill', 100, 80, 150, 1.5, 'heavy', 'default'],
+      ['large-or-commercial', 'Large or commercial (non-folding)', 210, 90, 150, 2.85, 'very_heavy', 'assess'] ] },
+  { key: 'exercise_bike', label: 'Exercise bike', group: 'sports', icon: 'treadmill', priceAs: 'treadmill', todayWord: 'exercise bike', twoPerson: true,
+    words: 'spin bike, stationary bike, exercycle, peloton, gym bike',
+    sizes: [
+      ['standard', 'Standard', 120, 55, 130, 1, 'medium', 'default'] ] },
+  { key: 'cross_trainer', label: 'Cross trainer or elliptical', group: 'sports', icon: 'treadmill', priceAs: 'treadmill', todayWord: 'cross trainer', twoPerson: true,
+    words: 'cross trainer, elliptical, crosstrainer, stepper',
+    sizes: [
+      ['standard', 'Standard', 170, 65, 170, 1.4, 'heavy', 'default irregular'] ] },
+  { key: 'rowing_machine', label: 'Rowing machine', group: 'sports', icon: 'treadmill', priceAs: 'treadmill', todayWord: 'rowing machine', twoPerson: false,
+    words: 'rower, erg, water rower',
+    sizes: [
+      ['standard', 'Standard', 240, 60, 55, 0.8, 'medium', 'default'] ] },
+  { key: 'multi_gym', label: 'Multi gym or home gym', group: 'sports', icon: 'treadmill', priceAs: 'treadmill', todayWord: 'home gym', twoPerson: true,
+    words: 'home gym, multi gym, multi station, multigym, gym equipment, gym set, weight machine, smith machine, power rack, cable machine',
+    sizes: [
+      ['dismantled', 'Dismantled', 200, 120, 210, 2, 'very_heavy', 'default irregular assess dismantle'] ] },
+  { key: 'weight_bench', label: 'Weight bench or rack', group: 'sports', icon: 'treadmill', priceAs: 'other', twoPerson: false,
+    words: 'weight bench, weight rack, bench press, gym bench, squat rack, weights bench, barbell rack',
+    sizes: [
+      ['flat-or-adjustable-bench', 'Flat or adjustable bench', 130, 60, 50, 0.4, 'medium', 'default'],
+      ['bench-with-rack-or-squat-rack', 'Bench with rack, or squat rack', 140, 130, 200, 1.5, 'heavy', 'irregular assess dismantle'] ] },
+  { key: 'weights', label: 'Weights (plates, dumbbells, kettlebells)', group: 'sports', icon: 'treadmill', priceAs: 'treadmill', todayWord: 'weights', twoPerson: false,
+    words: 'dumbbells, dumbells, barbell, weight plates, kettlebell, free weights',
+    sizes: [
+      ['up-to-50-kg-in-total', 'Up to 50 kg in total', 50, 40, 30, 0.06, 'heavy', 'default'],
+      ['over-50-kg-in-total', 'Over 50 kg in total', 100, 50, 40, 0.2, 'very_heavy', 'assess'] ] },
+  { key: 'bike', label: 'Bicycle', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'bike, push bike, pushbike, mountain bike, road bike, ebike, e-bike, kids bike, scooter',
+    sizes: [
+      ['kids-bike', 'Kids bike', 120, 45, 70, 0.2, 'light', 'irregular'],
+      ['adult-bike', 'Adult bike', 175, 60, 105, 0.45, 'light', 'default irregular'],
+      ['e-bike', 'E-bike', 185, 65, 110, 0.5, 'medium', 'irregular'] ] },
+  { key: 'golf_clubs', label: 'Golf clubs or buggy', group: 'sports', icon: 'bag', priceAs: 'other', twoPerson: false,
+    words: 'golf clubs, golf bag, golf buggy, golf set, golf cart',
+    sizes: [
+      ['bag-of-clubs', 'Bag of clubs', 35, 35, 130, 0.24, 'light', 'default irregular'] ] },
+  { key: 'surfboard', label: 'Surfboard or paddle board', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'surfboard, paddle board, surf board, sup, stand up paddle board, longboard, bodyboard, windsurfer',
+    sizes: [
+      ['shortboard', 'Shortboard (under 2.4 m)', 200, 55, 15, 0.25, 'light', 'default irregular fragile'],
+      ['longboard-or-sup', 'Longboard or SUP (over 2.4 m)', 300, 75, 15, 0.5, 'medium', 'irregular fragile'] ] },
+  { key: 'kayak', label: 'Kayak or canoe', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'kayak, canoe, ski, surf ski, dinghy',
+    sizes: [
+      ['single-kayak', 'Single kayak', 350, 80, 40, 1.5, 'medium', 'default irregular'] ] },
+  { key: 'table_tennis', label: 'Table tennis table', group: 'sports', icon: 'diningTable', priceAs: 'other', twoPerson: true,
+    words: 'ping pong table, pingpong, table tennis, air hockey table, foosball table',
+    sizes: [
+      ['folded', 'Folded', 155, 65, 160, 1.25, 'heavy', 'default'] ] },
+  { key: 'pool_table', label: 'Pool or billiard table', group: 'sports', icon: 'diningTable', priceAs: 'other', twoPerson: true,
+    words: 'pool table, billiard table, snooker table, billiards, 8 ball table',
+    sizes: [
+      ['non-slate-up-to-7-ft', 'Non-slate (MDF), up to 7 ft', 215, 120, 80, 2.05, 'very_heavy', 'default fragile assess'],
+      ['slate-7-to-8-ft', 'Slate, 7 to 8 ft', 245, 135, 82, 2.7, 'very_heavy', 'fragile assess specialist'] ] },
+  { key: 'piano_upright', label: 'Upright piano', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'piano, upright, pianola, organ, player piano',
+    sizes: [
+      ['upright', 'Upright', 150, 60, 125, 1.7, 'very_heavy', 'default irregular fragile assess specialist'] ] },
+  { key: 'piano_grand', label: 'Grand piano', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'piano, baby grand, concert grand',
+    sizes: [
+      ['baby-grand', 'Baby grand', 150, 150, 100, 2.25, 'very_heavy', 'default fragile assess specialist'],
+      ['grand', 'Grand (over 1.8 m)', 150, 220, 100, 3.3, 'very_heavy', 'fragile assess oversize specialist'] ] },
+  { key: 'digital_piano', label: 'Digital piano or keyboard', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'piano keyboard, piano, keyboard, electric piano, digital piano, synth, stage piano',
+    sizes: [
+      ['keyboard-and-stand', 'Keyboard and stand', 135, 35, 15, 0.11, 'light', 'irregular fragile'],
+      ['digital-piano', 'Digital piano (cabinet)', 140, 45, 90, 0.55, 'heavy', 'default fragile'] ] },
+  { key: 'guitar', label: 'Guitar or instrument in case', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'guitar, bass, violin, cello, amp, amplifier, instrument',
+    sizes: [
+      ['in-case', 'In case', 110, 45, 15, 0.11, 'light', 'default irregular fragile'] ] },
+  { key: 'drum_kit', label: 'Drum kit', group: 'sports', icon: 'other', priceAs: 'other', twoPerson: false,
+    words: 'drums, drum set, drumkit, electronic drums',
+    sizes: [
+      ['5-piece-packed-down', '5 piece, packed down', 120, 80, 80, 0.8, 'medium', 'default fragile'] ] },
+  /* ---- Other bulky ---- */
+  { key: 'safe', label: 'Safe', group: 'bulky', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'gun safe, fire safe, floor safe, strongbox, vault',
+    sizes: [
+      ['small-home-safe', 'Small home safe (under 50 kg)', 40, 40, 50, 0.08, 'heavy', 'default assess'],
+      ['medium', 'Medium (50 to 150 kg)', 50, 50, 80, 0.2, 'very_heavy', 'assess'],
+      ['large-or-gun-safe', 'Large or gun safe (over 150 kg)', 60, 55, 150, 0.5, 'very_heavy', 'assess specialist'] ] },
+  { key: 'spa', label: 'Spa or hot tub', group: 'bulky', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'spa, hot tub, jacuzzi, swim spa, portable spa',
+    sizes: [
+      ['4-to-6-person', '4 to 6 person', 210, 210, 90, 4, 'very_heavy', 'default assess oversize specialist'] ] },
+  { key: 'aquarium', label: 'Aquarium or fish tank', group: 'bulky', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'fish tank with stand, fish tank, aquarium, tank, reptile tank, terrarium',
+    sizes: [
+      ['small-tank', 'Small tank (up to 60 cm)', 60, 30, 40, 0.07, 'medium', 'default fragile'],
+      ['3-to-4-ft-tank-with-stand', '3 to 4 ft tank with stand', 120, 45, 130, 0.7, 'heavy', 'fragile assess'],
+      ['5-ft-and-over-with-cabinet', '5 ft and over with cabinet', 180, 60, 140, 1.5, 'very_heavy', 'fragile assess specialist'] ] },
+  { key: 'antique', label: 'Antique or high-value furniture', group: 'bulky', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'antique furniture, antique, antiques, heirloom, vintage furniture, period furniture',
+    sizes: [
+      ['one-piece', 'One piece (size varies)', 120, 55, 180, 1.2, 'heavy', 'default fragile assess specialist'] ] },
+  { key: 'workbench', label: 'Workbench', group: 'bulky', icon: 'desk', priceAs: 'desk', todayWord: 'workbench', twoPerson: true,
+    words: 'work bench, garage bench, tool bench, potting bench',
+    sizes: [
+      ['standard', 'Standard', 180, 70, 90, 1.2, 'heavy', 'default'] ] },
+  { key: 'shelving', label: 'Garage or metal shelving', group: 'bulky', icon: 'bookcase', priceAs: 'bookcase', todayWord: 'shelving', twoPerson: false,
+    words: 'shelving, metal shelving, garage shelving, racking, storage rack, garage shelves, steel shelving, pallet racking',
+    sizes: [
+      ['one-bay-dismantled', 'One bay, dismantled', 180, 45, 15, 0.12, 'medium', 'default'],
+      ['one-bay-assembled', 'One bay, assembled', 120, 45, 180, 0.95, 'medium'] ] },
+  { key: 'tool_chest', label: 'Tool chest or roller cabinet', group: 'bulky', icon: 'filingCabinet', priceAs: 'other', twoPerson: true,
+    words: 'tool chest, tool cabinet, roller cabinet, tool trolley, mechanics chest, rolling toolbox',
+    sizes: [
+      ['standard', 'Standard', 70, 46, 100, 0.5, 'very_heavy', 'default irregular assess'] ] },
+  { key: 'arcade_machine', label: 'Arcade or pinball machine', group: 'bulky', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'arcade machine, pinball machine, arcade, pinball, pokie machine, jukebox, vending machine, claw machine',
+    sizes: [
+      ['upright-cabinet', 'Upright cabinet', 75, 90, 180, 1.2, 'very_heavy', 'default fragile assess specialist'] ] },
+  { key: 'mobility_scooter', label: 'Mobility scooter or motorbike', group: 'bulky', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'mobility scooter, gopher, motorbike, motorcycle, moped, vespa, electric wheelchair, quad bike',
+    sizes: [
+      ['mobility-scooter', 'Mobility scooter', 130, 65, 110, 0.95, 'very_heavy', 'default assess specialist'],
+      ['motorbike-or-scooter', 'Motorbike or scooter', 210, 80, 120, 2, 'very_heavy', 'assess specialist'] ] },
+  { key: 'statue', label: 'Statue, sculpture or water feature', group: 'bulky', icon: 'other', priceAs: 'other', twoPerson: true,
+    words: 'statue, sculpture, water feature, fountain, bird bath, garden ornament, concrete pot',
+    sizes: [
+      ['stone-or-concrete-piece', 'Stone or concrete piece', 60, 60, 150, 0.55, 'very_heavy', 'default fragile assess specialist'] ] }
+];
+
+/* ---------- build the catalogue from RAW ---------- */
+function has(list, v) { return list.indexOf(v) > -1; }
+function norm(t) { return String(t == null ? '' : t).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+/* one word to its singular, roughly: boxes > box, shelves > shelf, mattresses > mattress, TVs > tv */
+function stem(w) {
+  if (w.length < 3) return w;
+  if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+  if (w.length > 4 && /lves$/.test(w)) return w.slice(0, -3) + 'f';
+  if (w.length > 4 && /(ch|sh|x|ss|z)es$/.test(w)) return w.slice(0, -2);
+  if (/s$/.test(w) && !/(ss|us|is)$/.test(w)) return w.slice(0, -1);
+  return w;
+}
+function stems(t) { return t ? t.split(' ').map(stem) : []; }
+function term(text, isLabel) {
+  var n = norm(text), st = stems(n);
+  return { n: n, words: n ? n.split(' ') : [], stems: st, stemmed: st.join(' '), joined: st.join(''), label: !!isLabel };
+}
+
+var ITEMS = [], BY_KEY = {};
+RAW.forEach(function (r, index) {
+  var item = {
+    key: r.key, label: r.label, group: r.group, icon: r.icon, priceAs: r.priceAs, twoPerson: !!r.twoPerson,
+    words: r.words ? r.words.split(',').map(function (w) { return w.trim(); }).filter(Boolean) : [],
+    sizes: [], defaultSize: null, flags: null, flagsAny: null,
+    current: has(CURRENT, r.key), order: index
+  };
+  if (r.todayWord) item.todayWord = r.todayWord;
+  r.sizes.forEach(function (s) {
+    var marks = s[7] ? s[7].split(' ') : [];
+    var longest = Math.max(s[2], s[3], s[4]);
+    var oversize = has(marks, 'oversize') || (longest > OVERSIZE_CM && !has(marks, 'sections'));
+    var why = [];
+    if (has(ASSESS_WEIGHT_CLASSES, s[6])) why.push('weight');
+    if (oversize) why.push('size');
+    if (has(marks, 'assess')) why.push('special');
+    /* a size we check anyway also says so when it is very heavy: the order note reads better. Weight alone flags nothing. */
+    if (why.length && !has(why, 'weight') && has(HEAVY_WEIGHT_CLASSES, s[6])) why.unshift('weight');
+    var size = {
+      id: s[0], label: s[1], w: s[2], d: s[3], h: s[4], m3: s[5], weight: s[6],
+      flags: { heavy: has(HEAVY_WEIGHT_CLASSES, s[6]), fragile: has(marks, 'fragile'), oversize: oversize, assess: why.length > 0 },
+      assessWhy: why
+    };
+    ['irregular', 'sections', 'specialist', 'dismantle'].forEach(function (m) { if (has(marks, m)) size[m] = true; });
+    if (has(marks, 'default')) item.defaultSize = size.id;
+    item.sizes.push(size);
+  });
+  if (!item.defaultSize && item.sizes[0]) item.defaultSize = item.sizes[0].id;
+  var def = item.sizes.filter(function (s) { return s.id === item.defaultSize; })[0];
+  item.flags = def ? { heavy: def.flags.heavy, fragile: def.flags.fragile, oversize: def.flags.oversize, assess: def.flags.assess }
+                   : { heavy: false, fragile: false, oversize: false, assess: false };
+  item.flagsAny = { heavy: false, fragile: false, oversize: false, assess: false };
+  item.sizes.forEach(function (s) { for (var f in s.flags) if (s.flags[f]) item.flagsAny[f] = true; });
+  /* search terms: the label (whole, and without the words in brackets), then the other names */
+  var seen = {}, terms = [];
+  function addTerm(text, isLabel) { var t = term(text, isLabel); if (t.n && !seen[t.n]) { seen[t.n] = 1; terms.push(t); } }
+  addTerm(item.label, true);
+  addTerm(item.label.replace(/\([^)]*\)/g, ' '), true);
+  item.words.forEach(function (w) { addTerm(w, false); });
+  item._terms = terms;
+  item._bag = {};
+  terms.forEach(function (t) { t.stems.forEach(function (x) { item._bag[x] = 1; }); });
+  item._rank = item.current ? CURRENT.indexOf(item.key) : CURRENT.length + index;   // ties: the 25 first, in the engine's order
+  /* the words of the size labels, for typedCheck(): _szCheck = words of sizes we check first, _szFree = words of the others */
+  item._szCheck = {}; item._szFree = {};
+  item.sizes.forEach(function (s) {
+    stems(norm(s.label.replace(/\d+\.\d+\s*m\b/g, ' '))).forEach(function (x) { if (x) (s.flags.assess ? item._szCheck : item._szFree)[x] = s.id; });
+  });
+  ITEMS.push(item); BY_KEY[item.key] = item;
+});
+
+/* ---------- lookups ---------- */
+function get(key) { return Object.prototype.hasOwnProperty.call(BY_KEY, key) ? BY_KEY[key] : null; }
+/* the size of an entry: the chosen one, else the item's default. null for a typed or unknown item. */
+function sizeOf(entry) {
+  var item = entry && get(entry.key), i;
+  if (!item) return null;
+  for (i = 0; i < item.sizes.length; i++) if (item.sizes[i].id === entry.size) return item.sizes[i];
+  for (i = 0; i < item.sizes.length; i++) if (item.sizes[i].id === item.defaultSize) return item.sizes[i];
+  return item.sizes[0] || null;
+}
+function qtyOf(entry) { return +entry.qty || 1; }          // the engine's own rule: it.qty || 1
+function list(entries) { return (entries || []).filter(function (e) { return e && typeof e === 'object'; }); }
+
+/* ---------- search ---------- */
+/* edit distance where swapping two neighbouring letters counts as one slip */
+function slips(a, b) {
+  var m = a.length, n = b.length, d = [], i, j, c;
+  for (i = 0; i <= m; i++) { d[i] = [i]; }
+  for (j = 1; j <= n; j++) d[0][j] = j;
+  for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+    c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+    if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[m][n];
+}
+function near(a, b) {                                      // a small typo: one slip in a word of 4 to 7 letters, two in a longer one
+  if (a === b) return true;
+  if (a.length < 4) return b.indexOf(a) === 0;
+  if (Math.abs(a.length - b.length) > 2) return false;
+  return slips(a, b) <= (a.length >= 8 ? 2 : 1);
+}
+/* how well one name matches the typed words. For the label: 100 exact, 98 plural or spacing, 90 starts with, 80 every typed word
+   starts a word, 70 contains, 62 small typo. The other names score 5 less (2 less for a typo, so a typo on any name still
+   reaches AUTO_SCORE). Suggestions only, under AUTO_SCORE: 48 to 54 when a name sits inside a longer typed phrase (more for a
+   longer name), and in rank() 55 when every typed word is a word of one of the item's names ("three seater sofa"). */
+function scoreTerm(t, q) {
+  var s = 0;
+  if (t.n === q.n) s = 100;
+  else if (t.stemmed === q.stemmed || t.joined === q.joined) s = 98;
+  else if (t.n.indexOf(q.n) === 0) s = 90;
+  else if (q.stems.every(function (w, i) { return t.stems.some(function (x, k) { return x.indexOf(w) === 0 || t.words[k].indexOf(q.words[i]) === 0; }); })) s = 80;
+  else if (q.n.length >= 3 && t.n.indexOf(q.n) > -1) s = 70;
+  else if (q.n.length >= 4 && q.stems.every(function (w) { return t.stems.some(function (x) { return near(w, x); }); })) s = 62;
+  else if (q.stems.length > t.stems.length && t.stems.every(function (x) { return x.length > 1 && has(q.stems, x); })) return 46 + 2 * Math.min(t.stems.length, 4);
+  if (!s) return 0;
+  return t.label ? s : s - (s === 62 ? 2 : 5);
+}
+/* ranked matches with their scores: [{ item, score, matched }] */
+function rank(text, limit) {
+  var q = term(text), hits = [];
+  if (!q.n) return [];
+  ITEMS.forEach(function (item) {
+    var best = 0, matched = '';
+    item._terms.forEach(function (t) { var s = scoreTerm(t, q); if (s > best) { best = s; matched = t.n; } });
+    if (best < 55 && q.stems.length > 1 && q.stems.every(function (x) { return item._bag[x] === 1; })) { best = 55; matched = ''; }
+    if (best > 0) hits.push({ item: item, score: best, matched: matched });
+  });
+  hits.sort(function (a, b) { return b.score - a.score || a.item._rank - b.item._rank; });
+  return limit > 0 ? hits.slice(0, limit) : hits;
+}
+/* ranked items for typed words (label and other names, plurals and small typos allowed) */
+function search(text, limit) { return rank(text, limit).map(function (h) { return h.item; }); }
+
+/* ---------- volume, van use, flags ---------- */
+function rawVolume(entries) {
+  var total = 0;
+  list(entries).forEach(function (e) { var s = sizeOf(e); if (s) total += s.m3 * qtyOf(e); });
+  return total;
+}
+function round1(n) { return Math.round(n * 10 + 1e-9) / 10; }
+/* load volume in m3, to one decimal. Typed items have no volume: see vanUse().unknown. */
+function volume(entries) { return round1(rawVolume(entries)); }
+/* { m3, shareOfUsable, band } and: usableM3, unknown (how many typed items have no volume). Display only: it never feeds a price. */
+function vanUse(entries) {
+  var raw = rawVolume(entries), usable = VAN.loadM3 * VAN.usableShare, share = usable > 0 ? raw / usable : 0, band = 'over', i, unknown = 0;
+  for (i = 0; i < VAN_BANDS.length; i++) if (share <= VAN_BANDS[i][1] + 1e-9) { band = VAN_BANDS[i][0]; break; }
+  list(entries).forEach(function (e) { if (!sizeOf(e)) unknown += qtyOf(e); });
+  return { m3: round1(raw), shareOfUsable: Math.round(share * 100) / 100, band: band, usableM3: round1(usable), unknown: unknown };
+}
+/* the flags of a list: { heavy, fragile, oversize, assess } over all entries, plus items: one row per flagged entry.
+   assess here is by item and size only; needsAssessment() adds the typed words and the van rule. */
+function flagsFor(entries) {
+  var out = { heavy: false, fragile: false, oversize: false, assess: false, items: [] };
+  list(entries).forEach(function (e) {
+    var item = get(e.key), s = sizeOf(e), f, any = false, row;
+    if (!item || !s) return;
+    row = { key: item.key, size: s.id, label: item.label, sizeLabel: s.label, heavy: s.flags.heavy, fragile: s.flags.fragile, oversize: s.flags.oversize, assess: s.flags.assess, assessWhy: s.assessWhy.slice() };
+    for (f in s.flags) if (s.flags[f]) { out[f] = true; any = true; }
+    if (any) out.items.push(row);
+  });
+  return out;
+}
+/* ---------- typed items ("add it as ...") ----------
+   A typed item has no size and no flags of its own, so its WORDS are checked against the whole catalogue. */
+/* owner to confirm: a typed item we cannot measure counts as this many m3 towards the "more than the van takes" line
+   (a typed item that matches a catalogue item counts as that item's starting size). Never shown, never part of a price. */
+var TYPED_M3 = 1;
+/* owner to confirm: typed words that always mean "we check this first" (things we do not carry as a matter of course, or
+   that are very heavy). One word each, singular. */
+var TYPED_CHECK_WORDS = ('shed pallet brick paver tile slab concrete cement stone sandstone granite marble slate engine motor generator ' +
+  'compressor machinery lathe forklift boat dinghy trailer caravan atm container vehicle tonne ton commercial industrial').split(' ');
+/* words that say nothing about size or weight */
+var TYPED_PLAIN_WORDS = ('a an and the of for my our your with in to or x pc pcs piece item small little mini compact old new used ikea').split(' ');
+var TYPED_NEAR = 10;                      // a match this close to the best match counts as "these words may mean this item"
+var TYPED_CHECK = {}, TYPED_PLAIN = {}, TYPED_MEMO = Object.create(null), TYPED_MEMO_N = 0;
+TYPED_CHECK_WORDS.forEach(function (w) { TYPED_CHECK[w] = 1; });
+TYPED_PLAIN_WORDS.forEach(function (w) { TYPED_PLAIN[w] = 1; });
+var TYPED_EXACT = 93;                     // at or above this score the typed words ARE a name of the item
+/* is this typed word part of the item's own names or of a size we do not check ("seater", "wardrobes", "doors") */
+function knownWord(item, w) {
+  var x, sets = [item._bag, item._szFree], i;
+  for (i = 0; i < 2; i++) for (x in sets[i]) {
+    if (x === w || near(w, x) || (w.length > 1 && x.indexOf(w) === 0) || (x.length > 3 && w.indexOf(x) === 0)) return true;
+  }
+  return false;
+}
+function typedLook(text) {
+  var q = term(text), raw = String(text == null ? '' : text).toLowerCase(), out = { check: null, m3: TYPED_M3 }, hits, top, i, k, h, it, w, m;
+  if (!q.n) return out;
+  /* a weight or a length given in the words */
+  m = raw.match(/(\d+(?:\.\d+)?)\s*(kgs?|kilos?|kilograms?)\b/);
+  if (m && +m[1] > 80) out.check = { why: 'weight', words: m[0] };
+  m = raw.match(/(\d+(?:\.\d+)?)\s*(m|metres?|meters?|cm)\b/);
+  if (!out.check && m && +m[1] * (m[2] === 'cm' ? 1 : 100) >= OVERSIZE_CM) out.check = { why: 'length', words: m[0] };
+  hits = rank(text);
+  top = hits.length ? hits[0].score : 0;
+  /* a word that is always checked, unless the typed words are exactly a name of a catalogue item (then the item decides) */
+  for (i = 0; i < q.stems.length && !out.check && top < TYPED_EXACT; i++) if (TYPED_CHECK[q.stems[i]] === 1) out.check = { why: 'word', words: q.words[i] };
+  if (!hits.length) return out;
+  if (top >= AUTO_SCORE) out.m3 = sizeOf({ key: hits[0].item.key }).m3;
+  for (i = 0; i < hits.length && !out.check; i++) {
+    h = hits[i]; it = h.item;
+    /* which matches count: with a real match, every match close to the best one (so a tie cannot hide an item we check);
+       with no real match, every suggestion */
+    if (top >= AUTO_SCORE && (h.score < AUTO_SCORE || h.score < top - TYPED_NEAR)) continue;
+    if (it.flags.assess) { out.check = { why: 'item', item: it }; break; }
+    if (!it.flagsAny.assess) continue;
+    /* an item with a size we check: the typed words name that size, or (when the words are a longer phrase around the
+       item's name) carry a word we cannot place: "5 door", "huge", "100 inch" */
+    for (k = 0; k < q.stems.length; k++) {
+      w = q.stems[k];
+      if (TYPED_PLAIN[w] === 1) continue;
+      if (it._szCheck[w] && !it._szFree[w]) { out.check = { why: 'size', item: it, size: it._szCheck[w] }; break; }
+      if (top < AUTO_SCORE && !knownWord(it, w)) { out.check = { why: 'unsure', item: it, words: q.words[k] }; break; }
+    }
+  }
+  return out;
+}
+function typedMemo(text) {
+  var k = String(text == null ? '' : text);
+  if (!(k in TYPED_MEMO)) { if (++TYPED_MEMO_N > 300) { TYPED_MEMO = Object.create(null); TYPED_MEMO_N = 1; } TYPED_MEMO[k] = typedLook(k); }
+  return TYPED_MEMO[k];
+}
+/* null, or why a typed item is checked by us before any payment:
+   { why: 'item', item } its words mean an item we check; { why: 'size', item, size } they name a size we check;
+   { why: 'unsure', item, words } an item with a size we check, plus a word we cannot place;
+   { why: 'word' | 'weight' | 'length', words } a word, weight or length that is always checked. */
+function typedCheck(text) { return typedMemo(text).check; }
+
+/* ---------- more than the van takes ---------- */
+/* { over, m3, typedM3, usableM3 }: over is true when the measured load plus a guess for the typed items is more than the
+   USABLE space (loadM3 x usableShare), the same line where the van meter's last band starts. */
+function vanCheck(entries) {
+  var raw = rawVolume(entries), typed = 0, usable = VAN.loadM3 * VAN.usableShare;
+  list(entries).forEach(function (e) { if (!sizeOf(e)) typed += typedMemo(e.name).m3 * qtyOf(e); });
+  return { over: raw + typed > usable + 1e-9, measuredOver: raw > usable + 1e-9, m3: round1(raw), typedM3: round1(typed), usableM3: round1(usable) };
+}
+/* true when we check the job before any payment: an entry's item or chosen size is flagged assess, a typed item's words
+   are checked first, or the load is more than the usable space of the van. */
+function needsAssessment(entries) {
+  return flagsFor(entries).assess || vanCheck(entries).over ||
+    list(entries).some(function (e) { return !sizeOf(e) && e.key === 'other' && !!typedCheck(e.name); });
+}
+/* does any entry carry the two-person help notice (never changes a price) */
+function twoPerson(entries) {
+  return list(entries).some(function (e) { var item = get(e.key); return !!(item && item.twoPerson); });
+}
+
+/* ---------- the one doorway to the price engine ---------- */
+/* entries > the [{ key, qty }] list the engine takes. key is the item's priceAs. A size is dropped here on purpose: it never
+   changes the price. A typed item, or a key this catalogue does not know, goes through as 'other' with its name. */
+function engineItems(entries) {
+  return list(entries).map(function (e) {
+    var item = get(e.key), out = { key: item ? item.priceAs : 'other', qty: e.qty == null ? 1 : e.qty };
+    if (!item && e.name != null) out.name = e.name;
+    return out;
+  });
+}
+
+root.TitanCatalogue = {
+  v: 1,
+  VAN: VAN,
+  WEIGHT: WEIGHT,
+  WEIGHT_ORDER: WEIGHT_ORDER,
+  LIMITS: { ASSESS_WEIGHT_CLASSES: ASSESS_WEIGHT_CLASSES, HEAVY_WEIGHT_CLASSES: HEAVY_WEIGHT_CLASSES, OVERSIZE_CM: OVERSIZE_CM, VAN_BANDS: VAN_BANDS, AUTO_SCORE: AUTO_SCORE,
+    TYPED_M3: TYPED_M3, TYPED_CHECK_WORDS: TYPED_CHECK_WORDS },
+  CURRENT: CURRENT,
+  ENGINE_KEYS: ENGINE_KEYS,
+  groups: GROUPS,
+  items: ITEMS,
+  get: get,
+  sizeOf: sizeOf,
+  search: search,
+  rank: rank,
+  volume: volume,
+  vanUse: vanUse,
+  flagsFor: flagsFor,
+  needsAssessment: needsAssessment,
+  typedCheck: typedCheck,
+  vanCheck: vanCheck,
+  twoPerson: twoPerson,
+  engineItems: engineItems
+};
+})(typeof window !== 'undefined' ? window : this);
+
+;
 /* Titan instant booking: item and calendar steps on top of the hourly price engine (TitanBooking._pure in tb.js).
-   All prices come from RATES in tb.js. TWO_PEOPLE stays null until Sam gives a two person rate card. */
+   All prices come from RATES in tb.js. TWO_PEOPLE stays null until the owner gives a two person rate card.
+   The item list comes from TitanCatalogue (catalogue.js). It holds no prices: every price call goes through
+   TitanCatalogue.engineItems(), sizes never change a price, and load volume and van use are for show and for the
+   "we check this first" path only. */
 (function(){
 'use strict';
 var TWO_PEOPLE=null; // e.g. {standard:{first30:0,per30:0},vip:{...},express:{...}}
-/* Booking fee, paid now at the Shopify checkout and taken off the price. amount must match the price of this product in Shopify. */
-var FEE={variant:'68154838843497',amount:99,shop:'https://www.titanexpress.com.au'};
-var P=TitanBooking._pure,D=P.defaults(),R=D.rates,IT=D.items,ICON=window.TB_ICONS||{},KEY='titan-av-1';
-var FLOORS=[['0','Ground floor · No stairs'],['lift','Lift'],['1','1 flight of stairs'],['2','2 flights of stairs'],['3','3 or more flights']];
-var CATS=[['Sofas','armchair',['sofa2','sofa3','armchair']],['Beds','bedFrame',['mattress','bed']],['Appliances','fridge',['fridge','washer','dryer','dishwasher','bbq']],['Tables and chairs','diningTable',['dining','chairs','coffee','desk','officechair','outdoor']],['Wardrobes and storage','wardrobe',['wardrobe','drawers','bookcase','filing']],['TVs','tv',['tv']],['Boxes and bags','box',['boxes','bags']],['Flat packs','flatpack',['flatpack']],['Gym','treadmill',['treadmill']]];
-var S={step:1,a:null,b:null,fa:'0',fb:'0',items:[],crew:1,date:'',time:'09:00',tier:'standard',month:'',name:'',phone:'',email:'',aa:'',ab:'',notes:'',ok:false,reference:''},open=-1,sent=false;
-try{var o=JSON.parse(sessionStorage.getItem(KEY));if(o&&o.step)for(var k in S)if(k in o)S[k]=o[k]}catch(e){}
+/* Booking fee, paid now at the Shopify checkout and taken off the price. amount must match the price of this product in Shopify.
+   The fee is also written as words in ONE other place, outside this project: the floating card of the website (theme file
+   snippets/titan-book-card.liquid, the line under its heading). A change of the fee is made here and there. */
+var FEE={variant:'68681445703785',amount:50,shop:'https://www.titanexpress.com.au'};
+/* The booking fee product used before 25 Dec 2026 (a higher fee). It is never added any more. A line of it left in a cart is taken out
+   wherever booking fee lines are cleaned, so nobody can be charged the old amount or charged twice. */
+var OLD_FEE_VARIANT='68154838843497';
+var P=TitanBooking._pure,D=P.defaults(),R=D.rates,IT=D.items,ICON=window.TB_ICONS||{},ITEM_ICON=window.TB_ITEM_ICON||{},C=window.TitanCatalogue,KEY='titan-av-2';
+/* [value, name on the order and in the summary, words in the Floor list when they differ] */
+var FLOORS=[['0','Ground floor','Ground floor \u00b7 No stairs'],['lift','Lift'],['1','1 flight of stairs'],['2','2 flights of stairs'],['3','3 or more flights']];
+var MAXPH=6,CDN=/^https:\/\/cdn\.shopify\.com\//,PHONE='0469 717 535';
+/* The most each typed box of step 4 holds. The same numbers are on the boxes (maxlength) and are applied to a saved draft. */
+var MAXLEN={name:120,phone:30,email:254,aa:120,ab:120,notes:500};
+/* v is the version of the saved draft: 2 = saved since the weekend change of 26 Dec 2026 (see speeds() below). */
+var S={v:2,step:1,a:null,b:null,fa:'0',fb:'0',items:[],photos:[],crew:1,date:'',time:'09:00',tier:'standard',month:'',name:'',phone:'',email:'',aa:'',ab:'',notes:'',ok:false},open='',query='',sent=false,dead=false,oldDraft=false;
+try{var o=JSON.parse(sessionStorage.getItem(KEY));if(o&&o.step){oldDraft=o.v!==2;for(var k in S)if(k in o)S[k]=o[k]}}catch(e){}
+S.v=2;
+/* A saved draft is checked before it is used: an item or size the catalogue does not know is dropped, never guessed. */
+(function(){
+  function spot(x){return x&&typeof x==='object'&&typeof x.s==='string'&&typeof x.p==='string'&&isFinite(x.la)&&isFinite(x.lo)?x:null}
+  function floor(v){return FLOORS.some(function(f){return f[0]===v})?v:'0'}
+  S.a=spot(S.a);S.b=spot(S.b);S.fa=floor(S.fa);S.fb=floor(S.fb);
+  S.items=(Array.isArray(S.items)?S.items:[]).map(function(i){
+    if(!i||typeof i!=='object')return null;var q=+i.qty>0&&isFinite(i.qty)?+i.qty:1;
+    if(i.key==='other')return typeof i.name==='string'&&i.name.trim()?{key:'other',name:i.name.slice(0,60),qty:q}:null;
+    var it=C.get(i.key);if(!it)return null;var n={key:it.key,qty:q};
+    if(it.sizes.some(function(s){return s.id===i.size}))n.size=i.size;return n;
+  }).filter(Boolean);
+  S.photos=(Array.isArray(S.photos)?S.photos:[]).filter(function(u){return typeof u==='string'&&CDN.test(u)}).slice(0,MAXPH);
+  S.step=[1,2,3,4].indexOf(+S.step)>-1?+S.step:1;S.crew=S.crew===2?2:1;S.ok=S.ok===true;
+  ['date','time','tier','month','name','phone','email','aa','ab','notes'].forEach(function(k){if(typeof S[k]!=='string')S[k]=''});
+  Object.keys(MAXLEN).forEach(function(k){S[k]=S[k].slice(0,MAXLEN[k])});
+  if(!/^\d{4}-\d\d-\d\d$/.test(S.date))S.date='';if(!/^\d\d:\d\d$/.test(S.time))S.time='09:00';if(!/^\d{4}-\d\d$/.test(S.month))S.month='';
+  if(['standard','vip','express'].indexOf(S.tier)<0)S.tier='standard';
+  /* A draft saved before the weekend change can hold "Express" only because the old rule forced it on a Saturday or Sunday (the
+     customer had no other choice then). That one case is picked again by today's rule. A draft saved since (v 2) is left alone:
+     there, Express on a weekend is the customer's own choice. */
+  if(oldDraft&&S.tier==='express'&&S.date&&P.availability({date:S.date,time:S.time}).expressOnly&&!speeds(S.date,S.time).expressOnly)S.tier='standard';
+})();
 var $=function(i){return document.getElementById(i)},main=$('main'),side=$('side');
+/* Drawn marks for the look only (no pictures, no words). */
+function mark(d,w,sw){return'<svg viewBox="0 0 24 24" width="'+(w||24)+'" height="'+(w||24)+'" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+d+'</svg>'}
+var TICK=mark('<path d="m5 12.5 4.5 4.5L19 7.5"/>',24,2.6),LENS=mark('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'),BOLT=mark('<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>',14);
+/* the four things on the "What you're booking" card, drawn: a rosette, a trolley, a quilted blanket, the van */
+var GEAR=[mark('<circle cx="12" cy="9" r="5.5"/><path d="m9 13.6-1.5 7L12 18l4.5 2.6-1.5-7"/><path d="m10 9 1.4 1.4L14.2 7.6"/>',24,1.75),mark('<path d="M6 3h2.2v13.5H19"/><circle cx="8.2" cy="19" r="2"/><rect x="10.8" y="5.5" width="6.8" height="8" rx="1"/><path d="M10.8 9.5h6.8"/>',24,1.75),mark('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 12 12 4.5l8.5 7.5L12 19.5z" stroke-dasharray="2 2"/>',24,1.75),''];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
-function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(dead)return;try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function km(){return S.a&&S.b?P.roadKm(S.a,S.b):null}
 function fl(v){return v==='lift'?0:+v}
-function floorName(v){return FLOORS.filter(function(f){return f[0]===v})[0][1]}
+function floorName(v){return(FLOORS.filter(function(f){return f[0]===v})[0]||FLOORS[0])[1]}
 function M(){return S.crew===2&&TWO_PEOPLE?P.maths(Object.assign({},R,{speeds:TWO_PEOPLE})):P}
-function est(date,time,tier){return M().estimate({items:S.items,flights:fl(S.fa)+fl(S.fb),km:km(),date:date,time:time},tier)}
+/* THE price call. The engine only ever sees [{key, qty}] from TitanCatalogue.engineItems: no size, no volume, no distance by road. */
+function priceItems(){return C.engineItems(S.items)}
+function est(date,time,tier){return M().estimate({items:priceItems(),flights:fl(S.fa)+fl(S.fb),km:km(),date:date,time:time},tier)}
 function priced(){return S.crew===1||!!TWO_PEOPLE}
-function tierFor(date,time){return P.availability({date:date,time:time}).expressOnly?'express':'standard'}
+/* THE WEEKEND RULE (owner, 26 Dec 2026: "keep the weekend prices and availability same price and open for booking").
+   A Saturday or Sunday that is not a public holiday is offered and priced exactly like a weekday at the same start time.
+   speeds() is the ONE place the form asks which speeds a day and start time allow. Nothing else here asks the engine's
+   availability() for that, and the form never shows the engine's own sentences about weekends (expressLine, windowLine,
+   mathLines, speedSummary, howLines, reason) or reads the expressOnly flag of an estimate.
+   The engine (tb.js, frozen) rules Standard and VIP out for two reasons: the day is a Saturday or Sunday, or the start time is
+   outside Standard hours. Only the first reason is dropped:
+     - a public holiday: the engine's answer, passed through (no online price);
+     - a start outside Standard hours: the engine's answer, Express only, on every day of the week;
+     - a Saturday or Sunday start inside Standard hours: the answer the engine gives when no day rules anything out, which is
+       its weekday answer for that start time (all three speeds).
+   The engine's availability() reads only the day and the start time, never the clock, so nothing about "today" is lost here:
+   the same-day rules (closed(), dayTime() and the list of start times) are the form's own and treat every day alike. */
+function speeds(date,time){
+  var A=P.availability({date:date,time:time});
+  if(A.holiday||!A.expressOnly)return A;
+  if(time&&!P.inStandardHours(time))return A;
+  return P.availability({time:time});
+}
+/* The speed the form picks by itself for a day and start time. */
+function tierFor(date,time){return speeds(date,time).expressOnly?'express':'standard'}
 function dayTime(iso){return iso===P.todayIso()?P.defaultTime():'09:00'}
-function closed(iso){return iso<P.todayIso()||(iso===P.todayIso()&&P.todayClosed())}
-function heavy(){return S.items.filter(function(i){return IT[i.key]&&IT[i.key].two})}
-function itemName(i){return i.key==='other'?i.name:IT[i.key].label}
+/* Today is also off once no start time is left to offer (the list stops at 6pm). */
+function closed(iso){var t=P.todayIso();return iso<t||(iso===t&&(P.todayClosed()||P.defaultTime()>'18:00'))}
+/* A start time for today that is no longer on offer: it has gone by, or it is now sooner than the earliest start the list of
+   times still gives (the page was left open, or a saved draft came back later). Such a time is never paid for or sent: the
+   earliest start still on offer takes its place on step 3 (pick() does it and says so), and the speed the customer chose stays
+   when that start still allows it. Any day of the week alike. */
+var PASSED='That start time is no longer available. Please pick a time again.';
+function late(){return !!S.date&&S.date===P.todayIso()&&!closed(S.date)&&S.time<P.defaultTime()}
+/* What a day's button shows, on the six quick days and in the calendar alike: the lowest estimate at the speed the form picks
+   for that day (today: the earliest start still on offer; any other day: 9am). A public holiday has no online price. */
+function dayQuote(iso){
+  var hol=P.isHoliday(iso),tr=tierFor(iso,dayTime(iso)),e=hol||!priced()?null:est(iso,dayTime(iso),tr);
+  return{hol:hol,tier:tr,e:e,label:hol?'Call':e?P.money(e.lo):'Ask'};
+}
+function cat(i){return i&&i.key!=='other'?C.get(i.key):null}
+function sz(i){return C.sizeOf(i)}
+function picked(i){var it=cat(i);return !!(it&&i.size&&it.sizes.length>1&&sz(i).id===i.size)}
+function heavy(){return S.items.filter(function(i){var it=cat(i);return !!(it&&it.twoPerson)})}
+/* The name on lists and on the order. A chosen size is part of it; "not sure" leaves the plain name. */
+function baseName(i){var it=cat(i);return i.key==='other'?i.name:it?it.label:IT[i.key]?IT[i.key].label:String(i.key)}
+function itemName(i){return baseName(i)+(picked(i)?' - '+sz(i).label:'')}
+function shortName(i){return baseName(i)+(picked(i)?', '+sz(i).label.replace(/\s*[(,].*$/,''):'')}
+function lower(s){return String(s).replace(/\b[A-Z](?=[a-z])/g,function(c){return c.toLowerCase()})}   // "Upright piano" > "upright piano", "TV" stays
+function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
 function range(e){return P.rangeWords(e).replace('-',' to ')}
 function now(){return S.date&&priced()&&!P.isHoliday(S.date)?est(S.date,S.time,S.tier):null}
 function left(e){var lo=Math.max(0,e.lo-FEE.amount),hi=Math.max(0,e.hi-FEE.amount);return lo===hi?P.money(lo):P.money(lo)+' to '+P.money(hi)}
-/* What Sam sees on the order. personal=false leaves out name, phone, email, street addresses and notes, for a link that carries it in the address bar. */
+
+/* ---- load volume and van use: for show and for the "we check this first" path. Never part of a price. ---- */
+var BAND={small:'A small load',quarter:'About a quarter of the van',half:'About half the van',most:'Most of the van',full:'A full van',over:'More than one van load: we\u2019ll check this',maybe:'This may be more than one van load: we\u2019ll check this'};
+/* "over" is the catalogue's own line: more than the usable space of the van (C.vanCheck). A load past it is never called a fit,
+   and the job goes to the request path. guess = the measured items fit but the typed ones may not (they count as a guess). */
+function load(){
+  var v=C.vanUse(S.items),k=C.vanCheck(S.items),over=k.over,guess=over&&!k.measuredOver,band=over?'over':v.band;
+  var known=S.items.some(function(i){return !!sz(i)});
+  return{m3:v.m3,band:band,words:guess?BAND.maybe:BAND[band],fill:Math.max(0,Math.min(1,v.shareOfUsable)),unknown:v.unknown,over:over,guess:guess,usable:k.usableM3,any:S.items.length>0,known:known,
+    text:v.m3>0?'About '+v.m3+' m\u00b3':known?'Under 0.1 m\u00b3':'Not measured yet'};
+}
+function vanBar(L){return'<div class="van'+(L.over?' ov':'')+'" aria-hidden="true"><span class="van-box"><i style="width:'+(L.any?Math.max(4,Math.round(L.fill*100)):0)+'%"></i></span><span class="van-cab"></span></div>'}
+function loadWords(L){return L.known?L.words+(L.unknown&&!L.guess?', plus '+L.unknown+' typed '+(L.unknown===1?'item':'items'):''):L.over?L.words:'We\u2019ll check the size of your typed items'}
+function loadCard(L){return'<div class="load"><p><b>Your load</b><span>'+L.text+'</span></p>'+vanBar(L)+'<p class="key">'+esc(loadWords(L))+'</p></div>'}
+function loadLine(L){return L.known?(L.m3>0?'about '+L.m3+' m3':'under 0.1 m3')+' ('+L.words.charAt(0).toLowerCase()+L.words.slice(1)+')'+(L.unknown?', plus '+L.unknown+' typed '+(L.unknown===1?'item':'items')+' not measured':''):'not measured (typed items only)'}
+
+/* ---- what we check before any payment ---- */
+/* A typed item is checked first when its words name anything in the catalogue that is checked first: an item (ties and near
+   matches count, not only the first search hit), a size, or a word, weight or length that is always checked. The rule and its
+   word lists live in the catalogue (C.typedCheck), which remembers each answer. */
+function typedHit(name){return C.typedCheck(name)}
+function typedWhy(h){
+  var s=h.item&&h.size?h.item.sizes.filter(function(x){return x.id===h.size})[0]:null;
+  return h.why==='item'?'looks like '+h.item.label:h.why==='size'?'looks like '+h.item.label+(s?' - '+s.label:''):h.why==='unsure'?'may be "'+h.item.label+'" in a size we check (word: "'+h.words+'")':h.why==='weight'?'is over 80 kg ("'+h.words+'")':h.why==='length'?'is '+(C.LIMITS.OVERSIZE_CM/100)+' m or longer ("'+h.words+'")':'has a word we always check ("'+h.words+'")';
+}
+var WHY={weight:'very heavy',size:'oversize',special:'special handling'};
+/* We work within Sydney. A run that starts or ends on the Central Coast or in the Wollongong area is looked at by us before any
+   payment: it becomes a request with nothing to pay online, like an item we check first. Postcode ranges, both ends included.
+   No estimate is changed by this (now() and est() are not touched); an empty list switches the check off. */
+var FAR=[[2250,2263,'Central Coast'],[2500,2530,'Wollongong area']];
+function far(x){var n=x?+x.p:0,r=FAR.filter(function(f){return n>=f[0]&&n<=f[1]})[0];return r?x.s+' '+x.p+' ('+r[2]+')':''}
+/* The reasons this job is checked by us before any payment: [{say, note}]. say = words for the customer, note = words for the order. */
+function assess(){
+  var out=[],L;
+  S.items.forEach(function(i){
+    var s=sz(i),h;
+    if(s&&s.flags.assess)out.push({say:'your '+lower(baseName(i)),note:itemName(i)+' ('+['weight','size'].filter(function(w){return s.assessWhy.indexOf(w)>-1}).map(function(w){return WHY[w]}).concat(s.flags.fragile?['fragile']:[],s.assessWhy.indexOf('special')>-1?[WHY.special]:[]).join(', ')+')'});
+    else if(i.key==='other'&&(h=typedHit(i.name)))out.push({say:'your \u201c'+i.name+'\u201d',note:'typed item "'+i.name+'" '+typedWhy(h)});
+  });
+  L=load();
+  if(L.over)out.push({say:'the size of your load',load:1,note:L.guess?'load may be more than the van takes: about '+L.m3+' m3 measured plus '+L.unknown+' typed '+(L.unknown===1?'item':'items')+' not measured':'load of about '+L.m3+' m3 is more than the van takes (about '+L.usable+' m3 usable)'});
+  if(!out.length&&C.needsAssessment(S.items))out.push({say:'your items',note:'flagged by the catalogue'});
+  var F=uniq([S.a,S.b].map(far).filter(Boolean));
+  if(F.length)out.push({say:'your run outside Sydney',note:'run outside Sydney: '+F.join(' and ')});
+  return out;
+}
+function assessSay(A){var it=uniq(A.filter(function(a){return !a.load}).map(function(a){return a.say})),ld=A.some(function(a){return a.load});return(it.length?andList(it):'')+(it.length&&ld?', and ':'')+(ld?'the size of your load':'')}
+/* Pay the booking fee online only when there is an online price AND nothing has to be checked first. now() itself is not bent. */
+function payable(){return !!now()&&!assess().length}
+function flagTags(f){return(f.heavy?'<em class="tag hv">Heavy</em>':'')+(f.fragile?'<em class="tag fr">Fragile</em>':'')+(f.oversize?'<em class="tag ov">Oversize</em>':'')}
+function tags(i){var s=sz(i),t=s?flagTags(s.flags)+(s.flags.assess?'<em class="tag ck">Price by text</em>':''):i.key==='other'&&typedHit(i.name)?'<em class="tag ck">Price by text</em>':'';return t?'<span class="tgl">'+t+'</span>':''}
+function sizeLines(){
+  return S.items.map(function(i){var it=cat(i),s=sz(i);if(!it||!s)return'';
+    var d=s.w+' x '+s.d+' x '+s.h+' cm, '+C.WEIGHT[s.weight].words;
+    return it.label+': '+(it.sizes.length>1?(picked(i)?s.label:'size not given, taken as '+s.label)+', ':'')+d;
+  }).filter(Boolean).join('; ');
+}
+
+/* What the owner sees on the order. personal=false leaves out name, phone, email, street addresses and notes, for a link that carries it in the address bar. */
 function stamp(){return new Date().toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})}
+function itemsLine(){return S.items.map(function(i){return i.qty+' x '+itemName(i)}).join(', ')}
+function service(){return{standard:'Standard',vip:'VIP',express:'Express'}[S.tier]+', '+(S.crew===2?'2 people':'1 person')}
+/* booking() becomes the line item properties of the booking fee at the shop. The shop shows a property to the customer at the
+   checkout unless its name starts with an underscore. So exactly these six are shown, in this order, with short values; every
+   other line keeps its information for us under a name that starts with an underscore. (The website form email in send() is a
+   different object with its own field names.) */
+var SHOWN=['Pickup','Delivery','Day','Items','Estimated total','Rest on the day'];
+function shortItems(){return S.items.map(function(i){return i.qty+' x '+shortName(i)}).join(', ')}
 function booking(personal){
-  var e=now(),o={'Pickup':S.a.s+' '+S.a.p+', '+floorName(S.fa),'Delivery':S.b.s+' '+S.b.p+', '+floorName(S.fb),'Items':S.items.map(function(i){return i.qty+' x '+itemName(i)}).join(', '),'Day':P.fmtDate(S.date)+', around '+P.clockWord(S.time),'Service':{standard:'Standard',vip:'VIP',express:'Express'}[S.tier]+', '+(S.crew===2?'2 people':'1 person'),'Estimated price':range(e),'Estimated balance after completion':'about '+left(e)};
-  if(S.crew===1)o['Help to lift']=HELP;o['Terms']='Accepted '+stamp();
-  if(personal){o['Name']=S.name.trim();o['Mobile']=S.phone.trim();o['Email']=S.email.trim();if(S.aa.trim())o['Pickup address']=S.aa.trim();if(S.ab.trim())o['Delivery address']=S.ab.trim();if(S.notes.trim())o['Notes']=S.notes.trim()}
+  var e=now(),A=assess(),z=sizeLines(),o={'Pickup':S.a.s+' '+S.a.p+', '+floorName(S.fa),'Delivery':S.b.s+' '+S.b.p+', '+floorName(S.fb),'Day':P.fmtDate(S.date)+', around '+P.clockWord(S.time),'Items':shortItems()};
+  if(e){o['Estimated total']=range(e);o['Rest on the day']='about '+left(e)}
+  if(itemsLine()!==o['Items'])o['_Items in full']=itemsLine();
+  if(z)o['_Item sizes']=z;
+  if(S.items.length)o['_Load']=loadLine(load());
+  o['_Service']=service();
+  if(A.length)o['_Check before payment']=A.map(function(a){return a.note}).join('; ');
+  if(S.crew===1)o['_Help to lift']=HELP;o['_Terms']='Accepted '+stamp();
+  if(S.photos.length)o['_Photos']=S.photos.join(' ');
+  if(personal){o['_Name']=S.name.trim();o['_Mobile']=S.phone.trim();o['_Email']=S.email.trim();if(S.aa.trim())o['_Pickup address']=S.aa.trim();if(S.ab.trim())o['_Delivery address']=S.ab.trim();if(S.notes.trim())o['_Notes']=S.notes.trim()}
   return o;
 }
 /* Draft link: opens the real checkout from outside the shop. */
 function payLink(){var j=unescape(encodeURIComponent(JSON.stringify(booking(false))));return FEE.shop+'/cart/'+FEE.variant+':1?properties='+btoa(j).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-/* Use the previously deployed, verified Shopify Storefront checkout helper.
-   A new checkout contains only the $99 AUD deposit, not anything from the customer's existing cart. */
-function bookingReference(){
-  if(!S.reference){var token=window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,'').slice(0,12):Date.now().toString(36)+Math.random().toString(36).slice(2,8);S.reference='TX-'+token.toUpperCase();save();}
-  return S.reference;
+/* On titanexpress.com.au: one booking fee in the cart, then straight to checkout. Nothing personal goes in the address. */
+var JSONH={'Content-Type':'application/json','Accept':'application/json'};
+/* Every call to the shop has a time limit, so a slow or silent shop can never leave a button locked. The promise also carries
+   stop(), which gives the call up at once. */
+var NET_MS=15000,PH_MS=25000,PH_WAIT=12000,SHRINK_MS=15000,GONE_MS=20000;
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function net(u,o,ms){
+  var c=typeof AbortController==='function'?new AbortController():null,t,no;o=o||{};o.credentials='same-origin';if(c)o.signal=c.signal;
+  var p=new Promise(function(res,rej){
+    no=function(){rej(new Error('gave up'));try{if(c)c.abort()}catch(x){}};
+    t=setTimeout(no,ms||NET_MS);
+    fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(res,rej);
+  });
+  p.then(function(){clearTimeout(t)},function(){clearTimeout(t)});
+  p.stop=no;return p;
 }
-function checkoutUrl(url){
-  var u=new URL(url);
-  if(u.protocol!=='https:'||['www.titanexpress.com.au','titanexpress.com.au','kuj11q-ni.myshopify.com'].indexOf(u.hostname)<0||!(/^\/cart\/c\/|^\/checkouts\//.test(u.pathname)))throw new Error('Shopify checkout link could not be verified.');
-  return u.href;
+function post(u,b,keep){var o={method:'POST',headers:JSONH,body:JSON.stringify(b)};if(keep)o.keepalive=true;return net(u,o)}
+function cart(){return net('/cart.js',{headers:{'Accept':'application/json'}})}
+/* The booking fee product has two jobs in the cart: the booking fee itself, and (for a moment) the carrier of a photo upload. */
+/* A fee line is a line of the booking fee product, today's or the old one. A photo carrier is a fee line that holds an
+   uploaded file (property "Photo"; "_Photo" is read too, in case the name is ever hidden the same way as the order lines). */
+function feeLine(i){var v=String(i.variant_id);return v===FEE.variant||v===OLD_FEE_VARIANT}
+function photoLine(i){var p=i.properties;return feeLine(i)&&!!(p&&(p.Photo||p._Photo))}
+/* Take lines out of the shop cart: every booking fee line (all), or only the photo carrier lines an upload left behind. */
+function clean(all){return cart().then(function(c){var u={},n=0;(c&&Array.isArray(c.items)?c.items:[]).forEach(function(i){if(all?feeLine(i):photoLine(i)){u[i.key]=0;n++}});return n?post('/cart/update.js',{updates:u}):0})}
+function cleanTwice(all){return clean(all).catch(function(){return wait(800).then(function(){return clean(all)})})}
+/* THE CHECKOUT HOLDS EXACTLY ONE LINE, THE BOOKING FEE (owner, 26 Dec 2026).
+   emptyCart(): before the fee is added, every line goes out of the cart, whatever it is: booking fee lines of today's product and
+   of the old one, photo carrier lines, any other product. Photos that are already uploaded stay: their links are in the booking
+   itself (S.photos), only the lines that carried them go. */
+function emptyCart(){return cart().then(function(c){var u={},n=0;(c&&Array.isArray(c.items)?c.items:[]).forEach(function(i){u[i.key]=0;n++});return n?post('/cart/update.js',{updates:u}):0})}
+/* cartOk(): the cart as the shop gives it holds one line, of today's booking fee product, quantity 1, it is the booking and not a
+   photo carrier, the total is the fee in cents and the currency is AUD. */
+function cartOk(c){
+  var L=c&&Array.isArray(c.items)?c.items:null,i=L&&L.length===1?L[0]:null;
+  return !!i&&String(i.variant_id)===FEE.variant&&Number(i.quantity)===1&&!photoLine(i)&&Number(c.total_price)===FEE.amount*100&&c.currency==='AUD';
 }
+/* checkCart(): the last thing before the checkout. The cart is read again; anything but that one line, or no answer from the
+   shop, and nobody is sent to the checkout. */
+function checkCart(){return cart().then(function(c){if(!cartOk(c))throw new Error('cart');return c})}
+/* The engine's own check lets a few addresses through that the shop then refuses (two dots in a row, a dot next to the @ or at
+   either end). They are stopped here, with the same words as any other wrong address. */
+function mailOk(v){v=String(v).trim();return P.emailOk(v)&&!/\.\.|\.@|@\.|^\.|\.$/.test(v)}
+function payFail(){return'We couldn\u2019t open the payment page. Nothing was charged. Please try again or call us on '+PHONE+'.'}
+/* Paying: empty the cart, add one fresh booking fee line, take out a photo line that landed late, put the email on the cart
+   (best effort), then look at the cart again. pay() fails, and the customer stays on the form, unless that last look is right. */
 function pay(){
-  var e=now();
-  if(!e||!window.TitanShopifyCheckout)return Promise.reject(new Error('Checkout is not ready. Please call Titan.'));
-  var ref=bookingReference(),data=booking(true);
-  data['Quote reference']=ref;data['Payment']='Deposit only: '+P.money(FEE.amount)+' AUD. Balance after job completion.';
-  var note=Object.keys(data).map(function(k){return k+': '+data[k]}).join('\n');
-  return TitanShopifyCheckout.create({reference:ref,note:note,email:S.email.trim(),phone:S.phone.trim(),service:{standard:'Standard',vip:'VIP',express:'Express'}[S.tier],date:S.date,time:S.time,estimate:range(e),balance:left(e)}).then(checkoutUrl);
+  return emptyCart()
+    .then(function(){return post('/cart/add.js',{items:[{id:+FEE.variant,quantity:1,properties:booking(true)}]})})
+    .then(function(){return clean(false).then(function(){phOpen=0;phMark()},function(){})})
+    .then(prefill)
+    .then(checkCart);
 }
-/* On the shop every booking also goes to Sam as a normal website form email, before the checkout opens,
-   so he has the job even if the customer never pays. Shopify reloads the page with ?contact_posted=true. */
-var NEXT='titan-av-next',SENT='titan-av-sent',CHECKOUT='titan-av-checkout';
-function sig(){return JSON.stringify([S.a,S.b,S.fa,S.fb,S.items,S.crew,S.date,S.time,S.tier,S.name,S.phone,S.email,S.aa,S.ab,S.notes])}
+/* The customer's email goes onto the cart, so the checkout opens with it filled in. Best effort only: any error, a refusal or
+   no answer within ID_MS is ignored and the customer goes to the checkout all the same. Only the email is sent, in the body of
+   a same-origin POST (nothing personal in an address), and only on the shop: the draft preview never calls this. */
+var ID_MS=2500,ID_API='/api/2025-07/graphql.json';
+var ID_Q='mutation($cartId:ID!,$buyerIdentity:CartBuyerIdentityInput!){cartBuyerIdentityUpdate(cartId:$cartId,buyerIdentity:$buyerIdentity){userErrors{message}}}';
+function prefill(){
+  var email=S.email.trim(),calls=[];
+  if(!onShop()||!P.emailOk(email))return Promise.resolve(0);
+  function quit(){calls.forEach(function(c){try{c.stop()}catch(x){}})}
+  var work;
+  try{
+    var first=cart();calls.push(first);
+    work=first.then(function(c){
+      var token=c&&typeof c.token==='string'?c.token:'';if(!token)return 0;
+      var call=net(ID_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:ID_Q,variables:{cartId:'gid://shopify/Cart/'+token,buyerIdentity:{email:email}}})},ID_MS);
+      calls.push(call);return call.then(function(){return 1});
+    }).then(function(v){return v},function(){return 0});
+  }catch(x){return Promise.resolve(0)}
+  return Promise.race([work,wait(ID_MS).then(function(){quit();return 0})]);
+}
+/* On the shop every booking also goes to the owner as a normal website form email, before the checkout opens,
+   so the job is on record even if the customer never pays. Shopify reloads the page with ?contact_posted=true. */
+var NEXT='titan-av-next',SENT='titan-av-sent',CO='titan-av-co';
+/* the job as one line of text, to tell whether this exact job has already gone to us as a form email. Each item is written
+   out field by field: a draft read back after a reload holds the same items with their fields in another order. */
+function sig(){return JSON.stringify([S.a&&[S.a.s,S.a.p],S.b&&[S.b.s,S.b.p],S.fa,S.fb,S.items.map(function(i){return[i.key,i.name||'',i.size||'',i.qty]}),S.crew,S.date,S.time,S.tier,S.name,S.phone,S.email,S.aa,S.ab,S.notes,S.photos])}
 function send(next){
-  var f=$('tib-form'),e=now(),o={source:'Instant booking page',quote_reference:bookingReference(),pickup_suburb:S.a.s,delivery_suburb:S.b.s,body:S.items.map(function(i){return i.qty+' x '+itemName(i)}).join(', '),preferred_date:P.fmtDate(S.date)+', around '+P.clockWord(S.time),pickup_access:floorName(S.fa),delivery_access:floorName(S.fb),access_note:S.notes.trim(),help_lifting:S.crew===1?HELP:'',terms:'Accepted '+stamp(),service:{standard:'Standard',vip:'VIP',express:'Express'}[S.tier]+', '+(S.crew===2?'2 people':'1 person'),estimated_price:e?range(e):'Not priced online',booking_fee:e?P.money(FEE.amount)+', sent to the checkout to pay':'None, request only',pickup_address:S.aa.trim(),delivery_address:S.ab.trim(),name:S.name.trim(),phone:S.phone.trim(),email:S.email.trim()};
+  var f=$('tib-form'),e=now(),A=assess(),ok=payable(),o={source:'Instant booking page',pickup_suburb:S.a.s,delivery_suburb:S.b.s,body:itemsLine(),item_sizes:sizeLines(),load:S.items.length?loadLine(load()):'',check_before_payment:A.map(function(a){return a.note}).join('; '),photos:S.photos.join(' '),preferred_date:P.fmtDate(S.date)+', around '+P.clockWord(S.time),pickup_access:floorName(S.fa),delivery_access:floorName(S.fb),access_note:S.notes.trim(),help_lifting:S.crew===1?HELP:'',terms:'Accepted '+stamp(),service:service(),estimated_price:e?range(e)+(A.length?' (online guide only, to be checked)':''):'Not priced online',booking_fee:ok?P.money(FEE.amount)+', sent to the checkout to pay':'None, request only',pickup_address:S.aa.trim(),delivery_address:S.ab.trim(),name:S.name.trim(),phone:S.phone.trim(),email:S.email.trim()};
   Object.keys(o).forEach(function(k){if(!o[k])return;var n='contact['+k+']',i=f.querySelector('[name="'+n+'"]');if(!i){i=document.createElement('input');i.type='hidden';i.name=n;f.appendChild(i)}i.value=o[k]});
-  sessionStorage.setItem(NEXT,next);sessionStorage.setItem(SENT,sig());
+  /* A browser that refuses to keep anything between pages (storage switched off) could never come back from the form email and go
+     on. Paying: the cart is already checked, so the customer goes straight to the checkout; the order itself carries every
+     detail of the job. A request is still sent, and the page it comes back to says thanks without the mark (see returned()). */
+  var kept=true;try{sessionStorage.setItem(NEXT,next);sessionStorage.setItem(SENT,sig())}catch(x){kept=false}
+  if(!kept&&next==='pay'){toCheckout();return}
   f.requestSubmit?f.requestSubmit():f.submit();
 }
+function toCheckout(){try{sessionStorage.setItem(CO,'1')}catch(x){}location.href='/checkout'}
+/* finishing = Pay or Request was pressed and is on its way: steps, Back and photos wait until it has gone through or stopped. */
+var finishing=false;
 function shopFinish(){
-  var e=now(),g=$('go'),back=function(){g.disabled=false;change();err('That didn\u2019t go through. Try again, or call us on 0469 717 535.')};
-  g.disabled=true;g.textContent=e?'Opening checkout':'Sending';
-  if(!e){try{send('sent')}catch(x){back()}return}
-  pay().then(function(url){sessionStorage.setItem(CHECKOUT,url);if(sessionStorage.getItem(SENT)===sig())location.href=url;else send('pay')}).catch(back);
+  if(finishing)return;
+  var g=$('go'),paying=false;
+  function stop(msg){finishing=false;g.disabled=false;change();err(msg)}
+  function back(){stop(paying?payFail():'That didn\u2019t go through. Try again, or call us on '+PHONE+'.')}
+  /* the page should have left by then. If a form email was started and this page is still here, the job is not counted as sent:
+     the next Pay or Request sends it again (the "what next" mark stays, for a form email that arrives late after all). */
+  function gone(){setTimeout(function(){if(!finishing)return;try{if(sessionStorage.getItem(NEXT))sessionStorage.removeItem(SENT)}catch(x){}back()},GONE_MS)}
+  finishing=true;g.disabled=true;g.textContent=photoBusy()?'Finishing photos':payable()?'Opening checkout':'Sending';
+  /* Photos first: an upload puts a booking fee line in the cart for a moment, so nothing is paid or sent until they are done and
+     the cart is clean. But a photo is optional and must never hold the booking up: after PH_WAIT the unfinished ones are left out. */
+  Promise.race([photosIdle().then(function(){return 1}),wait(PH_WAIT).then(function(){return 0})]).then(function(done){
+    if(!done){photoGiveUp();stop('A photo didn\u2019t upload, so we left it out. Tap again to go on. You can text it to us on '+PHONE+'.');return}
+    var ok=payable();paying=ok;g.textContent=ok?'Opening checkout':'Sending';
+    /* A request has nothing to pay: a booking fee line left by an earlier Pay try (or by a photo) comes out before it is sent. */
+    if(!ok)return cleanTwice(true).then(function(){phOpen=0;phMark()},function(){}).then(function(){try{sessionStorage.removeItem(CO)}catch(x){}send('sent');gone()});
+    return pay().then(function(){if(sessionStorage.getItem(SENT)===sig())toCheckout();else send('pay');gone()});
+  }).catch(back);
 }
 /* Back from the form email: on to the checkout, or the thank you page. */
 function returned(){
-  var n;try{n=sessionStorage.getItem(NEXT);sessionStorage.removeItem(NEXT)}catch(x){}
-  if(!n)return false;
-  if(!/[?&]contact_posted=true/.test(location.search)){try{sessionStorage.removeItem(SENT);sessionStorage.removeItem(CHECKOUT)}catch(x){}return false}
+  var n,posted=/[?&]contact_posted=true/.test(location.search);try{n=sessionStorage.getItem(NEXT);sessionStorage.removeItem(NEXT)}catch(x){}
+  /* The form email was sent off but the page did not come back from it the right way (the shop refused the address, an error
+     page and Back, a reload): the job has NOT reached us. It is not counted as sent, the customer is told (lost, read at the
+     start-up line below) and the booking fee line that Pay put in the cart comes out. */
+  if(n&&!posted){lost=true;try{sessionStorage.removeItem(SENT)}catch(x){}return false}
+  if(!n&&!posted)return false;
   try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])contact_posted=true&?/,'$1').replace(/[?&]$/,''))}catch(x){}
   $('nav').hidden=true;$('steps').hidden=true;side.hidden=true;main.className='fin';
-  if(n==='pay'){
-    var url;try{url=checkoutUrl(sessionStorage.getItem(CHECKOUT));sessionStorage.removeItem(CHECKOUT)}catch(x){}
-    if(!url){$('nav').hidden=false;$('steps').hidden=false;side.hidden=false;main.className='';return false;}
-    main.innerHTML='<h1 tabindex="-1">Opening secure checkout</h1><p class="sub">Pay only the '+P.money(FEE.amount)+' AUD deposit. Your balance is due after completion.</p><a class="paybtn" href="'+esc(url)+'">Continue to Shopify checkout</a>';
-    try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(SENT)}catch(x){}
-    setTimeout(function(){location.href=url},350);return true;
+  if(!n){
+    /* back from a form email in a browser that keeps nothing between pages (see send()): only a request is sent that way */
+    main.innerHTML='<h1 tabindex="-1">Thanks, we have your request</h1><p class="sub">We\u2019ll text you with a price. Nothing is booked until we agree a price with you.</p>';
+    dead=true;return true;
   }
-  main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+', we have your request</h1><p class="sub">We\u2019ll text '+esc(S.phone)+' with a price. Nothing is booked until you both agree.</p><div class="card"><h2>'+esc(S.a.s)+' to '+esc(S.b.s)+'</h2><ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join(', ')+'</li></ul></div>';
-  try{sessionStorage.removeItem(KEY)}catch(x){}return true;
+  if(n==='pay'){
+    /* the form email has arrived: this job counts as sent, so a second Pay for it goes straight to the checkout */
+    try{sessionStorage.setItem(SENT,sig())}catch(x){}
+    /* The form email took a page load, so the cart is looked at once more, here, right before the checkout. If it is no longer the
+       one booking fee line (or the shop gives no answer) nobody is sent on: the form comes back as it was left, with the message,
+       and Pay builds the cart again. The button is the same door, for a browser that will not move on by itself. */
+    main.innerHTML='<h1 tabindex="-1">Opening the checkout</h1><p class="sub">'+payWords()+'</p><button class="paybtn" type="button" id="toco">Go to checkout</button>';
+    var busy=false,on=function(){
+      if(busy)return;busy=true;
+      checkCart().then(toCheckout,function(){
+        busy=false;$('nav').hidden=false;$('steps').hidden=false;side.hidden=false;main.className='';
+        show(1);err(payFail());
+      });
+    };
+    $('toco').onclick=on;setTimeout(on,700);
+    window.addEventListener('pageshow',function(e){if(e.persisted)busy=false});   // back from the checkout with this page kept: the button works again
+    return true;
+  }
+  main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+', we have your request</h1><p class="sub">We\u2019ll text '+esc(S.phone)+' with a price. Nothing is booked until we agree a price with you.</p><div class="card tkt">'+tktHead()+'<ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li class="tk-items">'+S.items.map(function(i){return'<span><b>'+i.qty+' &times;</b> '+esc(itemName(i))+'</span>'}).join('')+'</li></ul><span class="stamp blue rec" aria-hidden="true"><i>Request</i><b>received</b></span></div>';
+  /* a request is done: nothing of it stays in this tab (the copy held name, phone and addresses), and no fee line stays in the cart */
+  dead=true;try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(SENT);sessionStorage.removeItem(CO);sessionStorage.setItem(DONE,'1')}catch(x){}
+  cleanTwice(true).then(function(){phOpen=0;phMark()},function(){});
+  return true;
 }
-function onShop(){return !!window.Shopify&&['www.titanexpress.com.au','titanexpress.com.au','kuj11q-ni.myshopify.com'].indexOf(location.hostname)>=0}
+/* lost = the form email did not come back (see returned()). The words, and the cart, are put right once the form is on screen. */
+var lost=false,LOST='That didn\u2019t go through. Check your email address and try again, or call us on '+PHONE+'.';
+function lostSay(){lost=false;err(LOST);if(onShop())cleanTwice(true).then(function(){phOpen=0;phMark()},function(){})}
+/* A request was sent from this tab and the thank you page is gone (a reload, or the phone dropped the tab): step 1 says once that
+   we have it, instead of a silent empty form. */
+var DONE='titan-av-done',thanked=false;
+/* Back on this page after a trip to the checkout. If the booking fee is no longer in the cart it was paid (the shop empties the
+   cart when an order is placed), so the saved draft, with its name and addresses, goes. Still in the cart = not paid yet: the draft stays. */
+function afterCheckout(){
+  var m;try{m=sessionStorage.getItem(CO)}catch(x){}
+  if(!onShop())return;
+  cart().then(function(c){
+    if(!c||!Array.isArray(c.items))return;
+    /* a photo line left by an upload that was cut short (the page was closed or reloaded, or the shop did not answer) goes on every load */
+    var left=c.items.some(photoLine);
+    if(left)sweep().catch(function(){});
+    if(!m||c.items.some(function(i){return feeLine(i)&&!photoLine(i)}))return;
+    dead=true;try{sessionStorage.removeItem(CO);sessionStorage.removeItem(KEY);sessionStorage.removeItem(SENT);sessionStorage.setItem(BACK,'1')}catch(x){}
+    if(left)wait(1500).then(function(){location.reload()});else location.reload();
+  }).catch(function(){});
+}
+/* The draft was cleared after a trip to the checkout: say so once, in plain words, instead of a silent empty form. */
+var BACK='titan-av-back',welcome=false;
+try{if(sessionStorage.getItem(BACK)){sessionStorage.removeItem(BACK);welcome=true}}catch(x){}
+/* The form is on the shop when the shop's own script is there and the page is on titanexpress.com.au (or a subdomain of it) or
+   on the shop's own address at Shopify. */
+function onShop(){return !!window.Shopify&&/(^|\.)titanexpress\.com\.au$|^kuj11q-ni\.myshopify\.com$/.test(location.hostname)}
+/* The money words, written once. Every amount comes from FEE.amount. */
+function payWords(){return'Pay the '+P.money(FEE.amount)+' booking fee to book. It comes off your price. Pay the rest on the day.'}
+function payLabel(){return'Pay '+P.money(FEE.amount)+' booking fee'}
 function dur(m){var h=Math.floor(m/60),n=m%60;return(h?h+' hr'+(h>1?'s':''):'')+(h&&n?' ':'')+(n?n+' min':'')}
 
-/* suburb and item type-ahead */
+/* suburb type-ahead */
 function ac(input,list,find,label,pick){
   var L=[],at=-1;
   function hide(){list.hidden=true;input.setAttribute('aria-expanded','false');at=-1}
-  function draw(){list.innerHTML=L.map(function(x,i){return'<li role="option" id="'+list.id+i+'" aria-selected="'+(i===at)+'" class="'+(i===at?'at':'')+'">'+label(x)+'</li>'}).join('');list.hidden=!L.length;input.setAttribute('aria-expanded',String(!!L.length));if(at>-1)input.setAttribute('aria-activedescendant',list.id+at);else input.removeAttribute('aria-activedescendant')}
+  function draw(){list.innerHTML=L.map(function(x,i){return'<li role="option" id="'+list.id+i+'" aria-selected="'+(i===at)+'" class="'+(i===at?'at':'')+'">'+label(x)+'</li>'}).join('');list.hidden=!L.length;input.setAttribute('aria-expanded',String(!!L.length));if(L.length)room(input);if(at>-1)input.setAttribute('aria-activedescendant',list.id+at);else input.removeAttribute('aria-activedescendant')}
   function choose(i){var x=L[i];hide();if(x)pick(x)}
   input.addEventListener('input',function(){L=input.value.trim()?find(input.value):[];at=-1;draw()});
   input.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!L.length)return;e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+L.length)%L.length;draw()}else if(e.key==='Enter'){e.preventDefault();if(L.length)choose(at<0?0:at)}else if(e.key==='Escape')hide()});
@@ -2714,185 +4179,634 @@ function subLabel(x){return esc(x.s)+' <span>'+esc(x.p)+'</span>'}
 function place(x){return x?x.s+' '+x.p:''}
 
 function where(){
-  function end(id,t,x,f){return'<div class="card location-card"><h2><span class="location-dot" aria-hidden="true">'+(id==='a'?'A':'B')+'</span>'+t+'</h2><div class="pair"><div class="ac"><label class="f" for="'+id+'">Suburb or postcode</label><input class="in" id="'+id+'" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="'+id+'l" value="'+esc(place(x))+'" placeholder="e.g. Blacktown or 2148"><ul class="list" id="'+id+'l" role="listbox" hidden></ul></div><div><label class="f" for="'+id+'f">Floor</label><select class="in" id="'+id+'f">'+FLOORS.map(function(o){return'<option value="'+o[0]+'"'+(o[0]===f?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div></div></div>'}
-  main.innerHTML='<h1 tabindex="-1">Where are we moving?</h1><p class="sub">Enter pickup and delivery suburbs to get started.</p>'+end('a','Pickup',S.a,S.fa)+end('b','Delivery',S.b,S.fb)+'<button class="swap" type="button" id="swap">Swap pickup and delivery</button>';
+  function end(id,t,x,f){return'<div class="stop-blk location-card '+id+'"><h2><span class="location-dot '+id+'" aria-hidden="true">'+(id==='a'?'A':'B')+'</span>'+t+'</h2><div class="pair"><div class="ac"><label class="f" for="'+id+'">Suburb or postcode</label><input class="in" id="'+id+'" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="'+id+'l" value="'+esc(place(x))+'" placeholder="e.g. Blacktown or 2148"><ul class="list" id="'+id+'l" role="listbox" hidden></ul></div><div><label class="f" for="'+id+'f">Floor</label><select class="in" id="'+id+'f">'+FLOORS.map(function(o){return'<option value="'+o[0]+'"'+(o[0]===f?' selected':'')+'>'+(o[2]||o[1])+'</option>'}).join('')+'</select></div></div></div>'}
+  main.innerHTML=(welcome?'<div class="note top"><b>Back from the checkout?</b> If you paid, we have your booking and we\u2019ll text you. If you didn\u2019t pay, nothing is booked yet: start again here.</div>':thanked&&!S.a&&!S.b?'<div class="note top"><b>We have your request</b> and we\u2019ll text you a price. Need another pickup? Start here.</div>':'')+'<h1 tabindex="-1">Where are we moving?</h1><p class="sub">Enter your pickup and delivery suburbs to get started.</p>'+'<div class="card route-card">'+end('a','Pickup',S.a,S.fa)+'<div class="swap-row"><button class="swap" type="button" id="swap"><i aria-hidden="true">'+(ICON.swap||'')+'</i><span>Swap pickup and delivery</span></button></div>'+end('b','Delivery',S.b,S.fb)+'</div>';
   ['a','b'].forEach(function(id){
     ac($(id),$(id+'l'),P.suggest,subLabel,function(x){S[id]=x;$(id).value=place(x);$(id).classList.remove('bad');err('');change();if(id==='a'&&!S.b)$('b').focus();else $(id).blur()});
-    $(id).addEventListener('input',function(){S[id]=null;change()});
+    $(id).addEventListener('input',function(){S[id]=null;change();lift(0,this)});
+    $(id).addEventListener('focus',function(){lift(1,this)});
+    $(id).addEventListener('blur',settle);
     $(id).addEventListener('change',function(){if(!S[id]){var x=P.findPlace($(id).value);if(x){S[id]=x;$(id).value=place(x);change()}}});
     $(id+'f').addEventListener('change',function(){S['f'+id]=this.value;change()});
   });
   $('swap').onclick=function(){var t=S.a;S.a=S.b;S.b=t;t=S.fa;S.fa=S.fb;S.fb=t;where();change()};
 }
-/* Each item added floats up as its name, then sits in a floating strip above the buttons (Sam, 25 Dec 2026). */
+/* Each item added floats up as its name, then sits in a floating strip above the buttons (owner, 25 Dec 2026).
+   A line on the list is one item in one size: two sizes of the same item are two lines. */
 var lastAdd='';
-function iid(i){return i.key+(i.key==='other'?':'+i.name:'')}
+function iid(i){return i.key+(i.key==='other'?':'+i.name:i.size?'/'+i.size:'')}
 function calm(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
 function fly(text,from){
   if(!from||calm())return;var r=from.getBoundingClientRect(),s=document.createElement('span');
-  s.className='fly';s.textContent='+ '+text;s.style.left=Math.min(Math.max(r.left+r.width/2,90),innerWidth-90)+'px';s.style.top=Math.max(r.top,70)+'px';
+  s.className='fly';s.textContent='+ '+text;s.style.top=Math.max(r.top,70)+'px';
   s.addEventListener('animationend',function(){s.remove()});setTimeout(function(){s.remove()},1400);document.body.appendChild(s);
+  /* centred on the button, then held inside the screen by its real width (names carry the size now, so the pill can be wide) */
+  var half=s.offsetWidth/2+12,wide=document.documentElement.clientWidth||innerWidth;
+  s.style.left=Math.max(half,Math.min(r.left+r.width/2,wide-half))+'px';
 }
-function add(key,name,from){
-  var i=S.items.filter(function(x){return x.key===key&&(key!=='other'||x.name===name)})[0];
-  if(i)i.qty++;else S.items.push(i=key==='other'?{key:key,name:name,qty:1}:{key:key,qty:1});
+function add(key,name,from,size){
+  var n=key==='other'?{key:key,name:name,qty:1}:size?{key:key,size:size,qty:1}:{key:key,qty:1},id=iid(n);
+  var i=S.items.filter(function(x){return iid(x)===id})[0];
+  if(i)i.qty++;else S.items.push(i=n);
   bumped(i,from);
 }
 function bumped(i,from){
   var n=S.items.reduce(function(a,x){return a+x.qty},0);
-  lastAdd=iid(i);fly(itemName(i),from);$('say').textContent=itemName(i)+' added. '+n+(n===1?' item':' items')+' so far.';
+  lastAdd=iid(i);fly(shortName(i),from);$('say').textContent=itemName(i)+' added. '+n+(n===1?' item':' items')+' so far.';
 }
 function tray(){
   var t=$('tray'),hit=lastAdd;lastAdd='';
   t.hidden=S.step!==2||!S.items.length;
-  if(t.hidden){t.innerHTML='';return;}
-  t.innerHTML=S.items.map(function(i){var n=esc(itemName(i));return'<button type="button" class="chip'+(hit===iid(i)?(i.qty>1?' bump':' new'):'')+'" aria-label="'+n+', '+i.qty+'. Show your items">'+n+(i.qty>1?'<b>'+i.qty+'</b>':'')+'</button>'}).join('');
+  if(t.hidden){t.innerHTML='';return}
+  t.innerHTML=S.items.map(function(i){var n=esc(shortName(i));return'<button type="button" class="chip'+(hit===iid(i)?(i.qty>1?' bump':' new'):'')+'" aria-label="'+esc(itemName(i))+', '+i.qty+'. Show your items"><span>'+n+'</span>'+(i.qty>1?'<b>'+i.qty+'</b>':'')+'</button>'}).join('');
   var c=t.querySelector('.new,.bump');if(c)t.scrollLeft=c.offsetLeft-16;
 }
+function icon(it){return'<i class="ic">'+(ICON[ITEM_ICON[it.key]||it.icon]||ICON.other||'')+'</i>'}
+function row(it){return'<button type="button" data-k="'+esc(it.key)+'">'+icon(it)+'<span>'+esc(it.label)+(it.flags.assess?' <em class="tag ck">Price by text</em>':'')+'</span><b>Add</b></button>'}
 function what(){
-  main.innerHTML='<h1 tabindex="-1">What are you moving?</h1><p class="sub">Search or tap a category to add items.</p><div class="card"><div class="ac"><label class="f" for="find">Find an item</label><input class="in" id="find" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="findl" placeholder="Search furniture, appliances…"><ul class="list" id="findl" role="listbox" hidden></ul></div><div class="cats" id="cats"></div></div><div class="card" id="mine"></div>';
-  ac($('find'),$('findl'),function(t){var r=P.suggestItems(t),h=(Array.isArray(r)?r:r.hits||r.keys||[]).map(function(x){return typeof x==='string'?x:x.key}).filter(function(k){return IT[k]&&k!=='other'}).slice(0,6);var own=[{own:t.trim().slice(0,60)}];return Array.isArray(r)&&r[0]&&r[0].auto&&!r[0].custom?h.concat(own):own.concat(h)},function(x){return x.own?'Add "'+esc(x.own)+'"':esc(IT[x].label)},function(x){if(x.own)add('other',x.own,$('find'));else add(x,'',$('find'));$('find').value='';err('');change();mine()});
+  main.innerHTML='<h1 tabindex="-1">What are you moving?</h1><p class="sub">Search or tap a category to add items.</p><div class="card"><label class="f" for="find">Find an item</label><div class="find"><span class="find-ic" aria-hidden="true">'+LENS+'</span><input class="in" id="find" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-controls="cats" placeholder="Search furniture, appliances\u2026" value="'+esc(query)+'"><button type="button" class="clr" id="clr" aria-label="Clear search" hidden>&times;</button></div><p class="sr" id="found" role="status"></p><div class="cats" id="cats" tabindex="-1"></div></div><div class="card pack" id="mine"></div>';
+  $('find').addEventListener('input',function(){query=this.value;cats();lift()});
+  $('find').addEventListener('focus',function(){lift(1)});
+  $('find').addEventListener('blur',settle);
+  /* Enter (the phone keyboard's search key) never adds anything, however often it is pressed: focus moves to the list of
+     results (not to a row), which closes the keyboard so the rows can be seen. Adding is always a tap, or Enter, on a row. */
+  $('find').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();if(query.trim())$('cats').focus({preventScroll:true});else this.blur()}
+    else if(e.key==='Escape'&&query){query=this.value='';cats()}
+  });
+  $('clr').onclick=function(){query=$('find').value='';cats();$('find').focus()};
   cats();mine();
 }
+/* On a phone the keyboard covers the lower half of the screen, so while the search box is in use its card is moved to the top:
+   the results then show above the keyboard. later = wait for the keyboard to finish opening. */
+function lifted(a){return !!a&&(a.id==='find'||a.id==='a'||a.id==='b')}
+/* f = the box in use: the item search (its whole card goes to the top) or a suburb box of step 1 (the box with its label goes
+   to the top, and its list is then given the room that is left, see room()). */
+function lift(later,f){
+  if(innerWidth>820)return;
+  f=f||$('find');
+  var go=function(){
+    if(!f||document.activeElement!==f)return;
+    var box=f.id==='find'?f.closest('.card'):f.closest('.ac'),top=box.getBoundingClientRect().top-8;
+    if(top>=4){
+      main.style.minHeight=(main.offsetHeight+top)+'px';   // room to scroll that far even when the page is short
+      scrollBy(0,top);
+    }
+    if(f.id!=='find')room(f);
+  };
+  go();if(later){setTimeout(go,350);if(window.visualViewport&&!lift.on){lift.on=1;visualViewport.addEventListener('resize',function(){var a=document.activeElement;if(lifted(a))lift(0,a)})}}
+}
+/* The bottom edge of what can be seen: the screen, less a keyboard that lies over the page. */
+function viewBottom(){var v=window.visualViewport;return v&&v.height?Math.min(innerHeight,v.height+(v.offsetTop||0)):innerHeight}
+/* The list of suburbs never runs under the keyboard or the bottom bar: it gets the room that is left and scrolls inside itself. */
+function room(input){
+  var list=$(input.id+'l'),nav=$('nav'),tr=$('tray');if(!list||!list.style||!input.getBoundingClientRect)return;
+  var low=nav.hidden||typingOn?viewBottom():Math.min(viewBottom(),nav.getBoundingClientRect().top-(tr.hidden?0:tr.offsetHeight));
+  list.style.maxHeight=Math.max(96,Math.floor(low-input.getBoundingClientRect().bottom-13))+'px';
+}
+/* Typing on a short screen: while a text box has the focus and less than TYPE_H of the screen can be seen (a keyboard is up, or
+   a phone on its side), the bottom bar and the booking summary of step 4 stop floating (class "typing" on <html>, see the
+   styles). They would take most of what is left. The bar is then at the end of the page; it floats again when the keyboard
+   goes or the box is left. */
+var TYPE_H=520,typingOn=false;
+function typeCheck(){
+  var a=document.activeElement,v=window.visualViewport,box=!!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|file|button|submit)$/.test(a.type)));
+  var on=box&&!sheetEl&&Math.min(innerHeight,v&&v.height?v.height:innerHeight)<TYPE_H;
+  if(on===typingOn)return;typingOn=on;
+  try{document.documentElement.classList.toggle('typing',on)}catch(x){}
+  if(lifted(a))lift(0,a);
+}
+/* the room changed (a keyboard opened or closed, the phone was turned): the box in use is brought back into view */
+function typeRoom(){typeCheck();var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!lifted(a)&&main.contains(a))inView(a)}
+document.addEventListener('focusin',typeCheck);
+document.addEventListener('focusout',function(){setTimeout(typeCheck,0)});
+window.addEventListener('resize',typeRoom);
+if(window.visualViewport&&visualViewport.addEventListener)visualViewport.addEventListener('resize',typeRoom);
+/* The search box has lost focus: the extra room lift() made is given back, but only as far as the page can shrink without
+   moving. A tap on a result takes the focus away first, and if the page jumped at that moment the tap would land on nothing. */
+function settle(){
+  if(lifted(document.activeElement))return;
+  /* measured without taking the room away first: a page that is too short for a moment is scrolled by the browser at once */
+  var last=main.lastElementChild,own=last?Math.ceil(last.getBoundingClientRect().bottom-main.getBoundingClientRect().top):0;
+  var other=document.documentElement.scrollHeight-main.offsetHeight,need=Math.ceil((window.pageYOffset||0)+innerHeight-other);
+  main.style.minHeight=own>=need?'':need+'px';
+}
+/* The groups, or, while something is typed, every match in the whole catalogue with "add it as" last. */
 function cats(){
-  $('cats').innerHTML=CATS.map(function(c,i){return'<button type="button" class="cat" data-c="'+i+'" aria-expanded="'+(open===i)+'">'+(ICON[c[1]]||'')+'<span>'+c[0]+'</span><span class="cat-plus" aria-hidden="true">'+(open===i?'−':'+')+'</span></button>'+(open===i?'<div class="opts">'+c[2].map(function(k){return'<button type="button" data-k="'+k+'"><span>'+esc(IT[k].label)+'</span><b>Add</b></button>'}).join('')+'</div>':'')}).join('');
+  var q=query.trim().slice(0,60),box=$('cats');$('clr').hidden=!q;
+  if(q){
+    var hits=C.search(q,12);
+    box.className='cats res'+(hits.length?'':' none');
+    box.innerHTML='<div class="opts">'+hits.map(row).join('')+'<button type="button" class="own" data-own="1"><i class="ic">'+(ICON.plus||'')+'</i><span>'+(hits.length?'Can\u2019t find it? Add it as: ':'Not on our list. Add it as: ')+'<b>\u201c'+esc(q)+'\u201d</b><small>We\u2019ll check this one</small></span></button></div>';
+    $('found').textContent=hits.length?hits.length+(hits.length===1?' match':' matches')+'. The last row adds your own words.':'No match. You can add it in your own words.';
+    return;
+  }
+  box.className='cats';$('found').textContent='';
+  box.innerHTML=C.groups.map(function(g,n){var on=open===g.id;return'<button type="button" class="cat" data-c="'+esc(g.id)+'" data-t="'+(n%4)+'" aria-expanded="'+on+'"><i class="cat-ic" aria-hidden="true">'+(ICON[g.icon]||'')+'</i><span>'+esc(g.label)+'</span><span class="cat-plus" aria-hidden="true"></span></button>'+(on?'<div class="opts">'+C.items.filter(function(it){return it.group===g.id}).map(row).join('')+'</div>':'')}).join('');
+}
+/* A small sheet over the page for an item that comes in sizes. Not a step: one tap adds the item. */
+var sheetEl=null,sheetFrom=null,sheetAt=0,sheetHist=false,skipPop=0;
+function behind(off){[document.querySelector('.hd'),document.querySelector('.wrap'),$('nav')].forEach(function(n){if(n)n.inert=off});document.documentElement.classList.toggle('lock',off)}
+/* popped = the phone's Back button closed it. Any other way of closing takes the sheet's own history entry back out. */
+function closeSheet(quiet,popped){
+  if(!sheetEl)return;sheetEl.remove();sheetEl=null;behind(false);
+  if(sheetHist){sheetHist=false;if(!popped){skipPop++;setTimeout(function(){skipPop=0},600);try{history.back()}catch(x){skipPop=0}}}
+  var f=sheetFrom;sheetFrom=null;if(!quiet){if(!f||!document.contains(f))f=$('find');if(f)f.focus({preventScroll:true})}
+}
+/* ---- the phone's own Back button and the steps ----
+   Each step forward adds one entry to the browser's history, so Back (the button or the swipe) goes one step back inside the
+   form and leaves it only from the step it was opened on. An entry holds its step and how many of the form's own entries lie
+   under it (hist = that number for the entry we are on). The form's own Back button and the step row take the same entries
+   back out (stepBack), so both ways of going back stay in step. A sheet keeps its own entry, as before. */
+var hist=0;
+function hState(){try{var s=history.state;return s&&s.tibStep?s:null}catch(x){return null}}
+function hSet(push){try{history[push?'pushState':'replaceState']({tibStep:S.step,tibDepth:hist},'')}catch(x){}}
+function stepOn(){S.step++;hist++;hSet(1);show(1)}
+function stepBack(to){
+  if(!(to>=1&&to<S.step))return;
+  var n=Math.min(S.step-to,hist);
+  S.step=to;hist-=n;show(1);
+  if(n>0){skipPop++;setTimeout(function(){skipPop=0},600);try{if(n===1)history.back();else history.go(-n)}catch(x){skipPop=0;hSet(0)}}
+  else hSet(0);
+}
+window.addEventListener('popstate',function(e){
+  if(skipPop>0){skipPop--;hSet(0);return}          // the form itself went back: the entry it lands on is put right
+  if(sheetEl){closeSheet(false,true);return}
+  var st=e&&e.state&&e.state.tibStep?e.state:null;if(!st)return;
+  hist=+st.tibDepth||0;
+  if(dead||finishing)return;
+  var to=+st.tibStep;if(!(to>=1&&to<=4))to=1;
+  /* forward again (the browser's Forward button) only as far as the form is filled in, the same rule as a saved draft */
+  if(to>1&&(!S.a||!S.b))to=1;if(to>2&&!S.items.length)to=2;if(to>3&&(!S.date||closed(S.date)||late()))to=3;
+  if(to!==S.step){S.step=to;show(1)}
+  if(to!==+st.tibStep)hSet(0);
+});
+function sizeBtn(s,it){
+  var f=s.flags,t=flagTags(f);
+  return'<button type="button" class="sz" data-size="'+esc(s.id)+'"><span><b>'+esc(s.label)+'</b><small>'+s.w+' \u00d7 '+s.d+' \u00d7 '+s.h+' cm \u00b7 '+esc(C.WEIGHT[s.weight].words)+'</small>'+(f.assess?'<small class="ckl">We\u2019ll check this one and text you a price</small>':'')+'</span>'+(t?'<span class="tgs">'+t+'</span>':'')+'</button>';
+}
+function sheet(it,from){
+  closeSheet(true);
+  var def=it.sizes.filter(function(s){return s.id===it.defaultSize})[0]||it.sizes[0],L=[def].concat(it.sizes.filter(function(s){return s!==def}));
+  var el=document.createElement('div');el.className='sheet';
+  el.innerHTML='<div class="sheet-bg" data-x="1"></div><div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sht"><h2 id="sht">'+icon(it)+esc(it.label)+'</h2><p class="key">Which size is closest? Each shows width, depth and height, and a rough weight.</p>'+L.map(function(s){return sizeBtn(s,it)}).join('')+'<button type="button" class="sz ns" data-size=""><span><b>Not sure</b><small>We\u2019ll go with '+esc(lower(def.label))+'</small></span></button><button type="button" class="back wide" data-x="1">Cancel</button></div>';
+  el.addEventListener('click',function(e){
+    var b=e.target.closest('[data-size],[data-x]');if(!b)return;
+    if(Date.now()-sheetAt<350)return;   // the second tap of a quick double tap on "Add" must not pick a size nobody has seen
+    if(b.dataset.x){closeSheet();return}
+    var size=b.dataset.size,f=sheetFrom;closeSheet();add(it.key,'',f&&document.contains(f)?f:$('find'),size);err('');mine();change();
+  });
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){e.preventDefault();closeSheet();return}
+    if(e.key!=='Tab')return;var B=el.querySelectorAll('button'),first=B[0],last=B[B.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
+  sheetEl=el;sheetFrom=from;sheetAt=Date.now();behind(true);document.body.appendChild(el);
+  try{history.pushState({tibSheet:1},'');sheetHist=true}catch(x){sheetHist=false}
+  var b=el.querySelector('.sz');if(b)b.focus({preventScroll:true});
+}
+/* Live support (owner, 26 Dec 2026): the button in the header opens a small sheet with the Titan Express number, to call or to
+   text, on every step and on the finish pages. It is the same kind of sheet as the size sheet and shares its way out: Close, a
+   tap outside, Escape or the phone's Back button, and the focus goes back to the button. No chat, no hours, no promise of how
+   fast we answer. */
+var TEL='+61469717535';
+var HEADSET=mark('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13.5" width="4.5" height="6.5" rx="1.6"/><rect x="17.5" y="13.5" width="4.5" height="6.5" rx="1.6"/><path d="M19.75 20v.3a2.2 2.2 0 0 1-2.2 2.2H14"/>');
+var HANDSET=mark('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 2.1l-1.3 1.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.6l3.1.5a2 2 0 0 1 1.8 2.1z"/>');
+var BUBBLE=mark('<path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>');
+function supportHtml(){
+  return'<div class="sheet-bg" data-x="1"></div><div class="sheet-in sup-in" role="dialog" aria-modal="true" aria-labelledby="supt"><h2 id="supt"><span class="ic" aria-hidden="true">'+HEADSET+'</span>Live support</h2><p class="key">Call or text us about your booking.</p>'
+    +'<a class="sup-a call" href="tel:'+TEL+'">'+HANDSET+'<span>Call '+PHONE+'</span></a>'
+    +'<a class="sup-a text" href="sms:'+TEL+'">'+BUBBLE+'<span>Text '+PHONE+'</span></a>'
+    +'<p class="sup-n"><small>Our number</small><b>'+PHONE+'</b></p>'
+    +'<button type="button" class="back wide" data-x="1">Close</button></div>';
+}
+function support(from){
+  closeSheet(true);
+  var el=document.createElement('div');el.className='sheet sup-sheet';el.innerHTML=supportHtml();
+  el.addEventListener('click',function(e){
+    if(Date.now()-sheetAt<350){e.preventDefault();return}   // the second tap of a quick double tap on the button must not call, text or close
+    if(e.target.closest('[data-x]'))closeSheet();
+  });
+  el.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;var B=el.querySelectorAll('a[href],button'),first=B[0],last=B[B.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
+  sheetEl=el;sheetFrom=from;sheetAt=Date.now();behind(true);document.body.appendChild(el);
+  try{history.pushState({tibSheet:1},'');sheetHist=true}catch(x){sheetHist=false}
+  var b=el.querySelector('.sup-a');if(b)b.focus({preventScroll:true});
+}
+(function(){var b=$('sup');if(b)b.onclick=function(){support(b)}})();
+/* Escape closes whichever sheet is open, wherever the focus is. */
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetEl){e.preventDefault();closeSheet()}});
+function choose(key,from){
+  var it=C.get(key);if(!it)return;
+  if(it.sizes.length>1)return sheet(it,from);
+  add(key,'',from);err('');mine();change();
 }
 function mine(){
-  var h=heavy();
-  $('mine').innerHTML='<h2>Your items'+(S.items.length?' <span class="item-count">'+S.items.reduce(function(n,i){return n+i.qty},0)+'</span>':'')+'</h2>'+(S.items.length?'<ul class="items">'+S.items.map(function(i,n){var t=esc(itemName(i));return'<li><span>'+t+(i.key==='other'?' <small>(we\u2019ll check this one)</small>':'')+'</span><div class="qty"><button type="button" data-n="'+n+'" data-d="-1" aria-label="Remove one '+t+'">&minus;</button><b>'+i.qty+'</b><button type="button" data-n="'+n+'" data-d="1" aria-label="Add one '+t+'">+</button></div></li>'}).join('')+'</ul>':'<p class="sub" style="margin:0">Nothing added yet.</p>')+(h.length?'<div class="note"><b>These items may need assistance.</b> '+esc(h.map(itemName).join(', ').replace(/, ([^,]*)$/,' and $1'))+(h.length>1?' are':' is')+' heavy or awkward. Please arrange suitable help at both ends or request an individual assessment.</div>':'');
+  var h=uniq(heavy().map(baseName)),A=assess(),count=S.items.reduce(function(n,i){return n+i.qty},0),out='<h2 tabindex="-1">Your items'+(count?' <span class="item-count" aria-label="'+count+(count===1?' item':' items')+'">'+count+'</span>':'')+'</h2>';
+  if(S.items.length)out+=loadCard(load())+'<ul class="items">'+S.items.map(function(i,n){var t=esc(itemName(i));return'<li><span>'+esc(baseName(i))+(i.key==='other'?' <small>(we\u2019ll check this one)</small>':'')+(picked(i)?'<small class="szl">'+esc(sz(i).label)+'</small>':'')+tags(i)+'</span><div class="qty"><button type="button" data-n="'+n+'" data-d="-1" aria-label="Remove one '+t+'">&minus;</button><b>'+i.qty+'</b><button type="button" data-n="'+n+'" data-d="1" aria-label="Add one '+t+'">+</button></div></li>'}).join('')+'</ul>';
+  else out+='<p class="empty">Nothing added yet.</p>';
+  if(A.length)out+='<div class="note chk"><b>We\u2019ll check this job before any payment.</b> We need a closer look at '+esc(assessSay(A))+'. Keep going: there\u2019s nothing to pay online, and we\u2019ll text you a price.</div>';
+  if(h.length)out+='<div class="note"><b>'+(h.length>1?'These':'This')+' may need help to lift.</b> '+esc(andList(h.map(lower)).replace(/^./,function(c){return c.toUpperCase()}))+(h.length>1?' are':' is')+' heavy or awkward. Please have someone to help at both ends. No one to help? You can ask for an individual quote on the last step.</div>';
+  $('mine').innerHTML=out+'<div class="ph" id="ph"></div>';
+  photoDraw();
 }
+
+/* ---- photos (always optional). The upload is the shop's own: each photo is shrunk here, added to the cart as a file on the
+   booking fee line, its cdn.shopify.com link read back and the line taken straight out again. No key or token is involved.
+   That only works on the shop itself, so anywhere else (the private preview) photos stay in this browser as a demo. ---- */
+/* phOpen = uploads whose carrier line may still be in the cart (started and not yet seen taken out). While it is above 0 a mark
+   stays in this tab's storage, and the cart is swept before anything is paid or sent, and again on the next page load. */
+var PH=S.photos.map(function(u){return{src:u,url:u,st:'ok'}}),phQ=Promise.resolve(),phMsg='',phLive=null,phOpen=0,PHM='titan-av-ph';
+function phMark(){try{if(phOpen>0)sessionStorage.setItem(PHM,'1');else sessionStorage.removeItem(PHM)}catch(x){}}
+function photoBusy(){return PH.some(function(p){return p.st==='busy'})}
+var CAM='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+function shopReady(){return phLive||(phLive=onShop()?cart().then(function(c){return !!(c&&Array.isArray(c.items))}).catch(function(){phLive=null;return false}):Promise.resolve(false))}
+function shrink(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    setTimeout(function(){rej(new Error('slow picture'))},SHRINK_MS);
+    img.onload=function(){
+      try{
+        var k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+        c.toBlob(function(b){b?res(b):rej(new Error('no picture'))},'image/jpeg',0.82);
+      }catch(e){rej(e)}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('not a picture'))};
+    img.src=url;
+  });
+}
+function upload(blob,p){
+  var fd=new FormData();fd.append('id',FEE.variant);fd.append('quantity','1');fd.append('properties[Photo]',blob,'photo.jpg');
+  phOpen++;phMark();
+  var call=net('/cart/add.js',{method:'POST',body:fd,headers:{'Accept':'application/json'}},PH_MS);p.stop=call.stop;   // a time limit, and removing the photo gives the call up
+  return call.then(function(j){
+    p.stop=null;
+    var url=j&&j.properties&&j.properties.Photo;
+    /* take the carrier line straight back out of the cart (one retry; if that fails too phOpen stays up and the cart is swept
+       before anything is paid or sent, and on the next page load). keepalive lets the call finish if the page is closing. */
+    var drop=function(){return post('/cart/change.js',{id:j.key,quantity:0},true)};
+    return drop().catch(function(){return wait(1200).then(drop)}).then(function(){phOpen=Math.max(0,phOpen-1);phMark()},function(){}).then(function(){if(!CDN.test(url||''))throw new Error('no link');return url});
+  });
+}
+/* take out any photo carrier line an upload left behind */
+function sweep(){return clean(false).then(function(){phOpen=0;phMark()})}
+/* resolves when no upload is running and no carrier line is left in the cart */
+function photosIdle(){var q=phQ;return q.then(function(){if(phQ!==q)return photosIdle();return phOpen>0?sweep().catch(function(){}):0})}
+/* Pay or Request has waited long enough: every photo still uploading is left out, its call given up, and the queue starts clean.
+   The booking goes on without them; the cart is swept before anything is paid or sent. */
+function photoGiveUp(){
+  PH=PH.filter(function(p){if(p.st!=='busy')return true;p.gone=true;if(p.stop)p.stop();if(p.src){URL.revokeObjectURL(p.src);p.src=''}return false});
+  phQ=Promise.resolve();phMsg='A photo didn\u2019t upload. No problem: you can text it to us on '+PHONE+'.';
+  photoKeep();photoDraw();sideDraw();
+}
+function photoKeep(){S.photos=PH.filter(function(p){return p.url}).map(function(p){return p.url});save()}
+function photoDraw(){
+  var box=$('ph');if(!box||!box.id)return;
+  var demo=!onShop(),full=PH.length>=MAXPH;
+  box.innerHTML='<label class="phb"'+(full?' hidden':'')+'><input class="sr" type="file" id="phf" accept="image/*" multiple>'+CAM+'<span><b>'+(PH.length?'Add another photo':'Add photos (optional)')+'</b><small>'+(demo?'Photos upload on the website':'Up to '+MAXPH+'. Sent to us as you add them.')+'</small></span></label>'
+    +(PH.length?'<ul class="phg">'+PH.map(function(p,n){return'<li class="'+(p.st==='busy'?'busy':'')+'">'+(p.src?'<img src="'+esc(p.src)+'" alt="Your photo '+(n+1)+'">':'')+'<button type="button" data-ph="'+n+'" aria-label="Remove photo '+(n+1)+(p.st==='busy'?', still uploading':'')+'"><span>&times;</span></button></li>'}).join('')+'</ul>':'')
+    +'<p class="key'+(phMsg?' warn':'')+'" id="phm" role="status">'+smsHtml(esc(phMsg||(PH.length?(photoBusy()?'Uploading\u2026':demo?PH.length+(PH.length===1?' photo':' photos')+' kept on this device only. Nothing is uploaded in this preview.':PH.length+(PH.length===1?' photo':' photos')+' added.'):'')))+'</p>';
+}
+/* our number in a photo message (the form's own words, already made safe) becomes a link to text us */
+function smsHtml(h){return h.split(PHONE).join('<a href="sms:'+TEL+'">'+PHONE+'</a>')}
+function photosPicked(list){
+  if(finishing)return;
+  var files=[].slice.call(list||[]).filter(function(f){return /^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)}),room=MAXPH-PH.length;
+  phMsg=files.length>room?'Up to '+MAXPH+' photos here. You can text us any others on '+PHONE+'.':!files.length&&list&&list.length?'That file isn\u2019t a photo.':'';
+  files.slice(0,Math.max(0,room)).forEach(function(f){
+    var p={src:'',url:'',st:'busy'};PH.push(p);
+    phQ=phQ.then(function(){return p.gone?0:shrink(f).then(function(b){
+      if(p.gone)return;
+      p.src=URL.createObjectURL(b);photoDraw();
+      return shopReady().then(function(live){if(p.gone)return;if(!live){if(onShop())throw new Error('shop cart not answering');p.st='demo';return}return upload(b,p).then(function(u){p.url=u;p.st='ok'})});
+    })}).catch(function(){p.st='fail'}).then(function(){
+      if(p.st==='fail'||p.gone){var n=PH.indexOf(p);if(n>-1)PH.splice(n,1);if(p.src)URL.revokeObjectURL(p.src);if(p.st==='fail'&&!p.gone)phMsg='One photo didn\u2019t upload. No problem: you can text it to us on '+PHONE+'.'}
+      photoKeep();photoDraw();sideDraw();
+    });
+  });
+  photoDraw();
+}
+function photoRemove(n){
+  var p=PH[n];if(!p)return;
+  PH.splice(n,1);
+  if(p.st==='busy'){p.gone=true;if(p.stop)p.stop()}else if(p.src&&p.src!==p.url)URL.revokeObjectURL(p.src);   // an upload still running is given up; if it lands anyway it is dropped
+  phMsg='';photoKeep();photoDraw();sideDraw();
+  var f=$('ph').querySelector('[data-ph="'+Math.min(n,PH.length-1)+'"]')||$('phf');if(f)f.focus({preventScroll:true});
+}
+
 function cal(){
   var y=+S.month.slice(0,4),m=+S.month.slice(5,7)-1,f=new Date(y,m,1),lead=(f.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=P.todayIso(),out='';
   ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d){out+='<i>'+d+'</i>'});for(var i=0;i<lead;i++)out+='<span></span>';
   for(var d=1;d<=n;d++){
-    var iso=S.month+'-'+('0'+d).slice(-2),c=closed(iso),hol=P.isHoliday(iso),tr=tierFor(iso,dayTime(iso)),e=c||hol||!priced()?null:est(iso,dayTime(iso),tr),lab=c?'':hol?'Call':e?P.money(e.lo):'Ask';
-    out+='<button type="button" class="day'+(hol?' h':tr==='express'?' x':'')+'" data-day="'+iso+'"'+(c?' disabled':'')+' aria-pressed="'+(S.date===iso)+'" aria-label="'+esc(P.fmtDate(iso))+(lab?', '+(hol?'call for a price':e?'from '+lab:'ask for a price'):', not available')+'"><b>'+d+'</b><span>'+lab+'</span></button>';
+    var iso=S.month+'-'+('0'+d).slice(-2),c=closed(iso),q=dayQuote(iso),hol=q.hol,tr=q.tier,e=c?null:q.e,lab=c?'':q.label;
+    out+='<button type="button" class="day'+(hol?' h':tr==='express'?' x':'')+'" data-day="'+iso+'"'+(c?' disabled':'')+' aria-pressed="'+(S.date===iso)+'" aria-label="'+esc(P.fmtDate(iso))+(lab?', '+(hol?'call for a price':e?'from '+lab:'ask for a price'):', not available')+'"><b>'+d+'</b><span'+(lab.length>7?' class="long"':'')+'>'+lab+'</span></button>';
   }
   var last=P.addDays(t,120).slice(0,7);
   return'<div class="calh"><button type="button" data-m="-1" aria-label="Earlier month"'+(S.month<=t.slice(0,7)?' disabled':'')+'>&lsaquo;</button><b>'+f.toLocaleDateString('en-AU',{month:'long',year:'numeric'})+'</b><button type="button" data-m="1" aria-label="Later month"'+(S.month>=last?' disabled':'')+'>&rsaquo;</button></div><div class="cal">'+out+'</div>';
 }
+/* Six quick day buttons with the lowest estimate on each: today (or tomorrow once today is closed) and the five days after. */
+function quickStart(){var t=P.todayIso();return closed(t)?P.addDays(t,1):t}
+function inQuick(iso){var s=quickStart();return iso>=s&&iso<=P.addDays(s,5)}
 function quickDates(){
-  var t=P.todayIso(),start=closed(t)?P.addDays(t,1):t,out='';
+  var start=quickStart(),out='';
   for(var i=0;i<6;i++){
-    var iso=P.addDays(start,i),hol=P.isHoliday(iso),tr=tierFor(iso,dayTime(iso)),e=hol||!priced()?null:est(iso,dayTime(iso),tr),label=hol?'Call':e?P.money(e.lo):'Ask';
-    out+='<button type="button" class="qday'+(hol?' h':tr==='express'?' x':'')+'" data-day="'+iso+'" aria-pressed="'+(S.date===iso)+'" aria-label="'+esc(P.fmtDate(iso))+(hol?', call for a price':e?', from '+label:', ask for a price')+'"><span>'+esc(P.fmtDate(iso))+'</span><b>'+label+'</b></button>';
+    var iso=P.addDays(start,i),q=dayQuote(iso),hol=q.hol,tr=q.tier,e=q.e,label=q.label;
+    out+='<button type="button" class="qday'+(hol?' h':!e?' q':tr==='express'?' x':'')+'" data-day="'+iso+'" aria-pressed="'+(S.date===iso)+'" aria-label="'+esc(P.fmtDate(iso))+(hol?', call for a price':e?', from '+label:', ask for a price')+'"><span>'+esc(P.fmtDate(iso)).replace(/^(\S+) /,'<i>$1</i> ')+'</span><b'+(label.length>7?' class="long"':'')+'>'+label+(e&&tr==='express'?BOLT:'')+'</b></button>';
   }
   return out;
 }
-function renderCalendar(){if($('all-dates').open)$('cal').innerHTML=cal();}
+/* The full calendar sits inside "Choose another date" and is only drawn while that is open. */
+function renderCalendar(){var d=$('all-dates');if(d&&d.open)$('cal').innerHTML=cal()}
+/* One man and oversize van is the service booked online. A job that needs more than that (S.crew 2: no one to help lift), or one
+   we check first, is a request with nothing to pay. */
+function serviceMini(){
+  if(!priced())return'<div class="service-mini rq"><span class="service-mark" aria-hidden="true">'+(ICON.note||'?')+'</span><div><b>Individual quote</b><small>Nothing to pay now. We check your job and text you the price.</small></div><button type="button" class="swap" data-crew="1" aria-label="Change back to one man and oversize van">Change</button></div>';
+  if(assess().length)return'<div class="service-mini rq"><span class="service-mark" aria-hidden="true">'+(ICON.note||'i')+'</span><div><b>We\u2019ll check this job first</b><small>Nothing to pay now. We text you the price.</small></div></div>';
+  return'<div class="service-mini"><span class="service-mark" aria-hidden="true">'+(ICON.van||'\u2713')+'</span><div><b>One man &amp; oversize van</b><small>Furniture, appliances &amp; small moves</small></div></div>';
+}
 function when(){
-  if(!S.date||closed(S.date)){S.date=P.defaultDate();while(P.isHoliday(S.date)||tierFor(S.date,'09:00')==='express')S.date=P.addDays(S.date,1);S.tier='standard';S.month=''}if(!S.month)S.month=S.date.slice(0,7);
-  main.innerHTML='<h1 tabindex="-1">Choose your date and price</h1><p class="sub">Select a preferred date and service. All prices are estimates in AUD.</p>'+
-    (priced()?'<div class="service-mini"><span class="service-mark" aria-hidden="true">✓</span><div><b>One man &amp; oversize van</b><small>Furniture, appliances &amp; small moves</small></div></div>':'<div class="service-mini"><div><b>Individual quote requested</b><small>We’ll check your job and contact you.</small></div><button type="button" class="swap" data-crew="1">Change</button></div>')+
-    '<div class="card date-card"><h2>Preferred date</h2><div class="quick-days" id="quick"></div><details class="all-dates" id="all-dates"><summary>Choose another date</summary><div id="cal"></div></details><p class="key">Lowest estimates shown. Weekends and after hours use Express; public holidays are by request.</p></div><div class="card" id="pick"></div>'+ (priced()?included():'');
+  var t=P.todayIso(),lost=!!S.date&&closed(S.date);
+  /* A day that has passed (a page left open overnight, an old draft) is never swapped for another one: no day is pressed until
+     the customer taps one, and Continue waits for that. S.month stays set, which is how this differs from a first visit. */
+  if(lost){S.date='';S.month=t.slice(0,7);S.tier='standard'}
+  /* the day the form opens on: tomorrow, or the first day after it that is not a public holiday. A Saturday or Sunday is a day
+     like any other (owner, 26 Dec 2026), so it is no longer stepped over. */
+  if(!S.date&&!S.month){S.date=P.defaultDate();while(P.isHoliday(S.date))S.date=P.addDays(S.date,1);S.tier='standard'}
+  if(!S.month||S.month<t.slice(0,7))S.month=(S.date||t).slice(0,7);
+  /* a day picked outside the six quick ones (or lost) shows in the full calendar, so that opens by itself */
+  var wide=lost||(!!S.date&&!inQuick(S.date));
+  main.innerHTML='<h1 tabindex="-1">Choose your date and price</h1><p class="sub">Pick a day and a service. All prices are estimates.</p>'+serviceMini()
+    +'<div class="card date-card" id="dates"><h2>Preferred date</h2><div class="quick-days" id="quick"></div><details class="all-dates" id="all-dates"'+(wide?' open':'')+'><summary><i aria-hidden="true">'+(ICON.calendar||'')+'</i><span>Choose another date</span></summary><div id="cal"></div></details><p class="key">'+(priced()?'Each day shows the lowest estimate.<span id="lgx"></span>':'Pick a day and we\u2019ll text you the price.')+' Public holidays: call us on <a href="tel:+61469717535">0469 717 535</a>.</p></div><div class="card" id="pick"></div>'+(priced()?included():'');
   $('all-dates').addEventListener('toggle',renderCalendar);
   days();
+  if(lost)err('That day is no longer available. Please pick a day again.');
 }
+/* The bolt marks a day whose lowest estimate is at the Express rate. That can only be today, once the start times left are
+   outside Standard hours (true on any day of the week). The line that explains it is shown only while a button carries it. */
+function boltNote(){var t=P.todayIso();return priced()&&!closed(t)&&!P.isHoliday(t)&&tierFor(t,dayTime(t))==='express'?' <span class="lg">'+BOLT+'</span>Today\u2019s start times are after '+P.clockWord(R.standardEnd)+', so today is on the Express rate.':''}
 function days(){
+  var lg=$('lgx');if(lg)lg.innerHTML=boltNote();
   $('quick').innerHTML=quickDates();
   renderCalendar();
   pick();
 }
 function pick(){
-  var A=P.availability({date:S.date,time:S.time}),h=P.isHoliday(S.date),times='';
+  if(!S.date){$('pick').innerHTML='<h2>Pick a day</h2><p class="empty">Tap a day above to see your price.</p>';change();return}
+  var moved=late();
+  if(moved){S.time=P.defaultTime();if(!speeds(S.date,S.time)[S.tier])S.tier=tierFor(S.date,S.time)}
+  var A=speeds(S.date,S.time),h=P.isHoliday(S.date),times='';
   if(A.expressOnly)S.tier='express';
   for(var x=7*60;x<=18*60;x+=30){var t=('0'+Math.floor(x/60)).slice(-2)+':'+('0'+x%60).slice(-2);if(S.date===P.todayIso()&&t<P.defaultTime())continue;times+='<option value="'+t+'"'+(t===S.time?' selected':'')+'>'+P.clockWord(t)+(P.inStandardHours(t)?'':' (Express rate)')+'</option>'}
-  var out='<h2>'+esc(P.fmtDate(S.date))+'</h2><label class="f" for="time">Preferred start time</label><select class="in" id="time">'+times+'</select>';
-  if(h)out+='<div class="note">This is a public holiday, so there is no online price. Send your request and we\u2019ll text you, or call 0469 717 535.</div>';
-  else if(!priced())out+='<div class="note">Send your request and we\u2019ll assess the job and text you the price.</div>';
+  var out='<h2 class="dayh"><i aria-hidden="true">'+(ICON.calendar||'')+'</i>'+esc(P.fmtDate(S.date))+'</h2><label class="f" for="time">Preferred start time</label><select class="in" id="time">'+times+'</select>',e=now(),W=assess();
+  if(h)out+='<div class="note">This is a public holiday, so there is no online price. Send your request and we\u2019ll text you, or call <a href="tel:'+TEL+'">'+PHONE+'</a>.</div>';
+  else if(!priced()||!e)out+='<div class="note">Send your request. We\u2019ll check the job and text you the price.</div>';
   else{
-    var T=[['standard','Standard','Weekdays, '+P.hoursWords()],['vip','VIP','Within '+R.vipWindowHours+' hours of your start time'],['express','Express','As soon as possible, weekends and after hours']].filter(function(q){return A[q[0]]});
-    out+='<div class="speed" role="radiogroup" aria-label="Speed">'+T.map(function(q){var quote=est(S.date,S.time,q[0]);return'<label class="tier-card tier-'+q[0]+'"><input type="radio" name="tier" value="'+q[0]+'"'+(S.tier===q[0]?' checked':'')+'><span class="tier-info"><b>'+q[1]+'</b><small>'+q[2]+'</small></span><span class="tier-price"><small>Estimate</small><strong>'+range(quote)+'</strong></span><small class="tier-rate">'+P.money(quote.first)+' first '+R.includedMinutes+' min · '+P.money(quote.per30)+' per extra '+R.blockMinutes+' min</small></label>'}).join('')+'</div>';
-    var e=now();
-    out+='<ul class="lines estimate-notes"><li>Charged per additional '+R.blockMinutes+' minutes or part thereof.</li><li>About '+dur(e.loMin)+' to '+dur(e.hiMin)+' for your job</li><li>Tolls are included</li><li>The final price depends on the time it takes. We confirm by text.</li></ul>';
+    if(W.length)out+='<div class="note chk"><b>These prices are a guide for your job.</b> We need a closer look at '+esc(assessSay(W))+' first, so there\u2019s nothing to pay online. Send your request and we\u2019ll text you a price.</div>';
+    var T=[['standard','Standard','Start times '+P.hoursWords()],['vip','VIP','Within '+R.vipWindowHours+' hours of your start time'],['express','Express','As soon as possible, and after hours']].filter(function(q){return A[q[0]]});
+    out+='<div class="speed" role="radiogroup" aria-label="Speed">'+T.map(function(q){var quote=est(S.date,S.time,q[0]);return'<label class="tier-card tier-'+q[0]+'"><input type="radio" name="tier" value="'+q[0]+'"'+(S.tier===q[0]?' checked':'')+'><span class="tier-info"><b>'+q[1]+'</b><small>'+q[2]+'</small></span><span class="tier-price"><small>'+(W.length?'Guide':'Estimate')+'</small><strong>'+range(quote)+'</strong></span><small class="tier-rate"><span>'+P.money(quote.first)+' first '+R.includedMinutes+' min</span><i> \u00b7 </i><span>'+P.money(quote.per30)+' per extra '+R.blockMinutes+' min</span></small></label>'}).join('')+'</div>';
+    out+='<ul class="lines estimate-notes"><li>Charged by time: each extra '+R.blockMinutes+' minutes or part of it.</li><li>About '+dur(e.loMin)+' to '+dur(e.hiMin)+' for your job</li><li>Tolls are included</li><li>The final price depends on the time it takes. We confirm by text.</li></ul>';
   }
   $('pick').innerHTML=out;change();
+  if(moved)err(PASSED);
 }
-/* Sam, 25 Dec 2026: say what they are booking, and ONE notice with one tick before paying (help to lift, we may call, terms). His word: no damage wording, and never his name on the form. */
+/* Owner, 25 Dec 2026: say what they are booking, and ONE notice with one tick before paying (help to lift, we may call, terms). No damage wording, and never a person's name on the form. */
 var TERMS='https://www.titanexpress.com.au/pages/terms-and-conditions',HELP='Customer will have someone to help at pickup and delivery';
-var LIFT='<svg viewBox="0 0 200 84" width="200" height="84" aria-hidden="true"><g fill="var(--navy)"><circle cx="38" cy="13" r="10"/><circle cx="162" cy="13" r="10"/></g><g fill="none" stroke="var(--navy)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M36 32v24M36 34l24 12M36 56l-9 22M36 56l11 22M164 32v24M164 34l-24 12M164 56l9 22M164 56l-11 22"/></g><rect x="62" y="24" width="76" height="34" rx="5" fill="var(--gold)"/><path d="M62 40h76" stroke="var(--navy)" stroke-width="2.5"/></svg>';
-function included(){var two=S.crew===2;return'<div class="card svc"><p class="eye">What you\u2019re booking</p><h2>'+(two?'Two professional removalists':'One professional, trained removalist')+'</h2><ul class="ticks">'+(two?'':'<li>5 years of moving experience</li>')+'<li>All the gear, including trolleys</li><li>Protective blankets and cling wrap</li><li>Oversize van</li></ul></div>'}
+var LIFT='<svg class="lift" viewBox="0 0 220 92" width="220" height="92" aria-hidden="true" focusable="false"><path d="M8 86h204" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/><g fill="var(--navy)"><circle cx="36" cy="15" r="10"/><circle cx="184" cy="15" r="10"/></g><g fill="none" stroke="var(--navy)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M36 34v25M36 37l26 14M36 59l-9 24M36 59l11 24M184 34v25M184 37l-26 14M184 59l9 24M184 59l-11 24"/></g><rect x="62" y="24" width="96" height="38" rx="6" fill="var(--blue)"/><path d="M62 24l19 19-19 19M158 24l-19 19 19 19M81 43l19-19 19 19-19 19zM119 43l10-10M119 43l10 10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="104" y="24" width="12" height="38" fill="var(--red)"/><rect x="101" y="37" width="18" height="12" rx="2" fill="#fff" stroke="var(--navy)" stroke-width="2"/></svg>';
+function included(){return'<div class="card svc"><div class="quilt" aria-hidden="true"><span class="strap"></span></div><p class="eye">What you\u2019re booking</p><h2>One man &amp; oversize van</h2><ul class="ticks"><li><i aria-hidden="true">'+GEAR[1]+'</i>All the gear, including trolleys</li><li><i aria-hidden="true">'+GEAR[2]+'</i>Protective blankets and cling wrap</li><li><i aria-hidden="true">'+(ICON.van||'')+'</i>Oversize van</li></ul></div>'}
 function notice(){
-  var one=S.crew===1,h=heavy(),n=h.map(function(i){return esc(itemName(i)).toLowerCase()}).join(', ').replace(/, ([^,]*)$/,' and $1');
-  return'<div class="card stop" id="stop">'+(one?LIFT+'<h2>Heavy and awkward jobs may need help</h2><p>One removalist can\u2019t lift heavy or awkward items alone. '+(h.length?'<b>Your '+n+' may need additional assistance.</b> ':'')+'Please have someone able to help at pickup and at delivery. If there\u2019s no one and it isn\u2019t safe to move, the job may not go ahead and a cancellation fee may apply.</p><button type="button" class="swap" data-two="1">No suitable help? Request an individual quote</button>':'<h2>Before you send</h2>')
+  var one=S.crew===1,H=heavy(),h=uniq(H.map(function(i){return lower(baseName(i))})),A=assess();
+  return'<div class="card stop" id="stop">'+(A.length?'<p class="chk"><b>We\u2019ll check '+esc(assessSay(A))+' before we give you a price.</b> There\u2019s nothing to pay now. Send your request and we\u2019ll text you a price.</p>':'')
+    +(one?LIFT+'<h2>Heavy and awkward jobs may need help</h2><p>One removalist can\u2019t lift heavy or awkward items alone. '+(h.length?'<b>Your '+esc(andList(h))+' may need help to lift.</b> ':'')+'Please have someone able to help at pickup and at delivery. If there\u2019s no one and it isn\u2019t safe to move, the job may not go ahead.</p><button type="button" class="swap" data-two="1">No one to help? Ask for an individual quote</button>':'<h2>Before you send</h2><p>You asked for an individual quote. There\u2019s nothing to pay now.</p>')
     +'<p>If we need more details to give you an accurate price, we\u2019ll call you from 0469\u00a0717\u00a0535.</p><p>See our <a href="'+TERMS+'" target="_blank" rel="noopener">Terms and Conditions</a>.</p><label class="agree"><input type="checkbox" id="ok"'+(S.ok?' checked':'')+'><span>I understand and accept these terms.</span></label></div>';
 }
-function feeCard(){var e=now();return'<div class="card fee"><h2>What you pay</h2><dl><dt>Deposit now</dt><dd>'+P.money(FEE.amount)+'</dd><dt>After completion (est.)</dt><dd>'+left(e)+'</dd><dt>Estimated total</dt><dd>'+range(e)+'</dd></dl><p class="key">We\u2019ll text you to confirm the time. If we can\u2019t do it, you get the '+P.money(FEE.amount)+' back in full.</p></div>'}
+function feeCard(){var e=now();if(!e)return'';return'<div class="card fee"><span class="stamp" aria-hidden="true"><i>Booking fee</i><b>'+P.money(FEE.amount)+'</b></span><h2>What you pay</h2><dl><dt>Booking fee now</dt><dd>'+P.money(FEE.amount)+'</dd><dt>Rest on the day, about</dt><dd>'+left(e)+'</dd><dt>Estimated total</dt><dd>'+range(e)+'</dd></dl><p class="key">We\u2019ll text you to confirm the time. If we can\u2019t do it, you get the '+P.money(FEE.amount)+' back in full.</p></div>'}
 function details(){
-  function f(id,l,type,extra){return'<div style="margin-bottom:14px"><label class="f" for="'+id+'">'+l+'</label><input class="in" id="'+id+'" type="'+type+'" value="'+esc(S[id])+'" '+(extra||'')+'></div>'}
-  main.innerHTML='<h1 tabindex="-1">Your details</h1><p class="sub">'+(now()?'Pay the '+P.money(FEE.amount)+' deposit at checkout. The balance is due after job completion. Titan will confirm availability by text.':'Nothing to pay now. We check the job and text you a price.')+'</p>'+(now()?feeCard():'')+'<div class="card">'+f('name','Name','text','autocomplete="name"')+f('phone','Mobile','tel','autocomplete="tel" inputmode="tel"')+f('email','Email','email','autocomplete="email" inputmode="email"')+'</div><div class="card">'+f('aa','Pickup street address (optional)','text','autocomplete="off"')+f('ab','Delivery street address (optional)','text','autocomplete="off"')+'<label class="f" for="notes">Anything we should know? (optional)</label><textarea class="in" id="notes" rows="3" placeholder="Tight hallway, parking, extra stop">'+esc(S.notes)+'</textarea></div>'+notice();
-  ['name','phone','email','aa','ab','notes'].forEach(function(i){$(i).addEventListener('input',function(){S[i]=this.value;this.classList.remove('bad');save()})});
+  function f(id,l,type,extra){return'<div class="fld"><label class="f" for="'+id+'">'+l+'</label><input class="in" id="'+id+'" type="'+type+'" value="'+esc(S[id])+'" placeholder=" " maxlength="'+MAXLEN[id]+'" '+(extra||'')+'></div>'}
+  function dot(x){return'<span class="location-dot '+x+'" aria-hidden="true">'+x.toUpperCase()+'</span>'}
+  var opt=' <small>(optional)</small>';
+  var ok=payable();
+  main.innerHTML='<h1 tabindex="-1">Your details</h1>'+(ok?'<p class="sub">'+payWords()+'</p>'+feeCard():'<div class="card nofee"><span class="stamp blue" aria-hidden="true"><i>Price</i><b>by text</b></span><h2>Nothing to pay now</h2><p>We check the job and text you a price.</p></div>')+'<div class="card">'+f('name','Name','text','autocomplete="name"')+f('phone','Mobile','tel','autocomplete="tel" inputmode="tel"')+f('email','Email','email','autocomplete="email" inputmode="email"')+'</div><div class="card">'+f('aa',dot('a')+'Pickup street address'+opt,'text','autocomplete="off"')+f('ab',dot('b')+'Delivery street address'+opt,'text','autocomplete="off"')+'<label class="f" for="notes">Anything we should know?'+opt+'</label><textarea class="in" id="notes" rows="3" maxlength="'+MAXLEN.notes+'" placeholder="Tight hallway, parking, extra stop">'+esc(S.notes)+'</textarea></div>'+notice();
+  /* typing in the field a message is about takes the red mark and the message away (it is checked again when the button is pressed) */
+  ['name','phone','email','aa','ab','notes'].forEach(function(i){$(i).addEventListener('input',function(){S[i]=this.value.slice(0,MAXLEN[i]);if(this.classList.contains('bad')){this.classList.remove('bad');err('')}save()})});
   $('ok').addEventListener('change',function(){S.ok=this.checked;$('stop').classList.remove('bad');if(S.ok)err('');save()});
 }
+/* Step 4 only: one slim bar that stays at the top of the screen while the details are filled in. It is not a live region, and it
+   is rewritten only when its words change (typing in the form never touches it), so a screen reader does not read it again and
+   again. Line 1: suburbs, day and time. Line 2: what is paid now and the rest on the day, or that nothing is paid now. */
+var sumWas='';
+function sumDraw(){
+  var el=$('sum');if(!el)return;
+  if(S.step!==4||dead||!S.a||!S.b){el.hidden=true;return}
+  var e=now(),ok=payable();
+  var h='<p class="sum-1"><span class="sum-rt"><span class="sum-a">'+esc(S.a.s)+'<i> \u2192 </i></span><span class="sum-b">'+esc(S.b.s)+'<i> \u00b7 </i></span></span><span class="sum-dt">'+(S.date?esc(P.fmtDate(S.date))+', '+P.clockWord(S.time):'day not picked')+'</span></p>'
+    +'<p class="sum-2'+(ok?'':' rq')+'"><span class="sum-w">'+(ok?'<span><b>'+P.money(FEE.amount)+' booking fee now</b><i> \u00b7 </i></span><span>rest on the day about '+left(e)+'</span>':'<span>Nothing to pay now. We text you the price.</span>')+'</span></p>';
+  if(h!==sumWas||!el.firstChild){el.innerHTML=h;sumWas=h}
+  el.hidden=false;sumFit();
+}
+/* Both suburb names always show in full in the stub (look only: no words change here). On a wide screen the stub is two long
+   lines; if its first line would not fit, it goes back to the short lines of the phone (class "st"). There, a pair of names too
+   long for one line puts stop B on a second line and the stub tightens (class "two") so that it stays within 76px. The room the
+   page keeps at the top follows the stub's real height. */
+function sumFit(){
+  try{
+    var el=$('sum');if(!el||el.hidden||!el.querySelector||!window.getComputedStyle)return;
+    var a=el.querySelector('.sum-a'),b=el.querySelector('.sum-b');if(!a||!b||!a.getBoundingClientRect)return;
+    el.classList.remove('st');el.classList.remove('two');
+    if(getComputedStyle(el).display==='block'&&el.getBoundingClientRect().height>60)el.classList.add('st');
+    if(getComputedStyle(el).display!=='block'&&b.getBoundingClientRect().top-a.getBoundingClientRect().top>4)el.classList.add('two');
+    var h=Math.ceil(el.getBoundingClientRect().height);
+    if(h>0&&S.step===4)document.documentElement.style.setProperty('--top-space',Math.max(84,h+20)+'px');
+  }catch(x){}
+}
+window.addEventListener('resize',sumFit);
+(function(){var f=document.fonts&&document.fonts.ready;if(f&&typeof f.then==='function')f.then(sumFit)})();
+/* The job summary folds away: open on a wide screen, closed on a phone until it is tapped (the choice is then kept). The map is
+   drawn only while it is open, and the drawn map is kept and put back for as long as the route is the same. */
 var mapKey='',mapNode=null,summaryOpen=null;
 function sideDraw(){
-  var e=now(),k=km(),old=side.querySelector('details');
-  if(old)summaryOpen=old.open;
-  var expanded=summaryOpen===null?!matchMedia('(max-width: 820px)').matches:summaryOpen;
-  var title=S.a&&S.b?esc(S.a.s)+' → '+esc(S.b.s):'Your move';
-  var h='<dl><dt>Route</dt><dd>'+(S.a?esc(S.a.s)+', '+floorName(S.fa).toLowerCase():'Pickup not set')+'<br>'+(S.b?esc(S.b.s)+', '+floorName(S.fb).toLowerCase():'Delivery not set')+(k!=null?'<br>'+P.distanceWords(k):'')+'</dd>';
-  if(S.items.length)h+='<dt>Items</dt><dd>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join('<br>')+'</dd>';
-  if(S.step>2)h+='<dt>Day</dt><dd>'+esc(P.fmtDate(S.date))+', '+P.clockWord(S.time)+'<br>'+(S.crew===2?'Individual quote':'One man &amp; oversize van')+'</dd>';
-  if(e&&S.step>2)h+='<dt>Estimated total · AUD</dt><dd><p class="big">'+range(e)+'</p></dd>';
-  side.innerHTML='<details class="card job-summary"'+(expanded?' open':'')+'><summary><span>'+title+'</span><small>Job summary</small></summary><div class="job-body"><div class="map" id="map"></div>'+h+'</dl></div></details>';
+  var e=now(),k=km(),A=assess(),L=load(),old=side.querySelector('details');
+  if(old)summaryOpen=!!old.open;
+  var expanded=summaryOpen===null?!(window.matchMedia&&matchMedia('(max-width: 820px)').matches):summaryOpen;
+  var title=S.a&&S.b?'<span class="js-s"><i class="location-dot a" aria-hidden="true">A</i><b>'+esc(S.a.s)+'</b></span><span class="js-s"><em> \u2192 </em><i class="location-dot b" aria-hidden="true">B</i><b>'+esc(S.b.s)+'</b></span>':'<b>Your move</b>',h='<dl>';
+  h+='<dt>Route</dt><dd>'+(S.a?esc(S.a.s)+', '+floorName(S.fa).toLowerCase():'Pickup not set')+'<br>'+(S.b?esc(S.b.s)+', '+floorName(S.fb).toLowerCase():'Delivery not set')+(k!=null?'<br>'+P.distanceWords(k):'')+'</dd>';
+  if(S.items.length)h+='<dt>Items</dt><dd>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join('<br>')+'</dd><dt>Your load</dt><dd>'+L.text+'<br>'+esc(loadWords(L))+vanBar(L)+'</dd>';
+  if(A.length)h+='<dt>We\u2019ll check first</dt><dd>'+esc(assessSay(A).replace(/^./,function(c){return c.toUpperCase()}))+'. We\u2019ll text you a price.</dd>';
+  if(PH.length)h+='<dt>Photos</dt><dd>'+PH.length+(onShop()?' added':' in this preview')+'</dd>';
+  if(S.step>2)h+='<dt>Day</dt><dd>'+(S.date?esc(P.fmtDate(S.date))+', '+P.clockWord(S.time):'Not picked yet')+'<br>'+(S.crew===2?'Individual quote':'One man &amp; oversize van')+'</dd>';
+  if(e&&S.step>2)h+='<dt>'+(A.length?'Guide price':'Estimated total')+'</dt><dd><p class="big">'+range(e)+'</p></dd>';
+  side.innerHTML='<details class="card job-summary"'+(expanded?' open':'')+'><summary><small>Job summary</small><span class="js-rt">'+title+'</span></summary><div class="job-body"><div class="map" id="map"></div>'+h+'</dl></div></details>';
   var detail=side.querySelector('details'),slot=$('map'),key=k==null?'':JSON.stringify([S.a.la,S.a.lo,S.a.s,S.b.la,S.b.lo,S.b.s,k]);
-  if(key&&key===mapKey&&mapNode&&mapNode.hasChildNodes()){slot.replaceWith(mapNode);slot=mapNode;}
-  else{mapKey=key;mapNode=slot;}
+  if(!detail||!slot)return;
+  if(key&&key===mapKey&&mapNode&&mapNode.hasChildNodes()){slot.replaceWith(mapNode);slot=mapNode}
+  else{mapKey=key;mapNode=slot}
   function draw(){if(key&&detail.open&&window.TitanMap&&!slot.hasChildNodes())try{TitanMap.render(slot,{from:{lat:S.a.la,lon:S.a.lo,label:S.a.s},to:{lat:S.b.la,lon:S.b.lo,label:S.b.s},km:k,minutes:P.driveMinutes(k),mode:'auto'})}catch(x){}}
   detail.addEventListener('toggle',function(){summaryOpen=detail.open;draw()});draw();
 }
-function change(){
-  save();sideDraw();tray();var e=now();
-  $('price').innerHTML=S.step>2?(e?'<b>'+range(e)+'</b><span>Estimated total · AUD</span>':'<b>We\u2019ll text</b>your price'):'';
-  $('back').hidden=S.step===1;$('go').textContent=['Choose items','See dates & prices','Continue to details',e?'Pay '+P.money(FEE.amount)+' deposit':'Request booking'][S.step-1];
+/* The run line at the top of every step: the two suburbs as stop A and stop B, with the distance between them. Look only: it is
+   rewritten when its words change, from what the form already holds. */
+var runWas='';
+function runDraw(){
+  var el=$('rt');if(!el)return;var k=km();
+  var h='<span class="rt-s a'+(S.a?'':' no')+'"><i class="location-dot a" aria-hidden="true">A</i>'+(S.a?'<span class="sr">Pickup: </span>':'')+'<b>'+(S.a?esc(S.a.s):'Pickup')+'</b></span><span class="rt-l" aria-hidden="true">'+(k!=null&&k>=1?P.km1(k)+'\u00a0km':'')+'</span><span class="rt-s b'+(S.b?'':' no')+'">'+(S.b?'<span class="sr">Delivery: </span>':'')+'<b>'+(S.b?esc(S.b.s):'Delivery')+'</b><i class="location-dot b" aria-hidden="true">B</i></span>';
+  if(h!==runWas){el.innerHTML=h;runWas=h}
+  runFit();
 }
-function err(t){$('err').textContent=t;$('err').hidden=!t;if(t){$('err').setAttribute('tabindex','-1');$('err').scrollIntoView({block:'nearest'})}}
+/* Look only. The two names share the line with the distance between them, and a long name goes onto a second line. When that
+   is still not enough (a word would have to be broken, or a name would need a third line), the names get the whole row and the
+   distance sits on a line of its own under them (class "tall"). Nothing is ever cut. */
+function runFit(){
+  try{
+    var el=$('rt');if(!el||!el.classList||!el.getElementsByTagName)return;
+    el.classList.remove('tall');
+    var b=el.getElementsByTagName('b'),i,tight=false;
+    for(i=0;i<b.length;i++){
+      if(b[i].offsetHeight>54)tight=true;
+      b[i].style.overflowWrap='normal';if(b[i].scrollWidth>b[i].clientWidth+1)tight=true;b[i].style.overflowWrap='';
+    }
+    if(tight)el.classList.add('tall');
+  }catch(x){}
+}
+window.addEventListener('resize',runFit);
+(function(){var f=document.fonts&&document.fonts.ready;if(f&&typeof f.then==='function')f.then(runFit)})();
+function change(){
+  save();sideDraw();tray();sumDraw();runDraw();var e=now(),ok=payable(),L=load(),ld=$('ld');
+  $('price').innerHTML=S.step>2?(!S.date?'<b>Pick a day</b><span>Your price shows here</span>':e&&(ok||S.step===3)?'<b>'+range(e)+'</b><span>'+(ok?'Estimated total<i class="aud"> \u00b7 AUD</i>':'Guide only. We\u2019ll confirm')+'</span>':'<b>We\u2019ll text your price</b><span>Nothing to pay now</span>'):'';
+  $('price').hidden=S.step<3;
+  /* the small load copy in the bar only when something is measured: "Not measured yet" squeezed the button onto two lines */
+  if(ld){ld.hidden=S.step!==2||!S.items.length||!L.known;ld.innerHTML=ld.hidden?'':'<span>Your load</span><b>'+L.text+'</b>'+vanBar(L)}
+  $('back').hidden=S.step===1;$('go').textContent=['Choose items','See dates & prices','Continue to details',ok?payLabel():'Request booking'][S.step-1];
+}
+/* The message sits in the bottom bar, right above the button that was just pressed, so it is on screen on every step and at
+   every scroll position. The control it is about is also brought into view. */
+function err(t){var e=$('err');e.textContent=t;e.hidden=!t;under();if(t){telLink(e);e.setAttribute('tabindex','-1');if(!typingOn&&e.scrollIntoView)e.scrollIntoView({block:'nearest'})}}
+/* Our number in a message becomes a link: to text us when the message says "text", to call us otherwise. It is built from
+   nodes, from the form's own words (the message is first set as plain text and stays the same words). */
+function telLink(e){
+  try{
+    var n=e.firstChild,t=n&&n.nodeType===3?String(n.nodeValue):'',i=t.indexOf(PHONE);
+    if(i<0||!n.splitText||!document.createElement)return;
+    var m=n.splitText(i),a=document.createElement('a');m.splitText(PHONE.length);
+    a.href=(/\btext\b/.test(t)?'sms:':'tel:')+TEL;e.insertBefore(a,m);a.appendChild(m);
+  }catch(x){}
+}
+/* The same words under the box they are about: with a keyboard up, the bottom bar can be out of sight. For the eye only (the
+   message above the button is the one a screen reader hears). One at a time; err() takes it away again. */
+function under(id,t){
+  try{
+    var old=$('fe');if(old&&old.parentNode)old.parentNode.removeChild(old);
+    var box=id&&t?$(id):null,host=box&&box.closest?box.closest('.find')||box:null;if(!host||!host.parentNode||!document.createElement)return;
+    var p=document.createElement('p');p.id='fe';p.className='fe';p.setAttribute('aria-hidden','true');p.textContent=t;
+    host.parentNode.insertBefore(p,host.nextSibling);
+  }catch(x){}
+}
+function say(id,t){err(t);under(id,t);return 0}
+function see(el){if(el&&el.scrollIntoView)el.scrollIntoView({block:'start',behavior:'auto'})}
 function valid(){
-  if(S.step===1){var m=!S.a?'a':!S.b?'b':'';if(m){$(m).classList.add('bad');$(m).focus();return err('Choose a '+(m==='a'?'pickup':'delivery')+' suburb from the list. We work within Sydney.')||0}}
-  if(S.step===2&&!S.items.length){$('find').focus();return err('Add at least one item to see your price.')||0}
-  if(S.step===4){var b=!S.name.trim()?['name','Add your name.']:!P.phoneOk(S.phone)?['phone','Check your mobile number.']:!P.emailOk(S.email)?['email','Check your email address.']:!S.ok?['ok','Please read the notice and tick the box to go on.']:0;if(b){$(b[0]==='ok'?'stop':b[0]).classList.add('bad');$(b[0]).focus();return err(b[1])||0}}
+  if(S.step===1){var m=!S.a?'a':!S.b?'b':'';if(m){$(m).classList.add('bad');$(m).focus();return say(m,'Choose a '+(m==='a'?'pickup':'delivery')+' suburb from the list. We work within Sydney.')}}
+  if(S.step===2&&!S.items.length){$('find').focus();return say('find','Add at least one item to see your price.')}
+  if(S.step===3&&!S.date){see($('dates'));return err('Pick a day to go on.')||0}
+  if(S.step===3&&late()){pick();see($('pick'));return 0}
+  if(S.step===4){
+    /* a page left open overnight: the day has to be picked again before anything is paid or sent (when() says so and presses no day) */
+    if(!S.date||closed(S.date)){stepBack(3);see($('dates'));if(!$('err').textContent)err('Pick a day to go on.');return 0}
+    /* the start time went by while the page was open: back to the times (pick() moves it and says so), nothing is paid or sent */
+    if(late()){stepBack(3);see($('pick'));return 0}
+    var b=!S.name.trim()?['name','Add your name.']:!P.phoneOk(S.phone)?['phone','Check your mobile number.']:!mailOk(S.email)?['email','Check your email address.']:!S.ok?['ok','Please read the notice and tick the box to go on.']:0;if(b){$(b[0]==='ok'?'stop':b[0]).classList.add('bad');$(b[0]).focus();return say(b[0]==='ok'?'':b[0],b[1])}
+  }
   err('');return 1;
 }
+var stepWas=0;   // the stop the van was on, so it can be drawn driving in from that side (look only)
 function show(focus){
-  document.body.dataset.bookingStep=S.step;
+  closeSheet(true);
+  /* the step is on <body> for the styles; on step 4 the page keeps room at the top for the booking summary that stays there */
+  try{document.body.dataset.bookingStep=S.step;document.documentElement.style.setProperty('--top-space',S.step===4?'84px':'12px')}catch(x){}
   if(S.step<4)S.ok=false;
+  main.style.minHeight='';
   err('');[where,what,when,details][S.step-1]();
-  $('steps').innerHTML=['Route','Items','Date & price','Details'].map(function(t,i){return'<li class="'+(i+1===S.step?'on':i+1<S.step?'done':'')+'"><button type="button" data-s="'+(i+1)+'"'+(i+1>=S.step?' disabled':'')+(i+1===S.step?' aria-current="step"':'')+'><span class="step-dot" aria-hidden="true">'+(i+1<S.step?'✓':i+1)+'</span><span>'+t+'</span></button></li>'}).join('');
+  $('stops').innerHTML=['Route','Items','Date & price','Details'].map(function(t,i){return'<li class="'+(i+1===S.step?'on'+(stepWas&&stepWas!==S.step?(stepWas<S.step?' fwd':' bwd'):''):i+1<S.step?'done':'')+'"><button type="button" data-s="'+(i+1)+'"'+(i+1>=S.step?' disabled':'')+(i+1===S.step?' aria-current="step"':'')+'><span class="step-dot" aria-hidden="true">'+(i+1<S.step?TICK:i+1===S.step?(ICON.van||i+1):i+1)+'</span><span>'+t.replace('&','&amp;')+(i+1<S.step?'<span class="sr">, done</span>':'')+'</span></button></li>'}).join('');
+  stepWas=S.step;
   change();if(focus){scrollTo(0,0);main.querySelector('h1').focus({preventScroll:true})}
 }
+/* the heading of a finished booking: "Punchbowl to Bondi" drawn as stop A and stop B on the run line */
+function tktHead(){return'<h2 class="tkt-rt"><span><i class="location-dot a" aria-hidden="true">A</i>'+esc(S.a.s)+'</span><span class="tkt-ln"><span class="sr"> to </span></span><span><i class="location-dot b" aria-hidden="true">B</i>'+esc(S.b.s)+'</span></h2>'}
 function finish(){
-  var e=now();
+  var e=now(),ok=payable();
   if(onShop()&&$('tib-form'))return shopFinish();
-  sent=true;$('nav').hidden=true;$('steps').hidden=true;side.hidden=true;
-  main.className='fin';main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+''+(e?', one last step':', this is what the customer will see')+'</h1><div class="note" style="margin:0 0 14px"><b>This is a draft.</b> Nothing was sent and nothing is booked.'+'</div><div class="card"><h2>'+esc(S.a.s)+' to '+esc(S.b.s)+'</h2>'+(e?'<p class="big">'+range(e)+'</p>':'<p class="big">We\u2019ll text your price</p>')+'<ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li>'+S.items.map(function(i){return i.qty+' &times; '+esc(itemName(i))}).join(', ')+'</li><li>'+(S.crew===2?'2 people':'1 person')+' and oversize van</li><li>We\u2019ll text '+esc(S.phone)+' to confirm</li></ul></div>'+(e?feeCard():'')+'<button class="swap" type="button" id="again">Start again</button>';
+  /* The shop's own script is on the page but the address is not the shop's (a preview link of the theme, a translation
+     proxy): nothing can be sent from here, and the button to the real checkout is left out, because a payment made that way
+     would reach us with no name and no phone number. A local draft (no shop script) keeps the button, as before. */
+  var away=!!window.Shopify;
+  sent=true;dead=true;$('nav').hidden=true;$('steps').hidden=true;side.hidden=true;sumDraw();
+  main.className='fin';main.innerHTML='<h1 tabindex="-1">Thanks '+esc(S.name.trim().split(' ')[0])+''+(ok?', one last step':', this is what the customer will see')+'</h1><div class="note top"><b>This is a draft.</b> Nothing was sent and nothing is booked.'+(away?' To book, open this page on www.titanexpress.com.au.':ok?' The button below opens your real checkout, so a card entered there is really charged.':'')+'</div><div class="card tkt">'+tktHead()+(ok?'<p class="eye">Estimated total</p><p class="big">'+range(e)+'</p>':'<p class="big">We\u2019ll text your price</p>')+'<ul class="lines"><li>'+esc(P.fmtDate(S.date))+', around '+P.clockWord(S.time)+'</li><li class="tk-items">'+S.items.map(function(i){return'<span><b>'+i.qty+' &times;</b> '+esc(itemName(i))+'</span>'}).join('')+'</li><li>'+(S.crew===2?'Individual quote':'One man and oversize van')+'</li><li>We\u2019ll text '+esc(S.phone)+' to confirm</li></ul></div>'+(ok?feeCard()+(away?'':'<a class="paybtn" target="_blank" rel="noopener" href="'+esc(payLink())+'">'+payLabel()+'</a>'):'')+'<button class="swap" type="button" id="again">Start again</button>';
   try{sessionStorage.removeItem(KEY)}catch(x){}$('again').onclick=function(){location.reload()};scrollTo(0,0);main.querySelector('h1').focus({preventScroll:true});
 }
 main.addEventListener('click',function(ev){
   var b=ev.target.closest('button');if(!b)return;var d=b.dataset;
-  if(d.c){open=open===+d.c?-1:+d.c;cats();var c=$('cats').querySelector('[data-c="'+d.c+'"]');c&&c.focus()}
-  else if(d.k){add(d.k,'',b);err('');mine();change()}
-  else if(d.n){var i=S.items[+d.n];i.qty+=+d.d;if(i.qty<1)S.items.splice(+d.n,1);else if(+d.d>0)bumped(i,b);mine();change()}
-  else if(d.crew){S.crew=+d.crew;when()}
-  else if(d.two){S.crew=2;S.step=3;show(1)}
-  else if(d.m){var x=new Date(+S.month.slice(0,4),+S.month.slice(5,7)-1+ +d.m,1);S.month=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2);days();var navMonth=$('cal').querySelector('[data-m="'+d.m+'"]');if(navMonth&&!navMonth.disabled)navMonth.focus({preventScroll:true})}
-  else if(d.day){var group=b.closest('#quick')?'quick':'cal';S.date=d.day;if(d.day===P.todayIso()&&S.time<P.defaultTime())S.time=P.defaultTime();S.tier=tierFor(d.day,S.time);days();var q=$(group).querySelector('[data-day="'+d.day+'"]');q&&q.focus({preventScroll:true})}
+  if(d.c){
+    open=open===d.c?'':d.c;cats();var c=$('cats').querySelector('[data-c="'+d.c+'"]');
+    if(c){
+      c.focus({preventScroll:true});
+      /* its rows open below the button: if the bottom bar (and the chips above it) would hide them, bring the group up */
+      var o=c.nextElementSibling,low=$('nav').getBoundingClientRect().top-($('tray').hidden?0:$('tray').offsetHeight);
+      if(open&&o&&o.classList.contains('opts')&&o.getBoundingClientRect().top+120>low)c.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'});
+    }
+  }
+  else if(d.k)choose(d.k,b);
+  else if(d.own){var q=query.trim().slice(0,60);if(!q)return;add('other',q,$('find'));query=$('find').value='';err('');cats();mine();change();$('find').focus()}
+  else if(d.ph)photoRemove(+d.ph);
+  else if(d.n){var i=S.items[+d.n];if(!i)return;i.qty+=+d.d;if(i.qty<1)S.items.splice(+d.n,1);else if(+d.d>0)bumped(i,b);mine();change();var z=i.qty<1?null:$('mine').querySelector('[data-n="'+d.n+'"][data-d="'+d.d+'"]');(z||$('mine').querySelector('h2')).focus({preventScroll:true})}
+  else if(d.crew){S.crew=+d.crew===2?2:1;when();var h1=main.querySelector('h1');h1&&h1.focus({preventScroll:true})}
+  else if(d.two){S.crew=2;stepBack(3)}
+  else if(d.m){var x=new Date(+S.month.slice(0,4),+S.month.slice(5,7)-1+ +d.m,1);S.month=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2);days();var nm=$('cal').querySelector('[data-m="'+d.m+'"]');if(nm&&nm.disabled)nm=$('cal').querySelector('[data-m]:not(:disabled)');nm&&nm.focus({preventScroll:true})}
+  else if(d.day){var grp=b.closest('#quick')?'quick':'cal';err('');S.date=d.day;if(d.day===P.todayIso()&&S.time<P.defaultTime())S.time=P.defaultTime();S.tier=tierFor(d.day,S.time);days();var q2=$(grp).querySelector('[data-day="'+d.day+'"]');q2&&q2.focus({preventScroll:true})}
 });
 main.addEventListener('change',function(ev){
+  if(ev.target.id==='phf'){photosPicked(ev.target.files);ev.target.value=''}
   if(ev.target.id==='time'){S.time=ev.target.value;S.tier=tierFor(S.date,S.time);pick();$('time').focus()}
   if(ev.target.name==='tier'){S.tier=ev.target.value;pick();var r=main.querySelector('[name=tier]:checked');r&&r.focus()}
 });
+/* A field that takes the focus is brought fully between the booking summary at the top (step 4) and the bottom bar. The browser
+   itself only makes sure the line being typed is on screen, which can leave the rest of a tall box under a bar. */
+function inView(el){
+  if(!el||!el.getBoundingClientRect||(lifted(el)&&(el.id==='find'||innerWidth<=820)))return;
+  var r=el.getBoundingClientRect(),s=$('sum'),nav=$('nav'),tr=$('tray');
+  var top=s&&!s.hidden&&window.getComputedStyle&&getComputedStyle(s).position==='sticky'?Math.max(8,s.getBoundingClientRect().bottom+8):8;
+  var low=(nav.hidden||typingOn?viewBottom():Math.min(viewBottom(),nav.getBoundingClientRect().top-(tr.hidden?0:tr.offsetHeight)))-8;
+  /* the words written under the box (under()) count as part of it */
+  var fe=$('fe'),bottom=fe&&fe.parentNode===el.parentNode&&fe.getBoundingClientRect?Math.max(r.bottom,fe.getBoundingClientRect().bottom):r.bottom;
+  if(bottom>low&&bottom-r.top<=low-top)scrollBy(0,bottom-low);else if(r.top<top||bottom>low)scrollBy(0,r.top-top);
+}
+main.addEventListener('focusin',function(e){var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))setTimeout(function(){if(document.activeElement===t)inView(t)},0)});
 $('tray').addEventListener('click',function(e){if(e.target.closest('.chip')&&$('mine'))$('mine').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'})});
-$('steps').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled){S.step=+b.dataset.s;show(1)}});
-$('back').onclick=function(){S.step--;show(1)};
-$('go').onclick=function(){if(!valid())return;if(S.step===4)return finish();S.step++;show(1)};
-if(S.step>1&&(!S.a||!S.b))S.step=1;if(S.step>2&&!S.items.length)S.step=2;
-if(!(onShop()&&returned()))show();
-if(window.ResizeObserver){var footerObserver=new ResizeObserver(function(){
+$('steps').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled&&!finishing)stepBack(+b.dataset.s)});
+$('back').onclick=function(){if(finishing)return;stepBack(S.step-1)};
+$('go').onclick=function(){if(finishing||!valid())return;if(S.step===4)return finish();stepOn()};
+if(S.step>1&&(!S.a||!S.b))S.step=1;if(S.step>2&&!S.items.length)S.step=2;if(S.step>3&&(!S.date||closed(S.date)||late()))S.step=3;
+if(!(onShop()&&returned())){
+  try{if(!lost&&sessionStorage.getItem(DONE)){sessionStorage.removeItem(DONE);thanked=S.step===1&&!S.a&&!S.b}}catch(x){}
+  show();afterCheckout();if(lost)lostSay();
+}
+/* the entry this page was opened on: after a reload it still knows its step; a fresh one is marked now. The page is always shown
+   from its top when a step changes, so the browser is told not to move it by itself. */
+(function(){var s=hState();if(s&&+s.tibStep===S.step)hist=+s.tibDepth||0;else hSet(0);try{history.scrollRestoration='manual'}catch(x){}})();
+/* The bottom bar changes height (price row, message, chips above it): the page keeps exactly that much room under its content. */
+if(window.ResizeObserver)try{var footerObserver=new ResizeObserver(function(){
   var nav=$('nav'),t=$('tray'),h=nav.hidden?0:nav.getBoundingClientRect().height+(!t.hidden?t.getBoundingClientRect().height:0);
   document.documentElement.style.setProperty('--footer-space',Math.ceil(h+24)+'px');
-});footerObserver.observe($('nav'));footerObserver.observe($('tray'));}
-window.addEventListener('pageshow',function(e){if(e.persisted&&S.step===4){$('go').disabled=false;change()}});
-window.__titan={S:S,est:est,booking:booking,payLink:payLink,pay:pay,redraw:function(){if(!side.hidden)sideDraw()}};
+});footerObserver.observe($('nav'));footerObserver.observe($('tray'))}catch(x){}
+/* The page was kept by the browser and is shown again (Back from the checkout, or Back from a page the form email got stuck on).
+   If the "what next" mark is still there, the form email never came back: same words and same clean-up as a fresh load. */
+window.addEventListener('pageshow',function(e){
+  if(!e.persisted||dead)return;
+  var n;try{n=sessionStorage.getItem(NEXT);if(n){sessionStorage.removeItem(NEXT);sessionStorage.removeItem(SENT)}}catch(x){}
+  finishing=false;$('go').disabled=false;change();afterCheckout();if(n)lostSay();
+});
+/* redraw: the map pictures have arrived (they load after the form on the shop), so the kept map is drawn again */
+window.__titan={S:S,speeds:speeds,tierFor:tierFor,dayQuote:dayQuote,closed:closed,dayTime:dayTime,onShop:onShop,supportHtml:supportHtml,cartOk:cartOk,checkCart:checkCart,emptyCart:emptyCart,est:est,now:now,payable:payable,assess:assess,load:load,booking:booking,payLink:payLink,pay:pay,prefill:prefill,clean:clean,sweep:sweep,photos:function(){return PH},photosIdle:photosIdle,fee:{variant:FEE.variant,amount:FEE.amount,oldVariant:OLD_FEE_VARIANT},shown:SHOWN.slice(),redraw:function(){mapKey='';mapNode=null;if(!side.hidden)sideDraw()}};
 })();
 
 ;
