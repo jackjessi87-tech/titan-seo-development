@@ -1,0 +1,63 @@
+{%- comment -%}
+  Titan Express instant-estimate booking request. New opt-in page; existing TX/TQ forms remain untouched.
+  Defaults to demo mode. Enable requests only after merchant approves rates and tests the contact form.
+  Browser prices are indicative and not authoritative. No deposit/checkout is initiated here.
+{%- endcomment -%}
+{{ 'titan-instant-booking.css' | asset_url | stylesheet_tag }}
+{%- assign booking_form_id = 'TitanInstantBooking-' | append: section.id -%}
+<section class="tib" data-tib>
+  <script type="application/json" data-tib-config>{
+    "base": {{ section.settings.base | json }},
+    "minimum": {{ section.settings.minimum | json }},
+    "perKm": {{ section.settings.per_km | json }},
+    "perUnit": {{ section.settings.per_unit | json }},
+    "secondMover": {{ section.settings.second_mover | json }},
+    "stairFlight": {{ section.settings.stair_flight | json }},
+    "longCarry": {{ section.settings.long_carry | json }},
+    "priority": {{ section.settings.priority | json }},
+    "weekend": {{ section.settings.weekend | json }},
+    "afterHours": {{ section.settings.after_hours | json }},
+    "maxKm": {{ section.settings.max_km | json }},
+    "maxVolume": {{ section.settings.max_volume | json }},
+    "gstIncluded": {{ section.settings.gst_included | json }},
+    "demo": {{ section.settings.demo | json }},
+    "phone": {{ section.settings.phone | json }}
+  }</script>
+  {%- form 'contact', id: booking_form_id, class: 'tib-form' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="tib-server-message" role="status"><h2>Booking request received</h2><p>Thank you. Titan Express will review your details, confirm the price and arrange your pickup. No payment has been taken.</p></div>
+    {%- elsif form.errors -%}
+      <div class="tib-server-message tib-server-error" role="alert">{{ form.errors | default_errors }}<p>Please enter your details again or contact Titan Express.</p></div>
+    {%- endif -%}
+    <div data-tib-app hidden></div>
+    <noscript><p>Please enable JavaScript to use the booking calculator, or call Titan Express on {{ section.settings.phone | escape }}.</p></noscript>
+  {%- endform -%}
+</section>
+<script defer src="{{ 'tx-quote-icons.js' | asset_url }}"></script>
+<script defer src="{{ 'titan-booking-pricing.js' | asset_url }}"></script>
+<script defer src="{{ 'titan-instant-booking.js' | asset_url }}"></script>
+{% schema %}
+{
+  "name": "Titan instant booking",
+  "tag": "section",
+  "settings": [
+    {"type":"checkbox","id":"demo","label":"Demo mode (does not submit requests)","default":true},
+    {"type":"text","id":"phone","label":"Support phone","default":"0469 717 535"},
+    {"type":"header","content":"Indicative AUD rates – approve before enabling"},
+    {"type":"number","id":"base","label":"Vehicle & dispatch ($)","default":79},
+    {"type":"number","id":"minimum","label":"Minimum estimate ($)","default":99},
+    {"type":"number","id":"per_km","label":"Driving distance ($ per km)","default":2},
+    {"type":"number","id":"per_unit","label":"Handling ($ per inventory unit)","default":12},
+    {"type":"number","id":"second_mover","label":"Second mover ($)","default":60},
+    {"type":"number","id":"stair_flight","label":"Stairs ($ per flight)","default":25},
+    {"type":"number","id":"long_carry","label":"Long carry ($ per address)","default":25},
+    {"type":"number","id":"priority","label":"Priority request ($)","default":49},
+    {"type":"number","id":"weekend","label":"Weekend surcharge ($)","default":35},
+    {"type":"number","id":"after_hours","label":"After-hours surcharge ($)","default":50},
+    {"type":"number","id":"max_km","label":"Maximum estimated distance (km)","default":150},
+    {"type":"number","id":"max_volume","label":"Maximum estimated volume (m³)","default":12},
+    {"type":"checkbox","id":"gst_included","label":"Approved rates include GST","default":false}
+  ],
+  "presets": [{"name":"Titan instant booking"}]
+}
+{% endschema %}
