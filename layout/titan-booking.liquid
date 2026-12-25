@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en-AU' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#16232c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="robots" content="noindex,follow">
+    <title>Titan Express – Book your move</title>
+    <meta name="description" content="Plan your furniture delivery and compare estimated AUD pricing with Titan Express.">
+    {{ 'titan-instant-booking.css' | asset_url | stylesheet_tag }}
+    <style>html,body{overflow-x:clip}body{margin:0;font-family:system-ui,sans-serif;background:#f1f5f6}.tib{min-height:100dvh}.tib-form{margin:0}</style>
+    {%- render 'titan-google-ads' -%}
+    {{ content_for_header }}
+  </head>
+  <body>
+    {{ content_for_layout }}
+  </body>
+</html>

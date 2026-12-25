@@ -124,6 +124,7 @@
       </div>
       <div class="tho-topcall">{{ callbtn | replace: '%%LBL%%', 'Call now &middot; get your price on the phone' }}</div>
       <div class="tho-quote" id="instant-quote">
+        <a class="tho-online-booking" href="/pages/contact?view=instant-booking">One man &amp; van – Get an instant estimate &amp; book online <span aria-hidden="true">→</span></a>
         {%- render 'titan-home-quote-card', phone: s.phone, phone_intl: phone_intl, uid: section.id -%}
       </div>
       <div class="tho-more">
@@ -525,6 +526,10 @@
   .tho-hero__grid--quote .tho-more { grid-area:more; min-width:0; }
   .tho-hero__grid--quote .tho-sub { margin:0; }
   .tho-hero .tho-quote { grid-area:quote; min-width:0; padding:0; background:none; scroll-margin-top:84px; }
+  .tho-hero .tho-online-booking { display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:12px 18px; margin:0 0 14px; border-radius:14px; background:#ffd23e; color:#16232c; font-size:1rem; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; box-sizing:border-box; }
+  .tho-hero .tho-online-booking:hover { background:#ffe174; color:#16232c; }
+  .tho-hero .tho-online-booking:focus-visible { outline:3px solid #16232c; outline-offset:3px; }
+  @media(max-width:899px) { .tho-hero .tho-online-booking { margin-inline:16px; } }
   /* 2026-12-17: the card inside is the landing page quote card (.tll-hq, styled in sections/titan-local-landing.liquid) */
   .tho-hero .tho-quote > .tll { background:none; overflow:visible; }
   .tho-kicker { display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:6px 13px; border-radius:999px; border:1px solid #c9d8ff; background:#fff; color:var(--b6); font-size:.76rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
