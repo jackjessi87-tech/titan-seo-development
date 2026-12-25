@@ -332,6 +332,7 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:40px;background:
 .tier-price small{display:block;color:var(--blue-d);font:700 12px/1.3 var(--fc);letter-spacing:.1em;text-transform:uppercase}
 .tier-price strong{display:block;font-size:16px;line-height:22px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
 .tier-info small{order:2;flex:0 0 100%;padding-left:33px;color:var(--mut);font-size:13.5px;line-height:1.35}
+.tier-info em{order:2;flex:0 0 100%;padding-left:33px;color:var(--red-d);font:normal 700 13px/1.35 var(--fc);letter-spacing:.06em;text-transform:uppercase}
 .tier-rate{order:3;flex:0 0 calc(100% - 33px);display:flex;flex-wrap:wrap;column-gap:13px;overflow:hidden;margin:7px 0 0 33px;padding-top:7px;border-top:1px dashed var(--road);color:var(--ink);font-size:13px;line-height:1.35}
 .tier-rate span{position:relative;white-space:nowrap}
 .tier-rate i{display:none}
