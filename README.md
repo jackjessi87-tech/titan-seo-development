@@ -17,7 +17,7 @@ This branch has its own separate history on purpose. Do not merge it into `main`
 | `src/page.html` | The page shell the form is drawn into. |
 | `src/app.js` | The code that draws each step. Read it for the markup and class names that `app.css` styles. |
 | `src/icons.js` | The line icons. |
-| `index.html` | The whole form in design B as one page. Download it and open it in a browser to click through all four steps. It is a draft copy: it sends nothing. |
+| `index.html` | The whole form in design B as one page. Download it and open it in a browser to click through all four steps. It is a draft copy: no booking is sent. Its last button still opens the real Titan Express checkout, where a card that is entered is really charged, so do not pay there. |
 | `screenshots/` | Phone-size pictures of the four steps, the error states, the size sheet and the thanks page. |
 
 `DESIGN.md` names a build folder (`design-own/B/...`), 88 screenshots and driver scripts. Those sit on
