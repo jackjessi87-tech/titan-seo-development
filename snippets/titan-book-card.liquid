@@ -96,10 +96,10 @@ r=el.getBoundingClientRect();L=r.left;R=r.right;
 n=D.querySelectorAll(BARS);
 for(i=0;i<n.length;i++){cs=getComputedStyle(n[i]);r=n[i].getBoundingClientRect();if(cs.position==='fixed'&&cs.display!=='none'&&r.left<R&&r.right>L)lift=Math.max(lift,(parseFloat(cs.bottom)||0)+n[i].offsetHeight)}
 cs=lift?lift+'px':'';if(cs!==last){last=cs;if(cs)root.style.setProperty('--tbc-b',cs);else root.style.removeProperty('--tbc-b')}
-/* 2. step aside: a field has focus, a quote layer is open, the site hid its bar, or a form or field is underneath (at the page end a link or button too) */
+/* 2. step aside: a field has focus, a quote layer is open, the site hid its bar, or a form or field is underneath (at the top or end of the page a link or button too) */
 hit=(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||/(^| )t(xq|qf|xc)-open( |$)/.test(E.className)||(W.innerWidth<900&&(/(^| )(thq-in-view|tq-pin|tqb-in-view)( |$)/.test(E.className)||D.querySelector(BUSY)));
 if(!hit){T=root.getBoundingClientRect().bottom-up(el)-12;B=T+el.offsetHeight+24;
-n=D.querySelectorAll('form,input,select,textarea'+(E.scrollHeight-W.innerHeight-W.pageYOffset<120?',a,button':''));
+n=D.querySelectorAll('form,input,select,textarea'+(W.pageYOffset<W.innerHeight/3||E.scrollHeight-W.innerHeight-W.pageYOffset<120?',a,button':''));
 for(i=0;i<n.length&&!hit;i++){r=n[i].getBoundingClientRect();hit=r.height>0&&r.top<B&&r.bottom>T&&r.left<R&&r.right>L&&!root.contains(n[i])}}
 show(!hit)}
 function soon(){if(!raf)raf=requestAnimationFrame(place)}
