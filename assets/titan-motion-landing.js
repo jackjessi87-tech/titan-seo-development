@@ -17,7 +17,7 @@
       entry.target.classList.add('visible');
       observer.unobserve(entry.target);
       entry.target.querySelectorAll('[data-brake]').forEach((el, i) => setTimeout(() => settle(el), 130 + i * 70));
-    }), { threshold: .12, rootMargin: '0px 0px 3% 0px' });
+    }), { threshold: .01, rootMargin: '0px 0px 3% 0px' });
     scenes.forEach(scene => observer.observe(scene));
   }
   let last = scrollY, lastTime = performance.now(), velocity = 0, frame = 0;
