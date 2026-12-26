@@ -1,0 +1,5 @@
+{
+  "layout": "titan-motion-landing",
+  "sections": {"main": {"type": "titan-motion-landing", "settings": {}}},
+  "order": ["main"]
+}
