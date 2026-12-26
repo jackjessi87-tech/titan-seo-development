@@ -84,3 +84,8 @@ footer{background:white;border-top:1px solid var(--hair);padding-block:27px}.foo
 }
 @media(max-width:355px){:root{--gutter:14px}.nav-cta span:last-child{display:none}.hero h1{font-size:48px}.hero-actions .btn{padding-inline:9px}.availability{gap:8px}.availability a{font-size:12px}.service-card{min-height:320px}.tile-copy h3{font-size:28px}.story-photo-stage,.gallery-image{height:300px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.btn{transition:none}.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* Furniture removalist service-page headline. */
+.hero h1{font-size:clamp(56px,6.35vw,100px)}
+@media(max-width:760px){.hero h1{font-size:clamp(49px,12.2vw,76px)}}
+@media(max-width:355px){.hero h1{font-size:45px}}
