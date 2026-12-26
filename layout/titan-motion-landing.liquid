@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8">
+{%- render 'titan-google-ads' -%}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dfeaff">
+<meta name="description" content="Titan Express: furniture and appliance pickup, man and van delivery and small moves across Sydney.">
+<meta name="robots" content="noindex">
+<title>Furniture pickup and delivery | Titan Express</title>
+<link rel="icon" type="image/png" sizes="48x48" href="{{ 'titan-favicon-48.png' | asset_url }}">
+{{ 'titan-motion-landing.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}</head>
+<body>{{ content_for_layout }}{% render 'titan-gclid' %}</body></html>
