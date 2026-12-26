@@ -124,7 +124,9 @@
       </div>
       <div class="tho-topcall">{{ callbtn | replace: '%%LBL%%', 'Call now &middot; get your price on the phone' }}</div>
       <div class="tho-quote" id="instant-quote">
+        {%- comment -%}INSTANT BOOKING HIDDEN 26 Dec 2026 at the owner's word (he will decide later). To show the button again, delete this comment line and the endcomment line below.
         <a class="tho-online-booking" href="/pages/book-online"><svg viewBox="0 0 30 24" width="27" height="22" aria-hidden="true" focusable="false"><path class="s" d="M3.5 7.5h8M1.5 12h7.5M7 16.5h6.5"/><path class="b" d="M20 2 11 14h7l-1 8 9-12h-7z"/></svg>Instant Quote and Booking <span aria-hidden="true">→</span></a>
+        {%- endcomment -%}
         {%- render 'titan-home-quote-card', phone: s.phone, phone_intl: phone_intl, uid: section.id -%}
       </div>
       <div class="tho-more">

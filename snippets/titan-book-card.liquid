@@ -1,11 +1,15 @@
 <!-- "Book online" card. Its tbc- names keep clear of the booking confirmation page's. -->
-<aside class="tbc-root" id="tbc-root" aria-label="Book online and live support" hidden>
+{%- comment -%}INSTANT BOOKING HIDDEN 26 Dec 2026 at the owner's word: tbc_book = false leaves only the Live support button (call or text). Set it to true to show the booking card and the Book online choice again.{%- endcomment -%}
+{%- assign tbc_book = false -%}
+<aside class="tbc-root" id="tbc-root" aria-label="{% if tbc_book %}Book online and live support{% else %}Live support{% endif %}" hidden>
 <div class="tbc-win">
 <div class="tbc-slip" id="tbc-slip">
+{%- if tbc_book -%}
 <a class="tbc-link" href="/pages/book-online">
 <span class="tbc-rail"><img class="tbc-badge" src="{{ 'titan-ib-logo.png' | asset_url }}" width="40" height="40" alt="" decoding="async" fetchpriority="low"></span>
 <span class="tbc-txt"><b class="tbc-t">Book your pickup online</b><span class="tbc-d">See your price, then book. <b>$50 booking fee</b>, the rest on the day.</span><span class="tbc-f"><span class="tbc-f1">Titan Express &middot; </span>One man &amp; oversize van</span></span>
 </a>
+{%- endif -%}
 <button class="tbc-x" id="tbc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <button class="tbc-sup" id="tbc-sup" type="button" aria-expanded="false" aria-controls="tbc-menu"><span>Live support</span></button>
 </div>
@@ -14,7 +18,9 @@
 <div class="tbc-menu" id="tbc-menu" role="group" aria-label="Live support" hidden>
 <a class="tbc-opt" href="tel:+61469717535"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Call 0469 717 535</a>
 <a class="tbc-opt" href="sms:+61469717535"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Text 0469 717 535</a>
+{%- if tbc_book -%}
 <a class="tbc-opt tbc-book" href="/pages/book-online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Book online</a>
+{%- endif -%}
 </div>
 </aside>
 <style>
@@ -72,7 +78,7 @@
 var D=document,W=window,E=D.documentElement,root=D.getElementById('tbc-root');
 if(!root||/\/pages\/book-online\/?$/.test(location.pathname))return;
 function $(i){return D.getElementById('tbc-'+i)}
-var slip=$('slip'),pill=$('pill'),menu=$('menu'),sup=$('sup'),K='tbc-closed',closed=stored(),armed=false,shown=false,open=false,raf=0,hold=0,last='',
+var slip=$('slip'),pill=$('pill'),menu=$('menu'),sup=$('sup'),K='tbc-closed',closed={% if tbc_book %}stored(){% else %}true{% endif %},armed=false,shown=false,open=false,raf=0,hold=0,last='',
 /* the site's bottom bars; its marks while a quote form is on screen or in use */
 BARS='.tho-callbar,.tll-dock,.floating-quote-bar,.sticky-add-to-cart__bar[data-stuck="true"],[class^="ai-quote-float-"]',
 BUSY='.tll.is-typing,.tll.is-quoting,.floating-quote-bar--hidden';
